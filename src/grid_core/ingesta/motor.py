@@ -46,8 +46,8 @@ def _columnas_ausentes(filas: list[dict], fuente: Fuente) -> list[str]:
     ]
 
 
-def _filas_del_mes_anterior(conn, fuente: str) -> int | None:
-    anterior = ultima_carga(conn, fuente)
+def _filas_del_mes_anterior(conn, fuente: str, servicio: str) -> int | None:
+    anterior = ultima_carga(conn, fuente, servicio)
     return anterior["filas"] if anterior else None
 
 
@@ -75,14 +75,14 @@ def ingerir_fichero(
     try:
         validar(
             filas=len(filas),
-            filas_mes_anterior=_filas_del_mes_anterior(conn, fuente.codigo),
+            filas_mes_anterior=_filas_del_mes_anterior(conn, fuente.codigo, servicio),
             columnas_ausentes=_columnas_ausentes(filas, fuente),
         )
     except LoteInvalido as error:
         resumen.estado = "rechazado"
         resumen.incidencias = [str(error)]
         anotar_carga(
-            conn, fuente=fuente.codigo, periodo=periodo, fichero=nombre_fichero,
+            conn, fuente=fuente.codigo, periodo=periodo, servicio=servicio, fichero=nombre_fichero,
             sha256=huella(contenido), filas=len(filas), estado="rechazado",
             incidencias=resumen.incidencias,
         )
@@ -99,7 +99,7 @@ def ingerir_fichero(
         incidencias.append(f"{conciliado.ambiguas} subestaciones de identidad ambigua")
 
     carga_id = anotar_carga(
-        conn, fuente=fuente.codigo, periodo=periodo, fichero=nombre_fichero,
+        conn, fuente=fuente.codigo, periodo=periodo, servicio=servicio, fichero=nombre_fichero,
         sha256=huella(contenido), filas=len(filas), estado="ok", incidencias=incidencias,
     )
 

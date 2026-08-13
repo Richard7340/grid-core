@@ -55,3 +55,30 @@ def test_el_mismo_fichero_dos_veces_no_duplica_la_anotacion(bd):
                            sha256="igual", filas=12, estado="ok")
 
     assert primero == segundo
+
+
+@pytest.mark.db
+def test_generacion_y_demanda_son_cargas_distintas(bd):
+    """Sin esto, cargar la generación de agosto haría creer que la demanda ya está,
+    y al recuperar el histórico la demanda se saltaría entera."""
+    anotar_carga(bd, fuente="R1-299", periodo="2026-08", servicio="gen",
+                 fichero="g.csv", sha256="g", filas=1800, estado="ok")
+    anotar_carga(bd, fuente="R1-299", periodo="2026-08", servicio="dem",
+                 fichero="d.csv", sha256="d", filas=1750, estado="ok")
+
+    with bd.cursor() as cur:
+        cur.execute("SELECT count(*) FROM red.carga WHERE periodo = '2026-08'")
+        assert cur.fetchone()[0] == 2
+
+
+@pytest.mark.db
+def test_la_ultima_carga_se_consulta_por_servicio(bd):
+    """La validación compara con el mes anterior del MISMO servicio: generación y
+    demanda tienen recuentos distintos y compararlos entre sí daría falsas alarmas."""
+    anotar_carga(bd, fuente="R1-299", periodo="2026-08", servicio="gen",
+                 fichero="g.csv", sha256="g", filas=1800, estado="ok")
+    anotar_carga(bd, fuente="R1-299", periodo="2026-08", servicio="dem",
+                 fichero="d.csv", sha256="d", filas=1750, estado="ok")
+
+    assert ultima_carga(bd, "R1-299", "gen")["filas"] == 1800
+    assert ultima_carga(bd, "R1-299", "dem")["filas"] == 1750

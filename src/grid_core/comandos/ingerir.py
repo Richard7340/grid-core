@@ -75,12 +75,15 @@ def ingerir_fuente(conn, codigo: str, periodo: str | None = None) -> list[Resume
     return resumenes
 
 
-def periodos_pendientes(conn, codigo: str, publicados: dict[str, str]) -> list[str]:
-    """Los periodos que la fuente publica y todavía no se han cargado, en orden."""
+def periodos_pendientes(
+    conn, codigo: str, publicados: dict[str, str], servicio: str
+) -> list[str]:
+    """Los periodos que la fuente publica y todavía no se han cargado PARA ESE SERVICIO."""
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT DISTINCT periodo FROM red.carga WHERE fuente = %s AND estado = 'ok'",
-            (codigo,),
+            "SELECT DISTINCT periodo FROM red.carga "
+            "WHERE fuente = %s AND servicio = %s AND estado = 'ok'",
+            (codigo, servicio),
         )
         ya_cargados = {fila[0] for fila in cur.fetchall()}
 
@@ -104,7 +107,7 @@ def recuperar_historico(conn, codigo: str) -> list[ResumenIngesta]:
             )
             continue
 
-        for periodo in periodos_pendientes(conn, codigo, enlaces):
+        for periodo in periodos_pendientes(conn, codigo, enlaces, servicio):
             try:
                 contenido = descargar(enlaces[periodo])
             except DescargaFallida as error:

@@ -93,3 +93,11 @@ CREATE TABLE IF NOT EXISTS red.margen_criterio_rdt (
 
 CREATE INDEX IF NOT EXISTS ix_capacidad_rdt_margen
     ON red.capacidad_rdt (servicio, margen_mges_mw DESC);
+
+-- Una carga es de un fichero concreto, y los ficheros son de generación O de demanda.
+-- Sin distinguirlo, cargar la generación de un mes hacía creer que su demanda ya estaba
+-- y al recuperar el histórico la demanda se saltaba entera.
+ALTER TABLE red.carga ADD COLUMN IF NOT EXISTS servicio text NOT NULL DEFAULT 'desconocido';
+ALTER TABLE red.carga DROP CONSTRAINT IF EXISTS carga_fuente_periodo_sha256_key;
+CREATE UNIQUE INDEX IF NOT EXISTS ux_carga_fuente_periodo_servicio_sha
+    ON red.carga (fuente, periodo, servicio, sha256);
