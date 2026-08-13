@@ -1,0 +1,13 @@
+﻿Gestor de red;Provincia;Municipio;Coordenada UTM X;Coordenada UTM Y;Subestación;Nivel de Tensión (kV);Capacidad disponible (MW);Capacidad comprometida por cuestiones regulatorias;Capacidad ocupada (MW);Capacidad admitida y no resuelta (MW);Posiciones ocupadas;Posiciones libres;Nudo Afección RdT;Nudo limitado por Scc ;Nudo 0*;Comentarios;Comunidad Autónoma;Nombre Subestación;Provincia;Municipio
+R1-299;04;04079;535771,67;4074262,07;58038225;66;0,00;0;0,00;0,00;;;BERJA 220;0;0;;01 - Andalucía;AGUADULC;Almería;Roquetas de Mar
+R1-299;04;04079;535771,67;4074262,07;58038225;20;0,00;0;0,59;0,00;;;BERJA 220;0;0;;01 - Andalucía;AGUADULC;Almería;Roquetas de Mar
+R1-299;04;04006;575906,01;4135997,40;510032846;66;0,00;0;0,00;0,00;;;LITORAL 400;0;0;;01 - Andalucía;ALBOX;Almería;Albox
+R1-299;04;04006;575906,01;4135997,40;510032846;25;0,00;0;16,95;0,00;;;LITORAL 400;0;0;;01 - Andalucía;ALBOX;Almería;Albox
+R1-299;04;04007;503257,52;4091485,03;510033028;66;0,00;0;0,00;0,00;;;BERJA 220;0;0;;01 - Andalucía;ALCOLEA;Almería;Alcolea
+R1-299;04;04007;503257,52;4091485,03;510033028;20;0,00;0;4,55;0,00;;;BERJA 220;0;0;;01 - Andalucía;ALCOLEA;Almería;Alcolea
+R1-299;04;04013;550658,46;4077243,59;531389487;132;0,00;0;0,00;0,00;;;LITORAL 400;0;0;;01 - Andalucía;ANDARAX;Almería;Almería
+R1-299;04;04013;550658,46;4077243,59;531389487;66;0,00;0;0,00;0,00;;;LITORAL 400;0;0;;01 - Andalucía;ANDARAX;Almería;Almería
+R1-299;04;04013;550658,46;4077243,59;531389487;20;0,00;0;2,25;0,00;;;LITORAL 400;0;0;;01 - Andalucía;ANDARAX;Almería;Almería
+R1-299;04;04013;546841,66;4078401,93;59032125;66;0,00;0;0,00;0,00;;;LITORAL 400;0;0;;01 - Andalucía;BELEN;Almería;Almería
+R1-299;04;04013;546841,66;4078401,93;59032125;20;0,00;0;0,07;0,00;;;LITORAL 400;0;0;;01 - Andalucía;BELEN;Almería;Almería
+R1-299;04;04024;547587,76;4084860,19;510031608;132;0,00;0;40,93;0,00;;;BENAHADUX 220;0;0;;01 - Andalucía;BENAHADU;Almería;Benahadux
