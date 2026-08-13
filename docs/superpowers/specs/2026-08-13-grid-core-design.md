@@ -155,14 +155,40 @@ No por temática, sino por si matan el proyecto o solo lo encarecen.
 **Bloqueante** — Red Natura 2000, espacios naturales protegidos, dominio público hidráulico,
 montes de utilidad pública.
 
-**Condicionante alto** — zona inundable, vías pecuarias, servidumbre de carretera,
-servidumbre ferroviaria, patrimonio y BIC, servidumbres aeronáuticas.
+**Condicionante alto** — zona inundable · vías pecuarias · servidumbre de carretera ·
+servidumbre ferroviaria · **gasoductos y red de hidrocarburos** · **líneas eléctricas existentes y
+sus servidumbres de vuelo** · **yacimientos arqueológicos** · patrimonio y BIC ·
+servidumbres aeronáuticas · **servidumbres militares y zonas de interés para la defensa**.
 
 **Condicionante medio** — pendiente del terreno, distancia a núcleo urbano, orientación.
 
-**Informativo** — catastro, usos del suelo, líneas eléctricas existentes.
+**Informativo** — catastro, usos del suelo, planeamiento en tramitación.
 
 Esta jerarquía formaliza la que ya estaba esbozada en `config/fuentes_gis_españa.json`.
+
+### El catálogo es declarativo, no código
+
+Cada restricción se declara en configuración con: nombre, severidad, fuente (WMS/WFS/fichero),
+capa, radio de búsqueda y cómo interpretar la respuesta. **Añadir una restricción nueva es añadir
+una entrada, no tocar el motor.** Esto es lo que permite que el catálogo crezca con la experiencia
+real de cada prefactibilidad sin volverse un problema de mantenimiento.
+
+Consecuencia: el catálogo inicial no pretende ser exhaustivo. Crece.
+
+### Advertencia sobre cobertura: no todas las capas son iguales de fiables
+
+Dos casos que hay que declarar en el informe en lugar de fingir cobertura completa:
+
+- **Arqueología**: es competencia autonómica y la calidad es muy desigual. Además, algunos
+  catálogos **no publican la localización exacta de los yacimientos precisamente para protegerlos**.
+  Que la consulta salga limpia no significa que no haya nada. La prefactibilidad debe decir
+  "sin afección conocida en fuentes públicas", nunca "sin afección".
+- **Gasoductos y red de hidrocarburos**: no está verificado que exista un servicio público
+  consultable con la precisión necesaria. Si no lo hay, se declara como capa de verificación manual
+  en lugar de dar un falso negativo automático.
+
+Toda restricción lleva en el informe **su fuente y su fecha de consulta**. Una prefactibilidad que
+no dice de dónde saca cada cosa no es auditable, y a un fondo hay que poder enseñarle el origen.
 
 ## 7. El flujo de cada mes
 
@@ -254,6 +280,17 @@ Se declaran para que nadie las descubra tarde. Ninguna está comprobada a día d
    pero condiciona cuándo se puede cobrar el módulo.
 6. **Riesgo de colisión con la sesión paralela del webOS**. Se mitiga trabajando en repo propio y
    tocando el webOS solo en el punto de enganche, al final y coordinado.
+7. **Fuentes de gasoductos y arqueología sin verificar**. Ver la advertencia de cobertura en §6.
+8. **Quinta distribuidora por confirmar**: se asume E-Redes (antigua EDP / Hidrocantábrico) como la
+   que falta junto a i-DE, e-distribución, UFD y Viesgo. Es un hecho comprobable, se verifica en la
+   fase 1 y se corrige si no es esa.
+
+## 10 bis. Decisiones aplazadas conscientemente
+
+- **Supuestos de coste del veredicto financiero**: si se usan los presets del `asset-finance-modeler`
+  o los supuestos propios de Riky, que son los que usa en la vida real. Se decide en la fase 4,
+  cuando haya oportunidades concretas contra las que contrastar. No bloquea nada antes.
+- **Nombre comercial del módulo**.
 
 ## 11. Testing
 
