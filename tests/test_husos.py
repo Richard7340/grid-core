@@ -22,12 +22,20 @@ def test_deduce_el_huso_30_en_almeria():
     assert -3.5 < lon < -1.5
 
 
-def test_deduce_el_huso_29_en_galicia():
-    # Fila real de UFD: A Coruña
+def test_la_comprobacion_geografica_corrige_la_heuristica():
+    """Fila real de UFD en A Coruña, y el caso que justifica todo este módulo.
+
+    Galicia está "naturalmente" en el huso 29, así que la heurística por provincia
+    propone el 29. Pero UFD publica esa subestación en coordenadas del huso 30: con
+    el 29 el punto cae en el Atlántico, a 500 km de la costa. El algoritmo lo detecta
+    porque comprueba que el resultado caiga en España, descarta el 29 y acierta con
+    el 30. Confiar solo en la provincia habría hundido la subestación en el mar.
+    """
     huso, lon, lat = deducir_huso(62446.17, 4813073.95, "A Coruña")
 
-    assert huso == 29
+    assert huso == 30
     assert 42.5 < lat < 44.0
+    assert -9.0 < lon < -8.0  # A Coruña ciudad está en lon -8.41
 
 
 def test_devuelve_none_si_ningun_huso_cae_en_espana():
