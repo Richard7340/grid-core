@@ -62,3 +62,46 @@ def test_reetiqueta_tambien_las_capacidades(bd):
     resultado = reconciliar(bd, entrantes, caps)
 
     assert resultado.capacidades[0].entidad_id == "R1299_VIEJO"
+
+
+@pytest.mark.db
+def test_no_toca_un_id_que_ya_existe_tal_cual(conn):
+    """El caso que casi se cuela: AGUADULC existe a 20 kV y a 66 kV con el mismo código.
+
+    Si la entrante ya trae un id que existe en la base, hay que dejarlo en paz. Emparejar
+    solo por código haría que la fila de 66 kV se guardara con el id de la de 20 kV, y su
+    capacidad sobrescribiría la que no era.
+    """
+    aplicar_esquema(conn)
+    guardar_subestaciones(conn, [
+        Subestacion(id="R1299_58038225_20", distribuidora="R1-299", codigo="58038225",
+                    nombre="AGUADULC", tension_kv=20),
+        Subestacion(id="R1299_58038225_66", distribuidora="R1-299", codigo="58038225",
+                    nombre="AGUADULC", tension_kv=66),
+    ])
+
+    entrante = Subestacion(id="R1299_58038225_66", distribuidora="R1-299",
+                           codigo="58038225", nombre="AGUADULC", tension_kv=66)
+    resultado = reconciliar(conn, [entrante])
+
+    assert resultado.subestaciones[0].id == "R1299_58038225_66"
+    assert resultado.subestaciones[0].tension_kv == 66
+
+
+@pytest.mark.db
+def test_no_adivina_cuando_hay_varias_tensiones_y_ninguna_coincide(conn):
+    """Si el código existe con dos tensiones y la entrante no casa con ninguna, no se elige
+    una al azar: se cuenta como ambigua y conserva su propio identificador."""
+    aplicar_esquema(conn)
+    guardar_subestaciones(conn, [
+        Subestacion(id="R1299_X_20", distribuidora="R1-299", codigo="X", nombre="A", tension_kv=20),
+        Subestacion(id="R1299_X_66", distribuidora="R1-299", codigo="X", nombre="A", tension_kv=66),
+    ])
+
+    entrante = Subestacion(id="R1299_X_132", distribuidora="R1-299", codigo="X",
+                           nombre="A", tension_kv=132)
+    resultado = reconciliar(conn, [entrante])
+
+    assert resultado.subestaciones[0].id == "R1299_X_132"
+    assert resultado.ambiguas == 1
+    assert resultado.emparejadas == 0

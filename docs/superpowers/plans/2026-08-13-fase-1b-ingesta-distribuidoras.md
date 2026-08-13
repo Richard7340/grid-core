@@ -466,7 +466,7 @@ def test_mapea_e_distribucion():
 
     assert len(lote.subestaciones) == 12
     sub = lote.subestaciones[0]
-    assert sub.id == "R1299_58038225"
+    assert sub.id == "R1299_58038225_66"  # la tensión forma parte de la identidad
     assert sub.distribuidora == "R1-299"
     assert sub.provincia == "Almería"
     assert sub.municipio == "Roquetas de Mar"
@@ -480,7 +480,7 @@ def test_mapea_ufd_con_sus_notas_al_pie():
     lote = filas_a_dominio(filas, MAPEOS["R1-002"], periodo="2026-08", servicio="gen")
 
     sub = lote.subestaciones[0]
-    assert sub.id == "R1002_2920200082"
+    assert sub.id == "R1002_2920200082_15"
     assert sub.provincia == "A Coruña"
     assert sub.nombre == "EIRIS"
     assert sub.nudo_rdt_declarado == "EIRIS 220"
@@ -499,7 +499,7 @@ def test_extrae_la_capacidad_del_periodo():
     filas = leer_csv(FIXTURES / "ufd_2026_08_generacion.csv")
     lote = filas_a_dominio(filas, MAPEOS["R1-002"], periodo="2026-08", servicio="gen")
 
-    cap = [c for c in lote.capacidades if c.entidad_id == "R1002_2920200082"][0]
+    cap = [c for c in lote.capacidades if c.entidad_id == "R1002_2920200082_15"][0]
     assert cap.periodo == "2026-08"
     assert cap.servicio == "gen"
     assert cap.disponible_mw == 10.88
@@ -706,8 +706,25 @@ identificadores del tipo `R1001_25740000` (gestor + identificador del punto de c
 ficheros mensuales generan `R1299_58038225` (gestor + código de subestación). Son claves
 distintas para la misma realidad. Sin resolverlo, cada ingesta duplicaría la red entera.
 
-**La solución:** emparejar por `(distribuidora, codigo)`, que ambos orígenes comparten, y
-quedarse con el identificador que ya está en la base. Lo que no empareje entra como nuevo.
+**La solución:** emparejar por identidad exacta primero y por `(distribuidora, codigo)` después,
+sin adivinar cuando hay ambigüedad.
+**⚠️ CORRECCIÓN APLICADA EL 2026-08-13, tras ejecutar contra el master real.** El diseño inicial
+de esta tarea era insuficiente y habría corrompido el dato:
+
+- **La tensión forma parte de la identidad.** Una misma subestación tiene posiciones a distintos
+  niveles: AGUADULC existe a 20 kV y a 66 kV con el MISMO código. Afecta a **5.173 de las 5.725**
+  subestaciones del master (el 90%). Por eso `identificador()` toma un tercer argumento y produce
+  `R1299_58038225_66`, que además es el formato que ya usaba el master, así que las claves casan
+  sin traducción.
+- **La reconciliación no debe emparejar solo por código.** Indexar `{código: id}` con un
+  diccionario dejaba un único id por código, elegido por el orden en que la base devolviera las
+  filas, y podía asignar a la fila de 66 kV el identificador de la de 20 kV. Ahora el orden es:
+  (1) si el id entrante ya existe, no se toca; (2) si el código tiene UN solo candidato, se
+  empareja; (3) si tiene varios y ninguno casa, **no se adivina**: se cuenta en `ambiguas`.
+
+Verificado contra el master real: 24 de 24 filas emparejadas, 0 ambiguas, y el identificador
+concuerda con la tensión de cada fila.
+
 
 - [ ] **Step 1: Escribir el test que falla**
 

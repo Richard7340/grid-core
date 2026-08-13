@@ -82,9 +82,21 @@ def _limpiar_ccaa(valor: str | None) -> str | None:
     return re.sub(r"^\s*\d+\s*-\s*", "", valor).strip() or None
 
 
-def identificador(gestor: str, codigo: str) -> str:
-    """R1-299 + 58038225 → R1299_58038225. Es lo único estable en todos los ficheros."""
-    return f"{gestor.replace('-', '')}_{codigo}"
+def identificador(gestor: str, codigo: str, tension: float | None = None) -> str:
+    """R1-299 + 58038225 + 66 kV → R1299_58038225_66.
+
+    La tensión forma parte de la identidad, no es un atributo. Una misma subestación
+    tiene posiciones a distintos niveles (AGUADULC existe a 20 kV y a 66 kV con el
+    mismo código) y cada una tiene su propia capacidad. Sin la tensión en la clave,
+    una sobrescribiría a la otra en silencio: afectaría a 5.173 de las 5.725
+    subestaciones del master.
+
+    Es además el formato que ya usaba el master, así que las claves casan directamente.
+    """
+    base = f"{gestor.replace('-', '')}_{codigo}"
+    if tension is None:
+        return base
+    return f"{base}_{int(round(float(tension)))}"
 
 
 def filas_a_dominio(filas: list[dict], mapeo: Mapeo, periodo: str, servicio: str) -> LoteIngesta:
@@ -97,7 +109,8 @@ def filas_a_dominio(filas: list[dict], mapeo: Mapeo, periodo: str, servicio: str
             lote.sin_codigo += 1
             continue
 
-        sub_id = identificador(gestor, codigo)
+        tension = numero(fila.get(mapeo.tension))
+        sub_id = identificador(gestor, codigo, tension)
         provincia = (fila.get(mapeo.provincia) or "").strip() or None
 
         huso, lon, lat = deducir_huso(
@@ -112,7 +125,7 @@ def filas_a_dominio(filas: list[dict], mapeo: Mapeo, periodo: str, servicio: str
                 distribuidora=gestor,
                 codigo=codigo,
                 nombre=(fila.get(mapeo.nombre) or "").strip() or sub_id,
-                tension_kv=numero(fila.get(mapeo.tension)),
+                tension_kv=tension,
                 municipio=(fila.get(mapeo.municipio) or "").strip() or None,
                 provincia=provincia,
                 ccaa=_limpiar_ccaa(fila.get(mapeo.ccaa)) if mapeo.ccaa else None,

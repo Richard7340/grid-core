@@ -16,17 +16,36 @@ class Reconciliacion:
     capacidades: list[Capacidad] = field(default_factory=list)
     emparejadas: int = 0
     nuevas: int = 0
+    ambiguas: int = 0
+    """Entrantes cuyo código existe en la base con VARIOS identificadores y no se pudo
+    decidir cuál era. No se adivina: entran con su propio id y se cuentan aquí."""
 
 
-def _ya_en_la_base(conn, distribuidora: str) -> dict[str, str]:
-    """Devuelve {código: id existente} para una distribuidora."""
+@dataclass
+class _Existente:
+    ids: set[str] = field(default_factory=set)
+    por_codigo: dict[str, list[str]] = field(default_factory=dict)
+
+
+def _ya_en_la_base(conn, distribuidora: str) -> _Existente:
+    """Lo que la base ya tiene de esta distribuidora: sus ids y sus códigos.
+
+    Un mismo código puede tener VARIOS ids, uno por nivel de tensión (AGUADULC existe
+    a 20 kV y a 66 kV). Por eso el índice por código guarda listas: quedarse con uno
+    solo, como se hacía antes, dependía del orden que devolviera la base y podía
+    asignar la tensión equivocada.
+    """
+    existente = _Existente()
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT codigo, id FROM red.subestacion "
-            "WHERE distribuidora = %s AND codigo IS NOT NULL",
+            "SELECT id, codigo FROM red.subestacion WHERE distribuidora = %s ORDER BY id",
             (distribuidora,),
         )
-        return {fila[0]: fila[1] for fila in cur.fetchall()}
+        for id_, codigo in cur.fetchall():
+            existente.ids.add(id_)
+            if codigo:
+                existente.por_codigo.setdefault(codigo, []).append(id_)
+    return existente
 
 
 def reconciliar(
@@ -36,22 +55,29 @@ def reconciliar(
 ) -> Reconciliacion:
     resultado = Reconciliacion()
     equivalencias: dict[str, str] = {}
-    cache: dict[str, dict[str, str]] = {}
+    cache: dict[str, _Existente] = {}
 
     for sub in subestaciones:
         if sub.distribuidora not in cache:
             cache[sub.distribuidora] = _ya_en_la_base(conn, sub.distribuidora)
-        existentes = cache[sub.distribuidora]
+        existente = cache[sub.distribuidora]
 
-        id_existente = existentes.get(sub.codigo or "")
-        if id_existente and id_existente != sub.id:
-            equivalencias[sub.id] = id_existente
-            sub.id = id_existente
+        # 1) Si su identificador ya existe tal cual, no hay nada que reconciliar.
+        if sub.id in existente.ids:
             resultado.emparejadas += 1
-        elif id_existente:
-            resultado.emparejadas += 1
+
         else:
-            resultado.nuevas += 1
+            candidatos = existente.por_codigo.get(sub.codigo or "", [])
+            if len(candidatos) == 1:
+                # 2) Un único candidato por código: es la misma subestación con otra clave.
+                equivalencias[sub.id] = candidatos[0]
+                sub.id = candidatos[0]
+                resultado.emparejadas += 1
+            elif len(candidatos) > 1:
+                # 3) Varios candidatos y ninguno coincide: no se adivina.
+                resultado.ambiguas += 1
+            else:
+                resultado.nuevas += 1
 
         resultado.subestaciones.append(sub)
 
