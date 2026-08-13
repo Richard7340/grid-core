@@ -291,6 +291,61 @@ Se declaran para que nadie las descubra tarde. Ninguna está comprobada a día d
    que falta junto a i-DE, e-distribución, UFD y Viesgo. Es un hecho comprobable, se verifica en la
    fase 1 y se corrige si no es esa.
 
+## 9 bis. Bloques posteriores del programa (acordados 2026-08-13, tras las fases 1-6)
+
+Tres bloques que amplían el sistema una vez el dato de red respira solo. Se documentan aquí
+para no perderlos; cada uno llevará su propio spec y su propio plan.
+
+### Bloque E · Señales tempranas de capacidad (PRIORIDAD ALTA)
+
+Detectar capacidad que se libera **antes de que aparezca en el fichero mensual**. Cuando una
+capacidad liberada llega al CSV de la distribuidora, ya la ha visto todo el mercado; cuando
+aparece la resolución en un boletín oficial, la ve quien estaba mirando.
+
+Qué vigilar: resoluciones de **caducidad de permisos de acceso y conexión**, **ejecución o
+devolución de garantías económicas**, renuncias, desistimientos, caducidad de autorizaciones
+administrativas, fin de vida útil de instalaciones y concursos de capacidad.
+
+Fuentes: BOE más los **17 boletines autonómicos**, cada uno con su formato. La dificultad real
+es separar el grano de mucha paja, no el acceso. Es el bloque con mejor relación valor/esfuerzo
+de los tres, porque es información de ventaja, no información de consulta.
+
+### Bloque F · Mercado y curva de precios
+
+Alimenta el veredicto financiero de la fase 4.
+
+- **Histórico horario** (OMIE) y **restricciones técnicas y vertidos** (ESIOS, que exige token
+  solicitado por correo, verificado el 2026-08-13).
+- **Capture rate por tecnología**: el precio medio del mercado NO es el que cobra una planta.
+  Una solar vende cuando hay sol, que es cuando el precio está hundido. Se calcula cruzando
+  precio horario con perfil de generación, y es la diferencia entre un modelo creíble y un
+  folleto.
+- **Vertidos como señal geográfica de saturación**: si en una zona ya se recorta generación
+  solar, añadir más solar allí es tirar dinero. Esta es la señal zonal útil, no el precio.
+
+⚠️ **Precisión que condiciona el diseño**: en el mercado peninsular español **el precio es
+único para todo el territorio** (con separación de Portugal solo cuando se congestiona la
+interconexión). El precio, y por tanto el gas que suele fijar el marginal, **no discrimina
+zonas**. Lo que sí es geográfico: demanda firme local, vertidos, y la oportunidad de
+**hibridación** (en un nudo con la fotovoltaica saturada, eólica o baterías aprovechan la misma
+capacidad de evacuación en horas distintas). Canarias y Baleares van con régimen aparte.
+
+**La curva de precios tiene tres capas y solo dos son datos**: histórico real, curva forward
+de mercado (2-3 años, la referencia bancaria) y proyección a largo (año 4 en adelante), que
+**es un supuesto, no un dato**. Ninguna API da el precio de 2045. El sistema debe **marcar la
+procedencia de cada tramo** y dar sensibilidad sobre el tramo proyectado. Mezclar dato real con
+proyección sin distinguirlos hunde la credibilidad ante el primer analista que lo mire.
+
+### Bloque G · Regulación viva
+
+Centinela de BOE y CNMC filtrando por lo que toca (acceso y conexión, capacidad, hibridación,
+almacenamiento, peajes, procedimientos de operación), con `aurora-legal` interpretando bajo su
+regla de hierro: **no citar una norma sin haber leído el texto oficial en la sesión**.
+
+⚠️ Límite honesto: **las normas casi nunca nombran nudos concretos**. Hablan de tecnologías,
+procedimientos, plazos y ámbitos territoriales. El vínculo defendible es "esta resolución afecta
+a proyectos de almacenamiento en tramitación en tu comunidad", nunca "afecta a Escucha 220".
+
 ## 10 bis. Decisiones aplazadas conscientemente
 
 - **Cómo modelar la capacidad de los nudos de transporte (PENDIENTE, bloquea parte del valor).**
