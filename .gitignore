@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .env
 .env.local
+data/
 data/raw/
 *.qgz~
 dist/
