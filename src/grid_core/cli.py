@@ -23,6 +23,16 @@ def construir_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("salud", help="boletín de salud del dato")
 
+    ingerir_cmd = sub.add_parser("ingerir", help="descarga y carga la capacidad publicada")
+    ingerir_cmd.add_argument("--fuente", help="código de la distribuidora, p. ej. R1-299")
+    ingerir_cmd.add_argument("--periodo", help="AAAA-MM; si se omite, el más reciente")
+    ingerir_cmd.add_argument("--todas", action="store_true", help="todas las fuentes conocidas")
+
+    historico_cmd = sub.add_parser(
+        "recuperar-historico", help="carga todos los periodos que la fuente aún publica"
+    )
+    historico_cmd.add_argument("--fuente", required=True)
+
     return parser
 
 
@@ -50,6 +60,35 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.comando == "salud":
             print(emitir_boletin(conn).como_texto())
+            return 0
+
+        if args.comando == "ingerir":
+            from grid_core.comandos.ingerir import ingerir_fuente
+            from grid_core.ingesta.fuentes import FUENTES
+
+            codigos = list(FUENTES) if args.todas else [args.fuente]
+            if not codigos or codigos == [None]:
+                print("Indica --fuente o --todas")
+                return 1
+            for codigo in codigos:
+                for resumen in ingerir_fuente(conn, codigo, args.periodo):
+                    print(
+                        f"{resumen.fuente} {resumen.periodo} {resumen.servicio}: "
+                        f"{resumen.estado} · {resumen.subestaciones} subestaciones, "
+                        f"{resumen.capacidades} capacidades"
+                    )
+                    for incidencia in resumen.incidencias or []:
+                        print(f"    aviso: {incidencia}")
+            return 0
+
+        if args.comando == "recuperar-historico":
+            from grid_core.comandos.ingerir import recuperar_historico
+
+            for resumen in recuperar_historico(conn, args.fuente):
+                print(
+                    f"{resumen.fuente} {resumen.periodo} {resumen.servicio}: "
+                    f"{resumen.estado} · {resumen.capacidades} capacidades"
+                )
             return 0
 
     return 1
