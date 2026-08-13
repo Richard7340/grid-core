@@ -15,7 +15,10 @@ def bd(conn):
     with conn.cursor() as cur:
         cur.execute("TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga CASCADE")
     conn.commit()
-    return conn
+    yield conn
+    with conn.cursor() as cur:
+        cur.execute("TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga CASCADE")
+    conn.commit()
 
 
 @pytest.mark.db

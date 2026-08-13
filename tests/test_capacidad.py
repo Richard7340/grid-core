@@ -17,7 +17,10 @@ def bd(conn):
         cur.execute("TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga CASCADE")
     conn.commit()
     guardar_subestaciones(conn, [Subestacion(id="S1", distribuidora="R1-001", nombre="AIALA")])
-    return conn
+    yield conn
+    with conn.cursor() as cur:
+        cur.execute("TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga CASCADE")
+    conn.commit()
 
 
 def _cap(periodo: str, disponible: float) -> Capacidad:
