@@ -2,7 +2,7 @@
 
 from collections.abc import Iterable
 
-from grid_core.dominio import Capacidad, NudoRdt, Subestacion
+from grid_core.dominio import Capacidad, CapacidadRdt, MargenCriterioRdt, NudoRdt, Subestacion
 
 SQL_NUDO = """
 INSERT INTO red.nudo_rdt (id, nombre, tension_kv, ccaa, nudo_cero, limitado_scc, geom)
@@ -122,5 +122,82 @@ def guardar_capacidad(
 
     with conn.cursor() as cur:
         cur.executemany(SQL_CAPACIDAD, filas)
+    conn.commit()
+    return len(filas)
+
+
+SQL_CAPACIDAD_RDT = """
+INSERT INTO red.capacidad_rdt (nudo_id, periodo, servicio, margen_mges_mw, margen_mpe_mw,
+                               limitante_mges, limitante_mpe, otorgada_mw, en_curso_mw,
+                               libre_rdt_mges_mw, libre_rdt_mpe_mw,
+                               libre_rdd_mges_mw, libre_rdd_mpe_mw, carga_id)
+VALUES (%(nudo_id)s, %(periodo)s, %(servicio)s, %(margen_mges_mw)s, %(margen_mpe_mw)s,
+        %(limitante_mges)s, %(limitante_mpe)s, %(otorgada_mw)s, %(en_curso_mw)s,
+        %(libre_rdt_mges_mw)s, %(libre_rdt_mpe_mw)s,
+        %(libre_rdd_mges_mw)s, %(libre_rdd_mpe_mw)s, %(carga_id)s)
+ON CONFLICT (nudo_id, periodo, servicio) DO UPDATE SET
+    margen_mges_mw = EXCLUDED.margen_mges_mw,
+    margen_mpe_mw = EXCLUDED.margen_mpe_mw,
+    limitante_mges = EXCLUDED.limitante_mges,
+    limitante_mpe = EXCLUDED.limitante_mpe,
+    otorgada_mw = EXCLUDED.otorgada_mw,
+    en_curso_mw = EXCLUDED.en_curso_mw,
+    libre_rdt_mges_mw = EXCLUDED.libre_rdt_mges_mw,
+    libre_rdt_mpe_mw = EXCLUDED.libre_rdt_mpe_mw,
+    libre_rdd_mges_mw = EXCLUDED.libre_rdd_mges_mw,
+    libre_rdd_mpe_mw = EXCLUDED.libre_rdd_mpe_mw,
+    carga_id = EXCLUDED.carga_id
+"""
+
+SQL_MARGEN_CRITERIO_RDT = """
+INSERT INTO red.margen_criterio_rdt (nudo_id, periodo, wscr_mw, estatico_generacion_mw,
+                                     estatico_almacenamiento_mw, dinamico_mw)
+VALUES (%(nudo_id)s, %(periodo)s, %(wscr_mw)s, %(estatico_generacion_mw)s,
+        %(estatico_almacenamiento_mw)s, %(dinamico_mw)s)
+ON CONFLICT (nudo_id, periodo) DO UPDATE SET
+    wscr_mw = EXCLUDED.wscr_mw,
+    estatico_generacion_mw = EXCLUDED.estatico_generacion_mw,
+    estatico_almacenamiento_mw = EXCLUDED.estatico_almacenamiento_mw,
+    dinamico_mw = EXCLUDED.dinamico_mw
+"""
+
+
+def _nudos_existentes(conn) -> set[str]:
+    with conn.cursor() as cur:
+        cur.execute("SELECT id FROM red.nudo_rdt")
+        return {fila[0] for fila in cur.fetchall()}
+
+
+def guardar_capacidad_rdt(
+    conn, capacidades: Iterable[CapacidadRdt], carga_id: int | None = None
+) -> int:
+    """Guarda la capacidad de transporte. Los nudos deben guardarse antes.
+
+    Si algún nudo de la capacidad no existe como nudo (esquemas de REE cambian, o
+    llega un fixture parcial), se salta en vez de reventar por la clave ajena: igual
+    que se hace con las subestaciones huérfanas.
+    """
+    conocidos = _nudos_existentes(conn)
+    filas = [
+        {**c.model_dump(), "carga_id": carga_id}
+        for c in capacidades
+        if c.nudo_id in conocidos
+    ]
+    if not filas:
+        return 0
+    with conn.cursor() as cur:
+        cur.executemany(SQL_CAPACIDAD_RDT, filas)
+    conn.commit()
+    return len(filas)
+
+
+def guardar_criterios_rdt(conn, criterios: Iterable[MargenCriterioRdt]) -> int:
+    """Guarda los márgenes por criterio técnico. Mismo cuidado que `guardar_capacidad_rdt`."""
+    conocidos = _nudos_existentes(conn)
+    filas = [c.model_dump() for c in criterios if c.nudo_id in conocidos]
+    if not filas:
+        return 0
+    with conn.cursor() as cur:
+        cur.executemany(SQL_MARGEN_CRITERIO_RDT, filas)
     conn.commit()
     return len(filas)
