@@ -1,5 +1,6 @@
 import os
 
+import psycopg
 import pytest
 
 from grid_core.db import conectar
@@ -17,19 +18,46 @@ END $$;
 """
 
 
+BASE_DE_TRABAJO = "postgresql://gridcore:gridcore@localhost:5434/gridcore"
+BASE_DE_PRUEBAS = "postgresql://gridcore:gridcore@localhost:5434/gridcore_test"
+
+
+def _asegurar_base_de_pruebas() -> None:
+    """Crea `gridcore_test` si no existe, con PostGIS dentro."""
+    with psycopg.connect(BASE_DE_TRABAJO, autocommit=True) as admin:
+        with admin.cursor() as cur:
+            cur.execute("SELECT 1 FROM pg_database WHERE datname = 'gridcore_test'")
+            if cur.fetchone() is None:
+                cur.execute("CREATE DATABASE gridcore_test")
+    with psycopg.connect(BASE_DE_PRUEBAS, autocommit=True) as c:
+        with c.cursor() as cur:
+            cur.execute("CREATE EXTENSION IF NOT EXISTS postgis")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def base_de_pruebas():
+    """Los tests NUNCA tocan la base de trabajo.
+
+    Se aprendió por las malas: la suite vaciaba `gridcore`, donde vive el master real
+    ya migrado, así que ejecutar los tests destruía el trabajo. Ahora corren contra
+    `gridcore_test`, que se crea sola. Se puede forzar otra con la variable GRID_DSN.
+    """
+    if not os.environ.get("GRID_DSN"):
+        _asegurar_base_de_pruebas()
+        os.environ["GRID_DSN"] = BASE_DE_PRUEBAS
+    yield
+
+
 @pytest.fixture
-def conn():
-    """Conexión a PostGIS con la base en limpio.
+def conn(base_de_pruebas):
+    """Conexión con la base de pruebas en limpio.
 
     Cada test arranca sin datos de los anteriores. Sin esto, la suite depende del
     orden alfabético de los ficheros: `test_cli.py` ejercita el flujo real de usuario
     y deja filas, lo que rompía `test_esquema_es_idempotente`. Aislar aquí resuelve
     la clase entera del problema en vez de parchear el test que la sufre.
     """
-    dsn = os.environ.get(
-        "GRID_DSN",
-        "postgresql://gridcore:gridcore@localhost:5434/gridcore",
-    )
+    dsn = os.environ.get("GRID_DSN", BASE_DE_PRUEBAS)
     with conectar(dsn) as c:
         with c.cursor() as cur:
             cur.execute(SQL_LIMPIAR)
