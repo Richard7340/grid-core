@@ -1,0 +1,36 @@
+"""Localizar en la página de la distribuidora el enlace de cada periodo.
+
+No se adivina la URL: el día de publicación varía cada mes (e-distribución ha usado
+el 01, 03, 04, 05 y 09) y en UFD la carpeta no siempre coincide con el mes del dato.
+Lo robusto es leer la página y quedarse con el enlace real.
+"""
+
+import re
+from urllib.parse import unquote, urljoin
+
+PATRON_ENLACE = re.compile(r'href=["\']([^"\']+\.(?:csv|xlsx))["\']', re.IGNORECASE)
+PATRON_FECHA = re.compile(r"(20\d{2})[_-](\d{2})[_-](\d{2})")
+
+
+def periodo_de(nombre: str) -> str | None:
+    """'2026_08_03_R1299_generación.csv' → '2026-08'."""
+    encontrado = PATRON_FECHA.search(unquote(nombre))
+    if not encontrado:
+        return None
+    return f"{encontrado.group(1)}-{encontrado.group(2)}"
+
+
+def enlaces_de_capacidad(html: str, base: str) -> dict[str, str]:
+    """Devuelve {periodo: url absoluta}, prefiriendo CSV sobre XLSX."""
+    encontrados: dict[str, str] = {}
+    for href in PATRON_ENLACE.findall(html):
+        periodo = periodo_de(href)
+        if not periodo:
+            continue
+        url = urljoin(base, href)
+        anterior = encontrados.get(periodo)
+        if anterior is None or (
+            not anterior.lower().endswith(".csv") and url.lower().endswith(".csv")
+        ):
+            encontrados[periodo] = url
+    return encontrados
