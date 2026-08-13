@@ -18,6 +18,20 @@ class LoteMaster:
     subestaciones: list[Subestacion] = field(default_factory=list)
     nudos: list[NudoRdt] = field(default_factory=list)
     capacidades: list[Capacidad] = field(default_factory=list)
+    nudos_con_capacidad_no_interpretada: int = 0
+    """Nudos de REE que traen capacidad en un esquema que este lector no entiende.
+
+    Los nudos de transporte no usan el modelo de las distribuidoras
+    (disponible / ocupada / comprometida / pendientes) sino el suyo propio:
+    `capacidad[periodo][servicio]` con `mges_rdt`, `mpe_rdt`, `margen_total`,
+    `otorgada`, `en_curso` y `criterio_limitante`, y con el almacenamiento como
+    servicio de pleno derecho junto a la generación.
+
+    Traducirlo a la fuerza al molde de distribución perdería justo lo que hace
+    valioso ese dato, así que de momento no se traduce: se CUENTA. Un silencio se
+    confunde con un cero, y un cero en capacidad de transporte es una decisión de
+    inversión equivocada.
+    """
 
 
 def _a_float(valor) -> float | None:
@@ -60,7 +74,11 @@ def leer_master(ruta: Path) -> LoteMaster:
                 ccaa=nudo.get("ccaa") or None,
             )
         )
-        lote.capacidades.extend(_capacidades_de(nudo.get("capacidad") or {}, clave, "rdt"))
+        bloque = nudo.get("capacidad") or {}
+        leidas = _capacidades_de(bloque, clave, "rdt")
+        if bloque and not leidas:
+            lote.nudos_con_capacidad_no_interpretada += 1
+        lote.capacidades.extend(leidas)
 
     for clave, sub in (datos.get("subestaciones") or {}).items():
         ubicacion = sub.get("ubicacion") or {}

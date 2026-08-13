@@ -1,0 +1,71 @@
+{
+ "metadata": {
+  "version": "2.2"
+ },
+ "subestaciones": {},
+ "nudos_rdt": {
+  "ABADES 400": {
+   "nombre": "ABADES 400",
+   "ccaa": "Castilla y León",
+   "capacidad": {
+    "2025-12": {
+     "generacion": {
+      "mges_rdt": 0.0,
+      "mpe_rdt": 0.0,
+      "mges_rdd": 0.0,
+      "mpe_rdd": 0.0
+     },
+     "almacenamiento": {
+      "mges_rdt": 0.0,
+      "mpe_rdt": 0.0,
+      "mges_rdd": 0.0,
+      "mpe_rdd": 0.0
+     },
+     "otorgada": {
+      "mge": 357.0,
+      "mges": 0.0,
+      "mpe_con_wscr": 357.0,
+      "mpe_sin_wscr": 0.0,
+      "mpe_total": 357.0,
+      "generacion": 357.0,
+      "almacenamiento": 0.0
+     },
+     "en_curso": {
+      "mge": 0.0,
+      "mges": 0.0,
+      "mpe_con_wscr": 0.0,
+      "mpe_sin_wscr": 0.0,
+      "mpe_total": 0.0,
+      "generacion": 0.0,
+      "almacenamiento": 0.0
+     },
+     "margen_total": {
+      "generacion_mges": 549.0,
+      "generacion_mpe": 317.0,
+      "almacenamiento_mges": 549.0,
+      "almacenamiento_mpe": 317.0
+     },
+     "criterio_limitante": {
+      "generacion_mges": "D_Nudo/D_Zona",
+      "generacion_mpe": "WSCR_Nudo",
+      "almacenamiento_mges": "D_Nudo/D_Zona",
+      "almacenamiento_mpe": "WSCR_Nudo"
+     },
+     "criterios": {
+      "wscr_margen": 317.0,
+      "estatico_gen_margen": 2049.0,
+      "estatico_alm_margen": 2051.0,
+      "dinamico_margen": 549.0
+     },
+     "posiciones": {
+      "rdt_existentes": "",
+      "rdt_previstas": "ü",
+      "rdd_existentes": "",
+      "rdd_previstas": ""
+     }
+    }
+   },
+   "subestaciones_conectadas": []
+  }
+ }
+}

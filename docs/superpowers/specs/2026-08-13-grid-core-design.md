@@ -32,7 +32,13 @@ Tres motores existen ya, construidos, y no se hablan entre ellos.
 - parsers REE y distribuidoras, consolidador, comparativa mes contra mes, informes Excel y Markdown,
   filtrador por tecnología (PV, WIND, BESS, híbrido, CPD, H2, industria), visor Streamlit/folium
 - **un solo periodo cargado: 2025-12**. La descarga es manual.
-- huecos de calidad medidos: **829 subestaciones sin coordenadas WGS84** (14%), **3.888 sin CCAA**
+- huecos de calidad medidos: **29 subestaciones sin coordenadas WGS84** (0,5%), **3.888 sin CCAA**
+  > **Corrección (2026-08-13, tras la migración real).** El primer diagnóstico dijo 829 sin
+  > coordenadas. Era un error de lectura: 829 es el número de registros con
+  > `ambiental.coordenadas_wgs84` vacío, pero la coordenada buena vive en `ubicacion.wgs84`,
+  > que solo falta en 29. El propio `metadata` del master lo declaraba
+  > (`subestaciones_con_wgs84: 5696` de 5.725). El módulo de la torre ya había cerrado
+  > ese agujero. Se corrige aquí para que nadie vuelva a dar por buena la cifra vieja.
 
 **Capas y afecciones** — `torre:.../gis_qgis/` + `tools/mcp_bridge/namespaces/geo.py`
 - 11 herramientas MCP: afecciones punto a punto y en lote, catastro, WFS, buffers, conversión
@@ -228,7 +234,7 @@ Cada una deja algo en la mano y funcionando, no un trozo de tubería.
 
 **1 · El pulso vuelve a latir**
 Repo, PostGIS, migración del master a base de datos con histórico, conectores de REE y las cinco
-grandes con validación, puesta al día hasta agosto de 2026, boletín de salud, arreglo de las 829
+grandes con validación, puesta al día hasta agosto de 2026, boletín de salud, arreglo de las 29
 sin coordenadas, cron mensual.
 → *El dato vivo y al día por primera vez desde diciembre.*
 
@@ -286,6 +292,19 @@ Se declaran para que nadie las descubra tarde. Ninguna está comprobada a día d
    fase 1 y se corrige si no es esa.
 
 ## 10 bis. Decisiones aplazadas conscientemente
+
+- **Cómo modelar la capacidad de los nudos de transporte (PENDIENTE, bloquea parte del valor).**
+  Descubierto en la migración real: los 937 nudos de REE NO usan el modelo de las distribuidoras
+  (disponible / ocupada / comprometida / pendientes). Usan el suyo:
+  `capacidad[periodo][servicio]` con `mges_rdt`, `mpe_rdt`, `margen_total`, `otorgada`, `en_curso`
+  y `criterio_limitante`, y con el **almacenamiento como servicio de pleno derecho** junto a la
+  generación. Hoy esa capacidad **no se carga** y el sistema lo avisa en voz alta en cada migración
+  en lugar de dejar un cero engañoso.
+  Dos caminos: (a) traducirlo al molde de distribución, que es rápido pero pierde el criterio
+  limitante, el WSCR y la distinción entre MGES y MPE; (b) tabla propia `red.capacidad_rdt` que
+  respete la semántica de REE. Recomendación: (b), porque el criterio limitante explica *por qué*
+  un nudo está cerrado, y porque el almacenamiento con capacidad propia es exactamente lo que
+  necesita un proyecto de baterías. Decisión de Riky, que conoce la semántica de REE de primera mano.
 
 - **Supuestos de coste del veredicto financiero**: si se usan los presets del `asset-finance-modeler`
   o los supuestos propios de Riky, que son los que usa en la vida real. Se decide en la fase 4,

@@ -13,7 +13,9 @@
 **Contexto verificado el 2026-08-13:**
 - Master de origen: `torre:~/Desktop/THE_CODEX_MAX_MIN/renovables/02_modulos/capacidad_REE/data/subestaciones_master.json` (26 MB, v2.2)
 - Contiene `metadata`, `subestaciones` (5.725) y `nudos_rdt` (937)
-- Huecos medidos: 829 sin coordenadas WGS84, 3.888 sin CCAA, `urbanistico` a 0
+- Huecos medidos: 29 sin coordenadas WGS84, 3.888 sin CCAA, `urbanistico` a 0
+  (el diagnóstico inicial dijo 829: era leer `ambiental.coordenadas_wgs84` en lugar de
+  `ubicacion.wgs84`. Corregido tras la migración real.)
 - Torre: Docker disponible, Python 3.12.3, QGIS 3.44.7, 50 GB libres
 - Mac: Docker con Colima corriendo, `uv` disponible. El puerto 5432 está ocupado por otro proyecto.
 
@@ -1079,7 +1081,7 @@ git commit -m "feat: lector del master v2.2"
 - Create: `src/grid_core/calidad/__init__.py`
 - Create: `tests/test_coordenadas.py`
 
-**Contexto:** 829 subestaciones tienen UTM pero no WGS84. España peninsular usa ETRS89 husos 29, 30 y 31 (EPSG 25829/25830/25831). Canarias usa REGCAN95 huso 28 (EPSG 4083 geográfico, 25828 proyectado).
+**Contexto:** 29 subestaciones tienen UTM pero no WGS84 (28 reparables, 1 es basura de pandas). España peninsular usa ETRS89 husos 29, 30 y 31 (EPSG 25829/25830/25831). Canarias usa REGCAN95 huso 28 (EPSG 4083 geográfico, 25828 proyectado).
 
 - [ ] **Step 1: Escribir el test que falla**
 
@@ -1751,7 +1753,7 @@ SELECT
   (SELECT count(DISTINCT periodo) FROM red.capacidad)         AS periodos;
 "
 ```
-Expected: subestaciones ≈ 5725, nudos ≈ 937, y `sin_geom` **muy por debajo de 829** (las que queden serán las que tampoco tienen UTM).
+Expected: subestaciones ≈ 5725, nudos ≈ 937, y `sin_geom` debe quedar en **1** (el único registro sin UTM, que es basura del origen).
 
 - [ ] **Step 5: Comprobar que la consulta espacial funciona**
 
@@ -1784,7 +1786,7 @@ git commit -m "docs: resultado de la migración real del master"
 
 ## Autorrevisión del plan
 
-**Cobertura del spec (fase 1a):** PostGIS ✓ (Task 2) · esquema con histórico inmutable ✓ (Tasks 3, 6) · migración del master ✓ (Tasks 7, 11, 13) · boletín de salud ✓ (Task 10) · reparación de las 829 sin coordenadas ✓ (Tasks 8, 11) · CCAA ✓ (Tasks 9, 11).
+**Cobertura del spec (fase 1a):** PostGIS ✓ (Task 2) · esquema con histórico inmutable ✓ (Tasks 3, 6) · migración del master ✓ (Tasks 7, 11, 13) · boletín de salud ✓ (Task 10) · reparación de las coordenadas que faltan ✓ (Tasks 8, 11) · CCAA ✓ (Tasks 9, 11).
 
 **Fuera de este plan, van al 1b:** conectores de descarga, validación de ingesta, parser del XLSX de REE, cron mensual, despliegue a la torre.
 

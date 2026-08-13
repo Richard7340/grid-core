@@ -51,3 +51,17 @@ def test_mapea_solicitudes_pendientes_a_pendientes_mw():
            if c.entidad_id == "R1001_25740000" and c.servicio == "dem"][0]
 
     assert dem.pendientes_mw == 1.5
+
+
+FIXTURE_NUDO_REE = Path(__file__).parent / "fixtures" / "master_v22_nudo_ree.json"
+
+
+def test_avisa_cuando_no_sabe_leer_la_capacidad_de_un_nudo():
+    """Los nudos de REE traen un esquema propio (capacidad[periodo][servicio] con
+    mges/mpe, margen_total y criterio limitante) que este lector todavía no interpreta.
+    Lo importante es que lo CUENTE: un silencio se confunde con un cero, y un cero en
+    capacidad de transporte es una decisión de inversión equivocada."""
+    lote = leer_master(FIXTURE_NUDO_REE)
+
+    assert lote.capacidades == []
+    assert lote.nudos_con_capacidad_no_interpretada == 1

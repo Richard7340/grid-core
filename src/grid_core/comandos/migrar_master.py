@@ -18,6 +18,7 @@ class Resumen:
     coordenadas_reparadas: int
     ccaa_reparadas: int
     referencias_huerfanas: int
+    nudos_sin_capacidad_leida: int
     boletin: Boletin
 
 
@@ -62,5 +63,6 @@ def migrar(conn, ruta_master: Path, rehacer: bool = False) -> Resumen:
         coordenadas_reparadas=coords_reparadas,
         ccaa_reparadas=ccaa_reparadas,
         referencias_huerfanas=huerfanas,
+        nudos_sin_capacidad_leida=lote.nudos_con_capacidad_no_interpretada,
         boletin=emitir_boletin(conn),
     )

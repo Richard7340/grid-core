@@ -40,6 +40,10 @@ def main(argv: list[str] | None = None) -> int:
                   f"{resumen.ccaa_reparadas} CCAA")
             print(f"nudos declarados que REE no publica: {resumen.referencias_huerfanas} "
                   "(enlace suelto, nombre conservado)")
+            if resumen.nudos_sin_capacidad_leida:
+                print(f"AVISO: {resumen.nudos_sin_capacidad_leida} nudos de transporte "
+                      "traen capacidad en el esquema propio de REE, que aun no se interpreta. "
+                      "Su capacidad NO esta cargada: no la confundas con cero.")
             print(resumen.boletin.como_texto())
             return 0
 
