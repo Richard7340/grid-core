@@ -73,3 +73,55 @@ def ingerir_fuente(conn, codigo: str, periodo: str | None = None) -> list[Resume
         )
 
     return resumenes
+
+
+def periodos_pendientes(conn, codigo: str, publicados: dict[str, str]) -> list[str]:
+    """Los periodos que la fuente publica y todavía no se han cargado, en orden."""
+    with conn.cursor() as cur:
+        cur.execute(
+            "SELECT DISTINCT periodo FROM red.carga WHERE fuente = %s AND estado = 'ok'",
+            (codigo,),
+        )
+        ya_cargados = {fila[0] for fila in cur.fetchall()}
+
+    return sorted(p for p in publicados if p not in ya_cargados)
+
+
+def recuperar_historico(conn, codigo: str) -> list[ResumenIngesta]:
+    """Carga de una vez todos los periodos que la fuente aún tiene publicados."""
+    fuente = FUENTES[codigo]
+    resumenes = []
+
+    for servicio in PAGINA_DE_SERVICIO:
+        try:
+            enlaces = periodos_publicados(fuente, servicio)
+        except DescargaFallida as error:
+            resumenes.append(
+                ResumenIngesta(
+                    fuente=codigo, periodo="?", servicio=servicio,
+                    estado="fuente_no_disponible", incidencias=[str(error)],
+                )
+            )
+            continue
+
+        for periodo in periodos_pendientes(conn, codigo, enlaces):
+            try:
+                contenido = descargar(enlaces[periodo])
+            except DescargaFallida as error:
+                resumenes.append(
+                    ResumenIngesta(
+                        fuente=codigo, periodo=periodo, servicio=servicio,
+                        estado="descarga_fallida", incidencias=[str(error)],
+                    )
+                )
+                continue
+
+            resumenes.append(
+                ingerir_fichero(
+                    conn, fuente=fuente, contenido=contenido,
+                    nombre_fichero=enlaces[periodo].rsplit("/", 1)[-1],
+                    periodo=periodo, servicio=servicio,
+                )
+            )
+
+    return resumenes
