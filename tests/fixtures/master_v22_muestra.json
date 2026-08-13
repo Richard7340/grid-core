@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "version": "2.2",
+    "meses_disponibles": ["2025-12"],
+    "total_subestaciones": 2,
+    "total_nudos_rdt": 1
+  },
+  "subestaciones": {
+    "R1001_25740000": {
+      "id": "R1001_25740000",
+      "distribuidora": {"codigo": "R1-001", "nombre": "Iberdrola (i-DE)"},
+      "ubicacion": {
+        "ccaa": "",
+        "provincia": "Araba/Álava",
+        "municipio": "Ayala/Aiara",
+        "utm_x": 499100.028809514,
+        "utm_y": 4770106.21764367,
+        "huso_utm": 30,
+        "wgs84": {"lon": -3.011056, "lat": 43.083669}
+      },
+      "subestacion": {"codigo": "3102", "nombre": "AIALA", "tension_kv": 30.0},
+      "transporte": {"nudo_rdt": "AIALA 220", "nudo_limitado_scc": false, "nudo_cero": false},
+      "capacidad": {
+        "rdd": {
+          "generacion": {"2025-12": {"disponible_mw": 0.0, "ocupada_mw": 90.18,
+                                     "comprometida_mw": 0.0, "solicitudes_pendientes_mw": 0.0}},
+          "demanda": {"2025-12": {"disponible_mw": 5.2, "ocupada_mw": 60.19,
+                                  "comprometida_mw": 0.0, "solicitudes_pendientes_mw": 1.5}}
+        },
+        "rdt": {}
+      }
+    },
+    "R1299_SINCOORD": {
+      "id": "R1299_SINCOORD",
+      "distribuidora": {"codigo": "R1-299", "nombre": "e-distribución"},
+      "ubicacion": {
+        "ccaa": "",
+        "provincia": "Sevilla",
+        "municipio": "Écija",
+        "utm_x": 300000.0,
+        "utm_y": 4150000.0,
+        "huso_utm": 30,
+        "wgs84": {}
+      },
+      "subestacion": {"codigo": "9001", "nombre": "SIN COORDENADAS", "tension_kv": 66.0},
+      "transporte": {},
+      "capacidad": {"rdd": {"generacion": {}, "demanda": {}}, "rdt": {}}
+    }
+  },
+  "nudos_rdt": {
+    "AIALA 220": {
+      "nombre": "AIALA",
+      "tension_kv": 220,
+      "ccaa": "País Vasco",
+      "capacidad": {"generacion": {"2025-12": {"disponible_mw": 120.0}}}
+    }
+  }
+}
