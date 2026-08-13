@@ -70,3 +70,48 @@ def test_reescribir_es_posible_si_se_pide_a_conciencia(bd):
     with bd.cursor() as cur:
         cur.execute("SELECT disponible_mw FROM red.capacidad WHERE periodo = '2025-12'")
         assert float(cur.fetchone()[0]) == 55.0
+
+
+@pytest.mark.db
+def test_dos_fuentes_distintas_pueden_cargar_el_mismo_mes(bd):
+    """El histórico se protege por SUBESTACIÓN, no por mes.
+
+    Cuando e-distribución y UFD publican agosto, son subestaciones distintas: no hay
+    colisión real. Bloquear por periodo suelto obligaría a desactivar la protección
+    en la ingesta normal, que es justo donde más falta hace.
+    """
+    guardar_subestaciones(bd, [
+        Subestacion(id="DE_EDIST", distribuidora="R1-299", nombre="A"),
+        Subestacion(id="DE_UFD", distribuidora="R1-002", nombre="B"),
+    ])
+
+    guardar_capacidad(bd, [Capacidad(entidad_id="DE_EDIST", entidad_tipo="rdd",
+                                     periodo="2026-08", servicio="gen", disponible_mw=1.0)])
+    guardar_capacidad(bd, [Capacidad(entidad_id="DE_UFD", entidad_tipo="rdd",
+                                     periodo="2026-08", servicio="gen", disponible_mw=2.0)])
+
+    with bd.cursor() as cur:
+        cur.execute("SELECT count(*) FROM red.capacidad WHERE periodo = '2026-08'")
+        assert cur.fetchone()[0] == 2
+
+
+@pytest.mark.db
+def test_la_misma_subestacion_sigue_protegida(bd):
+    """Pero recargar LA MISMA subestación en el mismo mes sigue estando prohibido."""
+    guardar_capacidad(bd, [_cap("2026-08", 40.0)])
+
+    with pytest.raises(PeriodoYaCargado):
+        guardar_capacidad(bd, [_cap("2026-08", 999.0)])
+
+
+@pytest.mark.db
+def test_generacion_y_demanda_del_mismo_mes_conviven(bd):
+    """Y generación y demanda son servicios distintos de la misma subestación."""
+    guardar_capacidad(bd, [Capacidad(entidad_id="S1", entidad_tipo="rdd",
+                                     periodo="2026-08", servicio="gen", disponible_mw=1.0)])
+    guardar_capacidad(bd, [Capacidad(entidad_id="S1", entidad_tipo="rdd",
+                                     periodo="2026-08", servicio="dem", disponible_mw=2.0)])
+
+    with bd.cursor() as cur:
+        cur.execute("SELECT count(*) FROM red.capacidad WHERE periodo = '2026-08'")
+        assert cur.fetchone()[0] == 2

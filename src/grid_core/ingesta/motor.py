@@ -104,7 +104,9 @@ def ingerir_fichero(
     )
 
     guardar_subestaciones(conn, conciliado.subestaciones)
-    guardar_capacidad(conn, conciliado.capacidades, carga_id=carga_id, rehacer=True)
+    # Sin rehacer: la protección del histórico ahora distingue por subestación,
+    # así que dos distribuidoras del mismo mes no chocan y la garantía sigue viva.
+    guardar_capacidad(conn, conciliado.capacidades, carga_id=carga_id)
 
     resumen.subestaciones = len(conciliado.subestaciones)
     resumen.capacidades = len(conciliado.capacidades)

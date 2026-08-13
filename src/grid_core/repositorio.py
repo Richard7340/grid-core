@@ -91,6 +91,37 @@ ON CONFLICT (entidad_id, entidad_tipo, periodo, servicio) DO UPDATE SET
 """
 
 
+def _comprobar_colisiones(conn, filas: list[dict]) -> None:
+    """Impide reescribir capacidad ya cargada, mirando la clave real.
+
+    La colisión se comprueba por (subestación, tipo, periodo, servicio), que es la clave
+    primaria, y NO por el periodo suelto. Dos distribuidoras publicando el mismo mes son
+    subestaciones distintas y no chocan; generación y demanda tampoco. Comprobarlo por
+    periodo obligaba a desactivar la protección en la ingesta normal, que es justo donde
+    más falta hace.
+    """
+    grupos: dict[tuple[str, str, str], list[str]] = {}
+    for fila in filas:
+        clave = (fila["entidad_tipo"], fila["periodo"], fila["servicio"])
+        grupos.setdefault(clave, []).append(fila["entidad_id"])
+
+    for (tipo, periodo, servicio), entidades in grupos.items():
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT count(*) FROM red.capacidad "
+                "WHERE entidad_tipo = %s AND periodo = %s AND servicio = %s "
+                "AND entidad_id = ANY(%s)",
+                (tipo, periodo, servicio, entidades),
+            )
+            cuantas = cur.fetchone()[0]
+
+        if cuantas:
+            raise PeriodoYaCargado(
+                f"{cuantas} registros de {periodo} ({servicio}, {tipo}) ya están cargados. "
+                "El histórico es inmutable. Usa rehacer=True si de verdad quieres reescribirlo."
+            )
+
+
 def periodos_disponibles(conn) -> list[str]:
     with conn.cursor() as cur:
         cur.execute("SELECT DISTINCT periodo FROM red.capacidad ORDER BY periodo")
@@ -111,14 +142,7 @@ def guardar_capacidad(
         return 0
 
     if not rehacer:
-        ya = set(periodos_disponibles(conn))
-        nuevos = {f["periodo"] for f in filas}
-        chocan = sorted(ya & nuevos)
-        if chocan:
-            raise PeriodoYaCargado(
-                f"El periodo {', '.join(chocan)} ya está cargado. "
-                "El histórico es inmutable. Usa rehacer=True si de verdad quieres reescribirlo."
-            )
+        _comprobar_colisiones(conn, filas)
 
     with conn.cursor() as cur:
         cur.executemany(SQL_CAPACIDAD, filas)
