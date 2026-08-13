@@ -57,6 +57,12 @@ def reconciliar(
     equivalencias: dict[str, str] = {}
     cache: dict[str, _Existente] = {}
 
+    # Un id que el propio lote ya trae no puede ser además el destino de otra fila.
+    # SORBAS llega a 132 kV y a 25 kV y la base solo la tenía a 132: sin esto, la de
+    # 25 se reetiquetaba como la de 132 y una pisaba a la otra al guardar. Se mira el
+    # lote entero de antemano para que el resultado no dependa del orden de las filas.
+    del_lote = {sub.id for sub in subestaciones}
+
     for sub in subestaciones:
         if sub.distribuidora not in cache:
             cache[sub.distribuidora] = _ya_en_la_base(conn, sub.distribuidora)
@@ -67,7 +73,11 @@ def reconciliar(
             resultado.emparejadas += 1
 
         else:
-            candidatos = existente.por_codigo.get(sub.codigo or "", [])
+            candidatos = [
+                id_
+                for id_ in existente.por_codigo.get(sub.codigo or "", [])
+                if id_ not in del_lote
+            ]
             if len(candidatos) == 1:
                 # 2) Un único candidato por código: es la misma subestación con otra clave.
                 equivalencias[sub.id] = candidatos[0]

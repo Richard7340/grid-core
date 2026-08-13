@@ -89,6 +89,35 @@ def test_no_toca_un_id_que_ya_existe_tal_cual(conn):
 
 
 @pytest.mark.db
+def test_dos_entrantes_del_mismo_codigo_no_se_funden_en_la_unica_de_la_base(conn):
+    """El caso simétrico del anterior, y este sí mordió con dato real.
+
+    SORBAS llega cada mes a 132 kV y a 25 kV, pero el master solo la tenía a 132.
+    La de 132 emparejaba bien y la de 25, al ver un único candidato por código, se
+    reetiquetaba con ESE MISMO id: dos subestaciones distintas acababan siendo una,
+    la segunda pisaba a la primera al guardar y su capacidad desaparecía en silencio.
+    Un candidato ya reclamado por otra entrante deja de ser candidato.
+    """
+    aplicar_esquema(conn)
+    guardar_subestaciones(conn, [
+        Subestacion(id="R1299_S_132", distribuidora="R1-299", codigo="S",
+                    nombre="SORBAS", tension_kv=132),
+    ])
+
+    entrantes = [
+        Subestacion(id="R1299_S_132", distribuidora="R1-299", codigo="S",
+                    nombre="SORBAS", tension_kv=132),
+        Subestacion(id="R1299_S_25", distribuidora="R1-299", codigo="S",
+                    nombre="SORBAS", tension_kv=25),
+    ]
+    resultado = reconciliar(conn, entrantes)
+
+    assert [s.id for s in resultado.subestaciones] == ["R1299_S_132", "R1299_S_25"]
+    assert resultado.emparejadas == 1
+    assert resultado.nuevas == 1
+
+
+@pytest.mark.db
 def test_no_adivina_cuando_hay_varias_tensiones_y_ninguna_coincide(conn):
     """Si el código existe con dos tensiones y la entrante no casa con ninguna, no se elige
     una al azar: se cuenta como ambigua y conserva su propio identificador."""

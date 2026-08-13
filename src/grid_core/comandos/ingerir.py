@@ -78,11 +78,16 @@ def ingerir_fuente(conn, codigo: str, periodo: str | None = None) -> list[Resume
 def periodos_pendientes(
     conn, codigo: str, publicados: dict[str, str], servicio: str
 ) -> list[str]:
-    """Los periodos que la fuente publica y todavía no se han cargado PARA ESE SERVICIO."""
+    """Los periodos que la fuente publica y todavía no se han cargado PARA ESE SERVICIO.
+
+    'ya_cargado' cuenta como cargado: el dato está en la base aunque lo trajera el
+    master. Sin esto se volvería a pedir el mismo fichero a la web cada mes para
+    descubrir otra vez que ya lo teníamos.
+    """
     with conn.cursor() as cur:
         cur.execute(
             "SELECT DISTINCT periodo FROM red.carga "
-            "WHERE fuente = %s AND servicio = %s AND estado = 'ok'",
+            "WHERE fuente = %s AND servicio = %s AND estado IN ('ok', 'ya_cargado')",
             (codigo, servicio),
         )
         ya_cargados = {fila[0] for fila in cur.fetchall()}

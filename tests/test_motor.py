@@ -78,6 +78,62 @@ def test_las_dos_distribuidoras_conviven_en_el_mismo_periodo(bd):
 
 
 @pytest.mark.db
+def test_un_periodo_ya_presente_no_se_carga_dos_veces_ni_rompe(bd):
+    """El master ya trae periodos que la web sigue publicando.
+
+    Reencontrarse con uno no es un error del que haya que morirse: es lo normal.
+    Se informa y se sigue, sin tocar el histórico ya cargado.
+    """
+    argumentos = dict(
+        fuente=FUENTES["R1-299"],
+        contenido=(FIXTURES / "edist_2026_08_generacion.csv").read_bytes(),
+        nombre_fichero="2026_08_03_R1299_generacion.csv",
+        periodo="2026-08",
+        servicio="gen",
+    )
+    ingerir_fichero(bd, **argumentos)
+
+    resumen = ingerir_fichero(bd, **{**argumentos, "nombre_fichero": "otra_descarga.csv"})
+
+    assert resumen.estado == "ya_cargado"
+    assert resumen.capacidades == 0
+    with bd.cursor() as cur:
+        cur.execute("SELECT count(*) FROM red.capacidad WHERE periodo = '2026-08'")
+        assert cur.fetchone()[0] == 12  # ni una fila duplicada
+
+
+@pytest.mark.db
+def test_no_deja_constancia_de_ok_si_la_capacidad_no_llego_a_entrar(bd):
+    """Anotar 'ok' antes de guardar hacía que el registro mintiera.
+
+    Pasó de verdad con 2025-12: la carga quedó anotada como buena con 1.837 filas
+    sin que entrara una sola capacidad, y como los pendientes se calculan mirando
+    ese registro, ese mes no se habría reintentado nunca.
+    """
+    argumentos = dict(
+        fuente=FUENTES["R1-299"],
+        contenido=(FIXTURES / "edist_2026_08_generacion.csv").read_bytes(),
+        nombre_fichero="2026_08_03_R1299_generacion.csv",
+        periodo="2026-08",
+        servicio="gen",
+    )
+    ingerir_fichero(bd, **argumentos)
+
+    # Otro fichero (huella distinta) con el mes que ya está: no puede quedar como 'ok'.
+    ingerir_fichero(bd, **{
+        **argumentos,
+        "contenido": argumentos["contenido"] + b"\n",
+        "nombre_fichero": "republicado.csv",
+    })
+
+    with bd.cursor() as cur:
+        cur.execute("SELECT estado FROM red.carga WHERE fichero = 'republicado.csv'")
+        assert cur.fetchone()[0] == "ya_cargado"
+        cur.execute("SELECT count(*) FROM red.capacidad WHERE periodo = '2026-08'")
+        assert cur.fetchone()[0] == 12
+
+
+@pytest.mark.db
 def test_deja_constancia_en_el_registro_de_cargas(bd):
     ingerir_fichero(
         bd,

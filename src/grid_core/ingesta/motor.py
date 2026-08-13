@@ -15,7 +15,7 @@ from grid_core.ingesta.mapeo import filas_a_dominio
 from grid_core.ingesta.reconciliacion import reconciliar
 from grid_core.ingesta.registro import anotar_carga, ultima_carga
 from grid_core.ingesta.validacion import LoteInvalido, validar
-from grid_core.repositorio import guardar_capacidad, guardar_subestaciones
+from grid_core.repositorio import PeriodoYaCargado, guardar_capacidad, guardar_subestaciones
 
 COLUMNAS_OBLIGATORIAS = ("gestor", "codigo", "disponible")
 
@@ -106,7 +106,22 @@ def ingerir_fichero(
     guardar_subestaciones(conn, conciliado.subestaciones)
     # Sin rehacer: la protección del histórico ahora distingue por subestación,
     # así que dos distribuidoras del mismo mes no chocan y la garantía sigue viva.
-    guardar_capacidad(conn, conciliado.capacidades, carga_id=carga_id)
+    try:
+        guardar_capacidad(conn, conciliado.capacidades, carga_id=carga_id)
+    except PeriodoYaCargado as error:
+        # Reencontrarse con un mes que ya está (el master trae periodos que la web
+        # sigue publicando) no es un error: se respeta el histórico y se sigue. Lo que
+        # no puede quedar es la constancia de 'ok' que se anotó unas líneas más arriba,
+        # porque los pendientes se calculan leyendo ese registro y el mes quedaría
+        # dado por bueno sin que hubiera entrado una sola fila.
+        resumen.estado = "ya_cargado"
+        resumen.incidencias = [str(error)]
+        anotar_carga(
+            conn, fuente=fuente.codigo, periodo=periodo, servicio=servicio,
+            fichero=nombre_fichero, sha256=huella(contenido), filas=len(filas),
+            estado="ya_cargado", incidencias=resumen.incidencias,
+        )
+        return resumen
 
     resumen.subestaciones = len(conciliado.subestaciones)
     resumen.capacidades = len(conciliado.capacidades)
