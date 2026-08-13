@@ -485,6 +485,16 @@ git commit -m "feat: modelo de dominio de red"
 - Create: `src/grid_core/repositorio.py`
 - Create: `tests/test_repositorio.py`
 
+**Dos correcciones descubiertas al ejecutar (2026-08-13), ya aplicadas en el código real:**
+
+1. **Casts explícitos en el SQL.** Cuando todas las filas del lote llevan `lat`/`lon` a `None`,
+   psycopg no puede inferir el tipo y lanza `AmbiguousParameter`. Los parámetros de coordenadas
+   llevan `::double precision` en `SQL_NUDO` y `SQL_SUBESTACION`.
+2. **Las fixtures `bd` limpian también al terminar.** Usan `yield conn` seguido del `TRUNCATE`,
+   no `return conn`. Sin eso, `test_capacidad.py` (que corre antes alfabéticamente) deja filas y
+   rompe `test_esquema_es_idempotente`, que espera la tabla vacía. La solución es aislar las
+   fixtures, nunca aflojar la aserción del test de idempotencia.
+
 - [ ] **Step 1: Escribir el test que falla**
 
 `tests/test_repositorio.py`:

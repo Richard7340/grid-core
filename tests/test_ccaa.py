@@ -24,3 +24,16 @@ def test_devuelve_none_si_no_la_conoce():
 def test_la_tabla_cubre_las_provincias_de_espana():
     assert len(PROVINCIA_A_CCAA) >= 50
     assert len({v for v in PROVINCIA_A_CCAA.values()}) >= 17
+
+
+def test_resuelve_grafias_bilingues_con_barra_no_listadas():
+    """El master del INE usa formas con barra. La tabla de origen solo trae algunas
+    (tiene 'valencia/valència' y 'araba/álava', pero no las de Alicante y Castellón).
+    Resolver por cada lado de la barra cubre la clase entera del problema."""
+    assert ccaa_de_provincia("Alicante/Alacant") == "Comunidad Valenciana"
+    assert ccaa_de_provincia("Castellón/Castelló") == "Comunidad Valenciana"
+
+
+def test_la_barra_no_inventa_comunidades():
+    assert ccaa_de_provincia("Lisboa/Lisboa") is None
+    assert ccaa_de_provincia("/") is None

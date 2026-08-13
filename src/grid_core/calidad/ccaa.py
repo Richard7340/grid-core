@@ -75,7 +75,23 @@ _INDICE = {_normalizar(k): v for k, v in PROVINCIA_A_CCAA.items()}
 
 
 def ccaa_de_provincia(provincia: str | None) -> str | None:
-    """Devuelve la CCAA de una provincia, o None si no se conoce."""
+    """Devuelve la CCAA de una provincia, o None si no se conoce.
+
+    El master usa las grafías bilingües del INE con barra ('Alicante/Alacant',
+    'Araba/Álava'). La tabla de origen solo recogía algunas, así que si el nombre
+    completo no está, se prueba cada lado de la barra por separado. Eso resuelve la
+    clase entera en lugar de ir añadiendo alias de uno en uno.
+    """
     if not provincia:
         return None
-    return _INDICE.get(_normalizar(provincia))
+
+    directa = _INDICE.get(_normalizar(provincia))
+    if directa:
+        return directa
+
+    for parte in provincia.split("/"):
+        encontrada = _INDICE.get(_normalizar(parte))
+        if encontrada:
+            return encontrada
+
+    return None
