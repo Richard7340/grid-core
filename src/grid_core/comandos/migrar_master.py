@@ -7,7 +7,13 @@ from grid_core.calidad.boletin import Boletin, emitir_boletin
 from grid_core.calidad.ccaa import ccaa_de_provincia
 from grid_core.calidad.coordenadas import HusoDesconocido, utm_a_wgs84
 from grid_core.origen.master_v22 import leer_master
-from grid_core.repositorio import guardar_capacidad, guardar_nudos, guardar_subestaciones
+from grid_core.repositorio import (
+    guardar_capacidad,
+    guardar_capacidad_rdt,
+    guardar_criterios_rdt,
+    guardar_nudos,
+    guardar_subestaciones,
+)
 
 
 @dataclass
@@ -15,6 +21,7 @@ class Resumen:
     subestaciones: int
     nudos: int
     capacidades: int
+    capacidades_rdt: int
     coordenadas_reparadas: int
     ccaa_reparadas: int
     referencias_huerfanas: int
@@ -55,11 +62,14 @@ def migrar(conn, ruta_master: Path, rehacer: bool = False) -> Resumen:
     guardar_nudos(conn, lote.nudos)
     guardar_subestaciones(conn, lote.subestaciones)
     guardar_capacidad(conn, lote.capacidades, rehacer=rehacer)
+    filas_capacidad_rdt = guardar_capacidad_rdt(conn, lote.capacidades_rdt)
+    guardar_criterios_rdt(conn, lote.criterios_rdt)
 
     return Resumen(
         subestaciones=len(lote.subestaciones),
         nudos=len(lote.nudos),
         capacidades=len(lote.capacidades),
+        capacidades_rdt=filas_capacidad_rdt,
         coordenadas_reparadas=coords_reparadas,
         ccaa_reparadas=ccaa_reparadas,
         referencias_huerfanas=huerfanas,

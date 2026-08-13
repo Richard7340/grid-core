@@ -13,11 +13,17 @@ FIXTURE_COLGANTE = Path(__file__).parent / "fixtures" / "master_v22_nudo_colgant
 def bd(conn):
     aplicar_esquema(conn)
     with conn.cursor() as cur:
-        cur.execute("TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga CASCADE")
+        cur.execute(
+            "TRUNCATE red.capacidad, red.capacidad_rdt, red.margen_criterio_rdt, "
+            "red.subestacion, red.nudo_rdt, red.carga CASCADE"
+        )
     conn.commit()
     yield conn
     with conn.cursor() as cur:
-        cur.execute("TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga CASCADE")
+        cur.execute(
+            "TRUNCATE red.capacidad, red.capacidad_rdt, red.margen_criterio_rdt, "
+            "red.subestacion, red.nudo_rdt, red.carga CASCADE"
+        )
     conn.commit()
 
 
@@ -27,7 +33,11 @@ def test_migra_entidades_y_capacidad(bd):
 
     assert resumen.subestaciones == 2
     assert resumen.nudos == 1
-    assert resumen.capacidades == 3
+    # Solo cuenta la capacidad de las subestaciones (rdd): gen + dem. La capacidad
+    # del nudo de transporte AIALA 220 en este fixture trae un esquema que no es el
+    # real de REE (capacidad[periodo] en vez de capacidad[servicio][periodo]), así
+    # que ya no se cuela aquí; queda como "no interpretada".
+    assert resumen.capacidades == 2
 
 
 @pytest.mark.db

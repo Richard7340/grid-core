@@ -35,7 +35,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.comando == "migrar":
             resumen = migrar(conn, Path(args.master), rehacer=args.rehacer)
             print(f"{resumen.subestaciones} subestaciones, {resumen.nudos} nudos, "
-                  f"{resumen.capacidades} registros de capacidad")
+                  f"{resumen.capacidades} registros de capacidad, "
+                  f"{resumen.capacidades_rdt} registros de capacidad de transporte (RDT)")
             print(f"reparadas: {resumen.coordenadas_reparadas} coordenadas, "
                   f"{resumen.ccaa_reparadas} CCAA")
             print(f"nudos declarados que REE no publica: {resumen.referencias_huerfanas} "
