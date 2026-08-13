@@ -32,6 +32,7 @@ class Subestacion(BaseModel):
     provincia: str | None = None
     ccaa: str | None = None
     nudo_rdt_id: str | None = None
+    nudo_rdt_declarado: str | None = None
     lat: float | None = None
     lon: float | None = None
     utm_x: float | None = None

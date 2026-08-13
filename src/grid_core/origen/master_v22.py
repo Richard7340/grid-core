@@ -80,6 +80,7 @@ def leer_master(ruta: Path) -> LoteMaster:
                 provincia=ubicacion.get("provincia") or None,
                 ccaa=ubicacion.get("ccaa") or None,
                 nudo_rdt_id=transporte.get("nudo_rdt") or None,
+                nudo_rdt_declarado=transporte.get("nudo_rdt") or None,
                 lat=_a_float(wgs84.get("lat")),
                 lon=_a_float(wgs84.get("lon")),
                 utm_x=_a_float(ubicacion.get("utm_x")),

@@ -20,9 +20,11 @@ ON CONFLICT (id) DO UPDATE SET
 
 SQL_SUBESTACION = """
 INSERT INTO red.subestacion (id, distribuidora, codigo, nombre, tension_kv,
-                             municipio, provincia, ccaa, nudo_rdt_id, geom)
+                             municipio, provincia, ccaa, nudo_rdt_id,
+                             nudo_rdt_declarado, geom)
 VALUES (%(id)s, %(distribuidora)s, %(codigo)s, %(nombre)s, %(tension_kv)s,
         %(municipio)s, %(provincia)s, %(ccaa)s, %(nudo_rdt_id)s,
+        %(nudo_rdt_declarado)s,
         CASE WHEN %(lon)s::double precision IS NULL OR %(lat)s::double precision IS NULL THEN NULL
              ELSE ST_SetSRID(ST_MakePoint(%(lon)s::double precision, %(lat)s::double precision), 4326) END)
 ON CONFLICT (id) DO UPDATE SET
@@ -34,6 +36,7 @@ ON CONFLICT (id) DO UPDATE SET
     provincia = EXCLUDED.provincia,
     ccaa = COALESCE(EXCLUDED.ccaa, red.subestacion.ccaa),
     nudo_rdt_id = EXCLUDED.nudo_rdt_id,
+    nudo_rdt_declarado = EXCLUDED.nudo_rdt_declarado,
     geom = COALESCE(EXCLUDED.geom, red.subestacion.geom)
 """
 
@@ -53,7 +56,8 @@ def guardar_nudos(conn, nudos: Iterable[NudoRdt]) -> int:
 def guardar_subestaciones(conn, subestaciones: Iterable[Subestacion]) -> int:
     filas = [s.model_dump(include={
         "id", "distribuidora", "codigo", "nombre", "tension_kv",
-        "municipio", "provincia", "ccaa", "nudo_rdt_id", "lat", "lon",
+        "municipio", "provincia", "ccaa", "nudo_rdt_id", "nudo_rdt_declarado",
+        "lat", "lon",
     }) for s in subestaciones]
     if not filas:
         return 0

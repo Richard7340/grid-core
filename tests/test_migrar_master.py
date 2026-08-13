@@ -6,6 +6,7 @@ from grid_core.comandos.migrar_master import migrar
 from grid_core.migraciones import aplicar_esquema
 
 FIXTURE = Path(__file__).parent / "fixtures" / "master_v22_muestra.json"
+FIXTURE_COLGANTE = Path(__file__).parent / "fixtures" / "master_v22_nudo_colgante.json"
 
 
 @pytest.fixture
@@ -58,3 +59,29 @@ def test_el_boletin_sale_limpio_tras_reparar(bd):
     resumen = migrar(bd, FIXTURE)
 
     assert resumen.boletin.sin_coordenadas == 0
+
+
+@pytest.mark.db
+def test_no_se_atraganta_con_un_nudo_que_no_existe(bd):
+    """El master real declara nudos que no están en `nudos_rdt` (1.127 subestaciones).
+
+    Son nudos de transporte que la distribuidora nombra pero que REE no publica en su
+    lista de capacidad. La clave ajena no los admite, así que la referencia se guarda
+    como texto declarado y el enlace queda a NULL. Nada se pierde y el hueco se cuenta.
+    """
+    resumen = migrar(bd, FIXTURE_COLGANTE)
+
+    assert resumen.referencias_huerfanas == 1
+
+    with bd.cursor() as cur:
+        cur.execute(
+            "SELECT nudo_rdt_id, nudo_rdt_declarado FROM red.subestacion "
+            "WHERE id = 'R1299_COLGANTE'"
+        )
+        assert cur.fetchone() == (None, "FANTASMA 400")
+
+        cur.execute(
+            "SELECT nudo_rdt_id, nudo_rdt_declarado FROM red.subestacion "
+            "WHERE id = 'R1001_25740000'"
+        )
+        assert cur.fetchone() == ("AIALA 220", "AIALA 220")

@@ -17,6 +17,7 @@ class Resumen:
     capacidades: int
     coordenadas_reparadas: int
     ccaa_reparadas: int
+    referencias_huerfanas: int
     boletin: Boletin
 
 
@@ -25,8 +26,18 @@ def migrar(conn, ruta_master: Path, rehacer: bool = False) -> Resumen:
 
     coords_reparadas = 0
     ccaa_reparadas = 0
+    huerfanas = 0
+
+    # Los nudos que de verdad existen. La distribuidora nombra nudos de transporte que
+    # REE no publica en `nudos_rdt`, y la clave ajena los rechaza. El nombre declarado
+    # se conserva en `nudo_rdt_declarado`, así que soltar el enlace no pierde nada.
+    nudos_conocidos = {n.id for n in lote.nudos}
 
     for sub in lote.subestaciones:
+        if sub.nudo_rdt_id and sub.nudo_rdt_id not in nudos_conocidos:
+            sub.nudo_rdt_id = None
+            huerfanas += 1
+
         if not sub.tiene_coordenadas and sub.utm_x and sub.utm_y and sub.huso_utm:
             try:
                 sub.lon, sub.lat = utm_a_wgs84(sub.utm_x, sub.utm_y, sub.huso_utm)
@@ -50,5 +61,6 @@ def migrar(conn, ruta_master: Path, rehacer: bool = False) -> Resumen:
         capacidades=len(lote.capacidades),
         coordenadas_reparadas=coords_reparadas,
         ccaa_reparadas=ccaa_reparadas,
+        referencias_huerfanas=huerfanas,
         boletin=emitir_boletin(conn),
     )

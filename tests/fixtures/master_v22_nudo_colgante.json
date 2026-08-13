@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "version": "2.2",
+    "meses_disponibles": ["2025-12"],
+    "total_subestaciones": 2,
+    "total_nudos_rdt": 1
+  },
+  "subestaciones": {
+    "R1001_25740000": {
+      "id": "R1001_25740000",
+      "distribuidora": {"codigo": "R1-001", "nombre": "Iberdrola (i-DE)"},
+      "ubicacion": {
+        "ccaa": "País Vasco",
+        "provincia": "Araba/Álava",
+        "municipio": "Ayala/Aiara",
+        "wgs84": {"lon": -3.011056, "lat": 43.083669}
+      },
+      "subestacion": {"codigo": "3102", "nombre": "AIALA", "tension_kv": 30.0},
+      "transporte": {"nudo_rdt": "AIALA 220", "nudo_limitado_scc": false, "nudo_cero": false},
+      "capacidad": {"rdd": {"generacion": {}, "demanda": {}}, "rdt": {}}
+    },
+    "R1299_COLGANTE": {
+      "id": "R1299_COLGANTE",
+      "distribuidora": {"codigo": "R1-299", "nombre": "e-distribución"},
+      "ubicacion": {
+        "ccaa": "Andalucía",
+        "provincia": "Sevilla",
+        "municipio": "Écija",
+        "wgs84": {"lon": -5.083, "lat": 37.541}
+      },
+      "subestacion": {"codigo": "9001", "nombre": "COLGANTE", "tension_kv": 66.0},
+      "transporte": {"nudo_rdt": "FANTASMA 400", "nudo_limitado_scc": false, "nudo_cero": false},
+      "capacidad": {"rdd": {"generacion": {}, "demanda": {}}, "rdt": {}}
+    }
+  },
+  "nudos_rdt": {
+    "AIALA 220": {
+      "nombre": "AIALA",
+      "tension_kv": 220,
+      "ccaa": "País Vasco",
+      "capacidad": {"generacion": {}}
+    }
+  }
+}

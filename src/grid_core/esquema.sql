@@ -37,6 +37,11 @@ CREATE TABLE IF NOT EXISTS red.subestacion (
     geom           geometry(Point, 4326)
 );
 
+-- El nudo que declara la distribuidora, tal cual viene, sin clave ajena. En el master
+-- real 1.127 subestaciones nombran nudos que REE no publica en `nudos_rdt`: si solo
+-- guardásemos la clave ajena perderíamos ese dato. Aquí se conserva siempre.
+ALTER TABLE red.subestacion ADD COLUMN IF NOT EXISTS nudo_rdt_declarado text;
+
 CREATE TABLE IF NOT EXISTS red.capacidad (
     entidad_id      text    NOT NULL,
     entidad_tipo    text    NOT NULL CHECK (entidad_tipo IN ('rdt', 'rdd')),

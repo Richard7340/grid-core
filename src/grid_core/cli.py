@@ -38,6 +38,8 @@ def main(argv: list[str] | None = None) -> int:
                   f"{resumen.capacidades} registros de capacidad")
             print(f"reparadas: {resumen.coordenadas_reparadas} coordenadas, "
                   f"{resumen.ccaa_reparadas} CCAA")
+            print(f"nudos declarados que REE no publica: {resumen.referencias_huerfanas} "
+                  "(enlace suelto, nombre conservado)")
             print(resumen.boletin.como_texto())
             return 0
 
