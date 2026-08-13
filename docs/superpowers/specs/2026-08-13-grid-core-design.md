@@ -1,0 +1,280 @@
+# grid-core — Diseño
+
+**Fecha**: 2026-08-13
+**Autores**: Ricardo Izquierdo Luengo (visión y decisiones) · Aurora (diseño)
+**Estado**: aprobado en conversación, pendiente de revisión escrita
+
+---
+
+## 1. Qué es esto
+
+Una plataforma que acompaña una infraestructura energética durante toda su vida:
+desde detectar que existe la oportunidad (hay red, hay suelo, no hay impedimentos)
+hasta gestionar el día a día de su desarrollo, construcción y operación.
+
+Se vende como **módulo contratable del webOS de GestNova**. Un workspace lo activa
+y todos sus miembros pasan a tener, cada uno con su propio agente, control real
+sobre sus nudos, sus oportunidades y su cartera.
+
+No es un GIS. Es una máquina de decidir: la diferencia entre *"aquí hay 40 MW libres"*
+y *"aquí hay un proyecto con TIR del 11,2% y estas tres pegas"*.
+
+## 2. De dónde partimos (verificado el 2026-08-13)
+
+Tres motores existen ya, construidos, y no se hablan entre ellos.
+
+**Dato de red** — `torre:~/Desktop/THE_CODEX_MAX_MIN/renovables/02_modulos/capacidad_REE/`
+- master JSON v2.2 (26 MB): **5.725 subestaciones de distribución + 937 nudos de transporte**, vinculados entre sí
+- distribuidoras presentes: i-DE 3.030, e-distribución 1.837, UFD 680, Viesgo 177
+- capacidad separada en RdD y RdT, con disponible / ocupada / comprometida / solicitudes pendientes
+- catalogación ambiental CORINE al 100% (tipo de suelo, viabilidad, mosaico de usos)
+- bloque `urbanistico` creado y **vacío: 0 de 5.725**
+- parsers REE y distribuidoras, consolidador, comparativa mes contra mes, informes Excel y Markdown,
+  filtrador por tecnología (PV, WIND, BESS, híbrido, CPD, H2, industria), visor Streamlit/folium
+- **un solo periodo cargado: 2025-12**. La descarga es manual.
+- huecos de calidad medidos: **829 subestaciones sin coordenadas WGS84** (14%), **3.888 sin CCAA**
+
+**Capas y afecciones** — `torre:.../gis_qgis/` + `tools/mcp_bridge/namespaces/geo.py`
+- 11 herramientas MCP: afecciones punto a punto y en lote, catastro, WFS, buffers, conversión
+- catálogo de fuentes oficiales: nacional (MITECO, IGN, Catastro, SIOSE) + las 17 CCAA
+- jerarquía ya esbozada: bloqueantes / condicionantes altos / medios / informativos
+- **QGIS instalado en la torre** (`/usr/bin/qgis`, `/usr/bin/qgis_process`)
+
+**Motor financiero** — `Mac:~/Documents/New project/asset-finance-modeler/`
+- módulo de infraestructuras completo: presets de solar FV, BESS, eólica, H2, biometano, datacenter
+- project finance real: DSRA, cash sweep, dimensionado de deuda, incentivos, impuestos
+- LCOE, LCOS, IRR, curvas de degradación, sensibilidades, dashboards
+- 498 tests, 56 herramientas MCP
+
+**Producto visual** — webOS de GestNova (`livekit-voice-platform-clean`)
+- app de mapas con ~66 capacidades de agente: CAD editable, DXF/DWG/SHP/KML, cotas, planos A0–A4, 3D
+- workspaces con aislamiento, VDR con estructura de carpetas por proyecto, billing
+- las capacidades del agente se encienden según lo que el workspace tiene disponible
+
+Lo que falta no es construir tres sistemas. Es **el sistema nervioso que los una**,
+más las piezas concretas que nunca existieron.
+
+## 3. Decisiones tomadas
+
+| Decisión | Elegido | Motivo |
+|---|---|---|
+| Dónde vive cada cosa | Torre = motor de datos y análisis pesado. webOS = producto de cara al cliente. | Soberanía del dato, coste cloud cero para lo pesado, aprovecha las dos mitades ya construidas. |
+| Dónde vive el código | **Repo propio `grid-core`**, fuera de THE_CODEX_MAX_MIN | Es vendible y auditable. No puede estar enterrado dentro del organismo personal de Aurora y del sistema de trading. |
+| Almacenamiento | **PostGIS**, no el JSON de 26 MB | Con histórico mensual el JSON no escala, y no puede responder preguntas espaciales, que son justo las del negocio. QGIS y la API lo leen nativo. |
+| Entregable mensual | Radar + informe archivado + mapa actualizado | Enterarse el primero es la ventaja competitiva. |
+| Fuentes | Las 5 grandes primero, pequeñas como plugins | Cobertura alta con esfuerzo acotado; las pequeñas se añaden cuando una zona interesa, sin tocar el motor. |
+| Urbanístico | **Bajo demanda**, no catálogo masivo | Ver el suelo en el mapa es gratis (WMS). Catalogar punto a punto 5.725 nudos contra 17 IDEs es semanas de trabajo para dato que casi nunca se mira. |
+| Parcelas | Catastro como base + proveedores que aporten ofertas | Cero riesgo legal, disponible desde el primer día. **Nada de scraping de portales**: incumple términos, es frágil y traslada el riesgo al cliente. |
+| Facturación | Fuera de alcance aquí | Se deja el módulo habilitable por workspace en backend. Tarifas y Stripe se cierran en la sesión del webOS. |
+
+## 4. Arquitectura
+
+Cuatro piezas, cada una con un trabajo y una sola forma de hablar con las demás.
+
+```
+                       ┌──────────────────────────────┐
+   fuentes oficiales → │  grid-core (torre)           │
+   REE · 5 distribuid. │  ingest → store → enrich     │
+   IDEs · catastro     │        → analyze → report    │
+   proveedores parcelas│  ┌────────────────────────┐  │
+                       │  │      PostGIS           │  │
+                       │  │  fuente única de verdad│  │
+                       │  └────────────────────────┘  │
+                       │            api/              │
+                       └───┬─────────┬─────────┬──────┘
+                           │         │         │
+                    QGIS (torre)  webOS    asset-finance-
+                    trabajo       producto  modeler
+                    técnico       cliente   TIR/LCOE/DSCR
+```
+
+**`grid-core`** (Python, torre) — la fuente única de verdad
+- `ingest/` un conector por fuente. Cada uno: descubre el fichero del mes, descarga, normaliza, valida.
+  Si una fuente cambia o cae, cae **solo** ese conector y se avisa.
+- `store/` PostGIS. Histórico inmutable por periodo.
+- `enrich/` ambiental, urbanístico bajo demanda, catastro, parcelas.
+- `analyze/` diff mensual, filtro por tecnología, trazado de línea con distancia real y coste, scoring.
+- `api/` la única puerta de salida. Todos los consumidores entran por aquí.
+- `report/` prefactibilidad y Opportunity Notice.
+
+**QGIS** (torre) — mesa de trabajo técnica, conectada a PostGIS como capa viva, sin exportaciones.
+
+**webOS** (cloud) — lo que ve el cliente. Consume la API, nunca toca el dato crudo.
+
+**asset-finance-modeler** — recibe los inputs de cada oportunidad y devuelve el veredicto financiero.
+
+## 5. Modelo de datos: tres niveles
+
+**Global** — la red de España. Una sola copia, la misma para todos. Nadie la posee, todos la leen.
+
+**Workspace** — proyectos, VDR, evaluaciones, cartera, criterios de radar del grupo.
+Compartido entre los miembros de esa empresa o grupo. Aislado del resto por `workspace_id` + RLS.
+Esto es lo que permite tener dos fondos competidores en la misma plataforma.
+
+**Usuario** — su agente, sus criterios personales, sus borradores.
+
+El módulo se contrata a nivel workspace, y eso **enciende las capacidades en el agente de cada miembro**:
+consultar capacidad de red, lanzar una prefactibilidad, archivar en la VDR del proyecto.
+Sin módulo, esas herramientas ni le aparecen.
+
+### Esquema PostGIS (inicial)
+
+```
+red.nudo_rdt          id, nombre, tension_kv, geom, nudo_cero, limitado_scc
+red.subestacion       id, distribuidora, codigo, nombre, tension_kv,
+                      municipio, provincia, ccaa, geom, nudo_rdt_id
+red.capacidad         entidad_id, entidad_tipo(rdt|rdd), periodo, servicio(gen|dem),
+                      disponible_mw, ocupada_mw, comprometida_mw, pendientes_mw,
+                      carga_id          -- PK compuesta, INMUTABLE
+red.carga             id, fuente, periodo, fichero, sha256, filas, estado,
+                      incidencias, cargado_en   -- auditoría de cada ingesta
+
+enriq.ambiental       entidad_id, fecha, tipo_suelo, codigo_corine, viable, restricciones[]
+enriq.urbanistico     entidad_id, fecha, clasificacion, uso, plan, distancia_nucleo_m
+enriq.restriccion     entidad_id, capa, severidad, distancia_m, detalle, fecha
+
+catastro.parcela      refcat, geom, superficie_m2, uso, municipio
+mercado.oferta        id, parcela_refcat, proveedor, precio_eur, precio_eur_m2,
+                      fecha_alta, fecha_baja, url
+
+ws.criterio           workspace_id, nombre, tecnologia, mw_min, ambito, activo
+ws.oportunidad        workspace_id, entidad_id, periodo, score, estado, prefactibilidad_id
+ws.prefactibilidad    id, workspace_id, entidad_id, fecha, tecnologia, mw,
+                      veredicto, bloqueantes[], condicionantes[], costes,
+                      escenario_financiero_id, informe_path
+ws.proyecto           workspace_id, nombre, tecnologia, mw, geom, fase, estado_tramitacion
+ws.hito               proyecto_id, tipo, fecha_prevista, fecha_real, estado
+```
+
+Todas las tablas `ws.*` llevan RLS por `workspace_id`.
+
+## 6. Las restricciones, ordenadas por lo que de verdad importa
+
+No por temática, sino por si matan el proyecto o solo lo encarecen.
+
+**Bloqueante** — Red Natura 2000, espacios naturales protegidos, dominio público hidráulico,
+montes de utilidad pública.
+
+**Condicionante alto** — zona inundable, vías pecuarias, servidumbre de carretera,
+servidumbre ferroviaria, patrimonio y BIC, servidumbres aeronáuticas.
+
+**Condicionante medio** — pendiente del terreno, distancia a núcleo urbano, orientación.
+
+**Informativo** — catastro, usos del suelo, líneas eléctricas existentes.
+
+Esta jerarquía formaliza la que ya estaba esbozada en `config/fuentes_gis_españa.json`.
+
+## 7. El flujo de cada mes
+
+1. El cron despierta y cada conector va a buscar su fichero.
+2. Descarga, normaliza y **valida**: esquema, rangos, y número de registros contra el mes anterior.
+   Si i-DE pasa de 3.030 a 200 subestaciones, eso no es un dato: es una web rota. Se rechaza y se avisa.
+3. Entra como periodo nuevo. **El histórico no se toca nunca.**
+4. **Diff** contra el mes anterior: qué abre, qué cierra, qué se está llenando.
+5. Se cruza con los criterios de cada workspace.
+6. Solo a los que pasan el filtro se les hace el trabajo caro: urbanístico, catastro, parcelas.
+7. Se publica: mapa al día, informe archivado, radar enviado.
+
+**La calidad del dato es ciudadano de primera clase.** Cada carga emite un boletín de salud
+(sin coordenadas, sin CCAA, saltos anómalos de capacidad). Un nudo sin coordenadas no existe
+para el mapa ni para la prefactibilidad. Esos huecos se arreglan, no se disimulan.
+
+## 8. Prefactibilidad y Opportunity Notice
+
+La prefactibilidad cruza, para un emplazamiento concreto:
+
+- capacidad del nudo (generación o demanda, según tecnología) y su evolución en el histórico
+- todas las restricciones, con su severidad y su distancia
+- clasificación urbanística del suelo
+- parcelas disponibles y su precio
+- distancia real de línea hasta el nudo, trazada sobre viales y respetando bloqueantes
+- costes asociados: línea, terreno, obra civil, conexión, servidumbres
+
+Ese paquete se entrega al `asset-finance-modeler`, que devuelve TIR, LCOE, DSCR y sensibilidades.
+El resultado es un veredicto **razonado**, no un número suelto: qué la hace buena, qué la mata,
+y qué haría falta para que saliera.
+
+Salida en tres formatos: capa en el mapa, Excel de trabajo, y PDF profesional presentable a un fondo.
+
+## 9. Fases de entrega
+
+Cada una deja algo en la mano y funcionando, no un trozo de tubería.
+
+**1 · El pulso vuelve a latir**
+Repo, PostGIS, migración del master a base de datos con histórico, conectores de REE y las cinco
+grandes con validación, puesta al día hasta agosto de 2026, boletín de salud, arreglo de las 829
+sin coordenadas, cron mensual.
+→ *El dato vivo y al día por primera vez desde diciembre.*
+
+**2 · El radar**
+Diff mensual, criterios configurables, aviso con lo que importa, informe archivado.
+→ *Enterarse el primero, solo, cada mes.*
+
+**3 · La mesa GIS**
+Proyecto QGIS contra PostGIS, capas de restricción cargadas, enriquecimiento bajo demanda,
+trazado de línea con distancia real y coste.
+→ *Evaluar un nudo con criterio técnico de verdad.*
+
+**4 · Prefactibilidad y Opportunity Notice**
+El motor que cruza restricciones y emite el informe técnico, los costes, el enchufe al motor
+financiero, y la salida en mapa + Excel + PDF.
+→ *Sentarse delante de un fondo con la oportunidad completa y su TIR.*
+
+**5 · El módulo en el webOS**
+API consumida por el mapa del cliente, nudos y oportunidades sobre su mapa, radar por workspace,
+capacidades encendidas en el agente, habilitación por workspace lista en backend.
+→ *Probado y operativo. Solo falta ponerle tarifa.*
+
+**6 · Cartera viva y VDR**
+Proyectos en el mapa con su estado de tramitación e hitos, el agente archivando en la estructura
+de carpetas de cada proyecto, el día a día del desarrollo.
+→ *El ciclo de vida completo, de greenfield a operación.*
+
+**Sobre plazos**: las fases 1 y 2 son las más cortas porque el 80% del motor existe y lo que falta
+es el brazo que va a buscar el dato. Las fases 4 y 6 son las gordas. No se dan fechas hasta tener
+la fase 1 medida.
+
+**Sobre los planes de implementación**: este spec cubre el programa completo, pero cada fase lleva
+su propio plan. El primero cubre **solo la fase 1**. Intentar planificar las seis de una vez sería
+planificar sobre incógnitas que solo se resuelven construyendo la primera.
+
+## 10. Riesgos y cosas sin verificar
+
+Se declaran para que nadie las descubra tarde. Ninguna está comprobada a día de hoy.
+
+1. **Los portales pueden haber cambiado** en ocho meses: formato, rutas, o protección anti-bot.
+   Se descubre en la fase 1, conector a conector.
+2. **Zonas inundables (SNCZI) y montes de utilidad pública de MITECO estaban caídos** en diciembre
+   de 2025. Si siguen rotos, se tira de las IDEs autonómicas, que suelen servir lo mismo.
+3. **El histórico de enero a agosto de 2026 puede no estar disponible retroactivamente**.
+   Si un portal solo publica el mes en curso, el histórico empieza donde empiece.
+4. **Condiciones de la API de Idealista desconocidas**. Si se quiere, se verifica y se decide entonces.
+   Mientras, catastro y proveedores cubren la necesidad.
+5. **Estado de la cadena de facturación del webOS desconocido**. Fuera de alcance de este spec,
+   pero condiciona cuándo se puede cobrar el módulo.
+6. **Riesgo de colisión con la sesión paralela del webOS**. Se mitiga trabajando en repo propio y
+   tocando el webOS solo en el punto de enganche, al final y coordinado.
+
+## 11. Testing
+
+TDD. Test primero, siempre.
+
+- **Conectores**: contra ficheros fixture reales guardados en el repo. Los tests no salen a la red.
+- **Validación**: casos que deben ser rechazados (caída brusca de registros, esquema cambiado,
+  columnas ausentes, valores fuera de rango).
+- **Diff**: periodos sintéticos con aperturas, cierres y llenados conocidos.
+- **Espacial**: geometrías sintéticas con distancias calculables a mano.
+- **Prefactibilidad**: emplazamientos de prueba con veredicto esperado.
+- **Aislamiento**: un workspace no puede leer datos de otro. Test explícito, no confianza.
+
+## 12. Fuera de alcance
+
+- Scraping de portales inmobiliarios.
+- Catalogación urbanística masiva de toda España.
+- 3D y BIM: ya existe en la app de mapas del webOS.
+- Pasarela de pago y tarifas.
+- Distribuidoras pequeñas en la fase 1: entran como plugin cuando una zona lo justifique.
+
+## 13. Nombre
+
+`grid-core` es el nombre técnico del repo. El nombre comercial del módulo queda abierto.
