@@ -58,3 +58,38 @@ CREATE TABLE IF NOT EXISTS red.capacidad (
 CREATE INDEX IF NOT EXISTS ix_subestacion_geom ON red.subestacion USING gist (geom);
 CREATE INDEX IF NOT EXISTS ix_nudo_geom        ON red.nudo_rdt    USING gist (geom);
 CREATE INDEX IF NOT EXISTS ix_capacidad_periodo ON red.capacidad (periodo, servicio);
+
+-- Capacidad de los nudos de transporte, con la semántica propia de REE.
+-- No se traduce al modelo de las distribuidoras: se perdería el criterio limitante
+-- y la capacidad específica de almacenamiento.
+CREATE TABLE IF NOT EXISTS red.capacidad_rdt (
+    nudo_id            text NOT NULL REFERENCES red.nudo_rdt(id),
+    periodo            text NOT NULL,
+    servicio           text NOT NULL CHECK (servicio IN ('generacion', 'almacenamiento')),
+    margen_mges_mw     numeric,
+    margen_mpe_mw      numeric,
+    limitante_mges     text,
+    limitante_mpe      text,
+    otorgada_mw        numeric,
+    en_curso_mw        numeric,
+    libre_rdt_mges_mw  numeric,
+    libre_rdt_mpe_mw   numeric,
+    libre_rdd_mges_mw  numeric,
+    libre_rdd_mpe_mw   numeric,
+    carga_id           bigint REFERENCES red.carga(id),
+    PRIMARY KEY (nudo_id, periodo, servicio)
+);
+
+-- Márgenes por criterio técnico. Explican POR QUÉ un nudo está limitado.
+CREATE TABLE IF NOT EXISTS red.margen_criterio_rdt (
+    nudo_id                    text NOT NULL REFERENCES red.nudo_rdt(id),
+    periodo                    text NOT NULL,
+    wscr_mw                    numeric,
+    estatico_generacion_mw     numeric,
+    estatico_almacenamiento_mw numeric,
+    dinamico_mw                numeric,
+    PRIMARY KEY (nudo_id, periodo)
+);
+
+CREATE INDEX IF NOT EXISTS ix_capacidad_rdt_margen
+    ON red.capacidad_rdt (servicio, margen_mges_mw DESC);

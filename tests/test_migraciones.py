@@ -14,7 +14,9 @@ def test_esquema_crea_las_tablas(conn):
         )
         tablas = [fila[0] for fila in cur.fetchall()]
 
-    assert tablas == ["capacidad", "carga", "nudo_rdt", "subestacion"]
+    assert tablas == [
+        "capacidad", "capacidad_rdt", "carga", "margen_criterio_rdt", "nudo_rdt", "subestacion",
+    ]
 
 
 @pytest.mark.db

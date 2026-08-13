@@ -53,3 +53,36 @@ class Capacidad(BaseModel):
     ocupada_mw: float | None = None
     comprometida_mw: float | None = None
     pendientes_mw: float | None = None
+
+
+class CapacidadRdt(BaseModel):
+    """Capacidad de un nudo de transporte, en los términos de REE.
+
+    `margen_*` es lo que de verdad se puede solicitar; `limitante_*` dice qué lo
+    está frenando (criterio estático, dinámico o de cortocircuito).
+    """
+
+    nudo_id: str
+    periodo: str = Field(pattern=PATRON_PERIODO)
+    servicio: Literal["generacion", "almacenamiento"]
+    margen_mges_mw: float | None = None
+    margen_mpe_mw: float | None = None
+    limitante_mges: str | None = None
+    limitante_mpe: str | None = None
+    otorgada_mw: float | None = None
+    en_curso_mw: float | None = None
+    libre_rdt_mges_mw: float | None = None
+    libre_rdt_mpe_mw: float | None = None
+    libre_rdd_mges_mw: float | None = None
+    libre_rdd_mpe_mw: float | None = None
+
+
+class MargenCriterioRdt(BaseModel):
+    """Margen que deja cada criterio técnico en un nudo."""
+
+    nudo_id: str
+    periodo: str = Field(pattern=PATRON_PERIODO)
+    wscr_mw: float | None = None
+    estatico_generacion_mw: float | None = None
+    estatico_almacenamiento_mw: float | None = None
+    dinamico_mw: float | None = None
