@@ -95,7 +95,7 @@ def periodos_pendientes(
     return sorted(p for p in publicados if p not in ya_cargados)
 
 
-def recuperar_historico(conn, codigo: str) -> list[ResumenIngesta]:
+def recuperar_historico(conn, codigo: str, rehacer: bool = False) -> list[ResumenIngesta]:
     """Carga de una vez todos los periodos que la fuente aún tiene publicados."""
     fuente = FUENTES[codigo]
     resumenes = []
@@ -112,7 +112,11 @@ def recuperar_historico(conn, codigo: str) -> list[ResumenIngesta]:
             )
             continue
 
-        for periodo in periodos_pendientes(conn, codigo, enlaces, servicio):
+        pendientes = (
+            sorted(enlaces) if rehacer
+            else periodos_pendientes(conn, codigo, enlaces, servicio)
+        )
+        for periodo in pendientes:
             try:
                 contenido = descargar(enlaces[periodo])
             except DescargaFallida as error:
@@ -128,7 +132,7 @@ def recuperar_historico(conn, codigo: str) -> list[ResumenIngesta]:
                 ingerir_fichero(
                     conn, fuente=fuente, contenido=contenido,
                     nombre_fichero=enlaces[periodo].rsplit("/", 1)[-1],
-                    periodo=periodo, servicio=servicio,
+                    periodo=periodo, servicio=servicio, rehacer=rehacer,
                 )
             )
 

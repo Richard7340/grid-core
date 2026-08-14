@@ -27,3 +27,20 @@ def test_el_parser_acepta_recuperar_historico():
     args = construir_parser().parse_args(["recuperar-historico", "--fuente", "R1-299"])
 
     assert args.comando == "recuperar-historico"
+
+
+def test_recuperar_historico_admite_rehacer():
+    """Para enriquecer el histórico con campos nuevos hay que poder recargarlo.
+
+    No falsea nada: los ficheros de origen son los mismos, solo se leen columnas que
+    antes se descartaban. Pero tiene que pedirse a conciencia, nunca por defecto.
+    """
+    args = construir_parser().parse_args(["recuperar-historico", "--fuente", "R1-299", "--rehacer"])
+
+    assert args.rehacer is True
+
+
+def test_por_defecto_no_rehace():
+    args = construir_parser().parse_args(["recuperar-historico", "--fuente", "R1-299"])
+
+    assert args.rehacer is False

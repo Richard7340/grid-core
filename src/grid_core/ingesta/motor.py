@@ -56,6 +56,7 @@ def ingerir_fichero(
     nombre_fichero: str,
     periodo: str,
     servicio: str,
+    rehacer: bool = False,
 ) -> ResumenIngesta:
     """Mete un fichero ya descargado en la base, con todas las comprobaciones."""
     resumen = ResumenIngesta(fuente=fuente.codigo, periodo=periodo, servicio=servicio)
@@ -99,7 +100,7 @@ def ingerir_fichero(
     # Sin rehacer: la protección del histórico ahora distingue por subestación,
     # así que dos distribuidoras del mismo mes no chocan y la garantía sigue viva.
     try:
-        guardar_capacidad(conn, conciliado.capacidades, carga_id=carga_id)
+        guardar_capacidad(conn, conciliado.capacidades, carga_id=carga_id, rehacer=rehacer)
     except PeriodoYaCargado as error:
         # Reencontrarse con un mes que ya está (el master trae periodos que la web
         # sigue publicando) no es un error: se respeta el histórico y se sigue. Lo que

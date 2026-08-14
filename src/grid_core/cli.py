@@ -32,6 +32,11 @@ def construir_parser() -> argparse.ArgumentParser:
         "recuperar-historico", help="carga todos los periodos que la fuente aún publica"
     )
     historico_cmd.add_argument("--fuente", required=True)
+    historico_cmd.add_argument(
+        "--rehacer", action="store_true",
+        help="recarga periodos ya cargados; úsalo para enriquecer el histórico con "
+             "campos nuevos, nunca a la ligera",
+    )
 
     return parser
 
@@ -84,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.comando == "recuperar-historico":
             from grid_core.comandos.ingerir import recuperar_historico
 
-            for resumen in recuperar_historico(conn, args.fuente):
+            for resumen in recuperar_historico(conn, args.fuente, rehacer=args.rehacer):
                 print(
                     f"{resumen.fuente} {resumen.periodo} {resumen.servicio}: "
                     f"{resumen.estado} · {resumen.capacidades} capacidades"
