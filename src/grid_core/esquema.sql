@@ -101,3 +101,56 @@ ALTER TABLE red.carga ADD COLUMN IF NOT EXISTS servicio text NOT NULL DEFAULT 'd
 ALTER TABLE red.carga DROP CONSTRAINT IF EXISTS carga_fuente_periodo_sha256_key;
 CREATE UNIQUE INDEX IF NOT EXISTS ux_carga_fuente_periodo_servicio_sha
     ON red.carga (fuente, periodo, servicio, sha256);
+
+-- Capacidad agregada por subestación, con la regla correcta de agregación.
+--
+-- Verificado sobre el fichero real de e-distribución (agosto 2026, 1.850 filas, 711
+-- subestaciones con varias posiciones): la capacidad OCUPADA difiere entre posiciones
+-- en el 93% de los casos (es lo que hay conectado en cada celda, se suma), mientras
+-- que la DISPONIBLE coincide en el 89% (es un límite compartido aguas arriba visto
+-- desde varias celdas). Sumar la disponible contaría el mismo hueco varias veces e
+-- inflaba los totales un 7,4%.
+--
+-- Se publican DOS cifras de hueco libre porque la realidad no permite elegir una sola
+-- con honestidad:
+--   disponible_mw       = el máximo de sus posiciones. Cota INFERIOR, conservadora. Es
+--                         la defendible ante un fondo: nunca promete de más.
+--   disponible_suma_mw  = la suma de todas. Cota SUPERIOR, optimista. Solo sería cierta
+--                         si las posiciones fueran del todo independientes, y sabemos
+--                         que en el 89% de los casos comparten límite.
+--   disponible_dedup_mw = suma de los valores DISTINTOS. Lectura intermedia y la más
+--                         razonable de las tres: si dos posiciones publican exactamente
+--                         el mismo número es el mismo hueco (se cuenta una vez), y si
+--                         publican números distintos es que cada celda tiene su propio
+--                         limitante (se cuentan aparte). Ejemplo real, BESOS: publica
+--                         221,89 a 110 kV, 13,18 a 66, 221,89 a 25 y 0 a 11. El máximo
+--                         (222) pierde los 13 propios de la celda de 66; la suma (457)
+--                         cuenta 221,89 dos veces; deduplicando salen 235.
+-- Cuál es la verdad NO se puede determinar solo con este fichero: haría falta el detalle
+-- del transformador y del nudo de transporte aguas arriba. Para presentar a un tercero,
+-- usar la conservadora y declarar el método.
+--
+-- Para evaluar UNA posición concreta, usar red.capacidad, que es el dato fino y exacto.
+-- Se recrea entera: CREATE OR REPLACE no admite reordenar ni insertar columnas.
+DROP VIEW IF EXISTS red.v_capacidad_subestacion;
+CREATE VIEW red.v_capacidad_subestacion AS
+SELECT
+    s.distribuidora,
+    s.codigo,
+    min(s.nombre)                    AS nombre,
+    min(s.provincia)                 AS provincia,
+    min(s.ccaa)                      AS ccaa,
+    c.periodo,
+    c.servicio,
+    count(*)                         AS posiciones,
+    max(s.tension_kv)                AS tension_max_kv,
+    max(c.disponible_mw)             AS disponible_mw,
+    sum(c.disponible_mw)             AS disponible_suma_mw,
+    sum(DISTINCT c.disponible_mw)    AS disponible_dedup_mw,
+    sum(c.ocupada_mw)                AS ocupada_mw,
+    max(c.pendientes_mw)             AS pendientes_mw,
+    min(s.geom::text)::geometry      AS geom
+FROM red.capacidad c
+JOIN red.subestacion s ON s.id = c.entidad_id
+WHERE c.entidad_tipo = 'rdd' AND s.codigo IS NOT NULL
+GROUP BY s.distribuidora, s.codigo, c.periodo, c.servicio;

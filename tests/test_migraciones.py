@@ -10,7 +10,8 @@ def test_esquema_crea_las_tablas(conn):
     with conn.cursor() as cur:
         cur.execute(
             "SELECT table_name FROM information_schema.tables "
-            "WHERE table_schema = 'red' ORDER BY table_name"
+            "WHERE table_schema = 'red' AND table_type = 'BASE TABLE' "
+            "ORDER BY table_name"
         )
         tablas = [fila[0] for fila in cur.fetchall()]
 
