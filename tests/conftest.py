@@ -12,7 +12,8 @@ DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM information_schema.tables
                WHERE table_schema = 'red' AND table_name = 'subestacion') THEN
-        TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga CASCADE;
+        TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga,
+                 red.zona_rdt, red.nudo_zona CASCADE;
     END IF;
 END $$;
 """
