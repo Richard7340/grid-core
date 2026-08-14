@@ -51,3 +51,54 @@ def leer_csv(ruta: Path) -> list[dict[str, str]]:
             {clave: (fila[pos].strip() if pos < len(fila) else "") for clave, pos in indice.items()}
         )
     return salida
+
+
+def es_xlsx(contenido: bytes) -> bool:
+    """Un .xlsx es un zip: empieza por 'PK'. Se mira el contenido, no el nombre del fichero."""
+    return contenido[:2] == b"PK"
+
+
+def _leer_xlsx(contenido: bytes) -> list[dict[str, str]]:
+    """Lee la primera hoja de un XLSX con las mismas claves normalizadas que un CSV.
+
+    UFD publica su histórico en XLSX y solo el mes corriente en CSV, así que sin esto
+    no hay forma de recuperar sus meses anteriores.
+    """
+    import io
+
+    from openpyxl import load_workbook
+
+    libro = load_workbook(io.BytesIO(contenido), read_only=True, data_only=True)
+    hoja = libro[libro.sheetnames[0]]
+
+    filas_brutas = []
+    for fila in hoja.iter_rows(values_only=True):
+        valores = ["" if celda is None else str(celda).strip() for celda in fila]
+        if any(valores):
+            filas_brutas.append(valores)
+    libro.close()
+
+    if not filas_brutas:
+        return []
+
+    indice = indexar(filas_brutas[0])
+    return [
+        {clave: (fila[pos] if pos < len(fila) else "") for clave, pos in indice.items()}
+        for fila in filas_brutas[1:]
+    ]
+
+
+def leer_tabla(contenido: bytes) -> list[dict[str, str]]:
+    """Lee un fichero de capacidad, sea CSV o XLSX, decidiendo por su contenido."""
+    if es_xlsx(contenido):
+        return _leer_xlsx(contenido)
+
+    import tempfile
+
+    with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as temporal:
+        temporal.write(contenido)
+        ruta = Path(temporal.name)
+    try:
+        return leer_csv(ruta)
+    finally:
+        ruta.unlink(missing_ok=True)

@@ -4,11 +4,9 @@ descubrir → descargar → leer → validar → reconciliar → cargar → deja
 Los conectores solo declaran sus páginas y su mapeo.
 """
 
-import tempfile
 from dataclasses import dataclass
-from pathlib import Path
 
-from grid_core.ingesta.csv_distribuidora import leer_csv
+from grid_core.ingesta.csv_distribuidora import leer_tabla
 from grid_core.ingesta.descarga import huella
 from grid_core.ingesta.fuentes import Fuente
 from grid_core.ingesta.mapeo import MAPEOS, Mapeo, filas_a_dominio
@@ -64,14 +62,7 @@ def ingerir_fichero(
     incidencias: list[str] = []
     mapeo = MAPEOS[(fuente.codigo, servicio)]
 
-    with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as temporal:
-        temporal.write(contenido)
-        ruta = Path(temporal.name)
-
-    try:
-        filas = leer_csv(ruta)
-    finally:
-        ruta.unlink(missing_ok=True)
+    filas = leer_tabla(contenido)
 
     try:
         validar(
