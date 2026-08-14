@@ -18,11 +18,12 @@ from dataclasses import dataclass
 from grid_core.ingesta.descarga import DescargaFallida, descargar
 from grid_core.ingesta.descubrimiento import enlaces_de_capacidad
 from grid_core.ingesta.registro import anotar_carga, ultima_carga
-from grid_core.ingesta.ree import leer_transporte
+from grid_core.ingesta.ree import leer_transporte, leer_zonas
 from grid_core.repositorio import (
     PeriodoYaCargado,
     guardar_capacidad_rdt,
     guardar_nudos,
+    guardar_zonas,
 )
 
 PAGINA_REE = (
@@ -49,6 +50,7 @@ class ResumenTransporte:
     periodo: str
     nudos: int = 0
     capacidades: int = 0
+    zonas: int = 0
     estado: str = "ok"
     detalle: str = ""
 
@@ -135,6 +137,12 @@ def ingerir_transporte(conn, periodo: str, rehacer: bool = False) -> ResumenTran
         resumen.estado = "ya_cargado"
         resumen.nudos = len(lote.nudos)
         return resumen
+
+    # Las zonas de capacidad compartida vienen del mismo Excel (solo si es el XLSX: el
+    # CSV no trae la hoja de Zonas). Sin ellas la capacidad EFECTIVA no se puede calcular,
+    # pero su ausencia no debe tumbar una ingesta que sí trajo nudos y capacidad.
+    zonas = leer_zonas(contenido, periodo=periodo)
+    resumen.zonas = guardar_zonas(conn, zonas)
 
     # La constancia se deja DESPUÉS de que el dato entre de verdad. Anotarla antes deja
     # un registro que dice "ok" sin datos detrás si el guardado falla, y luego el sistema

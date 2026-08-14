@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 
 from openpyxl import load_workbook
 
-from grid_core.dominio import CapacidadRdt, NudoRdt
+from grid_core.dominio import CapacidadRdt, NudoRdt, ZonaRdt
 from grid_core.ingesta.columnas import normalizar
 from grid_core.ingesta.csv_distribuidora import numero
 
@@ -182,3 +182,93 @@ def leer_transporte(contenido: bytes, periodo: str) -> LoteTransporte:
             ))
 
     return lote
+
+
+def _hoja_de_zonas(libro):
+    """La hoja del diccionario de zonas, localizada por texto y no por posición."""
+    for nombre in libro.sheetnames:
+        if "zonas" in nombre.lower():
+            return libro[nombre]
+    return None
+
+
+def _columna_preferida(claves: list[str], candidatas: list[int]) -> int | None:
+    """De varias columnas candidatas, prefiere la de GENERACIÓN.
+
+    El criterio Estático parte el margen y la capacidad en columnas separadas de
+    generación (GEN) y almacenamiento (ALM); el WSCR y el Dinámico traen una sola
+    columna. Se busca el token 'gen' completo (con `split('_')`) y no una subcadena:
+    'margen' ya contiene la secuencia de letras 'gen' y un `in` ingenuo colaría siempre.
+    """
+    if not candidatas:
+        return None
+    for i in candidatas:
+        if "gen" in claves[i].split("_"):
+            return i
+    return candidatas[0]
+
+
+def leer_zonas(contenido: bytes, periodo: str) -> list[ZonaRdt]:
+    """Lee el diccionario de zonas de capacidad compartida (hoja `Zonas`).
+
+    REE agrupa nudos en bolsas que comparten capacidad por criterio. La hoja trae dos
+    secciones con cabeceras propias (la del criterio WSCR/Dinámico con una sola columna
+    de margen, la del criterio Estático con margen partido en GEN/ALM), así que las
+    columnas se localizan por TEXTO en cada cabecera y nunca por posición fija.
+    """
+    libro = load_workbook(io.BytesIO(contenido), read_only=True, data_only=True)
+    hoja = _hoja_de_zonas(libro)
+    if hoja is None:
+        libro.close()
+        return []
+    filas = [list(f) for f in hoja.iter_rows(values_only=True)]
+    libro.close()
+
+    zonas: list[ZonaRdt] = []
+    col_capacidad: int | None = None
+    col_margen: int | None = None
+
+    for fila in filas:
+        primera = str(fila[0]).strip() if fila and fila[0] is not None else ""
+
+        if primera == "Criterio":
+            claves = [normalizar(str(c)) if c is not None else "" for c in fila]
+            candidatas_capacidad = [
+                i for i, c in enumerate(claves)
+                if "capacidad" in c.split("_") and "zonal" in c.split("_")
+            ]
+            candidatas_margen = [
+                i for i, c in enumerate(claves)
+                if "margen" in c.split("_") and "zonal" in c.split("_")
+            ]
+            col_capacidad = _columna_preferida(claves, candidatas_capacidad)
+            col_margen = _columna_preferida(claves, candidatas_margen)
+            continue
+
+        if not primera or col_margen is None:
+            continue
+
+        identificador = str(fila[1]).strip() if len(fila) > 1 and fila[1] is not None else ""
+        if not identificador:
+            continue
+
+        denominacion = str(fila[2]).strip() if len(fila) > 2 and fila[2] is not None else ""
+        nudos = [n.strip() for n in denominacion.split(",") if n.strip()]
+
+        capacidad_mw = (
+            numero(_celda_a_texto(fila[col_capacidad]))
+            if col_capacidad is not None and col_capacidad < len(fila)
+            else None
+        )
+        margen_mw = numero(_celda_a_texto(fila[col_margen])) if col_margen < len(fila) else None
+
+        zonas.append(ZonaRdt(
+            id=identificador,
+            periodo=periodo,
+            criterio=primera,
+            capacidad_mw=capacidad_mw,
+            margen_mw=margen_mw,
+            nudos=nudos,
+        ))
+
+    return zonas

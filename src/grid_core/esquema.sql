@@ -153,6 +153,28 @@ ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS limitado_scc        boolean;
 CREATE INDEX IF NOT EXISTS ix_capacidad_estado ON red.capacidad (estado_nudo)
     WHERE estado_nudo IS NOT NULL;
 
+-- Zonas de capacidad compartida de la red de transporte.
+-- REE agrupa nudos en bolsas que comparten capacidad por criterio (estático, dinámico o
+-- de cortocircuito). Un nudo puede tener margen propio y estar limitado por su zona: la
+-- capacidad EFECTIVA es el mínimo de ambos. Sin esto, el sistema promete lo que no hay.
+CREATE TABLE IF NOT EXISTS red.zona_rdt (
+    id             text NOT NULL,
+    periodo        text NOT NULL,
+    criterio       text NOT NULL,
+    capacidad_mw   numeric,
+    margen_mw      numeric,
+    PRIMARY KEY (id, periodo)
+);
+
+CREATE TABLE IF NOT EXISTS red.nudo_zona (
+    nudo_id   text NOT NULL,
+    zona_id   text NOT NULL,
+    periodo   text NOT NULL,
+    PRIMARY KEY (nudo_id, zona_id, periodo)
+);
+
+CREATE INDEX IF NOT EXISTS ix_nudo_zona_zona ON red.nudo_zona (zona_id, periodo);
+
 -- Para evaluar UNA posición concreta, usar red.capacidad, que es el dato fino y exacto.
 -- Se recrea entera: CREATE OR REPLACE no admite reordenar ni insertar columnas.
 DROP VIEW IF EXISTS red.v_capacidad_subestacion;
@@ -178,3 +200,32 @@ FROM red.capacidad c
 JOIN red.subestacion s ON s.id = c.entidad_id
 WHERE c.entidad_tipo = 'rdd' AND s.codigo IS NOT NULL
 GROUP BY s.distribuidora, s.codigo, c.periodo, c.servicio;
+
+-- Capacidad EFECTIVA de un nudo de transporte: el mínimo entre su margen propio y el
+-- margen que le queda a la bolsa de capacidad compartida a la que pertenece.
+--
+-- Un nudo puede publicar 500 MW de margen y estar en una zona a la que solo le quedan
+-- 200: lo que de verdad se puede solicitar son 200. Contar el valor nodal sin mirar la
+-- zona promete capacidad que no existe.
+DROP VIEW IF EXISTS red.v_capacidad_efectiva_rdt;
+CREATE VIEW red.v_capacidad_efectiva_rdt AS
+SELECT
+    c.nudo_id,
+    n.nombre,
+    n.ccaa,
+    n.tension_kv,
+    c.periodo,
+    c.servicio,
+    c.margen_mges_mw                        AS margen_nodal_mges_mw,
+    c.margen_mpe_mw                         AS margen_nodal_mpe_mw,
+    min(z.margen_mw)                        AS margen_zonal_mw,
+    least(c.margen_mpe_mw, coalesce(min(z.margen_mw), c.margen_mpe_mw))  AS efectiva_mpe_mw,
+    least(c.margen_mges_mw, coalesce(min(z.margen_mw), c.margen_mges_mw)) AS efectiva_mges_mw,
+    count(z.id)                             AS zonas,
+    c.limitante_mpe
+FROM red.capacidad_rdt c
+JOIN red.nudo_rdt n ON n.id = c.nudo_id
+LEFT JOIN red.nudo_zona nz ON nz.nudo_id = c.nudo_id AND nz.periodo = c.periodo
+LEFT JOIN red.zona_rdt z ON z.id = nz.zona_id AND z.periodo = nz.periodo
+GROUP BY c.nudo_id, n.nombre, n.ccaa, n.tension_kv, c.periodo, c.servicio,
+         c.margen_mges_mw, c.margen_mpe_mw, c.limitante_mpe;

@@ -16,7 +16,8 @@ def test_esquema_crea_las_tablas(conn):
         tablas = [fila[0] for fila in cur.fetchall()]
 
     assert tablas == [
-        "capacidad", "capacidad_rdt", "carga", "margen_criterio_rdt", "nudo_rdt", "subestacion",
+        "capacidad", "capacidad_rdt", "carga", "margen_criterio_rdt", "nudo_rdt", "nudo_zona",
+        "subestacion", "zona_rdt",
     ]
 
 

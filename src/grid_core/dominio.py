@@ -83,6 +83,17 @@ class CapacidadRdt(BaseModel):
     libre_rdd_mpe_mw: float | None = None
 
 
+class ZonaRdt(BaseModel):
+    """Bolsa de capacidad compartida entre varios nudos de transporte."""
+
+    id: str
+    periodo: str = Field(pattern=PATRON_PERIODO)
+    criterio: str
+    capacidad_mw: float | None = None
+    margen_mw: float | None = None
+    nudos: list[str] = Field(default_factory=list)
+
+
 class MargenCriterioRdt(BaseModel):
     """Margen que deja cada criterio técnico en un nudo."""
 

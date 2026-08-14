@@ -2,7 +2,14 @@
 
 from collections.abc import Iterable
 
-from grid_core.dominio import Capacidad, CapacidadRdt, MargenCriterioRdt, NudoRdt, Subestacion
+from grid_core.dominio import (
+    Capacidad,
+    CapacidadRdt,
+    MargenCriterioRdt,
+    NudoRdt,
+    Subestacion,
+    ZonaRdt,
+)
 
 SQL_NUDO = """
 INSERT INTO red.nudo_rdt (id, nombre, tension_kv, ccaa, nudo_cero, limitado_scc, geom)
@@ -269,3 +276,51 @@ def guardar_criterios_rdt(conn, criterios: Iterable[MargenCriterioRdt]) -> int:
         cur.executemany(SQL_MARGEN_CRITERIO_RDT, filas)
     conn.commit()
     return len(filas)
+
+
+SQL_ZONA_RDT = """
+INSERT INTO red.zona_rdt (id, periodo, criterio, capacidad_mw, margen_mw)
+VALUES (%(id)s, %(periodo)s, %(criterio)s, %(capacidad_mw)s, %(margen_mw)s)
+ON CONFLICT (id, periodo) DO UPDATE SET
+    criterio = EXCLUDED.criterio,
+    capacidad_mw = EXCLUDED.capacidad_mw,
+    margen_mw = EXCLUDED.margen_mw
+"""
+
+SQL_NUDO_ZONA = """
+INSERT INTO red.nudo_zona (nudo_id, zona_id, periodo)
+VALUES (%(nudo_id)s, %(zona_id)s, %(periodo)s)
+ON CONFLICT (nudo_id, zona_id, periodo) DO NOTHING
+"""
+
+
+def guardar_zonas(conn, zonas: Iterable[ZonaRdt]) -> int:
+    """Guarda las zonas de capacidad compartida y la pertenencia de cada nudo.
+
+    `nudo_zona` NO tiene clave ajena a `red.nudo_rdt` a propósito (ver esquema.sql): la
+    lista de nudos de una zona puede nombrar nudos con grafías que no casen exactamente
+    con las de la ficha de capacidad, y se prefiere guardar la pertenencia igualmente a
+    perderla. Guardar dos veces la misma zona no duplica pertenencias por el
+    `ON CONFLICT DO NOTHING` sobre la clave (nudo_id, zona_id, periodo).
+    """
+    zonas = list(zonas)
+    if not zonas:
+        return 0
+
+    filas_zona = [
+        {"id": z.id, "periodo": z.periodo, "criterio": z.criterio,
+         "capacidad_mw": z.capacidad_mw, "margen_mw": z.margen_mw}
+        for z in zonas
+    ]
+    filas_pertenencia = [
+        {"nudo_id": nudo, "zona_id": z.id, "periodo": z.periodo}
+        for z in zonas
+        for nudo in z.nudos
+    ]
+
+    with conn.cursor() as cur:
+        cur.executemany(SQL_ZONA_RDT, filas_zona)
+        if filas_pertenencia:
+            cur.executemany(SQL_NUDO_ZONA, filas_pertenencia)
+    conn.commit()
+    return len(filas_zona)
