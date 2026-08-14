@@ -33,3 +33,29 @@ def test_el_xlsx_devuelve_los_numeros_como_texto():
     filas = leer_tabla((FIXTURES / "ufd_generacion_muestra.xlsx").read_bytes())
 
     assert all(isinstance(v, str) for v in filas[0].values())
+
+
+def test_los_numeros_del_xlsx_se_convierten_bien():
+    """El caso que casi se cuela: openpyxl devuelve floats nativos ('10.88'), pero el
+    resto del sistema espera el formato de los CSV españoles ('10,88'), donde el punto
+    es separador de millares. Sin igualar el formato, 10,88 MW se convertían en 1e+16.
+    """
+    from grid_core.ingesta.csv_distribuidora import numero
+
+    filas = leer_tabla((FIXTURES / "ufd_generacion_muestra.xlsx").read_bytes())
+    valores = [numero(f["capacidad_disponible_mw"]) for f in filas]
+    con_capacidad = [v for v in valores if v]
+
+    assert con_capacidad, "el fixture debería traer alguna capacidad no nula"
+    assert all(0 <= v < 10_000 for v in con_capacidad), (
+        f"capacidades fuera de rango físico: {sorted(con_capacidad)[-3:]}"
+    )
+
+
+def test_las_coordenadas_del_xlsx_tambien_sobreviven():
+    from grid_core.ingesta.csv_distribuidora import numero
+
+    filas = leer_tabla((FIXTURES / "ufd_generacion_muestra.xlsx").read_bytes())
+    x = numero(filas[0]["coordenada_utm_x"])
+
+    assert 0 < x < 1_000_000, f"UTM X fuera del rango de un huso: {x}"

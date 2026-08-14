@@ -53,6 +53,27 @@ def leer_csv(ruta: Path) -> list[dict[str, str]]:
     return salida
 
 
+def _celda_a_texto(celda) -> str:
+    """Pasa una celda de Excel al mismo formato que traen los CSV españoles.
+
+    openpyxl devuelve números nativos (10.88), pero el resto del sistema espera el
+    formato de los ficheros españoles, donde el decimal es la coma y el punto separa
+    millares. Sin igualarlo, `numero()` leía "10.88" como 1088 y las capacidades salían
+    disparadas a órdenes de magnitud absurdos.
+
+    Se redondea a seis decimales porque los flotantes arrastran ruido binario: el 10,88
+    del fichero llega como 10.879999999999999.
+    """
+    if celda is None:
+        return ""
+    if isinstance(celda, bool):
+        return str(celda)
+    if isinstance(celda, (int, float)):
+        texto = f"{celda:.6f}".rstrip("0").rstrip(".")
+        return texto.replace(".", ",")
+    return str(celda).strip()
+
+
 def es_xlsx(contenido: bytes) -> bool:
     """Un .xlsx es un zip: empieza por 'PK'. Se mira el contenido, no el nombre del fichero."""
     return contenido[:2] == b"PK"
@@ -73,7 +94,7 @@ def _leer_xlsx(contenido: bytes) -> list[dict[str, str]]:
 
     filas_brutas = []
     for fila in hoja.iter_rows(values_only=True):
-        valores = ["" if celda is None else str(celda).strip() for celda in fila]
+        valores = [_celda_a_texto(celda) for celda in fila]
         if any(valores):
             filas_brutas.append(valores)
     libro.close()
