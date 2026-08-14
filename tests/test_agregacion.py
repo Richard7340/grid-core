@@ -50,10 +50,16 @@ def test_el_hueco_libre_es_el_maximo_no_la_suma(bd):
 
 
 @pytest.mark.db
-def test_lo_ocupado_si_se_suma(bd):
+def test_de_lo_ocupado_se_publican_las_dos_lecturas(bd):
+    """El anexo de UFD dice que la ocupada incluye lo de aguas abajo, lo que implicaría
+    no sumarla. Pero el dato real no respalda esa regla (solo la cumplen el 47% de las
+    subestaciones de UFD), así que no se elige: se publican ambas y se declara la duda."""
     with bd.cursor() as cur:
-        cur.execute("SELECT ocupada_mw FROM red.v_capacidad_subestacion")
-        assert float(cur.fetchone()[0]) == 24.86
+        cur.execute("SELECT ocupada_suma_mw, ocupada_max_mw FROM red.v_capacidad_subestacion")
+        suma, maximo = cur.fetchone()
+
+    assert float(suma) == 24.86
+    assert float(maximo) == 24.86
 
 
 @pytest.mark.db

@@ -104,12 +104,20 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_carga_fuente_periodo_servicio_sha
 
 -- Capacidad agregada por subestación, con la regla correcta de agregación.
 --
--- Verificado sobre el fichero real de e-distribución (agosto 2026, 1.850 filas, 711
--- subestaciones con varias posiciones): la capacidad OCUPADA difiere entre posiciones
--- en el 93% de los casos (es lo que hay conectado en cada celda, se suma), mientras
--- que la DISPONIBLE coincide en el 89% (es un límite compartido aguas arriba visto
--- desde varias celdas). Sumar la disponible contaría el mismo hueco varias veces e
--- inflaba los totales un 7,4%.
+-- FUENTE AUTORIZADA: el ANEXO I del propio fichero de UFD (ver
+-- docs/fuentes/UFD-anexo-definiciones.md) dice literalmente sobre la capacidad
+-- disponible: "La capacidad total disponible en una subestación no es la resultante de
+-- sumar la capacidad publicada en los diferentes niveles de tensión". Es decir, NO se
+-- suma. Eso lo zanja el gestor de red, no nuestra interpretación.
+--
+-- De la capacidad OCUPADA el mismo anexo dice que es por posición "incluyendo la
+-- generación en las instalaciones aguas abajo", lo que sugeriría que tampoco se suma.
+-- PERO al medirlo sobre el dato real esa regla no se sostiene: solo el 47% de las
+-- subestaciones de UFD y el 32% de las de e-distribución tienen más ocupada en la
+-- tensión alta que en las inferiores. Probablemente "aguas abajo" no se refiera a las
+-- otras posiciones de la misma subestación (puede haber transformadores independientes).
+-- Como NO está determinado, se publican las dos lecturas y se declara la duda en vez
+-- de elegir una y presentarla como verdad.
 --
 -- Se publican DOS cifras de hueco libre porque la realidad no permite elegir una sola
 -- con honestidad:
@@ -147,7 +155,8 @@ SELECT
     max(c.disponible_mw)             AS disponible_mw,
     sum(c.disponible_mw)             AS disponible_suma_mw,
     sum(DISTINCT c.disponible_mw)    AS disponible_dedup_mw,
-    sum(c.ocupada_mw)                AS ocupada_mw,
+    sum(c.ocupada_mw)                AS ocupada_suma_mw,
+    max(c.ocupada_mw)                AS ocupada_max_mw,
     max(c.pendientes_mw)             AS pendientes_mw,
     min(s.geom::text)::geometry      AS geom
 FROM red.capacidad c
