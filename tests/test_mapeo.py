@@ -8,7 +8,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 def test_mapea_e_distribucion():
     filas = leer_csv(FIXTURES / "edist_2026_08_generacion.csv")
-    lote = filas_a_dominio(filas, MAPEOS["R1-299"], periodo="2026-08", servicio="gen")
+    lote = filas_a_dominio(filas, MAPEOS[("R1-299", "gen")], periodo="2026-08", servicio="gen")
 
     assert len(lote.subestaciones) == 12
     sub = lote.subestaciones[0]
@@ -23,7 +23,7 @@ def test_mapea_e_distribucion():
 
 def test_mapea_ufd_con_sus_notas_al_pie():
     filas = leer_csv(FIXTURES / "ufd_2026_08_generacion.csv")
-    lote = filas_a_dominio(filas, MAPEOS["R1-002"], periodo="2026-08", servicio="gen")
+    lote = filas_a_dominio(filas, MAPEOS[("R1-002", "gen")], periodo="2026-08", servicio="gen")
 
     sub = lote.subestaciones[0]
     assert sub.id == "R1002_2920200082_15"
@@ -34,7 +34,7 @@ def test_mapea_ufd_con_sus_notas_al_pie():
 
 def test_deduce_las_coordenadas():
     filas = leer_csv(FIXTURES / "ufd_2026_08_generacion.csv")
-    lote = filas_a_dominio(filas, MAPEOS["R1-002"], periodo="2026-08", servicio="gen")
+    lote = filas_a_dominio(filas, MAPEOS[("R1-002", "gen")], periodo="2026-08", servicio="gen")
 
     sub = lote.subestaciones[0]
     assert sub.tiene_coordenadas is True
@@ -43,7 +43,7 @@ def test_deduce_las_coordenadas():
 
 def test_extrae_la_capacidad_del_periodo():
     filas = leer_csv(FIXTURES / "ufd_2026_08_generacion.csv")
-    lote = filas_a_dominio(filas, MAPEOS["R1-002"], periodo="2026-08", servicio="gen")
+    lote = filas_a_dominio(filas, MAPEOS[("R1-002", "gen")], periodo="2026-08", servicio="gen")
 
     cap = [c for c in lote.capacidades if c.entidad_id == "R1002_2920200082_15"][0]
     assert cap.periodo == "2026-08"
@@ -55,7 +55,7 @@ def test_extrae_la_capacidad_del_periodo():
 
 def test_limpia_el_prefijo_numerico_de_la_comunidad():
     filas = leer_csv(FIXTURES / "edist_2026_08_generacion.csv")
-    lote = filas_a_dominio(filas, MAPEOS["R1-299"], periodo="2026-08", servicio="gen")
+    lote = filas_a_dominio(filas, MAPEOS[("R1-299", "gen")], periodo="2026-08", servicio="gen")
 
     # El fichero trae "01 - Andalucía"
     assert lote.subestaciones[0].ccaa == "Andalucía"
@@ -66,7 +66,7 @@ def test_cuenta_las_filas_que_no_pudo_situar():
     for fila in filas:
         fila["coordenada_utm_x"] = "1"
         fila["coordenada_utm_y"] = "1"
-    lote = filas_a_dominio(filas, MAPEOS["R1-002"], periodo="2026-08", servicio="gen")
+    lote = filas_a_dominio(filas, MAPEOS[("R1-002", "gen")], periodo="2026-08", servicio="gen")
 
     assert lote.sin_ubicar == 12
 
@@ -103,6 +103,6 @@ def test_sin_tension_conocida_no_inventa_sufijo():
 
 def test_las_filas_del_csv_generan_ids_por_tension():
     filas = leer_csv(FIXTURES / "edist_2026_08_generacion.csv")
-    lote = filas_a_dominio(filas, MAPEOS["R1-299"], periodo="2026-08", servicio="gen")
+    lote = filas_a_dominio(filas, MAPEOS[("R1-299", "gen")], periodo="2026-08", servicio="gen")
 
     assert lote.subestaciones[0].id == "R1299_58038225_66"

@@ -11,7 +11,7 @@ from pathlib import Path
 from grid_core.ingesta.csv_distribuidora import leer_csv
 from grid_core.ingesta.descarga import huella
 from grid_core.ingesta.fuentes import Fuente
-from grid_core.ingesta.mapeo import filas_a_dominio
+from grid_core.ingesta.mapeo import MAPEOS, Mapeo, filas_a_dominio
 from grid_core.ingesta.reconciliacion import reconciliar
 from grid_core.ingesta.registro import anotar_carga, ultima_carga
 from grid_core.ingesta.validacion import LoteInvalido, validar
@@ -35,14 +35,14 @@ class ResumenIngesta:
     incidencias: list[str] | None = None
 
 
-def _columnas_ausentes(filas: list[dict], fuente: Fuente) -> list[str]:
+def _columnas_ausentes(filas: list[dict], mapeo: Mapeo) -> list[str]:
     if not filas:
         return []
     presentes = set(filas[0])
     return [
-        getattr(fuente.mapeo, campo)
+        getattr(mapeo, campo)
         for campo in COLUMNAS_OBLIGATORIAS
-        if getattr(fuente.mapeo, campo) not in presentes
+        if getattr(mapeo, campo) not in presentes
     ]
 
 
@@ -62,6 +62,7 @@ def ingerir_fichero(
     """Mete un fichero ya descargado en la base, con todas las comprobaciones."""
     resumen = ResumenIngesta(fuente=fuente.codigo, periodo=periodo, servicio=servicio)
     incidencias: list[str] = []
+    mapeo = MAPEOS[(fuente.codigo, servicio)]
 
     with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as temporal:
         temporal.write(contenido)
@@ -76,7 +77,7 @@ def ingerir_fichero(
         validar(
             filas=len(filas),
             filas_mes_anterior=_filas_del_mes_anterior(conn, fuente.codigo, servicio),
-            columnas_ausentes=_columnas_ausentes(filas, fuente),
+            columnas_ausentes=_columnas_ausentes(filas, mapeo),
         )
     except LoteInvalido as error:
         resumen.estado = "rechazado"
@@ -88,7 +89,7 @@ def ingerir_fichero(
         )
         return resumen
 
-    lote = filas_a_dominio(filas, fuente.mapeo, periodo=periodo, servicio=servicio)
+    lote = filas_a_dominio(filas, mapeo, periodo=periodo, servicio=servicio)
     if lote.sin_ubicar:
         incidencias.append(f"{lote.sin_ubicar} filas sin poder ubicar geográficamente")
     if lote.sin_codigo:

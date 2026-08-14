@@ -1,0 +1,13 @@
+﻿Gestor de red;Provincia;Municipio;Coordenada UTM X [1];Coordenada UTM Y [1];Subestación;Nivel de tensión (kV);Capacidad firme disponible (MW) [2];Capacidad comprometida por cuestiones regulatorias;Capacidad de acceso firme de demanda ocupada (MW) [3];Capacidad firme admitida y no evaluada (MW) [4];Posiciones ocupadas;Posiciones libres;Nudo 0*;Comentarios;Nombre Subestación;Matrícula Sub.;Nudo Afección RdT
+R1-002;A Coruña;A Coruña;62446,17;4813073,95;2920200082;15;2,73;0;66,96;3,66;;;0;;EIRIS;EIR;EIRIS 220
+R1-002;A Coruña;A Coruña;62270,7;4815730,82;PUR;15;0;0;94,15;0,21;;;0;;EL PUERTO;EPU;PUERTO 220
+R1-002;A Coruña;A Coruña;59908,54;4813203,12;GRE;15;0;0;177,45;2,88;;;0;;LA GRELA 2;GRN;LA GRELA 220
+R1-002;A Coruña;A Coruña;59618,82;4816233,16;2920200081;15;0;0;69,45;0;;;0;;SAN PEDRO DE VISMA;SPV;SABON 220
+R1-002;A Coruña;A Coruña;59618,82;4816233,16;2920200081;66;0;0;0;0;;;0;;SAN PEDRO DE VISMA;SPV;SABON 220
+R1-002;A Coruña;A Laracha;47049,94;4803791,01;2920200090;15;0;0;23,12;0;;;0;;LARACHA;LAR;SABON 220
+R1-002;A Coruña;A Laracha;47049,94;4803791,01;2920200090;20;0;0;12,23;0;;;0;;LARACHA;LAR;SABON 220
+R1-002;A Coruña;A Laracha;47049,94;4803791,01;2920200090;66;0;0;0;0;;;0;;LARACHA;LAR;SABON 220
+R1-002;A Coruña;Arteixo;54888,92;4808686,85;2920420308;15;0;0;28,63;0;;;0;;MORAS;MOR;SABON 220
+R1-002;A Coruña;Arteixo;54888,92;4808686,85;2920420308;66;0;0;0;0;;;0;;MORAS;MOR;SABON 220
+R1-002;A Coruña;Arteixo;53998,65;4811999,49;SBO;15;0;0;35,43;0;;;0;;SABON;SBN;SABON 220
+R1-002;A Coruña;Arteixo;53998,65;4811999,49;SBO;66;0;0;7;0;;;0;;SABON;SBN;SABON 220

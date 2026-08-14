@@ -24,16 +24,16 @@ class Mapeo:
     tension: str
     utm_x: str
     utm_y: str
-    nudo_rdt: str
     disponible: str
     ocupada: str
     comprometida: str
     pendientes: str
+    nudo_rdt: str | None = None
     ccaa: str | None = None
 
 
 MAPEOS = {
-    "R1-299": Mapeo(
+    ("R1-299", "gen"): Mapeo(
         gestor="gestor_de_red",
         codigo="subestacion",
         nombre="nombre_subestacion",
@@ -42,14 +42,30 @@ MAPEOS = {
         tension="nivel_de_tension_kv",
         utm_x="coordenada_utm_x",
         utm_y="coordenada_utm_y",
-        nudo_rdt="nudo_afeccion_rdt",
         disponible="capacidad_disponible_mw",
         ocupada="capacidad_ocupada_mw",
         comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
         pendientes="capacidad_admitida_y_no_resuelta_mw",
+        nudo_rdt="nudo_afeccion_rdt",
         ccaa="comunidad_autonoma",
     ),
-    "R1-002": Mapeo(
+    ("R1-299", "dem"): Mapeo(
+        gestor="gestor_de_red",
+        codigo="subestacion",
+        nombre="nombre_subestacion",
+        provincia="provincia_2",
+        municipio="municipio_2",
+        tension="nivel_de_tension_kv",
+        utm_x="coordenada_utm_x",
+        utm_y="coordenada_utm_y",
+        disponible="capacidad_firme_disponible_mw",
+        ocupada="capacidad_de_acceso_firme_de_demanda_ocupada_mw",
+        comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
+        pendientes="capacidad_de_acceso_firme_admitida_y_no_evaluada_mw",
+        nudo_rdt=None,  # el fichero de demanda de e-distribución no lo trae
+        ccaa="comunidad_autonoma",
+    ),
+    ("R1-002", "gen"): Mapeo(
         gestor="gestor_de_red",
         codigo="subestacion",
         nombre="nombre_subestacion",
@@ -58,11 +74,26 @@ MAPEOS = {
         tension="nivel_de_tension_kv",
         utm_x="coordenada_utm_x",
         utm_y="coordenada_utm_y",
-        nudo_rdt="nudo_afeccion_rdt",
         disponible="capacidad_disponible_mw",
         ocupada="capacidad_ocupada_mw",
         comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
         pendientes="capacidad_admitida_y_no_resuelta_mw",
+        nudo_rdt="nudo_afeccion_rdt",
+    ),
+    ("R1-002", "dem"): Mapeo(
+        gestor="gestor_de_red",
+        codigo="subestacion",
+        nombre="nombre_subestacion",
+        provincia="provincia",
+        municipio="municipio",
+        tension="nivel_de_tension_kv",
+        utm_x="coordenada_utm_x",
+        utm_y="coordenada_utm_y",
+        disponible="capacidad_firme_disponible_mw",
+        ocupada="capacidad_de_acceso_firme_de_demanda_ocupada_mw",
+        comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
+        pendientes="capacidad_firme_admitida_y_no_evaluada_mw",
+        nudo_rdt="nudo_afeccion_rdt",
     ),
 }
 
@@ -129,7 +160,11 @@ def filas_a_dominio(filas: list[dict], mapeo: Mapeo, periodo: str, servicio: str
                 municipio=(fila.get(mapeo.municipio) or "").strip() or None,
                 provincia=provincia,
                 ccaa=_limpiar_ccaa(fila.get(mapeo.ccaa)) if mapeo.ccaa else None,
-                nudo_rdt_declarado=(fila.get(mapeo.nudo_rdt) or "").strip() or None,
+                nudo_rdt_declarado=(
+                    (fila.get(mapeo.nudo_rdt) or "").strip() or None
+                    if mapeo.nudo_rdt
+                    else None
+                ),
                 lat=lat,
                 lon=lon,
                 utm_x=numero(fila.get(mapeo.utm_x)),
