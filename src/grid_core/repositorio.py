@@ -79,14 +79,24 @@ class PeriodoYaCargado(RuntimeError):
 
 SQL_CAPACIDAD = """
 INSERT INTO red.capacidad (entidad_id, entidad_tipo, periodo, servicio,
-                           disponible_mw, ocupada_mw, comprometida_mw, pendientes_mw, carga_id)
+                           disponible_mw, ocupada_mw, comprometida_mw, pendientes_mw,
+                           posiciones_ocupadas, posiciones_libres, viabilidad_fisica,
+                           estado_nudo, nudo_cero, limitado_scc, carga_id)
 VALUES (%(entidad_id)s, %(entidad_tipo)s, %(periodo)s, %(servicio)s,
-        %(disponible_mw)s, %(ocupada_mw)s, %(comprometida_mw)s, %(pendientes_mw)s, %(carga_id)s)
+        %(disponible_mw)s, %(ocupada_mw)s, %(comprometida_mw)s, %(pendientes_mw)s,
+        %(posiciones_ocupadas)s, %(posiciones_libres)s, %(viabilidad_fisica)s,
+        %(estado_nudo)s, %(nudo_cero)s, %(limitado_scc)s, %(carga_id)s)
 ON CONFLICT (entidad_id, entidad_tipo, periodo, servicio) DO UPDATE SET
     disponible_mw = EXCLUDED.disponible_mw,
     ocupada_mw = EXCLUDED.ocupada_mw,
     comprometida_mw = EXCLUDED.comprometida_mw,
     pendientes_mw = EXCLUDED.pendientes_mw,
+    posiciones_ocupadas = EXCLUDED.posiciones_ocupadas,
+    posiciones_libres = EXCLUDED.posiciones_libres,
+    viabilidad_fisica = EXCLUDED.viabilidad_fisica,
+    estado_nudo = EXCLUDED.estado_nudo,
+    nudo_cero = EXCLUDED.nudo_cero,
+    limitado_scc = EXCLUDED.limitado_scc,
     carga_id = EXCLUDED.carga_id
 """
 

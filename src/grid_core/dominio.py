@@ -53,6 +53,12 @@ class Capacidad(BaseModel):
     ocupada_mw: float | None = None
     comprometida_mw: float | None = None
     pendientes_mw: float | None = None
+    posiciones_ocupadas: int | None = None
+    posiciones_libres: int | None = None
+    viabilidad_fisica: str | None = None
+    estado_nudo: str | None = None
+    nudo_cero: bool | None = None
+    limitado_scc: bool | None = None
 
 
 class CapacidadRdt(BaseModel):

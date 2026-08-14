@@ -138,6 +138,21 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_carga_fuente_periodo_servicio_sha
 -- del transformador y del nudo de transporte aguas arriba. Para presentar a un tercero,
 -- usar la conservadora y declarar el método.
 --
+-- Condicionantes de acceso: no dicen cuántos MW hay, dicen si se pueden pedir.
+-- REGLA: estos campos CALIFICAN un nudo, nunca lo eliminan. Un parque sin viabilidad
+-- física puede desarrollarse entroncando en una línea cercana, y un nudo en concurso
+-- tiene capacidad esperando a quien vaya a ese concurso. El sistema informa, el
+-- desarrollador decide.
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS posiciones_ocupadas integer;
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS posiciones_libres   integer;
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS viabilidad_fisica   text;
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS estado_nudo         text;
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS nudo_cero           boolean;
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS limitado_scc        boolean;
+
+CREATE INDEX IF NOT EXISTS ix_capacidad_estado ON red.capacidad (estado_nudo)
+    WHERE estado_nudo IS NOT NULL;
+
 -- Para evaluar UNA posición concreta, usar red.capacidad, que es el dato fino y exacto.
 -- Se recrea entera: CREATE OR REPLACE no admite reordenar ni insertar columnas.
 DROP VIEW IF EXISTS red.v_capacidad_subestacion;

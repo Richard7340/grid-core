@@ -30,6 +30,12 @@ class Mapeo:
     pendientes: str
     nudo_rdt: str | None = None
     ccaa: str | None = None
+    posiciones_ocupadas: str | None = None
+    posiciones_libres: str | None = None
+    viabilidad_fisica: str | None = None
+    estado_nudo: str | None = None
+    nudo_cero: str | None = None
+    limitado_scc: str | None = None
 
 
 MAPEOS = {
@@ -48,6 +54,11 @@ MAPEOS = {
         pendientes="capacidad_admitida_y_no_resuelta_mw",
         nudo_rdt="nudo_afeccion_rdt",
         ccaa="comunidad_autonoma",
+        posiciones_ocupadas="posiciones_ocupadas",
+        posiciones_libres="posiciones_libres",
+        nudo_cero="nudo_0",
+        estado_nudo="comentarios",
+        limitado_scc="nudo_limitado_por_scc",
     ),
     ("R1-299", "dem"): Mapeo(
         gestor="gestor_de_red",
@@ -64,6 +75,10 @@ MAPEOS = {
         pendientes="capacidad_de_acceso_firme_admitida_y_no_evaluada_mw",
         nudo_rdt=None,  # el fichero de demanda de e-distribución no lo trae
         ccaa="comunidad_autonoma",
+        posiciones_ocupadas="posiciones_ocupadas",
+        posiciones_libres="posiciones_libres",
+        nudo_cero="nudo_0",
+        estado_nudo="comentarios",
     ),
     ("R1-002", "gen"): Mapeo(
         gestor="gestor_de_red",
@@ -79,6 +94,12 @@ MAPEOS = {
         comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
         pendientes="capacidad_admitida_y_no_resuelta_mw",
         nudo_rdt="nudo_afeccion_rdt",
+        posiciones_ocupadas="posiciones_ocupadas",
+        posiciones_libres="posiciones_libres",
+        nudo_cero="nudo_0",
+        estado_nudo="comentarios",
+        limitado_scc="nudo_limitado_por_scc",
+        viabilidad_fisica="viabilidad_fisica_para_la_conexion",
     ),
     ("R1-002", "dem"): Mapeo(
         gestor="gestor_de_red",
@@ -94,6 +115,10 @@ MAPEOS = {
         comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
         pendientes="capacidad_firme_admitida_y_no_evaluada_mw",
         nudo_rdt="nudo_afeccion_rdt",
+        posiciones_ocupadas="posiciones_ocupadas",
+        posiciones_libres="posiciones_libres",
+        nudo_cero="nudo_0",
+        estado_nudo="comentarios",
     ),
 }
 
@@ -128,6 +153,25 @@ def identificador(gestor: str, codigo: str, tension: float | None = None) -> str
     if tension is None:
         return base
     return f"{base}_{int(round(float(tension)))}"
+
+
+def _entero(valor) -> int | None:
+    numerico = numero(valor)
+    return int(numerico) if numerico is not None else None
+
+
+def _bandera(valor) -> bool | None:
+    """'1' → True, '0' → False, vacío → None (que no es lo mismo que False)."""
+    texto = (valor or "").strip()
+    if not texto:
+        return None
+    return texto not in ("0", "0.0", "no", "No", "NO")
+
+
+def _campo(fila: dict, columna: str | None) -> str | None:
+    if not columna:
+        return None
+    return (fila.get(columna) or "").strip() or None
 
 
 def filas_a_dominio(filas: list[dict], mapeo: Mapeo, periodo: str, servicio: str) -> LoteIngesta:
@@ -183,6 +227,12 @@ def filas_a_dominio(filas: list[dict], mapeo: Mapeo, periodo: str, servicio: str
                 ocupada_mw=numero(fila.get(mapeo.ocupada)),
                 comprometida_mw=numero(fila.get(mapeo.comprometida)),
                 pendientes_mw=numero(fila.get(mapeo.pendientes)),
+                posiciones_ocupadas=_entero(_campo(fila, mapeo.posiciones_ocupadas)),
+                posiciones_libres=_entero(_campo(fila, mapeo.posiciones_libres)),
+                viabilidad_fisica=_campo(fila, mapeo.viabilidad_fisica),
+                estado_nudo=_campo(fila, mapeo.estado_nudo),
+                nudo_cero=_bandera(_campo(fila, mapeo.nudo_cero)),
+                limitado_scc=_bandera(_campo(fila, mapeo.limitado_scc)),
             )
         )
 
