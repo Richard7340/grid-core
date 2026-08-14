@@ -202,8 +202,38 @@ def _nudos_existentes(conn) -> set[str]:
         return {fila[0] for fila in cur.fetchall()}
 
 
+def _comprobar_colisiones_rdt(conn, filas: list[dict]) -> None:
+    """La misma garantía que en la red de distribución, por (nudo, periodo, servicio).
+
+    Que el histórico de distribución estuviera protegido y el de transporte no era peor
+    que no proteger ninguno: generaba confianza falsa.
+    """
+    grupos: dict[tuple[str, str], list[str]] = {}
+    for fila in filas:
+        grupos.setdefault((fila["periodo"], fila["servicio"]), []).append(fila["nudo_id"])
+
+    for (periodo, servicio), nudos in grupos.items():
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT count(*) FROM red.capacidad_rdt "
+                "WHERE periodo = %s AND servicio = %s AND nudo_id = ANY(%s)",
+                (periodo, servicio, nudos),
+            )
+            cuantas = cur.fetchone()[0]
+
+        if cuantas:
+            raise PeriodoYaCargado(
+                f"{cuantas} nudos de transporte de {periodo} ({servicio}) ya están "
+                "cargados. El histórico es inmutable. Usa rehacer=True si de verdad "
+                "quieres reescribirlo."
+            )
+
+
 def guardar_capacidad_rdt(
-    conn, capacidades: Iterable[CapacidadRdt], carga_id: int | None = None
+    conn,
+    capacidades: Iterable[CapacidadRdt],
+    carga_id: int | None = None,
+    rehacer: bool = False,
 ) -> int:
     """Guarda la capacidad de transporte. Los nudos deben guardarse antes.
 
@@ -219,6 +249,10 @@ def guardar_capacidad_rdt(
     ]
     if not filas:
         return 0
+
+    if not rehacer:
+        _comprobar_colisiones_rdt(conn, filas)
+
     with conn.cursor() as cur:
         cur.executemany(SQL_CAPACIDAD_RDT, filas)
     conn.commit()

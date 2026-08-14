@@ -34,3 +34,24 @@ def test_prefiere_csv_sobre_xlsx():
     enlaces = enlaces_de_capacidad(HTML, BASE)
 
     assert enlaces["2026-08"].endswith(".csv")
+
+
+def test_se_puede_preferir_xlsx_sobre_csv():
+    """REE publica los dos, pero solo el Excel trae las hojas de Leyenda y Zonas,
+    que son las que explican el dato y dicen qué nudos comparten capacidad."""
+    enlaces = enlaces_de_capacidad(HTML, BASE, preferir="xlsx")
+
+    assert enlaces["2026-08"].endswith(".xlsx")
+
+
+def test_por_defecto_sigue_prefiriendo_csv():
+    enlaces = enlaces_de_capacidad(HTML, BASE)
+
+    assert enlaces["2026-08"].endswith(".csv")
+
+
+def test_si_solo_hay_un_formato_lo_coge_igual():
+    enlaces = enlaces_de_capacidad(HTML, BASE, preferir="xlsx")
+
+    # julio y enero solo están publicados en CSV en el fixture
+    assert enlaces["2026-07"].endswith(".csv")

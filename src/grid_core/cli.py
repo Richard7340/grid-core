@@ -28,6 +28,13 @@ def construir_parser() -> argparse.ArgumentParser:
     ingerir_cmd.add_argument("--periodo", help="AAAA-MM; si se omite, el más reciente")
     ingerir_cmd.add_argument("--todas", action="store_true", help="todas las fuentes conocidas")
 
+    transporte_cmd = sub.add_parser(
+        "transporte", help="carga la capacidad de la red de transporte de REE"
+    )
+    transporte_cmd.add_argument("--periodo", help="AAAA-MM; si se omite, el más reciente")
+    transporte_cmd.add_argument("--desde", help="AAAA-MM para recuperar histórico")
+    transporte_cmd.add_argument("--rehacer", action="store_true")
+
     historico_cmd = sub.add_parser(
         "recuperar-historico", help="carga todos los periodos que la fuente aún publica"
     )
@@ -84,6 +91,28 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     for incidencia in resumen.incidencias or []:
                         print(f"    aviso: {incidencia}")
+            return 0
+
+        if args.comando == "transporte":
+            from grid_core.comandos.transporte import (
+                ingerir_transporte,
+                periodos_publicados,
+                recuperar_historico_transporte,
+            )
+
+            if args.desde:
+                resumenes = recuperar_historico_transporte(
+                    conn, desde=args.desde, rehacer=args.rehacer
+                )
+            else:
+                periodo = args.periodo or max(periodos_publicados())
+                resumenes = [ingerir_transporte(conn, periodo, rehacer=args.rehacer)]
+
+            for r in resumenes:
+                print(f"REE {r.periodo}: {r.estado} · {r.nudos} nudos, "
+                      f"{r.capacidades} registros de capacidad")
+                if r.detalle:
+                    print(f"    {r.detalle}")
             return 0
 
         if args.comando == "recuperar-historico":

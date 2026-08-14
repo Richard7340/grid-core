@@ -88,13 +88,17 @@ def test_guarda_la_capacidad_de_transporte(bd):
 
 
 @pytest.mark.db
-def test_guardar_capacidad_rdt_dos_veces_no_duplica(bd):
+def test_reguardar_el_mismo_periodo_esta_protegido(bd):
+    """El histórico de transporte tiene la misma garantía que el de distribución."""
+    from grid_core.repositorio import PeriodoYaCargado
+
     guardar_nudos(bd, [NudoRdt(id="ABADES 400", nombre="ABADES 400")])
     cap = CapacidadRdt(nudo_id="ABADES 400", periodo="2025-12", servicio="generacion",
                         margen_mges_mw=549.0)
 
     guardar_capacidad_rdt(bd, [cap])
-    guardar_capacidad_rdt(bd, [cap])
+    with pytest.raises(PeriodoYaCargado):
+        guardar_capacidad_rdt(bd, [cap])
 
     with bd.cursor() as cur:
         cur.execute("SELECT count(*) FROM red.capacidad_rdt")
@@ -152,3 +156,44 @@ def test_guardar_criterios_rdt_salta_nudo_inexistente(bd):
     with bd.cursor() as cur:
         cur.execute("SELECT count(*) FROM red.margen_criterio_rdt")
         assert cur.fetchone()[0] == 0
+
+
+@pytest.mark.db
+def test_el_historico_de_transporte_tambien_esta_protegido(conn):
+    """La misma garantía que la red de distribución: un periodo cargado no se pisa.
+
+    Sin esto, recargar transporte destruía el histórico en silencio mientras el de
+    distribución sí estaba protegido. Una incoherencia así es peor que no tener
+    protección, porque genera confianza falsa.
+    """
+    from grid_core.repositorio import PeriodoYaCargado, guardar_capacidad_rdt
+
+    aplicar_esquema(conn)
+    guardar_nudos(conn, [NudoRdt(id="N1", nombre="N1")])
+    cap = CapacidadRdt(nudo_id="N1", periodo="2026-08", servicio="generacion",
+                       margen_mges_mw=100.0)
+    guardar_capacidad_rdt(conn, [cap])
+
+    with pytest.raises(PeriodoYaCargado):
+        guardar_capacidad_rdt(conn, [cap])
+
+    with conn.cursor() as cur:
+        cur.execute("SELECT margen_mges_mw FROM red.capacidad_rdt WHERE nudo_id='N1'")
+        assert float(cur.fetchone()[0]) == 100.0
+
+
+@pytest.mark.db
+def test_el_transporte_se_puede_rehacer_a_conciencia(conn):
+    from grid_core.repositorio import guardar_capacidad_rdt
+
+    aplicar_esquema(conn)
+    guardar_nudos(conn, [NudoRdt(id="N1", nombre="N1")])
+    guardar_capacidad_rdt(conn, [CapacidadRdt(nudo_id="N1", periodo="2026-08",
+                                              servicio="generacion", margen_mges_mw=100.0)])
+    guardar_capacidad_rdt(conn, [CapacidadRdt(nudo_id="N1", periodo="2026-08",
+                                              servicio="generacion", margen_mges_mw=250.0)],
+                          rehacer=True)
+
+    with conn.cursor() as cur:
+        cur.execute("SELECT margen_mges_mw FROM red.capacidad_rdt WHERE nudo_id='N1'")
+        assert float(cur.fetchone()[0]) == 250.0

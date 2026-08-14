@@ -20,17 +20,27 @@ def periodo_de(nombre: str) -> str | None:
     return f"{encontrado.group(1)}-{encontrado.group(2)}"
 
 
-def enlaces_de_capacidad(html: str, base: str) -> dict[str, str]:
-    """Devuelve {periodo: url absoluta}, prefiriendo CSV sobre XLSX."""
+def enlaces_de_capacidad(html: str, base: str, preferir: str = "csv") -> dict[str, str]:
+    """Devuelve {periodo: url absoluta}, prefiriendo el formato indicado.
+
+    Las distribuidoras publican CSV, que es lo más cómodo. REE publica los dos, pero solo
+    su Excel trae las hojas de Leyenda y Zonas, y las zonas dicen qué nudos comparten
+    capacidad: sin ellas, un nudo en bolsa compartida está mal contado. Si el formato
+    preferido no está para un periodo, se coge el que haya.
+    """
+    sufijo = "." + preferir.lower().lstrip(".")
     encontrados: dict[str, str] = {}
+
     for href in PATRON_ENLACE.findall(html):
         periodo = periodo_de(href)
         if not periodo:
             continue
+
         url = urljoin(base, href)
         anterior = encontrados.get(periodo)
-        if anterior is None or (
-            not anterior.lower().endswith(".csv") and url.lower().endswith(".csv")
-        ):
+        if anterior is None:
             encontrados[periodo] = url
+        elif url.lower().endswith(sufijo) and not anterior.lower().endswith(sufijo):
+            encontrados[periodo] = url
+
     return encontrados
