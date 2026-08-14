@@ -10,6 +10,7 @@ def test_hay_mapeo_para_los_cuatro_casos():
     assert set(MAPEOS) == {
         ("R1-299", "gen"), ("R1-299", "dem"),
         ("R1-002", "gen"), ("R1-002", "dem"),
+        ("CNMC", "gen"), ("CNMC", "dem"),
     }
 
 

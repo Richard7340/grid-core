@@ -120,6 +120,45 @@ MAPEOS = {
         nudo_cero="nudo_0",
         estado_nudo="comentarios",
     ),
+    # El servicio público de la CNMC (ver grid_core.ingesta.cnmc). Cubre lo que no
+    # publican i-DE, Viesgo y E-Redes. OJO: 'subestacion' es el NOMBRE, no el código;
+    # aquí codigo y nombre apuntan al mismo campo, y el id que sale de esto no coincide
+    # con el que ya tenemos (R1299_AGUADULC_66 en vez de R1299_58038225_66) a propósito.
+    # Es la reconciliación por nombre la que los empareja, no este mapeo.
+    ("CNMC", "gen"): Mapeo(
+        gestor="gestor_red",
+        codigo="subestacion",
+        nombre="subestacion",
+        provincia="provincia",
+        municipio="municipio",
+        tension="nivel_tension",
+        utm_x="coordenada_utm_x",
+        utm_y="coordenada_utm_y",
+        disponible="cap_disponible",
+        ocupada="cap_ocupada",
+        comprometida="cap_comprometida",
+        pendientes="cap_admitida_no_resuelta",
+        nudo_rdt="nudo_afeccion_rdt",
+        nudo_cero="nudo_0",
+        limitado_scc="nudo_limitado_scc",
+    ),
+    ("CNMC", "dem"): Mapeo(
+        gestor="gestor_red",
+        codigo="subestacion",
+        nombre="subestacion",
+        provincia="provincia",
+        municipio="municipio",
+        tension="nivel_tension",
+        utm_x="coordenada_utm_x",
+        utm_y="coordenada_utm_y",
+        disponible="cap_disponible",
+        ocupada="cap_ocupada",
+        comprometida="cap_comprometida",
+        pendientes="cap_admitida_no_resuelta",
+        nudo_rdt="nudo_afeccion_rdt",
+        nudo_cero="nudo_0",
+        limitado_scc="nudo_limitado_scc",
+    ),
 }
 
 

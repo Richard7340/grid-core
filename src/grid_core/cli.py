@@ -42,6 +42,17 @@ def construir_parser() -> argparse.ArgumentParser:
     transporte_cmd.add_argument("--desde", help="AAAA-MM para recuperar histórico")
     transporte_cmd.add_argument("--rehacer", action="store_true")
 
+    cnmc_cmd = sub.add_parser(
+        "cnmc", help="carga y contrasta con el servicio público de la CNMC"
+    )
+    cnmc_cmd.add_argument(
+        "--gestor", help="código del gestor, p. ej. R1-001; si se omite, las tres sin web"
+    )
+    cnmc_cmd.add_argument(
+        "--solo-validar", action="store_true",
+        help="solo contrasta, no carga nada en la base",
+    )
+
     historico_cmd = sub.add_parser(
         "recuperar-historico", help="carga todos los periodos que la fuente aún publica"
     )
@@ -127,6 +138,17 @@ def main(argv: list[str] | None = None) -> int:
                       f"{r.capacidades} registros de capacidad")
                 if r.detalle:
                     print(f"    {r.detalle}")
+            return 0
+
+        if args.comando == "cnmc":
+            from grid_core.comandos.cnmc import procesar_cnmc
+
+            for resumen in procesar_cnmc(conn, gestor=args.gestor, solo_validar=args.solo_validar):
+                print(
+                    f"{resumen.gestor} {resumen.periodo or '?'}: {resumen.estado} · "
+                    f"{resumen.cargadas} cargadas, acuerdo {resumen.acuerdo:.1f}% "
+                    f"({resumen.comparados} comparados)"
+                )
             return 0
 
         if args.comando == "recuperar-historico":
