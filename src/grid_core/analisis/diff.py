@@ -33,10 +33,40 @@ class Cambio:
         return self.tipo in ("abre", "nueva")
 
 
+SQL_FUENTES_SIN_COMPARACION = """
+SELECT s.distribuidora
+FROM red.subestacion s
+JOIN red.capacidad c ON c.entidad_id = s.id AND c.entidad_tipo = 'rdd'
+                    AND c.periodo = %(nuevo)s AND c.servicio = %(servicio)s
+GROUP BY s.distribuidora
+HAVING NOT EXISTS (
+    SELECT 1 FROM red.capacidad p
+    JOIN red.subestacion s2 ON s2.id = p.entidad_id
+    WHERE s2.distribuidora = s.distribuidora AND p.entidad_tipo = 'rdd'
+      AND p.periodo = %(anterior)s AND p.servicio = %(servicio)s
+)
+"""
+
+
+def fuentes_sin_comparacion(
+    conn, anterior: str, nuevo: str, servicio: str = "gen"
+) -> set[str]:
+    """Distribuidoras con dato en el periodo nuevo y NINGUNO en el anterior.
+
+    Sus entidades no se pueden clasificar como altas: no es que hayan aparecido, es que
+    no hay con qué compararlas. UFD no publicó julio de 2026 y eso convertía su red
+    entera en 139 falsas alarmas.
+    """
+    with conn.cursor() as cur:
+        cur.execute(SQL_FUENTES_SIN_COMPARACION,
+                    {"anterior": anterior, "nuevo": nuevo, "servicio": servicio})
+        return {fila[0] for fila in cur.fetchall()}
+
+
 CONSULTA_DISTRIBUCION = """
 SELECT s.id, s.nombre, s.provincia, s.ccaa, s.tension_kv,
        antes.disponible_mw, ahora.disponible_mw,
-       ahora.estado_nudo, ahora.viabilidad_fisica
+       ahora.estado_nudo, ahora.viabilidad_fisica, s.distribuidora
 FROM red.subestacion s
 LEFT JOIN red.capacidad antes
        ON antes.entidad_id = s.id AND antes.entidad_tipo = 'rdd'
@@ -81,13 +111,20 @@ def comparar_distribucion(
     umbral_mw: float = UMBRAL_POR_DEFECTO,
 ) -> list[Cambio]:
     """Cambios en la red de distribución entre dos periodos."""
+    sin_referencia = fuentes_sin_comparacion(conn, anterior, nuevo, servicio)
+
     with conn.cursor() as cur:
         cur.execute(CONSULTA_DISTRIBUCION,
                     {"anterior": anterior, "nuevo": nuevo, "servicio": servicio})
         filas = cur.fetchall()
 
     cambios = []
-    for (id_, nombre, provincia, ccaa, tension, antes, ahora, estado, viabilidad) in filas:
+    for (id_, nombre, provincia, ccaa, tension, antes, ahora,
+         estado, viabilidad, distribuidora) in filas:
+        # Si su distribuidora no publicó el periodo anterior, no hay comparación posible.
+        if distribuidora in sin_referencia:
+            continue
+
         clasificado = _clasificar(antes, ahora, umbral_mw)
         if clasificado is None:
             continue

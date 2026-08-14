@@ -99,3 +99,43 @@ def test_ordena_por_magnitud_del_cambio(bd):
 
     magnitudes = [abs(c.variacion_mw) for c in cambios if c.variacion_mw is not None]
     assert magnitudes == sorted(magnitudes, reverse=True)
+
+
+@pytest.mark.db
+def test_no_inventa_altas_cuando_la_fuente_no_publico_ese_mes(bd):
+    """El caso real que casi arruina el radar.
+
+    UFD no publicó julio de 2026. Al comparar julio con agosto, TODA su red aparecía
+    como 'nueva': 139 falsas alarmas. Si una distribuidora no tiene ni un dato en el
+    periodo anterior, sus entidades no son altas: es que no hay con qué comparar.
+    """
+    guardar_subestaciones(bd, [
+        Subestacion(id="OTRA_DIST", distribuidora="R1-002", nombre="DE OTRA",
+                    provincia="Lugo", tension_kv=66),
+    ])
+    # R1-002 solo tiene dato en agosto: no publicó julio
+    guardar_capacidad(bd, [_cap("OTRA_DIST", "2026-08", 50.0)])
+
+    cambios = comparar_distribucion(bd, "2026-07", "2026-08", servicio="gen")
+
+    assert all(c.entidad_id != "OTRA_DIST" for c in cambios), (
+        "sin dato previo de esa distribuidora no se puede decir que sea un alta"
+    )
+    # pero la que SÍ es nueva de una distribuidora que sí publicó, sigue saliendo
+    assert any(c.entidad_id == "NUEVA" for c in cambios)
+
+
+@pytest.mark.db
+def test_informa_de_las_fuentes_sin_comparacion(bd):
+    """No basta con callarlas: hay que decir que ese mes no se pudo comparar."""
+    from grid_core.analisis.diff import fuentes_sin_comparacion
+
+    guardar_subestaciones(bd, [
+        Subestacion(id="OTRA_DIST", distribuidora="R1-002", nombre="DE OTRA"),
+    ])
+    guardar_capacidad(bd, [_cap("OTRA_DIST", "2026-08", 50.0)])
+
+    faltan = fuentes_sin_comparacion(bd, "2026-07", "2026-08", servicio="gen")
+
+    assert "R1-002" in faltan
+    assert "R1-299" not in faltan

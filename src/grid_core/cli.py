@@ -28,6 +28,13 @@ def construir_parser() -> argparse.ArgumentParser:
     ingerir_cmd.add_argument("--periodo", help="AAAA-MM; si se omite, el más reciente")
     ingerir_cmd.add_argument("--todas", action="store_true", help="todas las fuentes conocidas")
 
+    mensual_cmd = sub.add_parser(
+        "mensual", help="el ciclo completo: descarga todo, compara y redacta el boletín"
+    )
+    mensual_cmd.add_argument("--periodo", help="AAAA-MM; si se omite, el último publicado")
+    mensual_cmd.add_argument("--umbral", type=float, default=5.0,
+                             help="MW mínimos para considerar que un cambio es noticia")
+
     transporte_cmd = sub.add_parser(
         "transporte", help="carga la capacidad de la red de transporte de REE"
     )
@@ -91,6 +98,13 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     for incidencia in resumen.incidencias or []:
                         print(f"    aviso: {incidencia}")
+            return 0
+
+        if args.comando == "mensual":
+            from grid_core.comandos.mensual import ciclo_mensual, redactar_boletin
+
+            boletin = ciclo_mensual(conn, periodo=args.periodo, umbral_mw=args.umbral)
+            print(redactar_boletin(boletin))
             return 0
 
         if args.comando == "transporte":
