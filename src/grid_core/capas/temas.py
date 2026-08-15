@@ -63,12 +63,20 @@ TEMAS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
         (r"planeamiento", r"planejament", r"urbanismo", r"urbanistic", r"urbanístic",
          r"clasificaci[oó]n\s*d[еe]l?\s*suelo", r"clasificacion", r"calificaci[oó]n\s*d[еe]l?\s*suelo",
          r"\bmuib\b", r"\bmuc\b", r"ordenanzas?", r"suelo\s*no\s*urbanizable",
+         r"clases?\s*(?:de\s*)?suelo", r"classificaci[oó]", r"sol\s*rustic",
          r"ordenaci[oó]n\s*(del\s*)?territorio", r"plangintza"),
         (r"ocupaci[oó]n\s*del\s*suelo", r"usos?\s*del\s*suelo\s*agr"),
     ),
     "dominio_publico_hidraulico": (
-        (r"dominio\s*p[uú]blico\s*hidr", r"\bdph\b", r"cauces?\s*deslind", r"deslinde\s*d[еe]l?\s*dph"),
+        (r"dominio\s*p[uú]blico\s*hidr", r"\bdph\b", r"cauces?\s*deslind",
+         r"deslinde\s*d[еe]l?\s*dph", r"zona\s*(?:de\s*)?flujo\s*preferente", r"zona\s*(?:de\s*)?policia"),
         (),
+    ),
+    "carreteras": (
+        (r"roadtransport", r"roadlink", r"red\s*viaria", r"redviaria", r"carreteras?",
+         r"autov[ií]as?", r"autopistas?"),
+        # Los caminos rurales no generan servidumbre de carretera.
+        (r"caminos?\s*rural", r"pistas?\s*forestal", r"camins?\s*rurals?"),
     ),
     "servidumbre_ferroviaria": (
         (r"railway", r"ferroviari", r"\badif\b", r"railtransport"),

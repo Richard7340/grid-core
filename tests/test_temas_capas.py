@@ -80,6 +80,9 @@ def test_reconoce_planeamiento_urbanistico():
     assert "planeamiento_urbanistico" in clasificar("VPLA_V_CLASIFICACION", "Clasificación del suelo")
     assert "planeamiento_urbanistico" in clasificar("CICTEX_URBANISMO", "Urbanismo")
     assert "planeamiento_urbanistico" in clasificar("planeamiento", "Planeamiento municipal")
+    # El SIU nacional, que es el respaldo de las comunidades sin servicio propio.
+    assert "planeamiento_urbanistico" in clasificar("OGC_Clases_Suelo", "OGC_Clases_Suelo")
+    assert "planeamiento_urbanistico" in clasificar("CLASSIFICACIO", "Classificació del sòl")
 
 
 def test_una_capa_puede_servir_para_varias_preguntas():
@@ -91,5 +94,23 @@ def test_una_capa_puede_servir_para_varias_preguntas():
 
 
 def test_una_capa_que_no_nos_interesa_no_recibe_ningun_tema():
-    assert clasificar("IDEM_BASE_CARRETERAS", "Red de carreteras") == set()
     assert clasificar("temperatura_media_anual", "Temperatura media anual") == set()
+    assert clasificar("IDEM_POBLACION_2024", "Densidad de población") == set()
+    assert clasificar("ortofoto_pnoa_maxima_actualidad", "Ortofoto PNOA") == set()
+
+
+def test_reconoce_carreteras_y_su_servidumbre():
+    assert "carreteras" in clasificar("TN.RoadTransportNetwork.RoadLink", "Red viaria")
+    assert "carreteras" in clasificar("IDEM_BTA_10M_REDVIARIA_POL_11", "Red viaria de Madrid")
+    assert "carreteras" in clasificar("carreteras_autonomicas", "Carreteras")
+
+
+def test_no_confunde_un_camino_rural_con_una_carretera_del_estado():
+    assert "carreteras" not in clasificar("caminos_rurales", "Caminos rurales y pistas")
+
+
+def test_reconoce_el_dominio_publico_hidraulico_de_andalucia():
+    """REDIAM republica el DPH mientras el servicio del ministerio está caído."""
+    assert "dominio_publico_hidraulico" in clasificar("cauces_dph_deslindado_inter", "")
+    assert "dominio_publico_hidraulico" in clasificar("AIGUA_DPH", "")
+    assert "dominio_publico_hidraulico" in clasificar("Zona_flujo_preferente_intra", "")
