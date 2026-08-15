@@ -30,6 +30,11 @@ class Mapeo:
     pendientes: str
     nudo_rdt: str | None = None
     ccaa: str | None = None
+    # Identificador y nombre de la posición dentro de la subestación, cuando la
+    # distribuidora los publica. Sin ellos, dos posiciones al mismo nivel de tensión son
+    # indistinguibles y una pisa a la otra.
+    posicion: str | None = None
+    posicion_nombre: str | None = None
     posiciones_ocupadas: str | None = None
     posiciones_libres: str | None = None
     viabilidad_fisica: str | None = None
@@ -96,6 +101,8 @@ MAPEOS = {
         comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
         pendientes="capacidad_admitida_y_no_resuelta_mw",
         nudo_rdt="nudo_afeccion_rdt",
+        posicion="identificador_del_punto_de_conexion",
+        posicion_nombre="denominacion_del_punto_de_conexion",
         posiciones_ocupadas="posiciones_ocupadas",
         posiciones_libres="posiciones_libres",
         nudo_cero="nudo_0",
@@ -115,6 +122,11 @@ MAPEOS = {
         ocupada="capacidad_de_acceso_firme_de_demanda_ocupada_mw",
         comprometida="capacidad_comprometida_por_cuestiones_regulatorias",
         pendientes="capacidad_de_acceso_firme_admitida_y_no_evaluada_mw",
+        # Su fichero de demanda trae las mismas dos columnas de punto de conexión que el
+        # de generación (verificado sobre el CSV de agosto de 2026, 3.019 filas), pero no
+        # el nudo de afección ni el límite por cortocircuito.
+        posicion="identificador_del_punto_de_conexion",
+        posicion_nombre="denominacion_del_punto_de_conexion",
         posiciones_ocupadas="posiciones_ocupadas",
         posiciones_libres="posiciones_libres",
         nudo_cero="nudo_0",
@@ -302,6 +314,8 @@ def filas_a_dominio(filas: list[dict], mapeo: Mapeo, periodo: str, servicio: str
                 entidad_tipo="rdd",
                 periodo=periodo,
                 servicio=servicio,
+                posicion=_campo(fila, mapeo.posicion) or "",
+                posicion_nombre=_campo(fila, mapeo.posicion_nombre),
                 disponible_mw=numero(fila.get(mapeo.disponible)),
                 ocupada_mw=numero(fila.get(mapeo.ocupada)),
                 comprometida_mw=numero(fila.get(mapeo.comprometida)),

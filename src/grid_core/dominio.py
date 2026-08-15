@@ -49,6 +49,11 @@ class Capacidad(BaseModel):
     entidad_tipo: Literal["rdt", "rdd"]
     periodo: str = Field(pattern=PATRON_PERIODO)
     servicio: Literal["gen", "dem"]
+    # La posición dentro de la subestación: el identificador oficial del punto de
+    # conexión cuando la distribuidora lo publica. Vacío en las fuentes que traen una
+    # sola fila por subestación y nivel de tensión.
+    posicion: str = ""
+    posicion_nombre: str | None = None
     disponible_mw: float | None = None
     ocupada_mw: float | None = None
     comprometida_mw: float | None = None

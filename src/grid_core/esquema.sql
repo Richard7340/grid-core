@@ -143,6 +143,24 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_carga_fuente_periodo_servicio_sha
 -- física puede desarrollarse entroncando en una línea cercana, y un nudo en concurso
 -- tiene capacidad esperando a quien vaya a ese concurso. El sistema informa, el
 -- desarrollador decide.
+-- Cada fila de un fichero de capacidad es una POSICIÓN dentro de la subestación, no la
+-- subestación entera. Dos posiciones pueden estar al mismo nivel de tensión con datos
+-- distintos: ALI T3 y ALI T4 son dos transformadores de la misma subestación a 13,2 kV,
+-- comparten capacidad disponible y tienen ocupación propia.
+--
+-- Sin la posición en la clave, la segunda pisaba a la primera con el ON CONFLICT y no
+-- quedaba rastro: UFD guardaba 679 de las 8.198 filas que leía de su Excel.
+--
+-- `posicion` guarda el identificador oficial cuando la distribuidora lo publica (i-DE
+-- publica uno único por punto de conexión). Las fuentes que traen una fila por
+-- subestación y tensión se quedan con la cadena vacía, y su dato no se mueve.
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS posicion        text NOT NULL DEFAULT '';
+ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS posicion_nombre text;
+
+ALTER TABLE red.capacidad DROP CONSTRAINT IF EXISTS capacidad_pkey;
+ALTER TABLE red.capacidad ADD CONSTRAINT capacidad_pkey
+    PRIMARY KEY (entidad_id, entidad_tipo, periodo, servicio, posicion);
+
 ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS posiciones_ocupadas integer;
 ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS posiciones_libres   integer;
 ALTER TABLE red.capacidad ADD COLUMN IF NOT EXISTS viabilidad_fisica   text;
