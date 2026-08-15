@@ -80,3 +80,35 @@ def test_un_error_http_se_registra_como_tal():
 
     assert estado == "error"
     assert "503" in detalle
+
+
+# Los servidores ArcGIS envuelven nombre y título en CDATA, y además nombran sus capas
+# con números: el significado vive ENTERO en el título. Perderlo dejaba media España
+# con capas llamadas "1", "2", "5" e imposibles de clasificar.
+WMS_ARCGIS = """<?xml version="1.0"?>
+<WMS_Capabilities version="1.3.0">
+  <Capability><Layer>
+    <Title><![CDATA[Riesgos de Cantabria]]></Title>
+    <Layer queryable="1">
+      <Name><![CDATA[13]]></Name>
+      <Title><![CDATA[Zonas Inundables SNCZI T=100 años]]></Title>
+    </Layer>
+    <Layer queryable="1">
+      <Name>14</Name>
+      <Title><![CDATA[ARPSIs]]></Title>
+    </Layer>
+  </Layer></Capability>
+</WMS_Capabilities>"""
+
+
+def test_lee_los_titulos_envueltos_en_cdata():
+    assert capas_de(WMS_ARCGIS, "WMS") == [
+        ("13", "Zonas Inundables SNCZI T=100 años"),
+        ("14", "ARPSIs"),
+    ]
+
+
+def test_un_servicio_arcgis_cuenta_como_vivo():
+    estado, _ = estado_de_respuesta(200, WMS_ARCGIS, "WMS")
+
+    assert estado == "vivo"

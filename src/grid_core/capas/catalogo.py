@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from grid_core.capas.sonda import sondear as sondear_por_defecto
+from grid_core.capas.temas import clasificar
 
 SEVERIDADES = ("bloqueante", "condicionante_alto", "condicionante_medio", "informativo")
 
@@ -65,7 +66,27 @@ def verificar(catalogo: list[Entrada], sondear=sondear_por_defecto, ahora: str |
         if servicio.estado == "vivo":
             entrada.version = servicio.version
             entrada.titulo = servicio.titulo
-            entrada.capas = [{"nombre": n, "titulo": t} for n, t in servicio.capas]
+            entrada.capas = [
+                {"nombre": n, "titulo": t, "temas": sorted(clasificar(n, t))}
+                for n, t in servicio.capas
+            ]
+
+
+def capas_de_tema(
+    catalogo: list[Entrada], tema: str, ambito: str | None = None
+) -> list[tuple[str, str, str]]:
+    """(servicio, capa, título) de las capas que responden a un tema.
+
+    Solo de servicios vivos: una capa catalogada en un servidor que no contesta no
+    sirve para nada, y ofrecerla llevaría a dar por consultado lo que no se consultó.
+    """
+    return [
+        (entrada.id, capa["nombre"], capa["titulo"])
+        for entrada in catalogo
+        if entrada.estado == "vivo" and (ambito is None or entrada.ambito == ambito)
+        for capa in entrada.capas
+        if tema in capa.get("temas", ())
+    ]
 
 
 def vivos(catalogo: list[Entrada]) -> list[Entrada]:

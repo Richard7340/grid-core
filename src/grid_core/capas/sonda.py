@@ -46,9 +46,19 @@ def version_de(xml: str) -> str:
     return encontrado.group(1) if encontrado else ""
 
 
+# Los servidores ArcGIS envuelven nombre y título en CDATA, y bautizan sus capas con
+# números ("13", "14"): ahí el significado vive ENTERO en el título. Perderlo dejaba a
+# media España con capas ilegibles.
+_TEXTO = r"(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?"
+
+
+def _contenido(etiqueta: str, xml: str) -> str | None:
+    encontrado = re.search(rf"<(?:\w+:)?{etiqueta}>\s*{_TEXTO}\s*</(?:\w+:)?{etiqueta}>", xml, re.DOTALL)
+    return encontrado.group(1).strip() if encontrado else None
+
+
 def titulo_de(xml: str) -> str:
-    encontrado = re.search(r"<(?:ows:)?Title>([^<]+)<", xml)
-    return encontrado.group(1).strip() if encontrado else ""
+    return _contenido("Title", xml) or ""
 
 
 def capas_de(xml: str, protocolo: str) -> list[tuple[str, str]]:
@@ -67,11 +77,10 @@ def capas_de(xml: str, protocolo: str) -> list[tuple[str, str]]:
     encontradas = []
     for trozo in trozos:
         cabeza = re.split(r"</(?:\w+:)?(?:Layer|FeatureType)>", trozo)[0]
-        nombre = re.search(r"<(?:\w+:)?Name>([^<]+)<", cabeza)
+        nombre = _contenido("Name", cabeza)
         if not nombre:
             continue
-        titulo = re.search(r"<(?:\w+:)?Title>([^<]+)<", cabeza)
-        encontradas.append((nombre.group(1).strip(), (titulo.group(1) if titulo else "").strip()))
+        encontradas.append((nombre, _contenido("Title", cabeza) or ""))
     return encontradas
 
 

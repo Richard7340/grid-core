@@ -10,6 +10,7 @@ import json
 
 from grid_core.capas.catalogo import (
     Entrada,
+    capas_de_tema,
     cargar,
     guardar,
     por_severidad,
@@ -51,7 +52,13 @@ def test_verificar_rellena_lo_que_dijo_el_servidor():
 
     assert catalogo[0].estado == "vivo"
     assert catalogo[0].version == "2.0.0"
-    assert catalogo[0].capas == [{"nombre": "RN2000:rn2000", "titulo": "Red Natura 2000"}]
+    assert catalogo[0].capas == [
+        {
+            "nombre": "RN2000:rn2000",
+            "titulo": "Red Natura 2000",
+            "temas": ["espacios_naturales_protegidos", "red_natura_2000"],
+        }
+    ]
     assert catalogo[0].verificado_en == "2026-08-15T18:00:00Z"
 
 
@@ -139,3 +146,51 @@ def test_una_capa_sin_fuente_publica_se_declara_y_no_se_sondea():
     assert llamadas == []
     assert catalogo[0].estado == "sin_fuente_publica"
     assert catalogo[0].verificado_en == "2026-08-15T18:00:00Z"
+
+
+def test_al_verificar_cada_capa_queda_etiquetada_con_su_tema():
+    """El catálogo no guarda solo cómo se llama la capa, sino a qué pregunta responde.
+    Sin esto habría que adivinar cuál de las 1.307 capas de Navarra es la inundabilidad."""
+    def sonda_falsa(url, protocolo, **kwargs):
+        return Servicio(
+            url=url, protocolo=protocolo, version="1.3.0", estado="vivo",
+            capas=[
+                ("13", "Zonas Inundables SNCZI T=100 años"),
+                ("1", "Mapa del potencial de Radón del CSN"),
+            ],
+        )
+
+    catalogo = [_entrada()]
+    verificar(catalogo, sondear=sonda_falsa, ahora="2026-08-15T18:00:00Z")
+
+    assert catalogo[0].capas[0]["temas"] == ["zonas_inundables"]
+    assert catalogo[0].capas[1]["temas"] == []
+
+
+def test_se_pueden_pedir_las_capas_que_responden_a_un_tema():
+    catalogo = [
+        _entrada(
+            id="cantabria_riesgos", ambito="Cantabria", estado="vivo",
+            capas=[
+                {"nombre": "13", "titulo": "Zonas Inundables SNCZI", "temas": ["zonas_inundables"]},
+                {"nombre": "1", "titulo": "Radón", "temas": []},
+            ],
+        ),
+        _entrada(id="otro", estado="error", capas=[]),
+    ]
+
+    encontradas = capas_de_tema(catalogo, "zonas_inundables")
+
+    assert encontradas == [("cantabria_riesgos", "13", "Zonas Inundables SNCZI")]
+
+
+def test_las_capas_de_un_servicio_caido_no_se_ofrecen():
+    """Si el servicio no responde, su capa no sirve aunque esté catalogada."""
+    catalogo = [
+        _entrada(
+            id="roto", estado="error",
+            capas=[{"nombre": "13", "titulo": "Inundables", "temas": ["zonas_inundables"]}],
+        )
+    ]
+
+    assert capas_de_tema(catalogo, "zonas_inundables") == []
