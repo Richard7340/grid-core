@@ -139,3 +139,40 @@ def test_informa_de_las_fuentes_sin_comparacion(bd):
 
     assert "R1-002" in faltan
     assert "R1-299" not in faltan
+
+
+@pytest.mark.db
+def test_no_anuncia_desapariciones_cuando_la_fuente_no_publico_el_mes_nuevo(bd):
+    """El espejo del caso de UFD, y más grave.
+
+    i-DE tiene julio (rellenado desde la CNMC) pero no agosto, porque su web lleva doce
+    días caída. Sin esto, el boletín anunciaba que habían DESAPARECIDO 327 subestaciones,
+    cuando lo único que pasa es que su web no responde.
+    """
+    guardar_subestaciones(bd, [
+        Subestacion(id="DE_CAIDA", distribuidora="R1-001", nombre="LA DE LA WEB CAÍDA",
+                    provincia="Valencia", tension_kv=66),
+    ])
+    guardar_capacidad(bd, [_cap("DE_CAIDA", "2026-07", 40.0)])
+
+    cambios = comparar_distribucion(bd, "2026-07", "2026-08", servicio="gen")
+
+    assert all(c.entidad_id != "DE_CAIDA" for c in cambios), (
+        "sin dato nuevo de esa distribuidora no se puede decir que haya desaparecido"
+    )
+    # las de la distribuidora que sí publicó los dos meses siguen saliendo
+    assert any(c.entidad_id == "ABRE" for c in cambios)
+
+
+@pytest.mark.db
+def test_informa_de_las_fuentes_que_faltan_en_cualquiera_de_los_dos_meses(bd):
+    from grid_core.analisis.diff import fuentes_sin_comparacion
+
+    guardar_subestaciones(bd, [
+        Subestacion(id="DE_CAIDA", distribuidora="R1-001", nombre="X"),
+    ])
+    guardar_capacidad(bd, [_cap("DE_CAIDA", "2026-07", 40.0)])
+
+    faltan = fuentes_sin_comparacion(bd, "2026-07", "2026-08", servicio="gen")
+
+    assert "R1-001" in faltan

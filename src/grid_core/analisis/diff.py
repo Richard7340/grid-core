@@ -34,28 +34,33 @@ class Cambio:
 
 
 SQL_FUENTES_SIN_COMPARACION = """
-SELECT s.distribuidora
-FROM red.subestacion s
-JOIN red.capacidad c ON c.entidad_id = s.id AND c.entidad_tipo = 'rdd'
-                    AND c.periodo = %(nuevo)s AND c.servicio = %(servicio)s
-GROUP BY s.distribuidora
-HAVING NOT EXISTS (
-    SELECT 1 FROM red.capacidad p
-    JOIN red.subestacion s2 ON s2.id = p.entidad_id
-    WHERE s2.distribuidora = s.distribuidora AND p.entidad_tipo = 'rdd'
-      AND p.periodo = %(anterior)s AND p.servicio = %(servicio)s
+-- Distribuidoras que tienen dato en UNO de los dos periodos pero no en el otro: no se
+-- pueden comparar, y forzarlo produce falsas alarmas en ambos sentidos. UFD no publicó
+-- julio y su red entera salía como 139 altas; i-DE no tiene agosto porque su web está
+-- caída y salían 327 desapariciones.
+WITH presencia AS (
+    SELECT s.distribuidora,
+           count(*) FILTER (WHERE c.periodo = %(anterior)s) AS en_anterior,
+           count(*) FILTER (WHERE c.periodo = %(nuevo)s)    AS en_nuevo
+    FROM red.subestacion s
+    JOIN red.capacidad c ON c.entidad_id = s.id AND c.entidad_tipo = 'rdd'
+                        AND c.servicio = %(servicio)s
+                        AND c.periodo IN (%(anterior)s, %(nuevo)s)
+    GROUP BY s.distribuidora
 )
+SELECT distribuidora FROM presencia WHERE en_anterior = 0 OR en_nuevo = 0
 """
 
 
 def fuentes_sin_comparacion(
     conn, anterior: str, nuevo: str, servicio: str = "gen"
 ) -> set[str]:
-    """Distribuidoras con dato en el periodo nuevo y NINGUNO en el anterior.
+    """Distribuidoras a las que les falta el dato en alguno de los dos periodos.
 
-    Sus entidades no se pueden clasificar como altas: no es que hayan aparecido, es que
-    no hay con qué compararlas. UFD no publicó julio de 2026 y eso convertía su red
-    entera en 139 falsas alarmas.
+    Sus entidades no se pueden clasificar ni como altas ni como bajas: no es que hayan
+    aparecido o desaparecido, es que no hay con qué compararlas. Pasó en los dos
+    sentidos: UFD no publicó julio y su red salía como 139 altas; i-DE no tiene agosto
+    porque su web lleva doce días caída y salían 327 desapariciones.
     """
     with conn.cursor() as cur:
         cur.execute(SQL_FUENTES_SIN_COMPARACION,

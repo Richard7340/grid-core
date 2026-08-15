@@ -13,6 +13,18 @@ class Fuente:
 
 
 FUENTES = {
+    "R1-001": Fuente(
+        codigo="R1-001",
+        nombre="i-DE",
+        # URLs confirmadas por Riky. NO se han podido verificar: i-de.es lleva desde el
+        # 4 de agosto devolviendo 503 en TODO el dominio (incluido robots.txt), desde dos
+        # redes distintas y con navegador real. No es un bloqueo dirigido a nosotros: es
+        # su web. Se deja declarada para que el ciclo mensual la intente cada mes y entre
+        # sola en cuanto levante; mientras, la cubre la CNMC.
+        pagina_generacion="https://www.i-de.es/conexion-red-electrica/produccion-energia/mapa-capacidad-acceso",
+        pagina_demanda="https://www.i-de.es/es/conexion-red-electrica/suministro-electrico/mapa-capacidad-consumo",
+        base="https://www.i-de.es",
+    ),
     "R1-299": Fuente(
         codigo="R1-299",
         nombre="e-distribución",

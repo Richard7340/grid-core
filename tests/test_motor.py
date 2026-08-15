@@ -15,8 +15,8 @@ def bd(conn):
     return conn
 
 
-def test_las_dos_fuentes_estan_declaradas():
-    assert set(FUENTES) == {"R1-299", "R1-002"}
+def test_las_fuentes_con_web_propia_estan_declaradas():
+    assert set(FUENTES) == {"R1-001", "R1-299", "R1-002"}
     assert FUENTES["R1-299"].nombre == "e-distribución"
 
 
@@ -156,3 +156,18 @@ def test_ufd_usa_sus_paginas_en_espanol():
 
     assert ufd.pagina_generacion == "https://www.ufd.es/generacion/"
     assert ufd.pagina_demanda == "https://www.ufd.es/demanda/"
+
+
+def test_i_de_esta_declarada_aunque_su_web_este_caida():
+    """i-DE es el 53% de la red española. Su web lleva doce días devolviendo 503 en todo
+    el dominio, así que hoy la cubre la CNMC. Pero se deja declarada con las URLs que
+    Riky confirmó, para que el ciclo mensual la intente y entre sola cuando levante."""
+    ide = FUENTES["R1-001"]
+
+    assert ide.nombre == "i-DE"
+    assert "i-de.es" in ide.pagina_generacion
+    assert "i-de.es" in ide.pagina_demanda
+
+
+def test_estan_las_tres_grandes_mas_las_que_ya_iban():
+    assert {"R1-001", "R1-002", "R1-299"} <= set(FUENTES)

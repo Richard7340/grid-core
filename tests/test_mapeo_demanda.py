@@ -6,8 +6,11 @@ from grid_core.ingesta.mapeo import MAPEOS, filas_a_dominio
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
-def test_hay_mapeo_para_los_cuatro_casos():
+def test_hay_mapeo_para_cada_distribuidora_y_servicio():
+    """Cada distribuidora nombra sus columnas a su manera y generación no usa las mismas
+    que demanda, así que el mapeo es por pareja (distribuidora, servicio)."""
     assert set(MAPEOS) == {
+        ("R1-001", "gen"), ("R1-001", "dem"),
         ("R1-299", "gen"), ("R1-299", "dem"),
         ("R1-002", "gen"), ("R1-002", "dem"),
         ("CNMC", "gen"), ("CNMC", "dem"),
