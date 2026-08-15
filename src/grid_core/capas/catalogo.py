@@ -51,6 +51,13 @@ def verificar(catalogo: list[Entrada], sondear=sondear_por_defecto, ahora: str |
     momento = ahora or datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     for entrada in catalogo:
+        # Una capa declarada sin URL es una ausencia conocida (gasoductos, servidumbres
+        # aeronáuticas): no hay servicio público que consultar. Se le pone fecha para
+        # dejar constancia de que se revisó, pero no se sondea ni se pisa su estado.
+        if not entrada.url:
+            entrada.verificado_en = momento
+            continue
+
         servicio = sondear(entrada.url, entrada.protocolo)
         entrada.estado = servicio.estado
         entrada.detalle = servicio.detalle

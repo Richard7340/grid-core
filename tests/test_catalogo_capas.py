@@ -111,3 +111,31 @@ def test_el_json_es_legible_por_una_persona(tmp_path):
     assert "Xunta de Galicia — Medio Ambiente" in texto
     assert "\n  " in texto
     assert json.loads(texto)["servicios"][0]["tema"] == "espacios_protegidos"
+
+
+def test_una_capa_sin_fuente_publica_se_declara_y_no_se_sondea():
+    """Gasoductos y servidumbres aeronáuticas no tienen servicio público nacional.
+
+    Callarlas sería peor que no tenerlas: el análisis daría 'sin afección' sobre una capa
+    que nunca se consultó. Se declaran sin URL, y el informe puede decir que ahí hace
+    falta verificación manual.
+    """
+    llamadas = []
+
+    def sonda_falsa(url, protocolo, **kwargs):
+        llamadas.append(url)
+        raise AssertionError("no se debe sondear una entrada sin URL")
+
+    catalogo = [
+        Entrada(
+            id="gasoductos", organismo="—", ambito="nacional", tema="gasoductos",
+            severidad="condicionante_alto", url="", protocolo="",
+            estado="sin_fuente_publica",
+            detalle="Enagás solo ofrece SITGAS, portal B2B. Verificación manual.",
+        )
+    ]
+    verificar(catalogo, sondear=sonda_falsa, ahora="2026-08-15T18:00:00Z")
+
+    assert llamadas == []
+    assert catalogo[0].estado == "sin_fuente_publica"
+    assert catalogo[0].verificado_en == "2026-08-15T18:00:00Z"
