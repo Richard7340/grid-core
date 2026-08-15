@@ -31,9 +31,23 @@ Liferay sin extensión, escondidas dentro de un desplegable del HTML:
 /documents/d/guest/2026_08_03_r1-001_generacion-2-    -> PDF   (mapa, 10 páginas)
 ```
 
-El formato sólo se sabe por la cabecera `Content-Type` de la respuesta; el sufijo
-`-1-` / `-2-` es un artefacto de Liferay, no una convención documentada. Se comprueba
-al descargar, no se presupone.
+**El sufijo `-1-` / `-2-` no significa nada.** Es un número de versión de Liferay y su
+orden cambia de un mes a otro: en agosto el CSV era `-1-`, en septiembre de 2025 era
+`-2-` y en mayo de 2026 era el enlace sin sufijo. Quien deduzca el formato del sufijo
+acabará ingiriendo un PDF.
+
+Lo que sí lo declara es el **icono que va dentro del enlace**:
+
+```html
+<a href=".../2026_08_03_r1-001_generacion-1-"><img src="/documents/d/guest/csv-svg"></a>
+<a href=".../2026_08_03_r1-001_generacion"><img src="/documents/d/guest/xlsx-svg"></a>
+```
+
+Comprobado descargando tres meses con sufijos distintos: los tres salieron CSV, como
+decía su icono.
+
+**No usar HEAD.** Devuelve `text/html` en vez del tipo real del fichero, igual que en
+REE devuelve 403. Con estos portales, siempre GET.
 
 **El día del nombre varía cada mes** (`2026_08_03`, `2026_07_01`, `2025_09_09`), así que
 la URL no es predecible: hay que leer la página índice y extraer el enlace del mes.
