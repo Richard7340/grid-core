@@ -1,0 +1,189 @@
+{
+  "_nota": "Catálogo de servicios oficiales de capas. Cada entrada guarda lo que el servidor respondió y cuándo: 'estado' y 'capas' NO se escriben a mano, los rellena grid_core.capas.catalogo.verificar().",
+  "_generado": "2026-08-15T15:49:06+00:00",
+  "servicios": [
+    {
+      "id": "iepnb_rn2000_wfs",
+      "organismo": "MITECO / IEPNB",
+      "ambito": "nacional",
+      "tema": "red_natura_2000",
+      "severidad": "bloqueante",
+      "url": "https://geoserver.iepnb.es/geoserver/RN2000/rn2000/wfs",
+      "protocolo": "WFS",
+      "fuente_documental": "https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/servidor-cartografico-wms-.html",
+      "estado": "vivo",
+      "version": "2.0.0",
+      "titulo": "GeoServer Web Feature Service",
+      "capas": [
+        {
+          "nombre": "RN2000:rn2000",
+          "titulo": "rn2000"
+        }
+      ],
+      "detalle": "",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    },
+    {
+      "id": "iepnb_rn2000_wms",
+      "organismo": "MITECO / IEPNB",
+      "ambito": "nacional",
+      "tema": "red_natura_2000",
+      "severidad": "bloqueante",
+      "url": "https://geoserver.iepnb.es/geoserver/RN2000/rn2000/wms",
+      "protocolo": "WMS",
+      "fuente_documental": "https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/servidor-cartografico-wms-.html",
+      "estado": "vivo",
+      "version": "1.3.0",
+      "titulo": "GeoServer Web Map Service",
+      "capas": [
+        {
+          "nombre": "rn2000",
+          "titulo": "rn2000"
+        }
+      ],
+      "detalle": "",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    },
+    {
+      "id": "iepnb_enp_wms",
+      "organismo": "MITECO / IEPNB",
+      "ambito": "nacional",
+      "tema": "espacios_naturales_protegidos",
+      "severidad": "bloqueante",
+      "url": "https://geoserver.iepnb.es/geoserver/ENP/enp/wms",
+      "protocolo": "WMS",
+      "fuente_documental": "https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/servidor-cartografico-wms-.html",
+      "estado": "vivo",
+      "version": "1.3.0",
+      "titulo": "GeoServer Web Map Service",
+      "capas": [
+        {
+          "nombre": "enp",
+          "titulo": "enp"
+        }
+      ],
+      "detalle": "",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    },
+    {
+      "id": "iepnb_enp_wfs",
+      "organismo": "MITECO / IEPNB",
+      "ambito": "nacional",
+      "tema": "espacios_naturales_protegidos",
+      "severidad": "bloqueante",
+      "url": "https://geoserver.iepnb.es/geoserver/ENP/enp/wfs",
+      "protocolo": "WFS",
+      "fuente_documental": "https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/servidor-cartografico-wms-.html",
+      "estado": "vivo",
+      "version": "2.0.0",
+      "titulo": "GeoServer Web Feature Service",
+      "capas": [
+        {
+          "nombre": "ENP:enp",
+          "titulo": "enp"
+        }
+      ],
+      "detalle": "",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    },
+    {
+      "id": "iepnb_ramsar_wms",
+      "organismo": "MITECO / IEPNB",
+      "ambito": "nacional",
+      "tema": "humedales_ramsar",
+      "severidad": "bloqueante",
+      "url": "https://geoserver.iepnb.es/geoserver/convenio_internacional/RAMSAR/wms",
+      "protocolo": "WMS",
+      "fuente_documental": "https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/servidor-cartografico-wms-.html",
+      "estado": "vivo",
+      "version": "1.3.0",
+      "titulo": "GeoServer Web Map Service",
+      "capas": [
+        {
+          "nombre": "RAMSAR",
+          "titulo": "RAMSAR"
+        }
+      ],
+      "detalle": "",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    },
+    {
+      "id": "ign_pnoa",
+      "organismo": "Instituto Geográfico Nacional",
+      "ambito": "nacional",
+      "tema": "ortofoto",
+      "severidad": "informativo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "protocolo": "WMS",
+      "fuente_documental": "https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign",
+      "estado": "vivo",
+      "version": "1.3.0",
+      "titulo": "Ortoimágenes de España (satélite Sentinel2 y ortofotos del PNOA máxima actualidad y ortoimágenes verdaderas núcleos urbanos)",
+      "capas": [
+        {
+          "nombre": "OI.MosaicElement",
+          "titulo": "Mosaico"
+        },
+        {
+          "nombre": "OI.OrthoimageCoverage",
+          "titulo": "Ortoimagen"
+        },
+        {
+          "nombre": "fondo",
+          "titulo": "Fondo"
+        }
+      ],
+      "detalle": "",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    },
+    {
+      "id": "ign_base",
+      "organismo": "Instituto Geográfico Nacional",
+      "ambito": "nacional",
+      "tema": "mapa_base",
+      "severidad": "informativo",
+      "url": "https://www.ign.es/wms-inspire/ign-base",
+      "protocolo": "WMS",
+      "fuente_documental": "https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign",
+      "estado": "vivo",
+      "version": "1.3.0",
+      "titulo": "Mapa Base de España",
+      "capas": [
+        {
+          "nombre": "IGNBaseTodo",
+          "titulo": "Callejero"
+        },
+        {
+          "nombre": "IGNBaseTodo-nofondo",
+          "titulo": "Callejero recortado"
+        },
+        {
+          "nombre": "IGNBaseTodo-gris",
+          "titulo": "Callejero gris"
+        },
+        {
+          "nombre": "IGNBaseOrto",
+          "titulo": "Callejero para imagen"
+        }
+      ],
+      "detalle": "",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    },
+    {
+      "id": "mapama_rednatura_ABANDONADO",
+      "organismo": "MITECO (servidor antiguo)",
+      "ambito": "nacional",
+      "tema": "red_natura_2000",
+      "severidad": "bloqueante",
+      "url": "https://wms.mapama.gob.es/sig/Biodiversidad/RedNatura/wms",
+      "protocolo": "WMS",
+      "fuente_documental": "Catálogo GIS heredado de 2024-12-16. Sustituido por iepnb_rn2000_*.",
+      "estado": "error",
+      "version": "",
+      "titulo": "",
+      "capas": [],
+      "detalle": "excepción del servicio: Referencia a objeto no establecida como instancia de un objeto.     System.NullReferenceException: Referencia a objeto",
+      "verificado_en": "2026-08-15T15:49:04+00:00"
+    }
+  ]
+}
