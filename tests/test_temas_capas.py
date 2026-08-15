@@ -123,3 +123,11 @@ def test_no_confunde_el_modelo_del_terreno_con_la_zona_inundable():
     temas = clasificar("EL.GridCoverage", "Modelo Digital del Terreno de las ARPSIs")
 
     assert "zonas_inundables" not in temas
+
+
+def test_reconoce_el_dominio_publico_hidraulico_en_las_lenguas_oficiales():
+    """Augas de Galicia publica 'Zona_Fluxo_Preferente'; buscar solo 'flujo' deja a
+    Galicia sin cobertura de un dato bloqueante."""
+    assert "dominio_publico_hidraulico" in clasificar("Zona_Fluxo_Preferente", "")
+    assert "dominio_publico_hidraulico" in clasificar("2", "Estimación de cauce público cartográfico")
+    assert "dominio_publico_hidraulico" in clasificar("DPH+ZS+ZP", "Dominio público, servidumbre y policía")

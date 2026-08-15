@@ -71,8 +71,12 @@ TEMAS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
         (r"ocupaci[oó]n\s*del\s*suelo", r"usos?\s*del\s*suelo\s*agr"),
     ),
     "dominio_publico_hidraulico": (
-        (r"dominio\s*p[uú]blico\s*hidr", r"\bdph\b", r"cauces?\s*deslind",
-         r"deslinde\s*d[еe]l?\s*dph", r"zona\s*(?:de\s*)?flujo\s*preferente", r"zona\s*(?:de\s*)?policia"),
+        # "fluxo" es gallego y "flux" catalán: sin ellos, Galicia se queda sin un
+         # dato bloqueante. Y el cauce público cartográfico es como lo llama el
+         # Cantábrico a la estimación del dominio público.
+         (r"dominio\s*p[uú]blic[oa]?\s*hidr", r"\bdph\b", r"cauces?\s*deslind",
+         r"deslinde\s*d[еe]l?\s*dph", r"zona\s*(?:de\s*)?flu[jx]o\s*preferente",
+         r"zona\s*(?:de\s*)?policia", r"cauce\s*p[uú]blico", r"servidumbre\s*y\s*policia"),
         (),
     ),
     "carreteras": (
