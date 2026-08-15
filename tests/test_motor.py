@@ -147,3 +147,12 @@ def test_deja_constancia_en_el_registro_de_cargas(bd):
     with bd.cursor() as cur:
         cur.execute("SELECT fuente, filas, estado FROM red.carga")
         assert cur.fetchone() == ("R1-299", 12, "ok")
+
+
+def test_ufd_usa_sus_paginas_en_espanol():
+    """Riky se dio cuenta de que la web española publica más que la inglesa: su página
+    de demanda tiene septiembre de 2025, que la inglesa no lista."""
+    ufd = FUENTES["R1-002"]
+
+    assert ufd.pagina_generacion == "https://www.ufd.es/generacion/"
+    assert ufd.pagina_demanda == "https://www.ufd.es/demanda/"

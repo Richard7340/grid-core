@@ -23,8 +23,8 @@ FUENTES = {
     "R1-002": Fuente(
         codigo="R1-002",
         nombre="UFD",
-        pagina_generacion="https://www.ufd.es/en/generation-capacity/",
-        pagina_demanda="https://www.ufd.es/en/demand-capacity/",
+        pagina_generacion="https://www.ufd.es/generacion/",
+        pagina_demanda="https://www.ufd.es/demanda/",
         base="https://www.ufd.es",
     ),
 }

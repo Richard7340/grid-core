@@ -45,6 +45,8 @@ def construir_parser() -> argparse.ArgumentParser:
     cnmc_cmd = sub.add_parser(
         "cnmc", help="carga y contrasta con el servicio público de la CNMC"
     )
+    cnmc_cmd.add_argument("--servicio", choices=("gen", "dem"), default="gen",
+                          help="generación o demanda; la CNMC los publica aparte")
     cnmc_cmd.add_argument(
         "--gestor", help="código del gestor, p. ej. R1-001; si se omite, las tres sin web"
     )
@@ -143,7 +145,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.comando == "cnmc":
             from grid_core.comandos.cnmc import procesar_cnmc
 
-            for resumen in procesar_cnmc(conn, gestor=args.gestor, solo_validar=args.solo_validar):
+            for resumen in procesar_cnmc(conn, gestor=args.gestor, solo_validar=args.solo_validar,
+                                     servicio=args.servicio):
                 print(
                     f"{resumen.gestor} {resumen.periodo or '?'}: {resumen.estado} · "
                     f"{resumen.cargadas} cargadas, acuerdo {resumen.acuerdo:.1f}% "

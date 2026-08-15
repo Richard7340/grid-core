@@ -59,3 +59,19 @@ def test_repetir_la_carga_no_revienta(conn, monkeypatch):
     resumenes = procesar_cnmc(conn, "R1-005", periodo="2026-07")
 
     assert [r.estado for r in resumenes] == ["ya_cargado"]
+
+
+def test_el_comando_cnmc_acepta_el_servicio():
+    """La CNMC publica generación y demanda en dos servicios distintos. Sin esto solo
+    se cargaba la generación y la demanda de i-DE, Viesgo y E-Redes quedaba en blanco."""
+    from grid_core.cli import construir_parser
+
+    args = construir_parser().parse_args(["cnmc", "--servicio", "dem"])
+
+    assert args.servicio == "dem"
+
+
+def test_por_defecto_carga_generacion():
+    from grid_core.cli import construir_parser
+
+    assert construir_parser().parse_args(["cnmc"]).servicio == "gen"

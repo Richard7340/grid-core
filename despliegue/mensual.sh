@@ -25,9 +25,12 @@ codigo=$?
 # Las tres distribuidoras que no publican dato accesible (i-DE, Viesgo y E-Redes) se
 # traen del servicio abierto de la CNMC, que además sirve de contraste para las demás.
 # Va un mes por detrás, así que se intenta siempre: cuando publique, entrará solo.
-cnmc=$(uv run grid cnmc 2>&1)
-echo "[$(marca)] CNMC:" >> "$REGISTRO"
-echo "$cnmc" | sed 's/^/    /' >> "$REGISTRO"
+# La CNMC publica generación y demanda en servicios distintos: hay que pedir los dos.
+for servicio in gen dem; do
+    cnmc=$(uv run grid cnmc --servicio "$servicio" 2>&1)
+    echo "[$(marca)] CNMC ($servicio):" >> "$REGISTRO"
+    echo "$cnmc" | sed 's/^/    /' >> "$REGISTRO"
+done
 
 if [ $codigo -ne 0 ]; then
     echo "[$(marca)] ERROR (código $codigo)" >> "$REGISTRO"
