@@ -15,7 +15,11 @@ from grid_core.analisis.validacion_cruzada import contrastar, datar_cnmc
 from grid_core.ingesta.cnmc import GESTORES_SIN_WEB, descargar_gestor, filas_a_texto
 from grid_core.ingesta.mapeo import MAPEOS, filas_a_dominio
 from grid_core.ingesta.reconciliacion import reconciliar_en_cascada
-from grid_core.repositorio import guardar_capacidad, guardar_subestaciones
+from grid_core.repositorio import (
+    PeriodoYaCargado,
+    guardar_capacidad,
+    guardar_subestaciones,
+)
 
 FUENTE_QUE_DATA = "R1-299"  # e-distribución: la única que publica fecha en su fichero
 
@@ -36,12 +40,16 @@ class ResumenCNMC:
 
 def procesar_cnmc(
     conn, gestor: str | None = None, solo_validar: bool = False, servicio: str = "gen",
+    periodo: str | None = None,
 ) -> list[ResumenCNMC]:
     """Data, carga (salvo que se pida solo validar) y contrasta uno o varios gestores."""
     gestores = [gestor] if gestor else sorted(GESTORES_SIN_WEB)
 
-    filas_referencia = descargar_gestor(FUENTE_QUE_DATA, servicio)
-    periodo, _ = datar_cnmc(conn, filas_referencia, FUENTE_QUE_DATA, servicio)
+    # El servicio no dice de qué mes es su dato: se data comparándolo con una
+    # distribuidora que sí publica fecha. Si viene dado, nos fiamos del que nos den.
+    if periodo is None:
+        filas_referencia = descargar_gestor(FUENTE_QUE_DATA, servicio)
+        periodo, _ = datar_cnmc(conn, filas_referencia, FUENTE_QUE_DATA, servicio)
 
     resumenes = []
     for codigo in gestores:
@@ -61,7 +69,14 @@ def procesar_cnmc(
             )
             reconciliado = reconciliar_en_cascada(conn, lote.subestaciones, lote.capacidades)
             guardar_subestaciones(conn, reconciliado.subestaciones)
-            guardar_capacidad(conn, reconciliado.capacidades)
+            try:
+                guardar_capacidad(conn, reconciliado.capacidades)
+            except PeriodoYaCargado:
+                # El cron llama al ciclo varios días del mes: repetir es normal
+                # y no puede reventar. El histórico sigue protegido.
+                resumen.estado = "ya_cargado"
+                resumenes.append(resumen)
+                continue
             resumen.cargadas = len(reconciliado.capacidades)
             resumen.por_metodo = reconciliado.por_metodo
 
