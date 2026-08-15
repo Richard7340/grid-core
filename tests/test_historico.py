@@ -61,7 +61,7 @@ def test_tropezar_con_un_periodo_ya_cargado_no_aborta_el_resto(conn, monkeypatch
 
     monkeypatch.setattr(comando, "periodos_publicados",
                         lambda fuente, servicio: publicados if servicio == "gen" else {})
-    monkeypatch.setattr(comando, "descargar", lambda url: contenido)
+    monkeypatch.setattr(comando, "descargar", lambda url, **kwargs: contenido)
 
     # 2025-12 ya está en la base pero SIN registro de carga, que es como lo dejó la
     # migración del master: por eso se cuela entre los pendientes y acaba chocando.

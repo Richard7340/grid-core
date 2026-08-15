@@ -61,3 +61,64 @@ def test_un_error_http_se_convierte_en_descarga_fallida(monkeypatch):
         descargar("https://ejemplo.test/fichero.csv")
 
     assert "503" in str(error.value)
+
+
+def test_se_pueden_enviar_cabeceras_de_navegador(monkeypatch):
+    """i-DE va detrás de Akamai Bot Manager, que responde 503 a cualquier cliente que no
+    parezca un navegador. Su robots.txt permite estas rutas y el dato es de publicación
+    obligatoria, así que se accede presentándose como navegador, una vez al mes."""
+    from grid_core.ingesta.descarga import CABECERAS_NAVEGADOR
+
+    visto = {}
+
+    class RespuestaFalsa:
+        status_code = 200
+        content = b"Gestor de red;Provincia\n"
+
+    class ClienteFalso:
+        def __init__(self, *a, **k):
+            visto.update(k.get("headers") or {})
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get(self, url, **kwargs):
+            return RespuestaFalsa()
+
+    monkeypatch.setattr("grid_core.ingesta.descarga.httpx.Client", ClienteFalso)
+
+    descargar("https://www.i-de.es/documents/d/guest/x", cabeceras=CABECERAS_NAVEGADOR)
+
+    assert visto["User-Agent"].startswith("Mozilla/")
+    assert "es-ES" in visto["Accept-Language"]
+
+
+def test_sin_cabeceras_sigue_identificandose_como_grid_core(monkeypatch):
+    """Lo normal es decir quiénes somos. El disfraz es la excepción, no la regla."""
+    visto = {}
+
+    class RespuestaFalsa:
+        status_code = 200
+        content = b"x"
+
+    class ClienteFalso:
+        def __init__(self, *a, **k):
+            visto.update(k.get("headers") or {})
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get(self, url, **kwargs):
+            return RespuestaFalsa()
+
+    monkeypatch.setattr("grid_core.ingesta.descarga.httpx.Client", ClienteFalso)
+
+    descargar("https://ejemplo.test/f.csv")
+
+    assert visto["User-Agent"].startswith("grid-core/")

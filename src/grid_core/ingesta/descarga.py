@@ -15,6 +15,28 @@ ESPERA = 30.0
 INTENTOS = 3
 ESPERA_ENTRE = 2.0
 
+# Lo normal es decir quiénes somos, y así se hace por defecto. Pero i-DE va detrás de
+# Akamai Bot Manager, que responde 503 a todo cliente que no parezca un navegador —
+# también a Chrome headless. Su robots.txt permite estas rutas (`Allow: /`) y la
+# capacidad de acceso es de publicación obligatoria, así que se entra presentándose como
+# navegador, una vez al mes. Martillear sí acarrea bloqueo por IP: comprobado
+# provocándolo.
+CABECERAS_NAVEGADOR = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;q=0.9,"
+        "image/avif,image/webp,*/*;q=0.8"
+    ),
+    "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Upgrade-Insecure-Requests": "1",
+}
+
 
 class DescargaFallida(RuntimeError):
     """No se pudo obtener el fichero."""
@@ -30,6 +52,7 @@ def descargar(
     tiempo_maximo: float = ESPERA,
     intentos: int = INTENTOS,
     espera_entre: float = ESPERA_ENTRE,
+    cabeceras: dict[str, str] | None = None,
 ) -> bytes:
     """Descarga con reintentos: un cron mensual no puede fallar el mes entero por un
     corte de un segundo del portal.
@@ -43,7 +66,9 @@ def descargar(
     for intento in range(1, intentos + 1):
         try:
             with httpx.Client(
-                timeout=tiempo_maximo, follow_redirects=True, headers={"User-Agent": AGENTE}
+                timeout=tiempo_maximo,
+                follow_redirects=True,
+                headers=cabeceras or {"User-Agent": AGENTE},
             ) as cliente:
                 respuesta = cliente.get(url)
         except httpx.HTTPError as error:

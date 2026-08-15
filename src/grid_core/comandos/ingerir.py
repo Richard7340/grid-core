@@ -1,6 +1,6 @@
 """Ingesta de una fuente: descubre lo publicado, descarga y carga lo que falte."""
 
-from grid_core.ingesta.descarga import DescargaFallida, descargar
+from grid_core.ingesta.descarga import CABECERAS_NAVEGADOR, DescargaFallida, descargar
 from grid_core.ingesta.descubrimiento import enlaces_de_capacidad
 from grid_core.ingesta.fuentes import FUENTES, Fuente
 from grid_core.ingesta.motor import ResumenIngesta, ingerir_fichero
@@ -8,10 +8,15 @@ from grid_core.ingesta.motor import ResumenIngesta, ingerir_fichero
 PAGINA_DE_SERVICIO = {"gen": "pagina_generacion", "dem": "pagina_demanda"}
 
 
+def cabeceras_de(fuente: Fuente) -> dict[str, str] | None:
+    """Las de navegador solo para quien las exige; con el resto nos identificamos."""
+    return CABECERAS_NAVEGADOR if fuente.exige_navegador else None
+
+
 def periodos_publicados(fuente: Fuente, servicio: str) -> dict[str, str]:
     """Lee la página de la distribuidora y devuelve {periodo: url}."""
     pagina = getattr(fuente, PAGINA_DE_SERVICIO[servicio])
-    html = descargar(pagina).decode("utf-8", errors="replace")
+    html = descargar(pagina, cabeceras=cabeceras_de(fuente)).decode("utf-8", errors="replace")
     return enlaces_de_capacidad(html, fuente.base)
 
 
@@ -55,7 +60,7 @@ def ingerir_fuente(conn, codigo: str, periodo: str | None = None) -> list[Resume
 
         url = enlaces[objetivo]
         try:
-            contenido = descargar(url)
+            contenido = descargar(url, cabeceras=cabeceras_de(fuente))
         except DescargaFallida as error:
             resumenes.append(
                 ResumenIngesta(
@@ -118,7 +123,7 @@ def recuperar_historico(conn, codigo: str, rehacer: bool = False) -> list[Resume
         )
         for periodo in pendientes:
             try:
-                contenido = descargar(enlaces[periodo])
+                contenido = descargar(enlaces[periodo], cabeceras=cabeceras_de(fuente))
             except DescargaFallida as error:
                 resumenes.append(
                     ResumenIngesta(
