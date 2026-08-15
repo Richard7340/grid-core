@@ -76,8 +76,8 @@ def redactar_boletin(boletin: Boletin, tope: int = 12) -> str:
     if boletin.fuentes_sin_comparacion:
         lineas.append("")
         lineas.append(
-            "AVISO: no publicó datos el mes anterior, así que su red no pudo compararse: "
-            + ", ".join(sorted(boletin.fuentes_sin_comparacion))
+            "AVISO: su red no pudo compararse porque le falta el dato de alguno de los "
+            "dos meses: " + ", ".join(sorted(boletin.fuentes_sin_comparacion))
         )
 
     for incidencia in boletin.incidencias:

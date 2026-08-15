@@ -47,7 +47,7 @@ def test_avisa_de_las_fuentes_que_no_publicaron():
     texto = redactar_boletin(boletin)
 
     assert "R1-002" in texto
-    assert "no publicó" in texto or "no pudo compararse" in texto
+    assert "no pudo compararse" in texto
 
 
 def test_separa_transporte_de_distribucion():
