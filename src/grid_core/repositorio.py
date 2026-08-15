@@ -163,11 +163,36 @@ def guardar_capacidad(
 
     if not rehacer:
         _comprobar_colisiones(conn, filas)
+    else:
+        _vaciar_antes_de_rehacer(conn, filas)
 
     with conn.cursor() as cur:
         cur.executemany(SQL_CAPACIDAD, filas)
     conn.commit()
     return len(filas)
+
+
+def _vaciar_antes_de_rehacer(conn, filas: list[dict]) -> None:
+    """Rehacer es sustituir, no añadir encima.
+
+    El upsert por sí solo no basta desde que la posición forma parte de la clave: una
+    fila cargada antes de que existiera la posición tiene la cadena vacía, así que la
+    fila nueva no choca con ella y las dos sobreviven. Rehaciendo i-DE, diciembre de
+    2025 se quedó con 5.982 registros donde debía tener 2.991.
+    """
+    afectados: dict[tuple[str, str, str], set[str]] = {}
+    for fila in filas:
+        clave = (fila["entidad_tipo"], fila["periodo"], fila["servicio"])
+        afectados.setdefault(clave, set()).add(fila["entidad_id"])
+
+    with conn.cursor() as cur:
+        for (tipo, periodo, servicio), entidades in afectados.items():
+            cur.execute(
+                "DELETE FROM red.capacidad "
+                "WHERE entidad_tipo = %s AND periodo = %s AND servicio = %s "
+                "AND entidad_id = ANY(%s)",
+                (tipo, periodo, servicio, list(entidades)),
+            )
 
 
 SQL_CAPACIDAD_RDT = """

@@ -110,3 +110,36 @@ def test_una_fuente_sin_posiciones_sigue_funcionando_igual(bd):
     with bd.cursor() as cur:
         cur.execute("SELECT posicion, disponible_mw::float FROM red.capacidad")
         assert cur.fetchall() == [("", 40.0)]
+
+
+@pytest.mark.db
+def test_rehacer_no_deja_duplicados_del_dato_antiguo(bd):
+    """Trampa encontrada al cargar i-DE de verdad.
+
+    Los periodos cargados antes de que existiera la posición tienen la cadena vacía.
+    Al rehacerlos con el fichero de la distribuidora, las filas nuevas traen posición y
+    ya no chocan con las viejas: en vez de sustituirlas, convivían con ellas. 2025-12 se
+    quedó con 5.982 registros donde debía tener 2.991.
+    """
+    guardar_capacidad(
+        bd,
+        [
+            Capacidad(
+                entidad_id="S1", entidad_tipo="rdd", periodo="2026-08",
+                servicio="gen", disponible_mw=40.0,
+            )
+        ],
+    )
+
+    guardar_capacidad(
+        bd,
+        [
+            _posicion("0101065005", "ALI T3", 0.3),
+            _posicion("0101065007", "ALI T4", 0.0),
+        ],
+        rehacer=True,
+    )
+
+    with bd.cursor() as cur:
+        cur.execute("SELECT count(*) FROM red.capacidad")
+        assert cur.fetchone()[0] == 2
