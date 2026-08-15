@@ -26,4 +26,7 @@ packages = ["src/grid_core"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-markers = ["db: necesita PostGIS levantado"]
+markers = [
+    "db: necesita PostGIS levantado",
+    "red: consulta servidores oficiales de verdad",
+]
