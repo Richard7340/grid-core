@@ -286,3 +286,27 @@ CREATE TABLE IF NOT EXISTS capas.capa (
 
 CREATE INDEX IF NOT EXISTS ix_capa_temas ON capas.capa USING gin (temas);
 CREATE INDEX IF NOT EXISTS ix_servicio_ambito ON capas.servicio (ambito, estado);
+
+-- Geometrías de las capas oficiales, traídas a casa.
+--
+-- Preguntar a los servidores públicos punto por punto no escala: 7.607 subestaciones por
+-- una docena de capas son decenas de miles de peticiones, lentas y a merced de que el
+-- servicio esté levantado. Con la geometría aquí, el cruce es una consulta espacial local
+-- y además da la DISTANCIA a la afección, no solo si toca o no. Y la distancia es lo que
+-- separa "inviable" de "cuesta 200.000 euros más de línea".
+--
+-- No sustituye a la consulta en vivo: para emitir un informe se confirma contra la fuente
+-- oficial en ese momento. Esto es para cribar, aquello para afirmar.
+CREATE TABLE IF NOT EXISTS capas.geometria (
+    servicio_id  text NOT NULL REFERENCES capas.servicio(id) ON DELETE CASCADE,
+    capa         text NOT NULL,
+    gid          text NOT NULL,      -- el identificador que da la propia administración
+    nombre       text,
+    propiedades  jsonb NOT NULL DEFAULT '{}'::jsonb,
+    geom         geometry(MultiPolygon, 4326),
+    descargado_en timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (servicio_id, capa, gid)
+);
+
+CREATE INDEX IF NOT EXISTS ix_geometria_geom ON capas.geometria USING gist (geom);
+CREATE INDEX IF NOT EXISTS ix_geometria_capa ON capas.geometria (servicio_id, capa);
