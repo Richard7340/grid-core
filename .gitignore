@@ -7,3 +7,6 @@ data/
 data/raw/
 *.qgz~
 dist/
+
+# Los ficheros descargados de las distribuidoras no van al repo
+datos/
