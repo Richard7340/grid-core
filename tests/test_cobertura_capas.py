@@ -98,3 +98,23 @@ def test_una_consulta_sin_fuente_se_distingue_de_una_resuelta():
 
     assert sin.hay_fuente is False
     assert resolver(CATALOGO, "zonas_inundables", "Cantabria").hay_fuente is True
+
+
+def test_el_sistema_sabe_decir_lo_que_le_falta():
+    """Escribir los huecos a mano en un documento envejece; preguntárselo al catálogo, no.
+    Y hace falta saberlo para que el informe declare lo que no se pudo comprobar."""
+    from grid_core.capas.cobertura import huecos
+
+    faltan = huecos(CATALOGO, ["zonas_inundables", "gasoductos"], ["Cantabria", "Aragón"])
+
+    assert ("gasoductos", "Cantabria") in faltan
+    assert ("gasoductos", "Aragón") in faltan
+    assert ("zonas_inundables", "Cantabria") not in faltan
+
+
+def test_los_huecos_salen_ordenados_para_poder_leerlos():
+    from grid_core.capas.cobertura import huecos
+
+    faltan = huecos(CATALOGO, ["gasoductos"], ["Murcia", "Aragón"])
+
+    assert faltan == [("gasoductos", "Aragón"), ("gasoductos", "Murcia")]

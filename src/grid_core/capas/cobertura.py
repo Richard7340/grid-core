@@ -69,3 +69,20 @@ def cuadro(
         tema: {ambito: resolver(catalogo, tema, ambito) for ambito in ambitos}
         for tema in temas
     }
+
+
+def huecos(
+    catalogo: list[Entrada], temas: list[str], ambitos: list[str]
+) -> list[tuple[str, str]]:
+    """(tema, ámbito) de lo que nadie publica y por tanto no se puede comprobar.
+
+    Se pregunta al catálogo en vez de anotarse en un documento, porque un documento
+    envejece en silencio y esto no: en cuanto una administración publique la capa que
+    falta, deja de aparecer aquí sola.
+    """
+    return sorted(
+        (tema, ambito)
+        for tema in temas
+        for ambito in ambitos
+        if not resolver(catalogo, tema, ambito).hay_fuente
+    )
