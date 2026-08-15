@@ -149,6 +149,8 @@ def main(argv: list[str] | None = None) -> int:
                     f"{resumen.cargadas} cargadas, acuerdo {resumen.acuerdo:.1f}% "
                     f"({resumen.comparados} comparados)"
                 )
+                if resumen.por_metodo:
+                    print(f"    por método: {resumen.por_metodo}")
             return 0
 
         if args.comando == "recuperar-historico":

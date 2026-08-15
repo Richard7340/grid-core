@@ -9,12 +9,12 @@ Esa misma fecha vale para el resto de gestores, porque el servicio entero es una
 foto tomada a la vez.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from grid_core.analisis.validacion_cruzada import contrastar, datar_cnmc
 from grid_core.ingesta.cnmc import GESTORES_SIN_WEB, descargar_gestor, filas_a_texto
 from grid_core.ingesta.mapeo import MAPEOS, filas_a_dominio
-from grid_core.ingesta.reconciliacion import reconciliar_por_nombre
+from grid_core.ingesta.reconciliacion import reconciliar_en_cascada
 from grid_core.repositorio import guardar_capacidad, guardar_subestaciones
 
 FUENTE_QUE_DATA = "R1-299"  # e-distribución: la única que publica fecha en su fichero
@@ -28,6 +28,10 @@ class ResumenCNMC:
     cargadas: int = 0
     comparados: int = 0
     acuerdo: float = 0.0
+    por_metodo: dict[str, int] = field(default_factory=dict)
+    """Desglose de `Reconciliacion.por_metodo`: por qué vía emparejó cada subestación
+    (id, código, posición o nombre). Vacío si `solo_validar=True`, porque entonces no
+    se reconcilia nada."""
 
 
 def procesar_cnmc(
@@ -55,10 +59,11 @@ def procesar_cnmc(
             lote = filas_a_dominio(
                 filas, MAPEOS[("CNMC", servicio)], periodo=periodo, servicio=servicio
             )
-            reconciliado = reconciliar_por_nombre(conn, lote.subestaciones, lote.capacidades)
+            reconciliado = reconciliar_en_cascada(conn, lote.subestaciones, lote.capacidades)
             guardar_subestaciones(conn, reconciliado.subestaciones)
             guardar_capacidad(conn, reconciliado.capacidades)
             resumen.cargadas = len(reconciliado.capacidades)
+            resumen.por_metodo = reconciliado.por_metodo
 
         contraste = contrastar(conn, filas_crudas, codigo, periodo, servicio)
         resumen.comparados = contraste.comparados

@@ -35,6 +35,8 @@ def test_descarga_devuelve_los_bytes(monkeypatch):
 
 
 def test_un_error_http_se_convierte_en_descarga_fallida(monkeypatch):
+    """Un 5xx persistente agota los reintentos (ver test_descarga_reintentos.py para el
+    detalle de cuántas veces y con qué espera): aquí solo importa que acaba fallando."""
     class RespuestaFalsa:
         status_code = 503
         content = b""
@@ -53,6 +55,7 @@ def test_un_error_http_se_convierte_en_descarga_fallida(monkeypatch):
             return RespuestaFalsa()
 
     monkeypatch.setattr("grid_core.ingesta.descarga.httpx.Client", ClienteFalso)
+    monkeypatch.setattr("grid_core.ingesta.descarga.time.sleep", lambda s: None)
 
     with pytest.raises(DescargaFallida) as error:
         descargar("https://ejemplo.test/fichero.csv")
