@@ -1,6 +1,6 @@
 {
   "_nota": "Catálogo de servicios oficiales de capas. Cada entrada guarda lo que el servidor respondió y cuándo: 'estado' y 'capas' NO se escriben a mano, los rellena grid_core.capas.catalogo.verificar().",
-  "_generado": "2026-08-15T16:39:09+00:00",
+  "_generado": "2026-08-15T16:49:25+00:00",
   "servicios": [
     {
       "id": "iepnb_rn2000_wfs",
@@ -24,7 +24,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_rn2000_wms",
@@ -48,7 +48,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_enp_wms",
@@ -93,7 +93,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_enp_wfs",
@@ -138,7 +138,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_convenios_wms",
@@ -256,7 +256,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_convenios_wfs",
@@ -374,7 +374,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_montes_wms",
@@ -405,7 +405,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_montes_wfs",
@@ -436,7 +436,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_vias_pecuarias_wms",
@@ -474,7 +474,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "iepnb_vias_pecuarias_wfs",
@@ -512,7 +512,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "idee_inundaciones_snczi",
@@ -565,13 +565,11 @@
         {
           "nombre": "EL.GridCoverage",
           "titulo": "Modelo Digital del Terreno de las ARPSIs",
-          "temas": [
-            "zonas_inundables"
-          ]
+          "temas": []
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "catastro_parcelas_wms",
@@ -627,7 +625,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "catastro_parcelas_wfs",
@@ -658,7 +656,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "ign_unidades_administrativas",
@@ -695,7 +693,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "idee_ocupacion_suelo",
@@ -722,7 +720,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "adif_red_ferroviaria",
@@ -760,7 +758,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "ign_pnoa",
@@ -792,7 +790,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "ign_base",
@@ -829,7 +827,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "miteco_dph_deslindado",
@@ -845,7 +843,7 @@
       "titulo": "",
       "capas": [],
       "detalle": "RemoteProtocolError: Server disconnected without sending a response.",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "galicia_espacios_protegidos",
@@ -965,7 +963,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "galicia_ordenacion_litoral",
@@ -997,7 +995,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "galicia_patrimonio_camino",
@@ -1122,7 +1120,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "galicia_zonas_inundables",
@@ -1153,7 +1151,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "galicia_montes_vecinais",
@@ -1202,7 +1200,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "asturias_espacios_protegidos",
@@ -1329,7 +1327,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "asturias_patrimonio_bic",
@@ -1368,7 +1366,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "asturias_riesgos_naturales",
@@ -1410,7 +1408,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cantabria_urbanismo",
@@ -1466,7 +1464,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cantabria_conservacion",
@@ -1663,7 +1661,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cantabria_patrimonio",
@@ -1721,7 +1719,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cantabria_montes",
@@ -1784,7 +1782,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cantabria_riesgos",
@@ -2147,7 +2145,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "euskadi_patrimonio",
@@ -2205,7 +2203,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "euskadi_planeamiento",
@@ -5479,7 +5477,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "euskadi_medio_ambiente",
@@ -9116,7 +9114,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "euskadi_ura_inundabilidad",
@@ -9508,7 +9506,8 @@
           "nombre": "cp_zona_flujo_preferente",
           "titulo": "cp_zona_flujo_preferente",
           "temas": [
-            "dominio_publico_hidraulico"
+            "dominio_publico_hidraulico",
+            "zonas_inundables"
           ]
         },
         {
@@ -9631,7 +9630,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "navarra_idena",
@@ -16348,7 +16347,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "larioja_biodiversidad",
@@ -16456,7 +16455,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "larioja_tematica",
@@ -17204,7 +17203,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "larioja_yacimientos_paleontologicos",
@@ -17240,7 +17239,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cataluna_espais_naturals",
@@ -17490,7 +17489,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cataluna_enp_inspire",
@@ -17512,7 +17511,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cataluna_urbanismo_muc",
@@ -17733,7 +17732,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cataluna_patrimonio",
@@ -17811,7 +17810,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cataluna_aigua",
@@ -18913,7 +18912,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cataluna_camins_ramaders",
@@ -18952,7 +18951,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "aragon_visor2d",
@@ -19082,43 +19081,6 @@
           "temas": []
         },
         {
-          "nombre": "AraFon",
-          "titulo": "Aragon",
-          "temas": []
-        },
-        {
-          "nombre": "Exonimos",
-          "titulo": "Exonimos",
-          "temas": []
-        },
-        {
-          "nombre": "MasaUrb",
-          "titulo": "Manzanas de Catastro Urbana",
-          "temas": [
-            "catastro"
-          ]
-        },
-        {
-          "nombre": "DepUrb",
-          "titulo": "Depuradoras",
-          "temas": []
-        },
-        {
-          "nombre": "EdRelUrb",
-          "titulo": "Edificaciones Religiosas",
-          "temas": []
-        },
-        {
-          "nombre": "Altimetria",
-          "titulo": "Altimetria 1:100000",
-          "temas": []
-        },
-        {
-          "nombre": "Alt5k",
-          "titulo": "Altimetria 1:5000",
-          "temas": []
-        },
-        {
           "nombre": "RedCarSinCapProv",
           "titulo": "Red de carreteras sin Capitales de Provincia",
           "temas": [
@@ -19126,9 +19088,11 @@
           ]
         },
         {
-          "nombre": "Ferrocarril",
-          "titulo": "Ferrocarril",
-          "temas": []
+          "nombre": "MasaUrb",
+          "titulo": "Manzanas de Catastro Urbana",
+          "temas": [
+            "catastro"
+          ]
         },
         {
           "nombre": "Carretera",
@@ -19145,21 +19109,6 @@
           ]
         },
         {
-          "nombre": "Localidad",
-          "titulo": "Localidad",
-          "temas": []
-        },
-        {
-          "nombre": "CapProv",
-          "titulo": "Capitales de Provincia",
-          "temas": []
-        },
-        {
-          "nombre": "CapCom",
-          "titulo": "Capitales de Comarca",
-          "temas": []
-        },
-        {
           "nombre": "default-style-Cartografia_Referencia",
           "titulo": "Cartografía Referencia",
           "temas": []
@@ -19170,38 +19119,8 @@
           "temas": []
         },
         {
-          "nombre": "Cuad50k",
-          "titulo": "Cuadricula 1:50000",
-          "temas": []
-        },
-        {
-          "nombre": "Cuad5k",
-          "titulo": "Cuadricula 1:5000",
-          "temas": []
-        },
-        {
-          "nombre": "CuaUTM10k",
-          "titulo": "Cuadricula UTM 10 Km",
-          "temas": []
-        },
-        {
-          "nombre": "default-style-Consumo",
-          "titulo": "Consumo",
-          "temas": []
-        },
-        {
-          "nombre": "OCIC",
-          "titulo": "OCIC",
-          "temas": []
-        },
-        {
           "nombre": "default-style-Educacion",
           "titulo": "Educación",
-          "temas": []
-        },
-        {
-          "nombre": "Troides",
-          "titulo": "Centroides",
           "temas": []
         },
         {
@@ -19213,6 +19132,14 @@
           "nombre": "default-style-Espacios_Naturales",
           "titulo": "Espacios Naturales",
           "temas": []
+        },
+        {
+          "nombre": "ZEPA_ES24",
+          "titulo": "Zonas Especial Protección Aves",
+          "temas": [
+            "espacios_naturales_protegidos",
+            "red_natura_2000"
+          ]
         },
         {
           "nombre": "PORN_ES24",
@@ -19244,13 +19171,13 @@
           "temas": []
         },
         {
-          "nombre": "ARBOLESSINGULARES_ES24",
-          "titulo": "Arboles Singulares",
+          "nombre": "ZPORNs",
+          "titulo": "Zonificación PORNs",
           "temas": []
         },
         {
-          "nombre": "ZPORNs",
-          "titulo": "Zonificación PORNs",
+          "nombre": "ARBOLESSINGULARES_ES24",
+          "titulo": "Arboles Singulares",
           "temas": []
         },
         {
@@ -19461,6 +19388,11 @@
           "temas": []
         },
         {
+          "nombre": "default-style-Situacion_de_origen_de_proyectos_eolicos_DL-2_2016",
+          "titulo": "Situaci�n de origen de proyectos e�licos, DL-2/2016",
+          "temas": []
+        },
+        {
           "nombre": "v_pol_origen",
           "titulo": "v_pol_origen",
           "temas": []
@@ -19593,49 +19525,6 @@
           "temas": []
         },
         {
-          "nombre": "default-style-Carreteras",
-          "titulo": "Carreteras",
-          "temas": [
-            "carreteras"
-          ]
-        },
-        {
-          "nombre": "RedCarCodB",
-          "titulo": "Zona de servidumbre de Carreteras",
-          "temas": [
-            "carreteras"
-          ]
-        },
-        {
-          "nombre": "RedCarCodC",
-          "titulo": "Zona de afección de Carreteras",
-          "temas": [
-            "carreteras"
-          ]
-        },
-        {
-          "nombre": "RedCarCodA",
-          "titulo": "Dominio publico de Carreteras",
-          "temas": [
-            "carreteras"
-          ]
-        },
-        {
-          "nombre": "default-style-Ferrocarriles",
-          "titulo": "Ferrocarriles",
-          "temas": []
-        },
-        {
-          "nombre": "Ferro_DP",
-          "titulo": "Dominio publico de Ferrocarril",
-          "temas": []
-        },
-        {
-          "nombre": "Ferro_ZP",
-          "titulo": "Zona de Protección de Ferrocarril",
-          "temas": []
-        },
-        {
           "nombre": "default-style-Medio_Ambiente_Limitaciones",
           "titulo": "Medio Ambiente",
           "temas": []
@@ -19688,62 +19577,6 @@
           "nombre": "OTP",
           "titulo": "Directrices parciales OT Pirineos",
           "temas": []
-        },
-        {
-          "nombre": "default-style-MS50_susceptibilidad",
-          "titulo": "Mapas de susceptibilidad de riesgo 1:50.000 (MS50)",
-          "temas": []
-        },
-        {
-          "nombre": "T0212_DES",
-          "titulo": "MS50 | Susceptibilidad de deslizamiento",
-          "temas": []
-        },
-        {
-          "nombre": "T0212_COL",
-          "titulo": "MS50 | Susceptibilidad de colapso",
-          "temas": []
-        },
-        {
-          "nombre": "T0212_VIE",
-          "titulo": "MS50 | Susceptibilidad de vientos",
-          "temas": []
-        },
-        {
-          "nombre": "T0212_INU",
-          "titulo": "MS50 | Susceptibilidad de inundaciones",
-          "temas": [
-            "zonas_inundables"
-          ]
-        },
-        {
-          "nombre": "T0212_ALU",
-          "titulo": "MS50 | Aluviales",
-          "temas": []
-        },
-        {
-          "nombre": "T0212_DOL",
-          "titulo": "MS50 | Dolinas",
-          "temas": []
-        },
-        {
-          "nombre": "T0212_IND_DES",
-          "titulo": "MS50 | Indicios deslizamientos",
-          "temas": []
-        },
-        {
-          "nombre": "T0212_INUNPR500A_1",
-          "titulo": "MS50 | Inundaciones PR 500 A1",
-          "temas": [
-            "zonas_inundables"
-          ]
-        },
-        {
-          "nombre": "T0212_INUNPR500A_2",
-          "titulo": "MS50 | Inundaciones PR 500 A2",
-          "temas": [
-            "zonas_inundables"
-          ]
         },
         {
           "nombre": "default-style-Medio_Ambiente",
@@ -19800,6 +19633,11 @@
         {
           "nombre": "v308_oma_arboledas",
           "titulo": "OMA | Itinerarios arboledas y árboles singulares",
+          "temas": []
+        },
+        {
+          "nombre": "v308_oma_barrancos",
+          "titulo": "OMA | Barrancos para barranquismo",
           "temas": []
         },
         {
@@ -19876,7 +19714,7 @@
           "temas": []
         },
         {
-          "nombre": "default-style-P_D1_UnidadesPaisaje",
+          "nombre": "default-style-Paisaje",
           "titulo": "Paisaje",
           "temas": []
         },
@@ -19941,7 +19779,7 @@
           "temas": []
         },
         {
-          "nombre": "DIT_9_131",
+          "nombre": "DIT_9_031",
           "titulo": "DIT_9_031",
           "temas": []
         },
@@ -20002,7 +19840,7 @@
         },
         {
           "nombre": "DIT_9_001",
-          "titulo": "DIT_9_001",
+          "titulo": "DIT | 09001 | Grandes dominios de paisaje",
           "temas": []
         },
         {
@@ -20086,6 +19924,11 @@
           "temas": []
         },
         {
+          "nombre": "DIT_8_008",
+          "titulo": "DIT_8_008",
+          "temas": []
+        },
+        {
           "nombre": "DIT_8_009",
           "titulo": "DIT_8_009",
           "temas": []
@@ -20111,53 +19954,8 @@
           "temas": []
         },
         {
-          "nombre": "V_C_STA",
-          "titulo": "Senderos Turisticos de Aragon",
-          "temas": []
-        },
-        {
-          "nombre": "V_C_SSTA",
-          "titulo": "Senaletica de Senderos Turisticos de Aragon",
-          "temas": []
-        },
-        {
-          "nombre": "V_C_Simbolos",
-          "titulo": "v308_sta_simbolos",
-          "temas": []
-        },
-        {
-          "nombre": "MA_SET",
-          "titulo": "Miradores de Aragon",
-          "temas": []
-        },
-        {
-          "nombre": "SA_SET",
-          "titulo": "Senderos de Aragon",
-          "temas": []
-        },
-        {
-          "nombre": "default-style-Situacion_de_origen_de_proyectos_eolicos_DL-2_2016",
-          "titulo": "Situaci�n de origen de proyectos e�licos, DL-2/2016",
-          "temas": []
-        },
-        {
-          "nombre": "v_pol_origen",
-          "titulo": "v_pol_origen",
-          "temas": []
-        },
-        {
           "nombre": "default-style-Telecomunicaciones",
           "titulo": "Telecomunicaciones",
-          "temas": []
-        },
-        {
-          "nombre": "ZonasBlancas_centroide",
-          "titulo": "ZonasBlancas_centroide",
-          "temas": []
-        },
-        {
-          "nombre": "ZonasBlancas_poligono",
-          "titulo": "ZonasBlancas_poligono",
           "temas": []
         },
         {
@@ -20188,11 +19986,6 @@
         {
           "nombre": "default-style-Transporte",
           "titulo": "Transporte",
-          "temas": []
-        },
-        {
-          "nombre": "Puentes",
-          "titulo": "Puentes",
           "temas": []
         },
         {
@@ -20301,6 +20094,11 @@
           "temas": []
         },
         {
+          "nombre": "Alt5k",
+          "titulo": "Altimetria 1:5000",
+          "temas": []
+        },
+        {
           "nombre": "AltPun5k",
           "titulo": "Altimetria 5000 Punto",
           "temas": []
@@ -20318,6 +20116,16 @@
         {
           "nombre": "Alti1000Zar",
           "titulo": "Altimetria 1000 Zaragoza",
+          "temas": []
+        },
+        {
+          "nombre": "Altimetria",
+          "titulo": "Altimetria 1:100000",
+          "temas": []
+        },
+        {
+          "nombre": "AraFon",
+          "titulo": "Aragon",
           "temas": []
         },
         {
@@ -20413,6 +20221,16 @@
           "temas": []
         },
         {
+          "nombre": "CapCom",
+          "titulo": "Capitales de Comarca",
+          "temas": []
+        },
+        {
+          "nombre": "CapProv",
+          "titulo": "Capitales de Provincia",
+          "temas": []
+        },
+        {
           "nombre": "CatMin",
           "titulo": "Catastro Minero",
           "temas": [
@@ -20431,7 +20249,7 @@
         },
         {
           "nombre": "CatMinC",
-          "titulo": "Sección C",
+          "titulo": "Seccion C",
           "temas": []
         },
         {
@@ -20470,8 +20288,23 @@
           "temas": []
         },
         {
+          "nombre": "CuaUTM10k",
+          "titulo": "Cuadricula UTM 10 Km",
+          "temas": []
+        },
+        {
           "nombre": "CuaUTM10k_t2m",
           "titulo": "Cuadricula UTM 10 Km t2m",
+          "temas": []
+        },
+        {
+          "nombre": "Cuad50k",
+          "titulo": "Cuadricula 1:50000",
+          "temas": []
+        },
+        {
+          "nombre": "Cuad5k",
+          "titulo": "Cuadricula 1:5000",
           "temas": []
         },
         {
@@ -20495,11 +20328,6 @@
           "temas": []
         },
         {
-          "nombre": "DIT_8_007_",
-          "titulo": "DIT_8_007_",
-          "temas": []
-        },
-        {
           "nombre": "DIT_8_010_a",
           "titulo": "DIT_8_010_a",
           "temas": []
@@ -20507,6 +20335,11 @@
         {
           "nombre": "DIT_8_010_b",
           "titulo": "DIT_8_010_b",
+          "temas": []
+        },
+        {
+          "nombre": "DepUrb",
+          "titulo": "Depuradoras",
           "temas": []
         },
         {
@@ -20565,6 +20398,11 @@
           "temas": []
         },
         {
+          "nombre": "EdRelUrb",
+          "titulo": "Edificaciones Religiosas",
+          "temas": []
+        },
+        {
           "nombre": "Elementos singulares enclaves culturales",
           "titulo": "Elementos_singulares_enclaves_culturales",
           "temas": []
@@ -20595,6 +20433,11 @@
           "temas": []
         },
         {
+          "nombre": "Exonimos",
+          "titulo": "Exonimos",
+          "temas": []
+        },
+        {
           "nombre": "FalNau",
           "titulo": "Falco Naumanni",
           "temas": []
@@ -20607,6 +20450,21 @@
         {
           "nombre": "FechaVueloSer",
           "titulo": "Fecha de Vuelo de Series historicas",
+          "temas": []
+        },
+        {
+          "nombre": "Ferro_DP",
+          "titulo": "Dominio publico de Ferrocarril",
+          "temas": []
+        },
+        {
+          "nombre": "Ferro_ZP",
+          "titulo": "Zona de Protección de Ferrocarril",
+          "temas": []
+        },
+        {
+          "nombre": "Ferrocarril",
+          "titulo": "Ferrocarril",
           "temas": []
         },
         {
@@ -20655,8 +20513,23 @@
           "temas": []
         },
         {
+          "nombre": "Localidad",
+          "titulo": "Localidad",
+          "temas": []
+        },
+        {
           "nombre": "Localidad_t2m",
           "titulo": "Localidad_t2m",
+          "temas": []
+        },
+        {
+          "nombre": "MA_SET",
+          "titulo": "Miradores de Aragon",
+          "temas": []
+        },
+        {
+          "nombre": "MP_CR1M",
+          "titulo": "MP_CR1M",
           "temas": []
         },
         {
@@ -20745,6 +20618,11 @@
           "temas": []
         },
         {
+          "nombre": "OCIC",
+          "titulo": "OCIC",
+          "temas": []
+        },
+        {
           "nombre": "OTS",
           "titulo": "Directrices especiales OT Santiago",
           "temas": []
@@ -20797,11 +20675,6 @@
         {
           "nombre": "P_D2_UnidadesPaisaje",
           "titulo": "Unidades de paisaje",
-          "temas": []
-        },
-        {
-          "nombre": "P_D2_VegetacionUsosSuelo",
-          "titulo": "Vegetación y usos del suelo",
           "temas": []
         },
         {
@@ -20865,10 +20738,8 @@
         },
         {
           "nombre": "ParUrb",
-          "titulo": "Parcelas Catastro Urbana",
-          "temas": [
-            "catastro"
-          ]
+          "titulo": "v103_cat_parcela_urb",
+          "temas": []
         },
         {
           "nombre": "PlCatUrb",
@@ -20910,6 +20781,11 @@
         {
           "nombre": "Provisional_P_MapaDeSeguimiento_1",
           "titulo": "Provisional_P_MapaDeSeguimiento_1",
+          "temas": []
+        },
+        {
+          "nombre": "Puentes",
+          "titulo": "Puentes",
           "temas": []
         },
         {
@@ -20973,6 +20849,27 @@
           ]
         },
         {
+          "nombre": "RedCarCodA",
+          "titulo": "Dominio publico de Carreteras",
+          "temas": [
+            "carreteras"
+          ]
+        },
+        {
+          "nombre": "RedCarCodB",
+          "titulo": "Zona de servidumbre de Carreteras",
+          "temas": [
+            "carreteras"
+          ]
+        },
+        {
+          "nombre": "RedCarCodC",
+          "titulo": "Zona de afección de Carreteras",
+          "temas": [
+            "carreteras"
+          ]
+        },
+        {
           "nombre": "RegVic94",
           "titulo": "Registro Vitícola 1994",
           "temas": []
@@ -20995,6 +20892,11 @@
         {
           "nombre": "RioRJTZP",
           "titulo": "RioRJTZP",
+          "temas": []
+        },
+        {
+          "nombre": "SA_SET",
+          "titulo": "Senderos de Aragon",
           "temas": []
         },
         {
@@ -21025,6 +20927,57 @@
           ]
         },
         {
+          "nombre": "T0212_ALU",
+          "titulo": "MS50 | Aluviales",
+          "temas": []
+        },
+        {
+          "nombre": "T0212_COL",
+          "titulo": "MS50 | Susceptibilidad de colapso",
+          "temas": []
+        },
+        {
+          "nombre": "T0212_DES",
+          "titulo": "MS50 | Susceptibilidad de deslizamiento",
+          "temas": []
+        },
+        {
+          "nombre": "T0212_DOL",
+          "titulo": "MS50 | Dolinas",
+          "temas": []
+        },
+        {
+          "nombre": "T0212_IND_DES",
+          "titulo": "MS50 | Indicios deslizamiento",
+          "temas": []
+        },
+        {
+          "nombre": "T0212_INU",
+          "titulo": "MS50 | Susceptibilidad de inundaciones",
+          "temas": [
+            "zonas_inundables"
+          ]
+        },
+        {
+          "nombre": "T0212_INUNPR500A_1",
+          "titulo": "MS50 | Inundaciones PR 500 A1",
+          "temas": [
+            "zonas_inundables"
+          ]
+        },
+        {
+          "nombre": "T0212_INUNPR500A_2",
+          "titulo": "MS50 | Inundaciones PR 500 A2",
+          "temas": [
+            "zonas_inundables"
+          ]
+        },
+        {
+          "nombre": "T0212_VIE",
+          "titulo": "MS50 | Susceptibilidad de vientos",
+          "temas": []
+        },
+        {
           "nombre": "Toponimo",
           "titulo": "Toponimo",
           "temas": []
@@ -21032,6 +20985,11 @@
         {
           "nombre": "ToponimoRio",
           "titulo": "Toponimos de Rios",
+          "temas": []
+        },
+        {
+          "nombre": "Troides",
+          "titulo": "Centroides",
           "temas": []
         },
         {
@@ -21060,6 +21018,11 @@
           "temas": []
         },
         {
+          "nombre": "UsoSIGPAC",
+          "titulo": "UsoSIGPAC",
+          "temas": []
+        },
+        {
           "nombre": "V112_RZ_ENPZonificacion",
           "titulo": "V112_RZ_ENPZonificacion",
           "temas": []
@@ -21080,6 +21043,21 @@
           "temas": []
         },
         {
+          "nombre": "V_C_SSTA",
+          "titulo": "v308_senaleticaturistaragon",
+          "temas": []
+        },
+        {
+          "nombre": "V_C_STA",
+          "titulo": "Senderos Turisticos de Aragon",
+          "temas": []
+        },
+        {
+          "nombre": "V_C_Simbolos",
+          "titulo": "v308_sta_simbolos",
+          "temas": []
+        },
+        {
           "nombre": "V_EquipamientosEducacionAmbiental_Aragon",
           "titulo": "V_EquipamientosEducacionAmbiental_Aragon",
           "temas": []
@@ -21090,6 +21068,14 @@
           "temas": []
         },
         {
+          "nombre": "ZEC_ES24",
+          "titulo": "ZEC_ES24",
+          "temas": [
+            "espacios_naturales_protegidos",
+            "red_natura_2000"
+          ]
+        },
+        {
           "nombre": "ZonVulNit",
           "titulo": "Zonas Vulnerables de Nitratos",
           "temas": []
@@ -21098,6 +21084,33 @@
           "nombre": "Zon_Educa1",
           "titulo": "Zonas Educativas",
           "temas": []
+        },
+        {
+          "nombre": "ZonasBlacas_poligonos",
+          "titulo": "ZonasBlacas_poligonos",
+          "temas": []
+        },
+        {
+          "nombre": "ZonasBlancas_poligono",
+          "titulo": "ZonasBlancas_poligono",
+          "temas": []
+        },
+        {
+          "nombre": "Zonasblancas_centroide",
+          "titulo": "Zonasblancas_centroide",
+          "temas": []
+        },
+        {
+          "nombre": "Zonasblancas_poligono",
+          "titulo": "Zonasblancas_poligono",
+          "temas": []
+        },
+        {
+          "nombre": "Zonificacion_ENP_Aragon",
+          "titulo": "Zonificación de la gestión de los ENP en Aragón",
+          "temas": [
+            "espacios_naturales_protegidos"
+          ]
         },
         {
           "nombre": "ZvUrb",
@@ -21117,28 +21130,8 @@
           "temas": []
         },
         {
-          "nombre": "elementos singulares puntuales culturales",
-          "titulo": "elementos singulares puntuales culturales",
-          "temas": []
-        },
-        {
-          "nombre": "elementos singulares puntuales identitarios",
-          "titulo": "elementos singulares puntuales identitarios",
-          "temas": []
-        },
-        {
-          "nombre": "elementos singulares puntuales naturales",
-          "titulo": "elementos singulares puntuales naturales",
-          "temas": []
-        },
-        {
           "nombre": "entidades_ods_2030",
           "titulo": "entidades_ods_2030",
-          "temas": []
-        },
-        {
-          "nombre": "esquema_cuadriculas_LiDAR",
-          "titulo": "esquema_cuadriculas_LiDAR",
           "temas": []
         },
         {
@@ -21187,13 +21180,13 @@
           "temas": []
         },
         {
-          "nombre": "puntos_agua",
-          "titulo": "puntos_agua",
+          "nombre": "registro_civil",
+          "titulo": "registro_civil",
           "temas": []
         },
         {
-          "nombre": "registro_civil",
-          "titulo": "registro_civil",
+          "nombre": "subcuencas",
+          "titulo": "t106_rh_subcuencas",
           "temas": []
         },
         {
@@ -21212,18 +21205,8 @@
           "temas": []
         },
         {
-          "nombre": "t106_rh_subcuencas",
-          "titulo": "subcuencas",
-          "temas": []
-        },
-        {
           "nombre": "t109_aerodromos",
           "titulo": "t109_aerodromos",
-          "temas": []
-        },
-        {
-          "nombre": "t109_estaciones_ferrocarril",
-          "titulo": "t109_estaciones_ferrocarril",
           "temas": []
         },
         {
@@ -21497,21 +21480,6 @@
           "temas": []
         },
         {
-          "nombre": "t308_oma_estesqui",
-          "titulo": "t308_oma_estesqui",
-          "temas": []
-        },
-        {
-          "nombre": "t308_oma_refugios",
-          "titulo": "t308_oma_refugios",
-          "temas": []
-        },
-        {
-          "nombre": "t308_senaleticaturistaragon",
-          "titulo": "t308_senaleticaturistaragon",
-          "temas": []
-        },
-        {
           "nombre": "t999_ffcc_trazado",
           "titulo": "t999_ffcc_trazado",
           "temas": []
@@ -21577,6 +21545,11 @@
           "temas": []
         },
         {
+          "nombre": "v101e_municipios_time",
+          "titulo": "v101e_municipios_time",
+          "temas": []
+        },
+        {
           "nombre": "v102_BCA5_NomGeo_lin",
           "titulo": "v102_BCA5_NomGeo_lin",
           "temas": []
@@ -21600,10 +21573,8 @@
         },
         {
           "nombre": "v103_cat_parcela_rus",
-          "titulo": "Parcelas de Catastro Rustica",
-          "temas": [
-            "catastro"
-          ]
+          "titulo": "v103_cat_parcela_rus",
+          "temas": []
         },
         {
           "nombre": "v103_cat_parcela_urb",
@@ -21673,11 +21644,6 @@
           ]
         },
         {
-          "nombre": "v105_paradas_interurbano",
-          "titulo": "v105_paradas_interurbano",
-          "temas": []
-        },
-        {
           "nombre": "v106_BCA5_Hidrografia_lin",
           "titulo": "v106_BCA5_Hidrografia_lin",
           "temas": []
@@ -21699,7 +21665,7 @@
         },
         {
           "nombre": "v106_rh_cuencas",
-          "titulo": "cuencas",
+          "titulo": "v106_rh_cuencas",
           "temas": []
         },
         {
@@ -21873,8 +21839,8 @@
           "temas": []
         },
         {
-          "nombre": "v107_fototeca_1980_EbroCHE",
-          "titulo": "v107_fototeca_1980_EbroCHE",
+          "nombre": "v107_fototeca_1980_ebroche",
+          "titulo": "v107_fototeca_1980_ebroche",
           "temas": []
         },
         {
@@ -21988,13 +21954,13 @@
           "temas": []
         },
         {
-          "nombre": "v107_fototeca_1992_CatZA",
-          "titulo": "v107_fototeca_1992_CatZA",
+          "nombre": "v107_fototeca_1992_ZonaTE",
+          "titulo": "v107_fototeca_1992_ZonaTE",
           "temas": []
         },
         {
-          "nombre": "v107_fototeca_1992_ZonaTE",
-          "titulo": "v107_fototeca_1992_ZonaTE",
+          "nombre": "v107_fototeca_1992_catza",
+          "titulo": "v107_fototeca_1992_catza",
           "temas": []
         },
         {
@@ -22078,6 +22044,11 @@
           "temas": []
         },
         {
+          "nombre": "v107_fototeca_2004_2006_capitalesprovincia_centroides",
+          "titulo": "v107_fototeca_2004_2006_capitalesprovincia_centroides",
+          "temas": []
+        },
+        {
           "nombre": "v107_fototeca_2005_2019_urbana_d",
           "titulo": "v107_fototeca_2005_2019_urbana_d",
           "temas": []
@@ -22148,8 +22119,18 @@
           "temas": []
         },
         {
+          "nombre": "v107_fototeca_VuelosIndex_1979_2000_CHE",
+          "titulo": "v107_fototeca_VuelosIndex_1979_2000_CHE",
+          "temas": []
+        },
+        {
           "nombre": "v107_fototeca_VuelosIndex_1980_EbroCHE",
           "titulo": "v107_fototeca_VuelosIndex_1980_EbroCHE",
+          "temas": []
+        },
+        {
+          "nombre": "v107_fototeca_VuelosIndex_1980_RedDPZ",
+          "titulo": "v107_fototeca_VuelosIndex_1980_RedDPZ",
           "temas": []
         },
         {
@@ -22218,6 +22199,11 @@
           "temas": []
         },
         {
+          "nombre": "v107_fototeca_VuelosIndex_1993_ZonaHU_kk",
+          "titulo": "v107_fototeca_VuelosIndex_1993_ZonaHU_kk",
+          "temas": []
+        },
+        {
           "nombre": "v107_fototeca_VuelosIndex_1994_Canal",
           "titulo": "v107_fototeca_VuelosIndex_1994_Canal",
           "temas": []
@@ -22255,16 +22241,6 @@
         {
           "nombre": "v107_fototeca_vuelosindex_1977_IGN",
           "titulo": "v107_fototeca_vuelosindex_1977_IGN",
-          "temas": []
-        },
-        {
-          "nombre": "v107_fototeca_vuelosindex_1979_2000_CHE",
-          "titulo": "v107_fototeca_vuelosindex_1979_2000_CHE",
-          "temas": []
-        },
-        {
-          "nombre": "v107_fototeca_vuelosindex_1980_RedDPZ",
-          "titulo": "v107_fototeca_vuelosindex_1980_RedDPZ",
           "temas": []
         },
         {
@@ -22322,16 +22298,11 @@
         },
         {
           "nombre": "v108_ps_zepa_es24_s",
-          "titulo": "RN2000 |ZEPA | Zona de Especial Protección para las Aves",
+          "titulo": "RN2000 | ZEPA | Zona de Especial Protección para las Aves",
           "temas": [
             "espacios_naturales_protegidos",
             "red_natura_2000"
           ]
-        },
-        {
-          "nombre": "v108_rtc_cotos",
-          "titulo": "v108_rtc_cotos",
-          "temas": []
         },
         {
           "nombre": "v109_BCA5_CubiertaTer_lin",
@@ -22347,20 +22318,6 @@
           "nombre": "v109_basculas",
           "titulo": "v109_basculas",
           "temas": []
-        },
-        {
-          "nombre": "v109_bic_bienes_limites_ATLAS",
-          "titulo": "v109_bic_bienes_limites_ATLAS",
-          "temas": [
-            "patrimonio_cultural"
-          ]
-        },
-        {
-          "nombre": "v109_bic_bienes_puntos_ATLAS",
-          "titulo": "v109_bic_bienes_puntos_ATLAS",
-          "temas": [
-            "patrimonio_cultural"
-          ]
         },
         {
           "nombre": "v109_pozo_hielo_inventario",
@@ -22493,21 +22450,6 @@
           "temas": []
         },
         {
-          "nombre": "v204_siose_2014_rs_01_100k",
-          "titulo": "v204_siose_2014_rs_01_100k",
-          "temas": []
-        },
-        {
-          "nombre": "v204_siose_2014_rs_01_25k",
-          "titulo": "v204_siose_2014_rs_01_25k",
-          "temas": []
-        },
-        {
-          "nombre": "v204_siose_2014_rs_01_300k",
-          "titulo": "v204_siose_2014_rs_01_300k",
-          "temas": []
-        },
-        {
           "nombre": "v204_siose_2014_rs_12_100k",
           "titulo": "v204_siose_2014_rs_12_100k",
           "temas": []
@@ -22623,11 +22565,6 @@
           "temas": []
         },
         {
-          "nombre": "v206_sector_salud",
-          "titulo": "v206_sector_salud",
-          "temas": []
-        },
-        {
           "nombre": "v206_zonas_salud_atlas",
           "titulo": "v206_zonas_salud_atlas",
           "temas": []
@@ -22673,8 +22610,13 @@
           "temas": []
         },
         {
+          "nombre": "v212_aluviales",
+          "titulo": "v212_aluviales",
+          "temas": []
+        },
+        {
           "nombre": "v218_tipos_de_habitats_s",
-          "titulo": "SD  | Tipos de Hábitats de Interés Comunitario de Aragón (Teselas)",
+          "titulo": "SD |  Tipos de Hábitat de Interés Comunitario de Aragón (Teselas)",
           "temas": []
         },
         {
@@ -22720,11 +22662,6 @@
         {
           "nombre": "v308_ffeuropeos_proyectos",
           "titulo": "v308_ffeuropeos_proyectos",
-          "temas": []
-        },
-        {
-          "nombre": "v308_oma_barrancos",
-          "titulo": "OMA | Barrancos para barranquismo",
           "temas": []
         },
         {
@@ -23017,6 +22954,11 @@
           "temas": []
         },
         {
+          "nombre": "zonas_salud",
+          "titulo": "zonas_salud",
+          "temas": []
+        },
+        {
           "nombre": "zonasnga_subvencion_b",
           "titulo": "zonasnga_subvencion_b",
           "temas": []
@@ -23028,7 +22970,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "aragon_siua_urbanismo",
@@ -23178,16 +23120,16 @@
           ]
         },
         {
-          "nombre": "infreq",
-          "titulo": "v_modelodatunicurbanismo_acuerdo",
-          "temas": [
-            "planeamiento_urbanistico"
-          ]
-        },
-        {
           "nombre": "inventario",
           "titulo": "inventario",
           "temas": []
+        },
+        {
+          "nombre": "prueba_clasificacion",
+          "titulo": "pruebaclasificacion",
+          "temas": [
+            "planeamiento_urbanistico"
+          ]
         },
         {
           "nombre": "siua_rios",
@@ -23210,7 +23152,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "aragon_inaga_montes_vp",
@@ -23268,7 +23210,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "valencia_espacios_protegidos",
@@ -23426,7 +23368,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "valencia_planeamiento",
@@ -23500,7 +23442,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "valencia_patrimonio_igpcv",
@@ -23557,7 +23499,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "valencia_patricova",
@@ -23848,7 +23790,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "valencia_forestal",
@@ -24027,7 +23969,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "baleares_enp",
@@ -24125,7 +24067,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "baleares_muib_urbanismo",
@@ -24213,7 +24155,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "baleares_inundabilidad",
@@ -24313,7 +24255,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "murcia_proteccion",
@@ -24370,7 +24312,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "murcia_planeamiento",
@@ -24602,7 +24544,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "murcia_patrimonio",
@@ -24664,7 +24606,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "murcia_montes_vias_pecuarias",
@@ -24742,7 +24684,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "andalucia_enp",
@@ -24771,7 +24713,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "andalucia_inundables",
@@ -24802,7 +24744,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "andalucia_montes",
@@ -24833,7 +24775,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "andalucia_vias_pecuarias",
@@ -24878,7 +24820,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "andalucia_patrimonio_iaph",
@@ -24938,7 +24880,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "extremadura_lugares_protegidos",
@@ -25021,7 +24963,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "extremadura_urbanismo",
@@ -25360,7 +25302,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "extremadura_patrimonio",
@@ -25438,7 +25380,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "extremadura_vias_pecuarias",
@@ -25483,7 +25425,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "clm_espacios_protegidos",
@@ -25505,7 +25447,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "clm_planeamiento",
@@ -25529,7 +25471,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "clm_patrimonio",
@@ -25604,7 +25546,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "clm_vias_pecuarias",
@@ -25642,7 +25584,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "clm_montes",
@@ -25664,7 +25606,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "clm_inundables",
@@ -25701,7 +25643,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cyl_espacios_naturales",
@@ -25769,7 +25711,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cyl_urbanismo",
@@ -25875,7 +25817,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cyl_patrimonio",
@@ -25932,7 +25874,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "cyl_montes_vias_pecuarias",
@@ -26030,7 +25972,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "madrid_lugares_protegidos",
@@ -26102,7 +26044,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "madrid_uso_suelo",
@@ -26396,7 +26338,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "madrid_bic",
@@ -26444,7 +26386,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "madrid_zonas",
@@ -26677,7 +26619,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "madrid_zonas_riesgo",
@@ -27567,7 +27509,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "canarias_espacios_naturales",
@@ -27598,7 +27540,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "canarias_planeamiento",
@@ -27714,7 +27656,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "canarias_bic",
@@ -27787,7 +27729,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "canarias_mup",
@@ -27818,7 +27760,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "siu_clases_suelo_wms",
@@ -27922,7 +27864,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "siu_clases_suelo_wfs",
@@ -28036,7 +27978,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "galicia_pba_sectoriales",
@@ -28093,7 +28035,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "mallorca_patrimonio",
@@ -28161,7 +28103,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "menorca_ide",
@@ -36194,7 +36136,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "asturias_rpgur_esri",
@@ -36210,7 +36152,7 @@
       "titulo": "",
       "capas": [],
       "detalle": "responde pero no publica ninguna capa consultable",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "rediam_dph_andalucia",
@@ -36292,7 +36234,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "idee_transportes_wfs",
@@ -36308,7 +36250,7 @@
       "titulo": "",
       "capas": [],
       "detalle": "responde pero no publica ninguna capa consultable",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "idee_transportes_wms",
@@ -36378,7 +36320,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "mitma_mapa_trafico",
@@ -36415,7 +36357,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "madrid_red_viaria",
@@ -36439,7 +36381,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "chduero_mirame",
@@ -37849,7 +37791,7 @@
         }
       ],
       "detalle": "",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "gasoductos_hidrocarburos",
@@ -37865,7 +37807,7 @@
       "titulo": "",
       "capas": [],
       "detalle": "No hay geoservicio público de la red de gasoductos. Enagás solo ofrece SITGAS, un portal B2B para empresas con relación contractual. Requiere verificación manual: no puede darse por limpio automáticamente.",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "servidumbres_aeronauticas",
@@ -37881,7 +37823,7 @@
       "titulo": "",
       "capas": [],
       "detalle": "AESA publica un visor web de servidumbres aeronáuticas pero no un WMS/WFS abierto. Requiere verificación manual en su visor.",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     },
     {
       "id": "mapama_rednatura_ABANDONADO",
@@ -37897,7 +37839,7 @@
       "titulo": "",
       "capas": [],
       "detalle": "excepción del servicio: Referencia a objeto no establecida como instancia de un objeto.     System.NullReferenceException: Referencia a objeto",
-      "verificado_en": "2026-08-15T16:39:09+00:00"
+      "verificado_en": "2026-08-15T16:49:25+00:00"
     }
   ]
 }

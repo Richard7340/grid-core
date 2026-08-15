@@ -36,8 +36,11 @@ TEMAS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     ),
     "zonas_inundables": (
         (r"inunda", r"inundab", r"\barpsi", r"\bflood\b", r"uholde",
-         r"zona\s*de\s*flujo\s*preferente", r"riesgo\s*hidr"),
-        (),
+         r"zona\s*(?:de\s*)?flujo\s*preferente", r"riesgo\s*hidr"),
+        # La elevación con la que se CALCULAN las zonas inundables no es una capa de
+        # inundabilidad. El SNCZI publica "Modelo Digital del Terreno de las ARPSIs":
+        # consultarlo no dice si un punto se inunda.
+        (r"modelo\s*digital\s*del?\s*terreno", r"\bmdt\b", r"gridcoverage"),
     ),
     "vias_pecuarias": (
         (r"v[ií]as?\s*pecuarias?", r"vias_pecuarias", r"\bvvpp\b", r"\bvp[_\s]",

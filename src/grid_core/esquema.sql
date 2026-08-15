@@ -247,3 +247,42 @@ LEFT JOIN red.nudo_zona nz ON nz.nudo_id = c.nudo_id AND nz.periodo = c.periodo
 LEFT JOIN red.zona_rdt z ON z.id = nz.zona_id AND z.periodo = nz.periodo
 GROUP BY c.nudo_id, n.nombre, n.ccaa, n.tension_kv, c.periodo, c.servicio,
          c.margen_mges_mw, c.margen_mpe_mw, c.limitante_mpe;
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- El catálogo de capas oficiales, para que lo consulten el mapa y el agente.
+--
+-- La fuente que manda es config/capas.json, que se versiona en git y se lee a mano.
+-- Esto es su copia consultable: se sincroniza, no se edita.
+--
+-- Se guarda ENTERO, incluidos los servicios caídos y las capas que no tienen fuente
+-- pública (gasoductos, servidumbres aeronáuticas). Lo que no consta aquí acabaría
+-- dándose por consultado, y "sin afección" sobre algo que nunca se miró es la mentira
+-- más cara que puede contar una prefactibilidad.
+CREATE SCHEMA IF NOT EXISTS capas;
+
+CREATE TABLE IF NOT EXISTS capas.servicio (
+    id                text PRIMARY KEY,
+    organismo         text NOT NULL,
+    ambito            text NOT NULL,   -- 'nacional' o el nombre de la comunidad
+    tema              text NOT NULL,
+    severidad         text NOT NULL,
+    url               text NOT NULL,
+    protocolo         text NOT NULL,
+    fuente_documental text NOT NULL DEFAULT '',
+    estado            text NOT NULL DEFAULT 'sin_sondear',
+    version           text NOT NULL DEFAULT '',
+    titulo            text NOT NULL DEFAULT '',
+    detalle           text NOT NULL DEFAULT '',
+    verificado_en     timestamptz
+);
+
+CREATE TABLE IF NOT EXISTS capas.capa (
+    servicio_id text NOT NULL REFERENCES capas.servicio(id) ON DELETE CASCADE,
+    nombre      text NOT NULL,
+    titulo      text NOT NULL DEFAULT '',
+    temas       text[] NOT NULL DEFAULT '{}',
+    PRIMARY KEY (servicio_id, nombre)
+);
+
+CREATE INDEX IF NOT EXISTS ix_capa_temas ON capas.capa USING gin (temas);
+CREATE INDEX IF NOT EXISTS ix_servicio_ambito ON capas.servicio (ambito, estado);

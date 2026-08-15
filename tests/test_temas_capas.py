@@ -114,3 +114,12 @@ def test_reconoce_el_dominio_publico_hidraulico_de_andalucia():
     assert "dominio_publico_hidraulico" in clasificar("cauces_dph_deslindado_inter", "")
     assert "dominio_publico_hidraulico" in clasificar("AIGUA_DPH", "")
     assert "dominio_publico_hidraulico" in clasificar("Zona_flujo_preferente_intra", "")
+
+
+def test_no_confunde_el_modelo_del_terreno_con_la_zona_inundable():
+    """Caso real del SNCZI: 'Modelo Digital del Terreno de las ARPSIs' es la elevación
+    con la que se CALCULAN las zonas inundables, no las zonas inundables. Consultarlo no
+    dice si un punto se inunda."""
+    temas = clasificar("EL.GridCoverage", "Modelo Digital del Terreno de las ARPSIs")
+
+    assert "zonas_inundables" not in temas
