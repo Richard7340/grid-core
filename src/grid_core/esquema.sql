@@ -376,3 +376,22 @@ CREATE TABLE IF NOT EXISTS costes.suelo (
 
 CREATE INDEX IF NOT EXISTS ix_suelo_zona ON costes.suelo (provincia, municipio, regimen);
 CREATE INDEX IF NOT EXISTS ix_suelo_geom ON costes.suelo USING gist (geom);
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Precios del mercado diario. Se guarda el dato REAL publicado por OMIE, sin tocar.
+--
+-- La proyección a los años de vida útil de un proyecto se calcula a partir de aquí y se
+-- guarda aparte (mercado.curva), porque son cosas distintas: esto es un hecho y aquello
+-- es una hipótesis nuestra. Mezclarlas sería vender una opinión como si fuera un dato.
+CREATE SCHEMA IF NOT EXISTS mercado;
+
+CREATE TABLE IF NOT EXISTS mercado.precio_diario (
+    fecha            date    NOT NULL,
+    periodo          integer NOT NULL CHECK (periodo BETWEEN 1 AND 96),
+    espana_eur_mwh   numeric NOT NULL,
+    portugal_eur_mwh numeric,
+    descargado_en    timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (fecha, periodo)
+);
+
+CREATE INDEX IF NOT EXISTS ix_precio_fecha ON mercado.precio_diario (fecha);
