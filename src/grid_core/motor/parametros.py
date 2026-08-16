@@ -13,6 +13,7 @@ from dataclasses import dataclass, field, fields, replace
 
 from grid_core.analisis.criterio import Umbrales
 from grid_core.analisis.tecnologias import TECNOLOGIAS
+from grid_core.finanzas.degradacion import DEGRADACION
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,18 @@ class Parametros:
     prima_aval_anual: float | None
     anios_vida: int
 
+    # Degradación de los equipos, que el usuario puede ajustar a la garantía que tenga.
+    degradacion_anual: float
+
+    # Qué capas se exigen. Por defecto las bloqueantes de la tecnología, pero un promotor
+    # puede querer añadir condicionantes o quitar alguna que en su caso no aplique.
+    capas_exigidas: tuple
+
+    # Filtros de red: mirar solo cierta distribuidora o cierto nivel de tensión.
+    distribuidoras: tuple
+    tension_min_kv: float | None
+    tension_max_kv: float | None
+
     # Qué campos ha cambiado el usuario respecto de los valores del sistema.
     modificados: frozenset = field(default_factory=frozenset)
 
@@ -66,6 +79,11 @@ class Parametros:
             soterrada=False,
             prima_aval_anual=None,
             anios_vida=25,
+            degradacion_anual=DEGRADACION[tecnologia].tasa_anual,
+            capas_exigidas=ficha.bloqueantes,
+            distribuidoras=(),
+            tension_min_kv=None,
+            tension_max_kv=None,
         )
 
     def con(self, **cambios) -> "Parametros":

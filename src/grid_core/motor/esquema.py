@@ -71,6 +71,22 @@ VARIABLES: list[Variable] = [
              "Coste anual de la garantía ante el gestor de red, sobre el importe "
              "avalado. Depende del avalista y del riesgo del promotor.", "usuario",
              "", 0.0, 0.10),
+    Variable("degradacion_anual", "Degradación anual", "fracción", "implantacion",
+             "Pérdida de rendimiento por año. En un BESS depende sobre todo de los "
+             "ciclos; ajústala a la garantía de tu fabricante.", "sistema",
+             "Garantías habituales de fabricante", 0.0, 0.10),
+    Variable("capas_exigidas", "Capas que deben estar limpias", "lista", "restricciones",
+             "Qué afecciones descartan un emplazamiento. Por defecto las bloqueantes de "
+             "la tecnología; puedes añadir condicionantes o quitar las que no apliquen "
+             "a tu caso.", "sistema", "Jerarquía de restricciones de grid-core"),
+    Variable("distribuidoras", "Distribuidoras", "lista", "red",
+             "Limitar la búsqueda a una o varias distribuidoras. Vacío es todas.",
+             "sistema", "Red cargada en el sistema"),
+    Variable("tension_min_kv", "Tensión mínima", "kV", "red",
+             "Filtrar nudos por nivel de tensión. Afecta al peaje y al coste de la "
+             "posición de conexión.", "usuario", "", 0.0, 400.0),
+    Variable("tension_max_kv", "Tensión máxima", "kV", "red",
+             "Filtrar nudos por nivel de tensión.", "usuario", "", 0.0, 400.0),
     Variable("anios_vida", "Vida útil del proyecto", "años", "financiacion",
              "Horizonte del modelo. Más allá del último año cotizado en el mercado de "
              "futuros, el precio es una hipótesis.", "sistema",
