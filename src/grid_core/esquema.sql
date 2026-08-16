@@ -310,3 +310,69 @@ CREATE TABLE IF NOT EXISTS capas.geometria (
 
 CREATE INDEX IF NOT EXISTS ix_geometria_geom ON capas.geometria USING gist (geom);
 CREATE INDEX IF NOT EXISTS ix_geometria_capa ON capas.geometria (servicio_id, capa);
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Costes: equipos, BOS y terreno.
+--
+-- NACE VACÍO A PROPÓSITO. Aquí no hay ni una cifra puesta por el sistema: los precios
+-- vienen de proveedores reales y de la experiencia de quien desarrolla. Un número
+-- plausible metido de oficio acabaría en un modelo financiero como si fuera un dato, y
+-- un fondo no puede recibir eso.
+--
+-- Todo precio lleva SU FUENTE y SU FECHA. Sin ellas no entra: un precio de equipo sin
+-- fecha es inservible a los seis meses, y sin proveedor no se puede volver a pedir.
+CREATE SCHEMA IF NOT EXISTS costes;
+
+CREATE TABLE IF NOT EXISTS costes.proveedor (
+    id          text PRIMARY KEY,
+    nombre      text NOT NULL,
+    tipo        text NOT NULL,   -- fabricante | epc | distribuidor | ingenieria
+    tecnologias text[] NOT NULL DEFAULT '{}',
+    contacto    text,
+    notas       text,
+    alta_en     timestamptz NOT NULL DEFAULT now()
+);
+
+-- Precio de un concepto para una tecnología, con su unidad y su vigencia.
+CREATE TABLE IF NOT EXISTS costes.precio (
+    id            bigserial PRIMARY KEY,
+    tecnologia    text NOT NULL,        -- FV | EOL | BESS | DC | H2
+    concepto      text NOT NULL,        -- modulos | inversor | bateria | bos | obra_civil...
+    unidad        text NOT NULL,        -- EUR/MW | EUR/MWh | EUR/km | EUR/ud
+    importe       numeric NOT NULL,
+    moneda        text NOT NULL DEFAULT 'EUR',
+    -- El precio depende del tamaño y de la tensión: no cuesta lo mismo el MW de una
+    -- planta de 5 MW que el de una de 200, ni conectar en 20 kV que en 220.
+    potencia_min_mw numeric,
+    potencia_max_mw numeric,
+    tension_kv      numeric,
+    proveedor_id  text REFERENCES costes.proveedor(id),
+    fuente        text NOT NULL,        -- oferta, factura, base de datos, estimación propia
+    fecha         date NOT NULL,
+    fiabilidad    text NOT NULL DEFAULT 'estimacion'
+                  CHECK (fiabilidad IN ('oferta_firme', 'oferta_indicativa',
+                                        'historico_propio', 'estimacion')),
+    notas         text
+);
+
+CREATE INDEX IF NOT EXISTS ix_precio_busqueda
+    ON costes.precio (tecnologia, concepto, fecha DESC);
+
+-- Precio del suelo por zona. Igual: solo entra dato de origen conocido. NADA de scraping
+-- de portales inmobiliarios; catastro como base y ofertas que los proveedores aporten.
+CREATE TABLE IF NOT EXISTS costes.suelo (
+    id          bigserial PRIMARY KEY,
+    provincia   text NOT NULL,
+    municipio   text,
+    uso         text,                   -- rustico | industrial | urbanizable
+    regimen     text NOT NULL CHECK (regimen IN ('compra', 'arrendamiento')),
+    importe     numeric NOT NULL,
+    unidad      text NOT NULL,          -- EUR/ha | EUR/ha/anio | EUR/m2
+    fuente      text NOT NULL,
+    fecha       date NOT NULL,
+    geom        geometry(Point, 4326),
+    notas       text
+);
+
+CREATE INDEX IF NOT EXISTS ix_suelo_zona ON costes.suelo (provincia, municipio, regimen);
+CREATE INDEX IF NOT EXISTS ix_suelo_geom ON costes.suelo USING gist (geom);
