@@ -121,3 +121,86 @@ def test_el_termino_de_potencia_es_un_dato_de_entrada_y_no_se_inventa():
     """Lo publica la CNMC y cambia cada año: el módulo no lleva un número dentro."""
     with pytest.raises(TypeError):
         prestacion_mensual("6.2TD", potencia_kw=10_000, meses_desde_el_permiso=4)
+
+
+# ---------------------------------------------------------------------------
+# El segmento tarifario sale de la tensión del punto de conexión
+# ---------------------------------------------------------------------------
+#
+# Circular 3/2020 de la CNMC, art. 6.2. Los cortes son INCLUSIVOS HACIA ARRIBA, y ahí es
+# donde se equivoca quien los codifica de memoria: 30, 72,5 y 145 kV suben de segmento, y
+# resulta que son justo los valores nominales más habituales de la red española.
+
+from grid_core.finanzas.prestacion import segmento_de_tension, paga_prestacion
+
+
+def test_los_tramos_de_tension_corresponden_a_sus_segmentos():
+    assert segmento_de_tension(20) == "6.1TD"
+    assert segmento_de_tension(45) == "6.2TD"
+    assert segmento_de_tension(132) == "6.3TD"
+    assert segmento_de_tension(220) == "6.4TD"
+
+
+def test_los_cortes_son_inclusivos_hacia_arriba():
+    """Exactamente 30, 72,5 y 145 kV SUBEN de segmento: es el error clásico."""
+    assert segmento_de_tension(30) == "6.2TD"
+    assert segmento_de_tension(72.5) == "6.3TD"
+    assert segmento_de_tension(145) == "6.4TD"
+
+
+def test_justo_por_debajo_del_corte_se_queda_en_el_segmento_anterior():
+    assert segmento_de_tension(29.9) == "6.1TD"
+    assert segmento_de_tension(144.9) == "6.3TD"
+
+
+def test_un_punto_de_exactamente_un_kilovoltio_no_tiene_factor_aplicable():
+    """Laguna real de la norma: sujeto a la prestación (art. 11.1) pero es NT0, y la
+    DT 1ª solo asigna factor k a los segmentos 6.1TD a 6.4TD. Exigible e incalculable."""
+    assert segmento_de_tension(1.0) is None
+
+
+# ---------------------------------------------------------------------------
+# El almacenamiento y la Resolución de la CNMC de 31 de julio de 2026
+# ---------------------------------------------------------------------------
+
+def test_un_almacenamiento_en_transporte_no_paga_nunca():
+    """Resuelve quinto.5: sus permisos son flexibles SIN necesidad de reconversión."""
+    r = paga_prestacion("BESS", tension_kv=220)
+
+    assert r.paga is False
+    assert r.definitivo is True
+
+
+def test_un_almacenamiento_nuevo_tampoco_paga():
+    """Resuelve primero.3: nace analizándose como solicitud de acceso flexible."""
+    r = paga_prestacion("BESS", tension_kv=45, permiso_anterior_a_septiembre_2026=False)
+
+    assert r.paga is False
+
+
+def test_un_almacenamiento_en_distribucion_con_permiso_previo_esta_en_riesgo():
+    """Única hipótesis de pago: dejar pasar la ventana de conversión de 2027."""
+    r = paga_prestacion("BESS", tension_kv=45, permiso_anterior_a_septiembre_2026=True,
+                        convertido_a_flexible=False)
+
+    assert r.paga is True
+    assert "ventana" in r.motivo.lower() or "conver" in r.motivo.lower()
+
+
+def test_si_convierte_el_permiso_dentro_de_la_ventana_deja_de_estar_en_riesgo():
+    r = paga_prestacion("BESS", tension_kv=45, permiso_anterior_a_septiembre_2026=True,
+                        convertido_a_flexible=True)
+
+    assert r.paga is False
+
+
+def test_una_demanda_ordinaria_si_paga():
+    """El centro de datos no tiene la exención: es consumidor de verdad."""
+    assert paga_prestacion("DC", tension_kv=220).paga is True
+
+
+def test_la_exencion_del_almacenamiento_dice_que_es_interpretativa():
+    """Ninguna norma dice literalmente 'el almacenamiento no paga': se construye."""
+    r = paga_prestacion("BESS", tension_kv=220)
+
+    assert "interpret" in r.aviso.lower() or "a contrario" in r.aviso.lower()

@@ -12,16 +12,20 @@ y quien retiene capacidad sin construir paga cada vez más por retenerla.
 Un proyecto que tarda tres años en arrancar no paga tres veces el primer importe. Paga
 bastante más, porque por el camino el factor ha subido cinco veces.
 
-Tres cosas que este módulo NO sabe y que dice en vez de suponer:
+Tres cosas verificadas que conviene tener presentes:
 
-- **Si el incremento tiene techo.** El texto leído no lo dice. Proyectado a diez años, un
-  factor que sube 0,75 cada semestre da cifras absurdas, así que probablemente exista un
-  límite en algún sitio; pero "probablemente" no se mete en un modelo financiero.
-- **Qué acto detiene el pago.** La norma dice "hasta el inicio de la actividad". Si eso es
-  la autorización de explotación, el acta de puesta en servicio o el primer consumo real
-  cambia meses de cuota.
-- **El término de potencia** lo publica la CNMC y cambia cada año, así que es un dato de
-  entrada obligatorio: el módulo no lleva ningún número dentro.
+- **El factor NO tiene techo.** Comprobado por búsqueda de «máximo», «tope» y «límite» en
+  el art. 11 y en la DT 1ª: ninguna aparición. A los cinco años se sextuplica en los cuatro
+  segmentos. El único límite real es firmar el contrato de acceso o que caduque el permiso.
+- **El reloj no se para durante la construcción.** No hay causa de suspensión por obra en
+  curso, licencia pendiente ni recurso. El escalado castiga justo al proyecto que se
+  retrasa por motivos ajenos a su voluntad.
+- **El pago cesa al firmar el contrato de acceso de terceros a la red** (art. 11.1 in
+  fine). NO con la autorización de explotación ni con el acta de puesta en servicio. Eso
+  lo convierte en una decisión del promotor, no en un dato exógeno.
+
+El **término de potencia** lo publica la CNMC y cambia cada año, así que es un dato de
+entrada obligatorio: el módulo no lleva ningún número dentro.
 """
 
 from dataclasses import dataclass
@@ -39,11 +43,14 @@ MESES_EXENTOS = 3
 MESES_POR_SEMESTRE = 6
 
 AVISO = (
-    "El factor sube cada seis meses desde la obtención del permiso y en el texto leído NO "
-    "consta ningún TECHO: proyectado a varios años da cifras que conviene contrastar antes "
-    "de usarlas. Tampoco está resuelto qué acto marca el «inicio de la actividad» que "
-    "detiene el pago. La cuota se minora contra peajes al 100% el primer año y al 80% "
-    "desde el segundo, de modo que no se pierde entera: se adelanta."
+    "El factor sube cada seis meses desde la obtención del permiso y NO tiene techo: "
+    "verificado por búsqueda en el art. 11 y en la DT 1ª. El reloj tampoco se para durante "
+    "la construcción. El pago cesa al firmar el contrato de acceso de terceros a la red "
+    "(art. 11.1). La cuota se minora contra peajes al 100% el primer año y al 80% desde el "
+    "segundo, PERO con dos topes: se ajusta por la ratio entre potencia contratada y "
+    "capacidad reservada, y no puede superar el coste por peaje de cada factura, así que la "
+    "recuperación es un flujo a descontar, no un neteo. Si el permiso caduca se pierde "
+    "entera."
 )
 
 
@@ -115,4 +122,125 @@ def prestacion_mensual(
         meses_desde_el_permiso=meses_desde_el_permiso,
         meses_pagados=pagados,
         total_acumulado_eur=acumulado,
+    )
+
+
+# ---------------------------------------------------------------------------
+# De la tensión del punto de conexión al segmento tarifario
+# ---------------------------------------------------------------------------
+#
+# Circular 3/2020 de la CNMC, art. 6.2. Los cortes son INCLUSIVOS HACIA ARRIBA, y ahí se
+# equivoca quien los escribe de memoria: exactamente 30, 72,5 y 145 kV SUBEN de segmento.
+# Y resulta que son los valores nominales más habituales de la red española (30, 45, 66,
+# 132, 220, 400), así que el error caería justo donde más duele.
+#
+# Ojo también a de dónde se toma la tensión: la Circular habla de «suministros conectados
+# en tensiones...», es decir la del PUNTO DE CONEXIÓN. Derivarla del nudo de REE en vez del
+# punto frontera desvía el segmento en toda conexión con transformación intermedia.
+TRAMOS = (
+    (1.0, 30.0, "6.1TD"),
+    (30.0, 72.5, "6.2TD"),
+    (72.5, 145.0, "6.3TD"),
+    (145.0, float("inf"), "6.4TD"),
+)
+
+
+def segmento_de_tension(tension_kv: float) -> str | None:
+    """El segmento tarifario de un punto de conexión, o None si no le corresponde ninguno.
+
+    Devuelve None por debajo o justo en 1 kV: eso es nivel NT0, y la DT 1ª del RDL 7/2026
+    sólo asigna factor k a los segmentos 6.1TD a 6.4TD. Un punto de exactamente 1 kV queda
+    sujeto a la prestación por el art. 11.1 pero sin factor con el que calcularla: es una
+    laguna de la norma, no un descuido de este módulo.
+    """
+    for minimo, maximo, segmento in TRAMOS:
+        if minimo < tension_kv < maximo or (tension_kv == minimo and minimo > 1.0):
+            return segmento
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Quién paga y quién no
+# ---------------------------------------------------------------------------
+
+TENSION_TRANSPORTE_KV = 220.0
+
+AVISO_EXENCION = (
+    "Ninguna norma dice con todas las letras «el almacenamiento no paga la prestación»: la "
+    "conclusión se construye por interpretación sistemática y a contrario de cuatro normas "
+    "(art. 6.1 de la Ley 24/2013 separa consumidores de titulares de almacenamiento; el "
+    "art. 2.2.d) de la Circular 3/2020 exime de peajes a las baterías, de modo que la "
+    "fórmula del art. 11.2 se queda sin segmento tarifario; y el resuelve quinto de la "
+    "Resolución de la CNMC de 31/07/2026 solo amenaza con la prestación a quien NO se "
+    "adapte). Es sólida, pero si el importe es material conviene confirmarla por escrito "
+    "con el gestor de red."
+)
+
+
+@dataclass
+class Sujecion:
+    """Si un proyecto queda sujeto a la prestación, y por qué."""
+
+    paga: bool
+    motivo: str
+    norma: str = "Resolución de la CNMC de 31/07/2026 (BOE-A-2026-17571)"
+    definitivo: bool = False
+    aviso: str = ""
+
+
+def paga_prestacion(
+    tecnologia: str,
+    tension_kv: float,
+    permiso_anterior_a_septiembre_2026: bool = False,
+    convertido_a_flexible: bool = True,
+) -> Sujecion:
+    """¿Este proyecto paga la prestación por reserva de capacidad?
+
+    Para el almacenamiento la respuesta es casi siempre que no, y con una única hipótesis
+    de pago: un BESS en distribución con permiso de demanda anterior a septiembre de 2026
+    que deje pasar la ventana de conversión de 2027. Es un riesgo de gestión con fecha
+    límite, no un coste esperado.
+    """
+    if tecnologia not in ("BESS", "BESS_HIB"):
+        return Sujecion(
+            paga=True,
+            motivo="Demanda ordinaria: sujeta por el art. 11.1 del RDL 7/2026 al estar el "
+            "punto de conexión en 1 kV o más.",
+            norma="RDL 7/2026, art. 11.1",
+        )
+
+    if tension_kv >= TENSION_TRANSPORTE_KV:
+        return Sujecion(
+            paga=False,
+            motivo="Almacenamiento conectado a la red de TRANSPORTE: sus permisos «se "
+            "consideran permisos de acceso flexible sin necesidad de reconversión» "
+            "(resuelve quinto.5). Sin condición ni ventana temporal.",
+            definitivo=True,
+            aviso=AVISO_EXENCION,
+        )
+
+    if not permiso_anterior_a_septiembre_2026:
+        return Sujecion(
+            paga=False,
+            motivo="Almacenamiento nuevo: sus solicitudes de acceso de demanda «se "
+            "analizarán como solicitudes de acceso flexible» (resuelve primero.3). Nace "
+            "flexible, no hay nada que convertir.",
+            aviso=AVISO_EXENCION,
+        )
+
+    if convertido_a_flexible:
+        return Sujecion(
+            paga=False,
+            motivo="Permiso convertido a acceso flexible dentro de la ventana: conserva "
+            "las exenciones de peajes y cargos y queda fuera de la prestación.",
+            aviso=AVISO_EXENCION,
+        )
+
+    return Sujecion(
+        paga=True,
+        motivo="ÚNICA hipótesis de pago: almacenamiento en distribución con permiso de "
+        "demanda anterior a septiembre de 2026 que NO convierta sus permisos dentro de la "
+        "ventana (aproximadamente de marzo a junio de 2027). Perderla implica perder "
+        "también las exenciones de peajes y cargos (resuelve quinto.1.a).ii). Modélese "
+        "como riesgo de gestión con fecha límite, no como coste esperado.",
     )
