@@ -210,3 +210,64 @@ def test_una_denegacion_se_registra_como_tal():
 
     assert p.fase == "denegacion"
     assert p.cuenta_para_plazos is False
+
+
+# ---------------------------------------------------------------------------
+# Cifras imposibles: el boletín también se equivoca
+# ---------------------------------------------------------------------------
+#
+# Caso real del BOCYL (17/07/2026): «una instalación de almacenamiento de 20.367 MW».
+# En español el punto separa miles, así que son veinte mil megavatios de baterías. La
+# competencia autonómica llega a 50 MW: es un error de puntuación del propio anuncio.
+#
+# No se puede saber si quisieron decir 20,367 MW o 20.367. Elegir una lectura sería
+# inventar; guardar la literal metería 20 GW fantasma en la capacidad de un nudo. Se
+# marca como dudosa y se deja fuera de los agregados.
+
+ALMACENAMIENTO_IMPOSIBLE = (
+    "RESOLUCIÓN de 7 de julio de 2026, del Servicio Territorial de Industria, Comercio y "
+    "Economía de Soria, de autorización administrativa previa y autorización "
+    "administrativa de construcción de la hibridación del parque eólico «BESS Rea "
+    "Unificado» con una instalación de almacenamiento de 20.367 MW, en el término "
+    "municipal de Trévago (Soria), promovido por «Danta de Energías, S.A.»."
+)
+
+
+def test_una_potencia_imposible_se_marca_como_dudosa():
+    p = extraer_proyecto(ALMACENAMIENTO_IMPOSIBLE)
+
+    assert p.potencia_dudosa is True
+
+
+def test_una_potencia_dudosa_no_entra_en_los_agregados():
+    """Veinte gigavatios fantasma falsearían la saturación de un nudo entero."""
+    p = extraer_proyecto(ALMACENAMIENTO_IMPOSIBLE)
+
+    assert p.potencia_para_agregar is None
+
+
+def test_una_potencia_dudosa_conserva_lo_que_decia_el_anuncio():
+    """Se guarda para que alguien pueda ir al boletín y comprobarlo, no se borra."""
+    p = extraer_proyecto(ALMACENAMIENTO_IMPOSIBLE)
+
+    assert p.potencia_mw == 20367.0
+    assert "20.367" in p.aviso_de_potencia
+
+
+def test_una_potencia_normal_no_se_marca_ni_se_excluye():
+    p = extraer_proyecto(PRORROGA_AMBIENTAL)
+
+    assert p.potencia_dudosa is False
+    assert p.potencia_para_agregar == 47.66
+
+
+def test_el_limite_de_lo_plausible_deja_pasar_un_proyecto_grande_de_verdad():
+    """Los de competencia estatal son legítimos y llegan a varios cientos de MW."""
+    texto = (
+        "ANUNCIO por el que se somete a información pública el parque eólico «Meseta "
+        "Norte» de 300 MW, en el término municipal de Burgos (Burgos)."
+    )
+    p = extraer_proyecto(texto)
+
+    assert p.potencia_dudosa is False
+    assert p.potencia_para_agregar == 300.0

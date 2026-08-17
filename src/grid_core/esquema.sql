@@ -530,3 +530,10 @@ CREATE INDEX IF NOT EXISTS ix_norma_comunidad ON tramitacion.norma (comunidad, e
 CREATE INDEX IF NOT EXISTS ix_regla_comunidad ON tramitacion.regla (comunidad, tecnologia);
 CREATE INDEX IF NOT EXISTS ix_hito_comunidad ON tramitacion.hito (comunidad, orden);
 CREATE INDEX IF NOT EXISTS ix_condicion_comunidad ON tramitacion.condicion (comunidad, tipo);
+
+-- El boletín también se equivoca: se vio «una instalación de almacenamiento de 20.367 MW»,
+-- que en español son veinte mil megavatios de baterías. Se guarda la cifra literal para
+-- poder auditarla contra la fuente, pero marcada, y los agregados la excluyen: no se sabe
+-- qué lectura quiso decir el anuncio y elegir una sería inventarla.
+ALTER TABLE tramitacion.proyecto_publicado
+    ADD COLUMN IF NOT EXISTS potencia_dudosa boolean NOT NULL DEFAULT false;

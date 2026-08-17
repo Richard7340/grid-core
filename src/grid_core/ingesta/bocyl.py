@@ -76,10 +76,11 @@ def proyectos_del_dia(dia: date) -> list[tuple[ProyectoDeBoletin, str]]:
 SQL = """
 INSERT INTO tramitacion.proyecto_publicado
     (comunidad, provincia, municipio, promotor, denominacion, tecnologia, potencia_mw,
-     fase, fecha_publicacion, boletin, referencia, url, nudo_declarado)
+     fase, fecha_publicacion, boletin, referencia, url, nudo_declarado,
+     potencia_dudosa)
 VALUES (%(comunidad)s, %(provincia)s, %(municipio)s, %(promotor)s, %(denominacion)s,
         %(tecnologia)s, %(potencia_mw)s, %(fase)s, %(fecha)s, %(boletin)s,
-        %(referencia)s, %(url)s, %(nudo)s)
+        %(referencia)s, %(url)s, %(nudo)s, %(dudosa)s)
 ON CONFLICT (boletin, referencia, fase) DO NOTHING
 """
 
@@ -98,7 +99,10 @@ def guardar(conn, dia: date, proyectos: list[tuple[ProyectoDeBoletin, str]]) -> 
                     "promotor": proyecto.promotor,
                     "denominacion": proyecto.denominacion,
                     "tecnologia": proyecto.tecnologia,
+                    # Se guarda la cifra literal para poder auditarla, pero marcada:
+                    # los agregados deben excluirla en vez de sumar un imposible.
                     "potencia_mw": proyecto.potencia_mw,
+                    "dudosa": proyecto.potencia_dudosa,
                     "fase": proyecto.fase,
                     "fecha": dia,
                     "boletin": BOLETIN,

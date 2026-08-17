@@ -53,6 +53,13 @@ TECNOLOGIAS = (
 # de una planta y no lo es.
 FORMA_SOCIETARIA = r",?\s*(?:S\.?L\.?U?\.?|S\.?A\.?U?\.?|S\.?C\.?|S\.?COOP\.?)\s*$"
 
+# Por encima de esto, una potencia en un anuncio es casi con seguridad un error de
+# puntuación y no una instalación real. Caso visto en el BOCYL: «una instalación de
+# almacenamiento de 20.367 MW», que en español son veinte mil megavatios de baterías.
+# El techo se pone muy por encima de los 50 MW de la competencia autonómica para no
+# marcar como dudoso un proyecto grande de competencia estatal, que sí existe.
+POTENCIA_MAXIMA_PLAUSIBLE_MW = 1000.0
+
 # Lo que precede a unas comillas angulares y revela qué hay dentro.
 ANTES_DEL_PROMOTOR = r"promovid[ao]s? por|promotor[a]?:?"
 ANTES_DEL_NUDO = r"hasta|subestaci[óo]n|conexi[óo]n (?:a|con)|\bSET\b|nudo"
@@ -73,6 +80,35 @@ class ProyectoDeBoletin:
     promotor: str | None = None
     nudo_declarado: str | None = None
     es_hibridacion: bool = False
+    potencia_literal: str = ""
+
+    @property
+    def potencia_dudosa(self) -> bool:
+        """¿La cifra que trae el anuncio es imposible para una instalación real?"""
+        return (
+            self.potencia_mw is not None
+            and self.potencia_mw > POTENCIA_MAXIMA_PLAUSIBLE_MW
+        )
+
+    @property
+    def potencia_para_agregar(self) -> float | None:
+        """La potencia que puede sumarse sin falsear un total.
+
+        Una cifra dudosa se deja fuera en vez de corregirse: no se sabe si «20.367 MW»
+        quiso decir 20,367 o 20.367, y elegir una lectura sería inventar. Veinte
+        gigavatios fantasma falsearían la saturación de un nudo entero.
+        """
+        return None if self.potencia_dudosa else self.potencia_mw
+
+    @property
+    def aviso_de_potencia(self) -> str:
+        if not self.potencia_dudosa:
+            return ""
+        return (
+            f"El anuncio dice «{self.potencia_literal} MW», que excede lo plausible para "
+            f"una instalación. Probable error de puntuación en el boletín: no se corrige "
+            f"porque no se puede saber qué lectura quiso decir. Verificar en la fuente."
+        )
 
     @property
     def cuenta_para_plazos(self) -> bool:
@@ -175,6 +211,7 @@ def extraer_proyecto(texto: str) -> ProyectoDeBoletin | None:
         texto=texto,
         tecnologia=_tecnologia(texto, es_hibridacion),
         potencia_mw=_numero(potencia.group(1)) if potencia else None,
+        potencia_literal=potencia.group(1) if potencia else "",
         tension_kv=_numero(tension.group(1)) if tension else None,
         municipio=municipio,
         provincia=provincia,
