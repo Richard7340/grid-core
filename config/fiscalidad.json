@@ -170,6 +170,58 @@
       "articulo": "tarifa de transporte",
       "vigente_hasta": 2026,
       "nota": "700 €/km para líneas de 220 a 400 kV y 1.200 €/km desde 400 kV. La generación solar y eólica está EXENTA. Y el impuesto entero DESAPARECE el 01/01/2027."
+    },
+    {
+      "nombre": "canon_renovables_pais_vasco_fv",
+      "ambito": "autonomico",
+      "comunidad": "País Vasco",
+      "base": "superficie",
+      "importe_por_unidad_eur": 700.0,
+      "periodicidad": "anual",
+      "norma": "Ley 1/2024, de 8 de febrero, de Transición Energética y Cambio Climático",
+      "articulo": "arts. 65 a 75; cuota en el art. 72.1",
+      "aplica_a": [
+        "FV"
+      ],
+      "vigente_desde": 2025,
+      "nota": "NO APARECE en el compendio del Ministerio de Hacienda porque solo cubre régimen común y el País Vasco es foral: se localizó por búsqueda propia. 700 €/ha de superficie afectada, incluidos estructuras, paneles, caminos de acceso y caminos entre filas. Solo grava suelo NO URBANIZABLE. Exención de autoconsumo y de potencia inferior a 5 MW, con cláusula antifraccionamiento por línea de evacuación compartida. Alcanza también a instalaciones anteriores a la ley."
+    },
+    {
+      "nombre": "canon_renovables_pais_vasco_eolico",
+      "ambito": "autonomico",
+      "comunidad": "País Vasco",
+      "base": "por_elemento",
+      "importe_por_unidad_eur": 5400.0,
+      "periodicidad": "anual",
+      "norma": "Ley 1/2024, de 8 de febrero",
+      "articulo": "art. 72.2",
+      "aplica_a": [
+        "EOL"
+      ],
+      "vigente_desde": 2025,
+      "nota": "Doble escala, por potencia unitaria y por número de máquinas. Hasta 1 MW: 2.600/3.400/4.200 € según el parque tenga 1-5, 6-10 u 11 o más aerogeneradores. De 1 a 5 MW: 3.200/4.000/4.800. Más de 5 MW: 3.800/4.600/5.400. El importe cargado es el del tramo mayor. Prorrateo por días el primer año y el del desmantelamiento."
+    },
+    {
+      "nombre": "medio_ambiente_asturias_lineas",
+      "ambito": "autonomico",
+      "comunidad": "Asturias",
+      "base": "longitud",
+      "importe_por_unidad_eur": 700.0,
+      "periodicidad": "anual",
+      "norma": "Decreto Legislativo 1/2014, de 23 de julio",
+      "articulo": "arts. 37 a 47; cuota en el art. 46",
+      "nota": "700 € por kilómetro, torre, poste o antena. NO grava la generación: el hecho imponible es «transporte o distribución». Exentas las estaciones transformadoras y redes de distribución de hasta 30 kV, y no sujetas las instalaciones de autoconsumo. ZONA GRIS: si la línea de evacuación PROPIA de un generador entra en «transporte o distribución» no lo aclara la norma, y esos conceptos la Ley 24/2013 los reserva a REE y a las distribuidoras. Modelar con dos escenarios."
+    },
+    {
+      "nombre": "impacto_visual_la_rioja_lineas",
+      "ambito": "autonomico",
+      "comunidad": "La Rioja",
+      "base": "longitud",
+      "importe_por_unidad_eur": 700.0,
+      "periodicidad": "anual",
+      "norma": "Ley 10/2017, de 27 de octubre",
+      "articulo": "art. 26.1",
+      "nota": "175 €/km TRIMESTRAL, ya anualizado aquí (×4). Para líneas de evacuación de 400 kV o más son 1.380 €/km trimestrales, es decir 5.520 €/km al año. NO sujetos los tendidos SOTERRADOS, y exentas las redes de baja tensión. ZONA GRIS: el hecho imponible incluye las renovables «incluidas sus líneas de evacuación», pero la cuota solo nombra la evacuación en el escalón de 400 kV. Modelar con dos escenarios."
     }
   ],
   "sin_tributo_propio_sobre_generacion": [
@@ -194,6 +246,26 @@
     {
       "comunidad": "Canarias",
       "motivo": "Su impuesto sobre el impacto medioambiental figura con APLICACIÓN SUSPENDIDA. Dejar el parámetro configurable por si se reactiva."
+    },
+    {
+      "comunidad": "Madrid",
+      "motivo": "NEGATIVO ABSOLUTO: es la ÚNICA comunidad de España sin ningún tributo propio de ninguna clase. Nota al pie del compendio oficial del Ministerio de Hacienda 2026: «Todas las CC.AA., a excepción de la Comunidad de Madrid, tienen vigentes impuestos propios». No tiene ni ficha en el capítulo."
+    },
+    {
+      "comunidad": "Islas Baleares",
+      "motivo": "Sus únicos tributos propios vivos son el bingo (al 0%), el canon de saneamiento y la estancia turística. Su antiguo impuesto sobre instalaciones que inciden en el medio ambiente fue ANULADO por la STC 289/2000 y nunca se sustituyó."
+    },
+    {
+      "comunidad": "Andalucía",
+      "motivo": "Ninguno de sus ocho tributos propios alcanza a renovables. El único candidato, el impuesto sobre emisión de gases, grava CO2, óxidos de nitrógeno y de azufre: una FV, un parque eólico o un BESS no emiten ninguno en operación, así que la base es cero. Solo aplican los cánones urbanísticos."
+    },
+    {
+      "comunidad": "Murcia",
+      "motivo": "Sus cinco tributos propios son bingo, saneamiento, emisiones de gases contaminantes, vertidos al litoral y recargo del IAE. El de emisiones grava instalaciones industriales contaminantes: no hay base imponible para renovables."
+    },
+    {
+      "comunidad": "Navarra",
+      "motivo": "El listado oficial de tributos propios forales (juego, seguros, Pilar 2, entidades financieras, depósitos, grandes establecimientos, transacciones financieras, servicios digitales, tasas y saneamiento) no incluye ninguno energético. AVISO: confianza media-alta, no absoluta — Navarra es foral, queda fuera del compendio del Ministerio y la comprobación se apoya en un listado administrativo, no en un barrido del Boletín Oficial de Navarra."
     }
   ],
   "canones_urbanisticos": [
@@ -314,6 +386,22 @@
       "norma": "Ley 9/2001, del Suelo de la Comunidad de Madrid",
       "articulo": "art. 149.2.d)",
       "nota": "Horquilla del 5% al 10%, PERO SOLO en suelo urbanizable NO SECTORIZADO: no es un canon general de suelo no urbanizable. La clasificación del suelo de la parcela decide si hay canon o no, así que es una variable del proyecto, no una constante autonómica. Puede satisfacerse cediendo terrenos de valor equivalente. Carga añadida del art. 149.2.f): garantía ante la Comunidad del 10% del coste de las obras, elevable hasta el 20%."
+    },
+    {
+      "comunidad": "Cantabria",
+      "porcentaje": 0.0,
+      "sobre": null,
+      "norma": "Ley de Cantabria 5/2022",
+      "articulo": "—",
+      "nota": "ATENCIÓN, TRAMPA REAL: el PREÁMBULO de la ley anuncia un pago del 3% al 5% del presupuesto de obra en suelo rústico, pero ese pago NUNCA LLEGÓ AL ARTICULADO. Verificado en las DOS versiones (original de 2022 y consolidada de 2026): el art. 48.4 realmente aprobado regula la indivisibilidad de construcciones de turismo rural. Decayó en tramitación sin que se corrigiera el preámbulo, y los preámbulos no tienen valor normativo. NO MODELAR ese 3-5%. Cantabria sí tiene, en cambio, el canon periódico de la DA 8ª, que es un impuesto por unidad física."
+    },
+    {
+      "comunidad": "La Rioja",
+      "porcentaje": 0.0,
+      "sobre": null,
+      "norma": "Ley 5/2006, de Ordenación del Territorio y Urbanismo",
+      "articulo": "—",
+      "nota": "HALLAZGO NEGATIVO: cero apariciones de «canon» en el texto consolidado. El único porcentaje sobre presupuesto de ejecución material es una garantía del agente urbanizador (art. 156.4.i), que es otra cosa. En La Rioja la carga autonómica va por el impuesto sobre impacto visual, no por la vía urbanística."
     }
   ],
   "no_aplicar": [
@@ -393,7 +481,7 @@
       "nota": "NO EXISTE LÍNEA para almacenamiento en la tabla. Encajaría en «resto instalaciones» (10%/20 años) o, si va hibridado, en «centrales renovables» (7%/30). La vida útil real de un BESS depende de ciclos y degradación y casi nunca coincide con la tabla: conviene plan de amortización del art. 12.1.d) o justificación del art. 12.1.e)."
     }
   ],
-  "notas": "TRES CALENDARIOS DUROS que deben ir en el motor como fechas, no como niveles: Galicia cambia de base el 01/01/2027 (de €/aerogenerador a 75 €/metro de altura), la Comunitat Valenciana SUPRIME su impuesto para devengos desde el 01/01/2027, y Castilla y León exime los cinco primeros años desde la puesta en funcionamiento. INFERENCIAS A CONFIRMAR antes de cerrar un caso base: que las escalas por hectárea de Aragón y La Rioja aplican tipo único por tramo a toda la superficie y no escala progresiva, y que las cuotas trimestrales de La Rioja y Castilla-La Mancha se multiplican por cuatro. PARA ICIO, IBI E IAE no usar puntos sino horquillas legales más un campo de ordenanza municipal: ahí es donde se decide el número y donde se negocia. IBI: el art. 8.3 del Texto Refundido del Catastro incluye la maquinaria en el valor catastral, y la STS de 30/05/2007 anuló la restricción que impedía calificar como bien de características especiales a las renovables; pero el RD 1464/2007 no contiene normas técnicas de valoración para eólica ni FV, lo que genera valoraciones heterogéneas y litigio. IAE: epígrafe 151.4, 0,721215 €/kW, y la exención por cifra de negocio inferior a 1 M€ se pierde porque se mira el importe del GRUPO, no el de la SPV.",
+  "notas": "TRES CALENDARIOS DUROS que deben ir en el motor como fechas, no como niveles: Galicia cambia de base el 01/01/2027 (de €/aerogenerador a 75 €/metro de altura), la Comunitat Valenciana SUPRIME su impuesto para devengos desde el 01/01/2027, y Castilla y León exime los cinco primeros años desde la puesta en funcionamiento. INFERENCIAS A CONFIRMAR antes de cerrar un caso base: que las escalas por hectárea de Aragón y La Rioja aplican tipo único por tramo a toda la superficie y no escala progresiva, y que las cuotas trimestrales de La Rioja y Castilla-La Mancha se multiplican por cuatro. PARA ICIO, IBI E IAE no usar puntos sino horquillas legales más un campo de ordenanza municipal: ahí es donde se decide el número y donde se negocia. IBI: el art. 8.3 del Texto Refundido del Catastro incluye la maquinaria en el valor catastral, y la STS de 30/05/2007 anuló la restricción que impedía calificar como bien de características especiales a las renovables; pero el RD 1464/2007 no contiene normas técnicas de valoración para eólica ni FV, lo que genera valoraciones heterogéneas y litigio. IAE: epígrafe 151.4, 0,721215 €/kW, y la exención por cifra de negocio inferior a 1 M€ se pierde porque se mira el importe del GRUPO, no el de la SPV. CIERRE DEL MAPA (17-ago-2026): 17 de 17 comunidades comprobadas. HALLAZGO CLAVE PARA ALMACENAMIENTO: NINGÚN tributo autonómico de España grava hoy el BESS. País Vasco, Cantabria y La Rioja definen «instalaciones de energías renovables» como parques eólicos y fotovoltaicos; Asturias grava transporte y distribución. El almacenamiento queda fuera de todos. PERO la ausencia hoy no es garantía a 25 años: Aragón creó impuestos propios sobre eólica y FV en 2024, y la tendencia autonómica es ampliar, no reducir.",
   "ibi": {
     "es_bice": true,
     "norma": "RDLeg 1/2004 (Texto Refundido de la Ley del Catastro Inmobiliario)",

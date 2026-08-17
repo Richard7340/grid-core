@@ -456,3 +456,43 @@ def test_las_comunidades_sin_canon_se_guardan_con_su_hallazgo_negativo():
     assert {"Galicia", "Navarra", "País Vasco"} <= {c["comunidad"] for c in sin_canon}
     for c in sin_canon:
         assert c["nota"]
+
+
+# ---------------------------------------------------------------------------
+# El mapa completo: 17 de 17
+# ---------------------------------------------------------------------------
+
+def test_las_diecisiete_comunidades_estan_comprobadas():
+    """O tienen tributo cargado, o consta verificado que no lo tienen."""
+    from grid_core.comunidades import CANONICAS
+
+    d = catalogo()
+    con_tributo = {t.get("comunidad") for t in d["tributos"] if t.get("comunidad")}
+    sin_gravar = {c["comunidad"] for c in d["sin_tributo_propio_sobre_generacion"]}
+
+    for comunidad in CANONICAS:
+        assert comunidad in con_tributo or comunidad in sin_gravar, comunidad
+
+
+def test_ningun_tributo_autonomico_grava_hoy_el_almacenamiento():
+    """Hallazgo del mapa completo: el BESS queda fuera de los 17 tributos."""
+    autonomicos = [t for t in catalogo()["tributos"] if t["ambito"] == "autonomico"]
+
+    for t in autonomicos:
+        assert "BESS" not in t.get("aplica_a", [])
+
+
+def test_el_pais_vasco_tiene_canon_aunque_no_salga_en_el_compendio_estatal():
+    """Es foral: el mapa oficial del Ministerio solo cubre régimen común."""
+    nombres = {t.nombre for t in tributos_de(comunidad="País Vasco")}
+
+    assert "canon_renovables_pais_vasco_fv" in nombres
+
+
+def test_madrid_no_tiene_ningun_tributo_propio():
+    """Negativo absoluto: es la única comunidad de España sin tributos propios."""
+    autonomicos = [
+        t for t in tributos_de(comunidad="Madrid") if t.ambito == "autonomico"
+    ]
+
+    assert autonomicos == []
