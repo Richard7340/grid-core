@@ -22,6 +22,9 @@ class Parametros:
 
     tecnologia: str
 
+    # Qué se evalúa: solo lo técnico o también lo económico.
+    modo: str
+
     # Implantación
     ha_por_mw: float
     radio_max_m: int
@@ -68,6 +71,7 @@ class Parametros:
 
         return cls(
             tecnologia=tecnologia,
+            modo=umbrales.modo,
             ha_por_mw=ficha.ha_por_mw,
             radio_max_m=ficha.radio_max_m,
             holgura_suelo=umbrales.holgura_suelo,

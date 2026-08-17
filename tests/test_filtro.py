@@ -83,11 +83,32 @@ def test_se_ordenan_por_capacidad_para_ver_primero_lo_grande():
     assert [c.candidato.id for c in resultado.viables] == ["B", "A"]
 
 
-def test_el_resumen_cuenta_las_tres_categorias():
+def test_el_resumen_cuenta_las_cuatro_categorias():
     resultado = filtrar(
         [_candidato(), _candidato(id="X", capacidad_mw=1.0),
          _candidato(id="Y", bloqueantes_comprobados=False)],
         20.0, PARAMS,
     )
 
-    assert resultado.resumen() == {"viables": 1, "descartados": 1, "sin_determinar": 1}
+    assert resultado.resumen() == {
+        "viables": 1, "marginales": 0, "descartados": 1, "sin_determinar": 1,
+    }
+
+
+def test_los_marginales_no_se_cuentan_como_viables():
+    """Un marginal no es un no, pero tampoco un sí: mezclarlos hacía que subir la TIR
+    mínima no cambiara el resumen y pareciera que el filtro no hacía nada."""
+    resultado = filtrar(
+        [_candidato()], potencia_mw=20.0, parametros=PARAMS,
+        tir_por_candidato={"SET1": 0.02},
+    )
+
+    assert resultado.resumen()["viables"] == 0
+    assert resultado.resumen()["marginales"] == 1
+
+
+def test_los_marginales_se_devuelven_aparte_para_poder_verlos():
+    resultado = filtrar([_candidato()], 20.0, PARAMS, tir_por_candidato={"SET1": 0.02})
+
+    assert len(resultado.marginales) == 1
+    assert "marginal" in resultado.marginales[0].veredicto.decision

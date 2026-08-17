@@ -15,6 +15,9 @@ from dataclasses import dataclass, field
 from grid_core.analisis.tecnologias import TECNOLOGIAS, superficie_necesaria_ha
 
 
+MODOS = ("tecnico", "tecnico_economico")
+
+
 @dataclass
 class Umbrales:
     """Lo que hace que una oportunidad interese. Se ajusta por cliente y por momento."""
@@ -22,6 +25,13 @@ class Umbrales:
     tir_minima: float = 0.08
     # Margen sobre el suelo estrictamente necesario: nunca cabe justo.
     holgura_suelo: float = 1.3
+    # Qué se evalúa. En modo técnico no se mira dinero: existe para que quien no tenga
+    # datos económicos fiables pueda trabajar sin verse empujado a inventarlos.
+    modo: str = "tecnico_economico"
+
+    def __post_init__(self):
+        if self.modo not in MODOS:
+            raise ValueError(f"modo debe ser uno de {MODOS}")
 
 
 @dataclass
@@ -77,7 +87,13 @@ def evaluar(
             "No se pudieron comprobar todas las capas bloqueantes: sin eso, un 'viable' "
             "sería una promesa sin respaldo"])
 
-    # 3. Lo económico, solo sobre lo que ha sobrevivido.
+    # 3. Lo económico, solo sobre lo que ha sobrevivido, y solo si se pidió mirarlo.
+    if umbrales.modo == "tecnico":
+        return Veredicto("viable", [
+            f"Cumple lo técnico: nudo con {capacidad_nudo_mw:.0f} MW, "
+            f"{superficie_libre_ha:.1f} ha libres a {distancia_nudo_m/1000:.1f} km. "
+            f"No se ha evaluado la rentabilidad"])
+
     if tir is None:
         return Veredicto("viable_tecnicamente", [
             "Cumple lo técnico. Falta el modelo financiero para saber si además "
