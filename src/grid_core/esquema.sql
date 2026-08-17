@@ -395,3 +395,40 @@ CREATE TABLE IF NOT EXISTS mercado.precio_diario (
 );
 
 CREATE INDEX IF NOT EXISTS ix_precio_fecha ON mercado.precio_diario (fecha);
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Proyectos que las comunidades publican en sus boletines oficiales.
+--
+-- Cada comunidad publica proyecto a proyecto cuando alcanza una fase (información
+-- pública, autorización previa, DIA...). Nadie junta eso. Reunido, contesta preguntas que
+-- hoy solo se responden por intuición: cuánto tarda de verdad una fotovoltaica en Aragón,
+-- si Extremadura ya está saturada de solar, qué comunidad resuelve más rápido.
+--
+-- Y sirve al motor: un nudo en una comunidad con cien proyectos en cola no es la misma
+-- oportunidad que uno donde no hay nadie.
+CREATE SCHEMA IF NOT EXISTS tramitacion;
+
+CREATE TABLE IF NOT EXISTS tramitacion.proyecto_publicado (
+    id             bigserial PRIMARY KEY,
+    comunidad      text NOT NULL,
+    provincia      text,
+    municipio      text,
+    promotor       text,
+    denominacion   text NOT NULL,
+    tecnologia     text,              -- FV | EOL | BESS | DC | H2 | otra
+    potencia_mw    numeric,
+    fase           text NOT NULL,     -- informacion_publica | aap | dia | construccion | servicio
+    fecha_publicacion date NOT NULL,
+    -- Trazabilidad: de qué boletín salió y dónde verlo.
+    boletin        text NOT NULL,
+    referencia     text,
+    url            text,
+    nudo_declarado text,              -- la subestación de conexión, si el anuncio la dice
+    geom           geometry(Point, 4326),
+    cargado_en     timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (boletin, referencia, fase)
+);
+
+CREATE INDEX IF NOT EXISTS ix_proyecto_comunidad ON tramitacion.proyecto_publicado (comunidad, tecnologia);
+CREATE INDEX IF NOT EXISTS ix_proyecto_fecha ON tramitacion.proyecto_publicado (fecha_publicacion);
+CREATE INDEX IF NOT EXISTS ix_proyecto_geom ON tramitacion.proyecto_publicado USING gist (geom);
