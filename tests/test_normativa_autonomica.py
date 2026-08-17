@@ -60,3 +60,24 @@ def test_toda_norma_autonomica_cargada_lleva_su_boletin():
 def test_una_comunidad_desconocida_no_se_confunde_con_una_sin_datos():
     with pytest.raises(KeyError):
         plazos_de("Baviera", "FV", potencia_mw=30)
+
+
+def test_toda_norma_declara_su_nivel_de_verificacion():
+    """No es lo mismo haber leído el boletín que haber leído una ficha oficial que lo cita.
+    Confundirlos sería vender como comprobado algo que no lo está."""
+    from grid_core.tramitacion.autonomica import NIVELES_VERIFICACION
+
+    for comunidad, ficha in NORMATIVA_AUTONOMICA.items():
+        for norma in ficha.get("normas", []):
+            assert norma.get("verificacion") in NIVELES_VERIFICACION, (
+                f"{comunidad}: {norma.get('titulo', '?')} sin nivel de verificación"
+            )
+
+
+def test_un_plazo_no_verificado_en_boletin_se_marca_como_tal():
+    """Los plazos de Aragón salen de su ficha de trámite oficial, no del texto del BOA."""
+    resultado = plazos_de("Aragón", "FV", potencia_mw=30)
+
+    if resultado["origen"] != "sin_normativa_cargada":
+        assert resultado.get("verificacion")
+        assert resultado.get("aviso") or resultado["verificacion"] == "texto_boletin"

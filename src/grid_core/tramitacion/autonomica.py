@@ -19,6 +19,27 @@ COMUNIDADES = (
 UMBRAL_POTENCIA_ESTATAL_MW = 50.0
 UMBRAL_TENSION_TRANSPORTE_KV = 220.0
 
+# Hasta dónde se ha comprobado cada norma. La diferencia importa: una ficha oficial de
+# trámite es fuente autorizada, pero no es el texto del boletín, y puede estar desfasada
+# respecto a una modificación posterior.
+NIVELES_VERIFICACION = (
+    "texto_boletin",        # leído el texto oficial consolidado
+    "ficha_oficial",        # citado en una página oficial de la propia administración
+    "fuente_secundaria",    # visto en otra parte, pendiente de confirmar
+)
+
+AVISO_VERIFICACION = {
+    "texto_boletin": "",
+    "ficha_oficial": (
+        "Norma citada en la ficha oficial del trámite de la propia administración, pero "
+        "NO leída en su boletín. Confírmese antes de planificar con estos plazos."
+    ),
+    "fuente_secundaria": (
+        "Referencia obtenida de fuente secundaria y pendiente de confirmar en el boletín "
+        "oficial. Úsese solo como indicio."
+    ),
+}
+
 AVISO_SIN_NORMATIVA = (
     "No hay normativa autonómica cargada para esta comunidad. Los plazos y entregables "
     "propios de su procedimiento pueden diferir de los estatales; consúltese su boletín "
@@ -28,7 +49,50 @@ AVISO_SIN_NORMATIVA = (
 # Se rellena comunidad a comunidad, cada norma con su boletín, igual que la estatal.
 # Formato: {"normas": [{"titulo": ..., "boletin": ..., "fecha": ..., "url": ...}],
 #           "plazos": {tecnologia: meses}, "entregables": {tecnologia: (...)}}
-NORMATIVA_AUTONOMICA: dict[str, dict] = {}
+NORMATIVA_AUTONOMICA: dict[str, dict] = {
+    # Localizadas a partir de las fichas oficiales de trámite de aragon.es, que las citan
+    # como normativa aplicable. NO se ha leído su texto en el BOA: el nivel de
+    # verificación lo dice, y el sistema lo arrastra hasta el informe.
+    "Aragón": {
+        "normas": [
+            {
+                "titulo": "Decreto-ley 2/2016, de 30 de agosto, del Gobierno de Aragón, de "
+                          "medidas urgentes e impulso a la producción de energía eólica",
+                "boletin": "BOA",
+                "url": "https://www.aragon.es/tramitador/-/tramite/instalaciones-produccion-energia-electrica-partir-energia-eolica-autorizaciones-comunicaciones",
+                "verificacion": "ficha_oficial",
+                "objeto": "impulso de la producción eólica en Aragón",
+            },
+            {
+                "titulo": "Ley 1/2021, de 11 de febrero, de simplificación administrativa",
+                "boletin": "BOA",
+                "url": "https://www.aragon.es/tramitador/-/tramite/instalaciones-produccion-energia-electrica-partir-energia-no-eolica-autorizaciones-comunicaciones",
+                "verificacion": "ficha_oficial",
+                "objeto": "aplicable a instalaciones no eólicas: fotovoltaica y almacenamiento",
+            },
+        ],
+        # Plazos declarados en la ficha oficial del trámite, no en el texto de la norma.
+        "plazos": {"FV": 3, "BESS": 3, "EOL": 6},
+        "verificacion": "ficha_oficial",
+    },
+    # Normas candidatas identificadas en la página oficial de la Junta, sin leer el BOJA.
+    # Sin plazos: la página no los especifica y no se inventan.
+    "Andalucía": {
+        "normas": [
+            {
+                "titulo": "Decreto-ley 2/2018, de 26 de junio, de simplificación de normas "
+                          "en materia de energía y fomento de las renovables (modificado "
+                          "por el Decreto-ley 3/2024, de 6 de febrero)",
+                "boletin": "BOJA",
+                "url": "https://www.juntadeandalucia.es/organismos/haciendayfinanciacioneuropea/areas/energia/renovables.html",
+                "verificacion": "fuente_secundaria",
+                "objeto": "simplificación y fomento de renovables en Andalucía",
+            },
+        ],
+        "plazos": {},
+        "verificacion": "fuente_secundaria",
+    },
+}
 
 
 def competencia_autonomica(potencia_mw: float, tension_kv: float) -> bool:
@@ -57,12 +121,14 @@ def plazos_de(comunidad: str, tecnologia: str, potencia_mw: float) -> dict:
             "aviso": AVISO_SIN_NORMATIVA,
         }
 
+    verificacion = ficha.get("verificacion", "fuente_secundaria")
     return {
         "comunidad": comunidad,
         "origen": "normativa_autonomica",
         "plazo_meses": ficha["plazos"][tecnologia],
         "normas": ficha.get("normas", []),
-        "aviso": "",
+        "verificacion": verificacion,
+        "aviso": AVISO_VERIFICACION.get(verificacion, ""),
     }
 
 
