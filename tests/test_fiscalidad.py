@@ -419,3 +419,40 @@ def test_se_guardan_las_comunidades_que_no_gravan_la_generacion():
 
     assert "Cataluña" in sin_tributo
     assert "Extremadura" in sin_tributo
+
+
+# ---------------------------------------------------------------------------
+# El IBI: se sabe que aplica, no cuánto
+# ---------------------------------------------------------------------------
+
+def test_el_catalogo_dice_que_las_renovables_son_bienes_de_caracteristicas_especiales():
+    ibi = catalogo()["ibi"]
+
+    assert ibi["es_bice"] is True
+    assert "BOE-B-2008-236091" in ibi["prueba"]
+
+
+def test_el_ibi_no_lleva_cifra_porque_no_existe_modulo_oficial():
+    """Verificado sobre el RD 1464/2007: cero apariciones de solar, eólico o fotovoltaico."""
+    ibi = catalogo()["ibi"]
+
+    assert "NO EXISTE" in ibi["por_que_no_hay_cifra"]
+    assert ibi["como_cerrarlo"]
+
+
+def test_los_canones_urbanisticos_cubren_las_comunidades_que_faltaban():
+    comunidades = {c["comunidad"] for c in catalogo()["canones_urbanisticos"]}
+
+    for c in ("Galicia", "Asturias", "Canarias", "Islas Baleares", "Madrid", "Navarra"):
+        assert c in comunidades
+
+
+def test_las_comunidades_sin_canon_se_guardan_con_su_hallazgo_negativo():
+    """Saber que Galicia NO tiene canon vale tanto como saber el de Canarias."""
+    sin_canon = [
+        c for c in catalogo()["canones_urbanisticos"] if c["porcentaje"] == 0.0
+    ]
+
+    assert {"Galicia", "Navarra", "País Vasco"} <= {c["comunidad"] for c in sin_canon}
+    for c in sin_canon:
+        assert c["nota"]

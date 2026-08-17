@@ -117,3 +117,25 @@ def test_una_eficiencia_imposible_no_se_admite():
         impacto_en_el_arbitraje(
             precio_carga_eur_mwh=30, precio_descarga_eur_mwh=90, eficiencia=1.5, tipo_pct=5,
         )
+
+
+def test_el_impuesto_no_es_recuperable():
+    """No funciona como el IVA: se queda como coste del ciclo."""
+    r = impacto_en_el_arbitraje(
+        precio_carga_eur_mwh=30, precio_descarga_eur_mwh=90, eficiencia=0.85,
+    )
+
+    assert r.recuperable is False
+    assert "no es recuperable" in r.aviso_recuperacion.lower()
+
+
+def test_la_base_es_el_importe_facturado_y_no_los_megavatios():
+    """Art. 97: escala con el PRECIO de la hora de carga, no con el volumen."""
+    barata = impacto_en_el_arbitraje(
+        precio_carga_eur_mwh=15, precio_descarga_eur_mwh=90, eficiencia=0.85,
+    )
+    cara = impacto_en_el_arbitraje(
+        precio_carga_eur_mwh=45, precio_descarga_eur_mwh=90, eficiencia=0.85,
+    )
+
+    assert cara.impuesto_eur_mwh > barata.impuesto_eur_mwh
