@@ -51,7 +51,7 @@ CANON_EOLICO_GALICIA = Tributo(
     nombre="canon_eolico",
     ambito="autonomico",
     base="por_elemento",
-    importe_por_elemento_eur=5900.0,
+    importe_por_unidad_eur=5900.0,
     periodicidad="anual",
     norma="Ley 8/2009",
     articulo="arts. 12 a 16",
@@ -260,3 +260,162 @@ def test_el_cero_de_2028_se_marca_como_reversible():
     r = ivpee_del_ano(2030)
 
     assert "reversible" in r.aviso.lower() or "futura" in r.aviso.lower()
+
+
+# ---------------------------------------------------------------------------
+# La superficie como base: Aragón y La Rioja gravan la FV por hectárea
+# ---------------------------------------------------------------------------
+
+FV_ARAGON = Tributo(
+    nombre="impuesto_fv_aragon",
+    ambito="autonomico",
+    base="superficie",
+    importe_por_unidad_eur=1000.0,
+    periodicidad="anual",
+    norma="Decreto Legislativo 1/2025 de Aragón",
+    articulo="art. 47.1",
+    comunidad="Aragón",
+    aplica_a=("FV",),
+)
+
+
+def test_un_tributo_por_hectarea_se_calcula_sobre_la_superficie_vallada():
+    """Aragón: 1.000 €/ha para plantas de 60 a 100 ha. Es OPEX fijo, no variable."""
+    c = coste_fiscal([FV_ARAGON], superficie_ha=100, tecnologia="FV")
+
+    assert c.anual_eur == 100_000
+    assert c.donde_va["impuesto_fv_aragon"] == "opex_fijo"
+
+
+def test_sin_superficie_no_se_calcula_el_tributo_por_hectarea():
+    c = coste_fiscal([FV_ARAGON], tecnologia="FV")
+
+    assert "impuesto_fv_aragon" in c.sin_calcular
+
+
+# ---------------------------------------------------------------------------
+# Exenciones temporales: el escalón de Castilla y León
+# ---------------------------------------------------------------------------
+#
+# Art. 53.2.b) del DLeg 1/2013: exentas «las instalaciones y demás elementos
+# patrimoniales afectos durante los cinco primeros años naturales desde su puesta en
+# funcionamiento a partir del 1 de enero de 2017». Casi nadie lo modela, y desplaza el
+# coste fuera de la ventana donde más pesa el descuento.
+
+EOLICO_CYL = Tributo(
+    nombre="afeccion_medioambiental_cyl",
+    ambito="autonomico",
+    base="por_elemento",
+    importe_por_unidad_eur=12_000.0,
+    periodicidad="anual",
+    norma="Decreto Legislativo 1/2013 de Castilla y León",
+    articulo="arts. 54.3 y 55.3",
+    comunidad="Castilla y León",
+    aplica_a=("EOL",),
+    anos_exentos_desde_puesta_en_marcha=5,
+)
+
+
+def test_castilla_y_leon_no_cobra_los_cinco_primeros_anos():
+    c = coste_fiscal([EOLICO_CYL], elementos=20, tecnologia="EOL", ano_de_operacion=3)
+
+    assert c.anual_eur == 0
+    assert "afeccion_medioambiental_cyl" in c.exentos_por_ahora
+
+
+def test_a_partir_del_sexto_ano_si_cobra():
+    c = coste_fiscal([EOLICO_CYL], elementos=20, tecnologia="EOL", ano_de_operacion=6)
+
+    assert c.anual_eur == 240_000
+
+
+def test_sin_decir_el_ano_de_operacion_se_asume_el_regimen_pleno():
+    """Prudencia: si no se sabe en qué año está, no se regala la exención."""
+    c = coste_fiscal([EOLICO_CYL], elementos=20, tecnologia="EOL")
+
+    assert c.anual_eur == 240_000
+
+
+# ---------------------------------------------------------------------------
+# Tributos con fecha: los que cambian o desaparecen
+# ---------------------------------------------------------------------------
+
+def test_un_tributo_que_aun_no_ha_entrado_en_vigor_no_suma():
+    """El canon eólico gallego cambia de base el 01/01/2027: hasta entonces no aplica."""
+    futuro = Tributo(
+        nombre="canon_eolico_galicia_2027", ambito="autonomico", base="por_elemento",
+        importe_por_unidad_eur=15_000.0, periodicidad="anual",
+        norma="Ley 8/2009 (redacción Ley 5/2024)", articulo="art. 15.1",
+        comunidad="Galicia", aplica_a=("EOL",), vigente_desde=2027,
+    )
+    c = coste_fiscal([futuro], elementos=20, tecnologia="EOL", ano=2026)
+
+    assert c.anual_eur == 0
+
+
+def test_ese_mismo_tributo_si_suma_cuando_llega_su_fecha():
+    futuro = Tributo(
+        nombre="canon_eolico_galicia_2027", ambito="autonomico", base="por_elemento",
+        importe_por_unidad_eur=15_000.0, periodicidad="anual",
+        norma="Ley 8/2009 (redacción Ley 5/2024)", articulo="art. 15.1",
+        comunidad="Galicia", aplica_a=("EOL",), vigente_desde=2027,
+    )
+    c = coste_fiscal([futuro], elementos=20, tecnologia="EOL", ano=2027)
+
+    assert c.anual_eur == 300_000
+
+
+def test_un_tributo_que_se_suprime_deja_de_sumar_en_su_fecha():
+    """La Comunitat Valenciana suprime el suyo para devengos desde el 01/01/2027."""
+    caduca = Tributo(
+        nombre="impuesto_cv", ambito="autonomico", base="por_elemento",
+        importe_por_unidad_eur=700.0, periodicidad="anual",
+        norma="Ley 10/2012", articulo="art. 1", comunidad="Comunidad Valenciana",
+        vigente_hasta=2026,
+    )
+    assert coste_fiscal([caduca], elementos=10, ano=2026).anual_eur == 7_000
+    assert coste_fiscal([caduca], elementos=10, ano=2027).anual_eur == 0
+
+
+# ---------------------------------------------------------------------------
+# El catálogo real
+# ---------------------------------------------------------------------------
+
+from grid_core.finanzas.fiscalidad import catalogo, tributos_de, no_aplicar
+
+
+def test_todo_tributo_del_catalogo_dice_de_donde_sale():
+    """El constructor ya lo exige; esto lo comprueba sobre el fichero entero."""
+    assert tributos_de()
+
+
+def test_un_tributo_autonomico_no_alcanza_a_otra_comunidad():
+    """El canon eólico gallego no lo paga un parque manchego."""
+    nombres = {t.nombre for t in tributos_de(comunidad="Castilla-La Mancha")}
+
+    assert "canon_eolico_clm" in nombres
+    assert "canon_eolico_galicia" not in nombres
+
+
+def test_los_estatales_alcanzan_a_todas_las_comunidades():
+    for comunidad in ("Galicia", "Aragón", "Extremadura"):
+        nombres = {t.nombre for t in tributos_de(comunidad=comunidad)}
+
+        assert "ivpee" in nombres
+
+
+def test_el_catalogo_guarda_lo_que_NO_hay_que_aplicar_con_su_motivo():
+    """Que un promotor vea por qué no le aplica vale tanto como el dato."""
+    fantasmas = no_aplicar()
+
+    assert any("1,5%" in f["nombre"] for f in fantasmas)
+    for f in fantasmas:
+        assert f["por_que"]
+
+
+def test_se_guardan_las_comunidades_que_no_gravan_la_generacion():
+    """Cataluña, Extremadura y Valencia NO gravan renovables: es información de negocio."""
+    sin_tributo = {c["comunidad"] for c in catalogo()["sin_tributo_propio_sobre_generacion"]}
+
+    assert "Cataluña" in sin_tributo
+    assert "Extremadura" in sin_tributo

@@ -23,13 +23,22 @@ y, si se reactivan, están donde se dejaron.
 from dataclasses import dataclass, field
 
 # Dónde cae cada base dentro del modelo financiero.
+# Aragón grava la FV por hectárea vallada y La Rioja también: la superficie es una base
+# tan real como el número de aerogeneradores, y cae igual en el OPEX fijo. Estos tributos
+# NO se diluyen en un año malo, y por eso machacan justo el escenario P90.
 DESTINO = {
     "inversion": "capex",
     "ejecucion_material": "capex",
     "por_elemento": "opex_fijo",
+    "superficie": "opex_fijo",
+    "longitud": "opex_fijo",
     "ingresos": "opex_variable",
     "produccion": "opex_variable",
 }
+
+# Las bases que se calculan multiplicando un importe por unidades físicas, en vez de
+# aplicando un porcentaje.
+BASES_POR_UNIDAD = ("por_elemento", "superficie", "longitud")
 
 ESTADOS_QUE_NO_SUMAN = ("suspendido", "derogado", "anulado")
 
@@ -45,12 +54,20 @@ class Tributo:
     norma: str
     articulo: str
     tipo_pct: float | None = None
-    importe_por_elemento_eur: float | None = None
+    importe_por_unidad_eur: float | None = None
     comunidad: str | None = None
     aplica_a: tuple[str, ...] = ()
     estado: str = "vigente"
     motivo_estado: str = ""
     nota: str = ""
+    # Castilla y León exime los cinco primeros años desde la puesta en marcha (art. 53.2.b
+    # del DLeg 1/2013). Casi nadie lo modela, y desplaza el coste fuera de la ventana
+    # donde más pesa el descuento: cambia la TIR de forma apreciable.
+    anos_exentos_desde_puesta_en_marcha: int = 0
+    # Tributos con fecha: Galicia cambia de base el 01/01/2027 y la Comunitat Valenciana
+    # suprime el suyo para devengos desde esa misma fecha.
+    vigente_desde: int | None = None
+    vigente_hasta: int | None = None
 
     def __post_init__(self):
         if not self.norma or not self.articulo:
@@ -86,6 +103,7 @@ class CosteFiscal:
     aplicados: list = field(default_factory=list)
     no_aplicados: list = field(default_factory=list)
     sin_calcular: list = field(default_factory=list)
+    exentos_por_ahora: list = field(default_factory=list)
 
     @property
     def detalle(self) -> str:
@@ -103,6 +121,8 @@ def _importe(
     ingresos_anuales_eur: float | None,
     produccion_anual_mwh: float | None,
     elementos: int | None,
+    superficie_ha: float | None,
+    longitud_km: float | None,
 ) -> float | None:
     """Lo que toca pagar por este tributo, o None si falta el dato para calcularlo."""
     bases = {
@@ -112,10 +132,15 @@ def _importe(
         "produccion": produccion_anual_mwh,
     }
 
-    if tributo.base == "por_elemento":
-        if elementos is None or tributo.importe_por_elemento_eur is None:
+    if tributo.base in BASES_POR_UNIDAD:
+        unidades = {
+            "por_elemento": elementos,
+            "superficie": superficie_ha,
+            "longitud": longitud_km,
+        }[tributo.base]
+        if unidades is None or tributo.importe_por_unidad_eur is None:
             return None
-        return elementos * tributo.importe_por_elemento_eur
+        return unidades * tributo.importe_por_unidad_eur
 
     magnitud = bases.get(tributo.base)
     if magnitud is None or tributo.tipo_pct is None:
@@ -130,7 +155,11 @@ def coste_fiscal(
     ingresos_anuales_eur: float | None = None,
     produccion_anual_mwh: float | None = None,
     elementos: int | None = None,
+    superficie_ha: float | None = None,
+    longitud_km: float | None = None,
     tecnologia: str | None = None,
+    ano: int | None = None,
+    ano_de_operacion: int | None = None,
 ) -> CosteFiscal:
     """Reparte los tributos entre pago único y coste anual, sin mezclarlos.
 
@@ -149,9 +178,27 @@ def coste_fiscal(
         if tributo.aplica_a and tecnologia is not None and tecnologia not in tributo.aplica_a:
             continue
 
+        # Tributos con fecha de entrada o de supresión.
+        if ano is not None:
+            if tributo.vigente_desde is not None and ano < tributo.vigente_desde:
+                continue
+            if tributo.vigente_hasta is not None and ano > tributo.vigente_hasta:
+                continue
+
+        # Exención temporal desde la puesta en marcha. Sin saber en qué año está el
+        # proyecto NO se regala: se asume régimen pleno, que es la lectura prudente.
+        if (
+            tributo.anos_exentos_desde_puesta_en_marcha
+            and ano_de_operacion is not None
+            and ano_de_operacion <= tributo.anos_exentos_desde_puesta_en_marcha
+        ):
+            resultado.exentos_por_ahora.append(tributo.nombre)
+            continue
+
         importe = _importe(
             tributo, inversion_eur, ejecucion_material_eur,
             ingresos_anuales_eur, produccion_anual_mwh, elementos,
+            superficie_ha, longitud_km,
         )
         if importe is None:
             resultado.sin_calcular.append(tributo.nombre)
@@ -253,3 +300,65 @@ def ivpee_del_ano(
         ahorro_es_del_promotor=not es_recore,
         aviso=" ".join(avisos),
     )
+
+
+# ---------------------------------------------------------------------------
+# El catálogo cargado desde config/fiscalidad.json
+# ---------------------------------------------------------------------------
+
+import json
+from pathlib import Path
+
+FICHERO = Path(__file__).resolve().parents[3] / "config" / "fiscalidad.json"
+
+
+def catalogo() -> dict:
+    """Todo el mapa fiscal: tributos, cánones urbanísticos y lo que NO hay que aplicar."""
+    return json.loads(FICHERO.read_text(encoding="utf-8"))
+
+
+def tributos_de(comunidad: str | None = None, ambito: str | None = None) -> list[Tributo]:
+    """Los tributos que alcanzan a un proyecto.
+
+    Un tributo autonómico solo aplica en su comunidad; los estatales y la estructura de
+    los locales aplican en todas. Se filtra aquí en vez de en el motor para que nadie
+    acabe sumando el canon eólico gallego a un parque manchego.
+    """
+    salida = []
+    for t in catalogo()["tributos"]:
+        if ambito is not None and t["ambito"] != ambito:
+            continue
+        if t.get("comunidad") and comunidad is not None and t["comunidad"] != comunidad:
+            continue
+        salida.append(
+            Tributo(
+                nombre=t["nombre"],
+                ambito=t["ambito"],
+                base=t["base"],
+                periodicidad=t["periodicidad"],
+                norma=t["norma"],
+                articulo=t["articulo"],
+                tipo_pct=t.get("tipo_pct"),
+                importe_por_unidad_eur=t.get("importe_por_unidad_eur"),
+                comunidad=t.get("comunidad"),
+                aplica_a=tuple(t.get("aplica_a", ())),
+                estado=t.get("estado", "vigente"),
+                motivo_estado=t.get("motivo_estado", ""),
+                nota=t.get("nota", ""),
+                anos_exentos_desde_puesta_en_marcha=t.get(
+                    "anos_exentos_desde_puesta_en_marcha", 0
+                ),
+                vigente_desde=t.get("vigente_desde"),
+                vigente_hasta=t.get("vigente_hasta"),
+            )
+        )
+    return salida
+
+
+def no_aplicar() -> list[dict]:
+    """Tributos que se citan como vigentes y no lo están, con el porqué.
+
+    Se sirven a propósito: que un promotor vea POR QUÉ no le aplican vale tanto como el
+    dato, porque el error de meterlos viene casi siempre de material heredado.
+    """
+    return catalogo()["no_aplicar"]
