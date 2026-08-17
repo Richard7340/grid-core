@@ -1,0 +1,472 @@
+{
+  "comunidad": "Comunidad Valenciana",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "dl14_2020",
+      "titulo": "Decreto-ley 14/2020, de 7 de agosto, del Consell, de medidas para acelerar la implantación de instalaciones para el aprovechamiento de las energías renovables",
+      "boletin": "DOGV núm. 8893, de 28/08/2020 (convalidado por Resolución 14/X, de 04/09/2020)",
+      "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2020-90356",
+      "objeto": "Norma NUCLEAR. Procedimiento integrado y único para FV sobre suelo no urbanizable, parques eólicos y almacenamiento (stand-alone de 10 MW o más, y todo el hibridado). Resolución única en 10 meses con silencio desestimatorio. HALLAZGO: su art. 21.1 excluye EXPRESAMENTE la Declaración de Interés Comunitario. AVISO: el consolidado del BOE figura como 'Desactualizado' y no incorpora la Ley 5/2026.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d88_2005",
+      "titulo": "Decreto 88/2005, de 29 de abril, del Consell, por el que se establecen los procedimientos de autorización de instalaciones de producción, transporte y distribución de energía eléctrica competencia de la Generalitat",
+      "boletin": "DOGV núm. 4999, de 05/05/2005",
+      "url": "https://dogv.gva.es/datos/2005/05/05/pdf/2005_X4782.pdf",
+      "objeto": "SEGUNDO CAMINO, para lo que no va por el integrado: FV en cubierta y suelo urbano, BESS stand-alone de menos de 10 MW, líneas, subestaciones y acometidas. Plazos: 6 meses grupo primero, 3 meses grupo segundo, y 1 mes (art. 6.1 bis) para el grupo segundo sin utilidad pública, sin evaluación ambiental y con certificación de entidad colaboradora.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "pecv_2001",
+      "titulo": "Acuerdo de 26 de julio de 2001, del Govern Valencià, por el que se aprueba el Plan Eólico de la Comunidad Valenciana (plan de acción territorial sectorial)",
+      "boletin": "DOGV núm. 4054, de 31/07/2001",
+      "url": "https://mediambient.gva.es/documents/161328209/167645412/PECV_4_Normas.pdf",
+      "objeto": "ZONIFICACIÓN EÓLICA VINCULANTE. Divide el territorio en zonas No Aptas, Aptas con prescripciones y Aptas. Solo 15 zonas explotables, con número máximo de aerogeneradores de carácter PRESCRIPTIVO: 2.720 en total y 1.695 MW de referencia. Distancia mínima de 1.000 m a suelo urbano o urbanizable no industrial.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "trlotup",
+      "titulo": "Decreto Legislativo 1/2021, de 18 de junio, del Consell, texto refundido de la Ley de ordenación del territorio, urbanismo y paisaje",
+      "boletin": "DOGV (consolidado en BOE, ref. DOGV-r-2021-90283)",
+      "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2021-90283",
+      "objeto": "HALLAZGO CLAVE: su art. 216.1 solo exige Declaración de Interés Comunitario para los usos de las letras e, f y g del art. 211.1; la generación renovable y el almacenamiento son la letra d, y el art. 215.3 remite a la legislación específica. NO hay DIC para renovables. Sí subsiste la licencia urbanística municipal: 2 meses con silencio desestimatorio.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l6_2014",
+      "titulo": "Ley 6/2014, de 25 de julio, de Prevención, Calidad y Control Ambiental de Actividades en la Comunitat Valenciana",
+      "boletin": "DOGV de 20/08/2014 (BOE-A-2014-9626)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-9626",
+      "objeto": "Instrumento ambiental MUNICIPAL de actividad, distinto de la evaluación de impacto. Licencia ambiental 6 meses; la declaración responsable ambiental permite abrir al mes. Su art. 22.3 fija el informe urbanístico municipal, vinculante si es negativo.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l3_2026",
+      "titulo": "Ley 3/2026, de 29 de junio, de la Generalitat, de medidas urgentes frente a la hiperregulación, la agilización de procedimientos y la garantía de la unidad de mercado",
+      "boletin": "DOGV (en vigor 03/07/2026); BOE núm. 174, de 18/07/2026",
+      "url": "https://www.boe.es/eli/es-vc/l/2026/06/29/3",
+      "objeto": "Cambia el procedimiento: el informe de territorio y paisaje pasa de 3 meses a 30 días; admisión sin verificación formal con certificación acreditada; nuevo art. 21 bis de hibridación de almacenamiento. Reescribe el Decreto 88/2005 con el plazo de 1 mes del art. 6.1 bis.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l5_2026",
+      "titulo": "Ley 5/2026, de 31 de julio, de medidas fiscales, de gestión administrativa y financiera, y de organización de la Generalitat",
+      "boletin": "DOGV núm. 10425, de 10/08/2026 (en vigor 11/08/2026)",
+      "url": "https://www.boe.es/ccaa/dogv/2026/10425/r00001-00125.pdf",
+      "objeto": "LA CAPA MÁS RECIENTE, aún NO incorporada al consolidado del BOE. Su art. 71 da a la declaración de prioridad energética PREVALENCIA sobre las determinaciones territoriales, urbanísticas o sectoriales autonómicas que establezcan limitaciones generales, y acota el informe de territorio y paisaje a cuatro materias tasadas.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l6_2024",
+      "titulo": "Ley 6/2024, de 5 de diciembre, de simplificación administrativa de la Generalitat Valenciana",
+      "boletin": "DOGV de 09/12/2024 (en vigor 10/12/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1",
+      "objeto": "Reescribe buena parte del DL 14/2020 (criterios de localización, tope del 10% municipal, antifragmentación, garantías, canon). Su disposición derogatoria suprime la Ley 2/1989 de impacto ambiental y el Decreto 162/1990. Crea las entidades colaboradoras de certificación.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "stc76_2022",
+      "titulo": "Sentencia del Tribunal Constitucional 76/2022, de 15 de junio (cuestión de inconstitucionalidad 1679-2021)",
+      "boletin": "BOE-A-2022-11956 (efectos desde 18/07/2022)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-11956",
+      "objeto": "Declara INCONSTITUCIONAL Y NULO el art. 60.2 de la Ley 6/2014, que daba silencio POSITIVO a la licencia ambiental. Regla general aprovechable: ninguna comunidad puede establecer silencio estimatorio en autorizaciones con incidencia ambiental.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l2_1989",
+      "titulo": "Ley 2/1989, de 3 de marzo, de Impacto Ambiental de la Comunitat Valenciana",
+      "boletin": "DOGV núm. 1201, de 08/03/1989",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1989-8162",
+      "objeto": "ERA la ley autonómica de evaluación ambiental con anexos propios. SIGUE CITÁNDOSE indebidamente, incluso dentro del art. 13 del Decreto 88/2005 y del art. 17 de las Normas del Plan Eólico. Desde su derogación NO existe ley valenciana de evaluación ambiental: rige la Ley 21/2013 estatal.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogada con efectos 11/07/2024 por el Decreto-ley 7/2024 y de forma reiterada por la disposición derogatoria única.1 de la Ley 6/2024"
+    },
+    {
+      "clave": "d162_1990",
+      "titulo": "Decreto 162/1990, de 15 de octubre, Reglamento para la ejecución de la Ley 2/1989 de Impacto Ambiental",
+      "boletin": "DOGV de 1990",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1",
+      "objeto": "Reglamento de evaluación ambiental valenciano con sus anexos de proyectos sometidos. Sigue citado en el art. 13 del Decreto 88/2005.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado por la disposición derogatoria única.3 de la Ley 6/2024, junto con el Decreto 32/2006"
+    },
+    {
+      "clave": "d177_2005",
+      "titulo": "Decreto 177/2005, de 18 de noviembre, del Consell, por el que se regula el procedimiento administrativo aplicable a determinadas instalaciones de energía solar fotovoltaica",
+      "boletin": "DOGV núm. 5141, de 23/11/2005",
+      "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2020-90356",
+      "objeto": "Antiguo procedimiento específico de la fotovoltaica valenciana.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado expresamente por la disposición derogatoria única.1.a) del Decreto-ley 14/2020"
+    },
+    {
+      "clave": "l5_2014_lotup",
+      "titulo": "Ley 5/2014, de 25 de julio, de Ordenación del Territorio, Urbanismo y Paisaje (LOTUP)",
+      "boletin": "DOGV de 20/08/2014",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-9625",
+      "objeto": "Se sigue citando como 'la LOTUP' en informes y proyectos. Su contenido está hoy en el texto refundido de 2021.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogada con efectos 17/07/2021 por el Decreto Legislativo 1/2021, que aprueba su texto refundido"
+    },
+    {
+      "clave": "dl7_2024",
+      "titulo": "Decreto-ley 7/2024, de 9 de julio, del Consell, de simplificación administrativa",
+      "boletin": "DOGV (en vigor 11/07/2024)",
+      "url": "https://www.boe.es/eli/es-vc/l/2026/06/29/3",
+      "objeto": "Muy citado como norma de agilización de renovables. Su contenido fue asumido por la Ley 6/2024: debe citarse la ley, no el decreto-ley.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado por la disposición derogatoria única.1.b) de la Ley 3/2026"
+    },
+    {
+      "clave": "dl14_2025",
+      "titulo": "Decreto-ley 14/2025, de 26 de diciembre, del Consell, de medidas frente a la hiperregulación",
+      "boletin": "DOGV (en vigor 29/12/2025)",
+      "url": "https://www.boe.es/eli/es-vc/l/2026/06/29/3",
+      "objeto": "Introdujo los arts. 21 bis y 25 bis del DL 14/2020. Su contenido fue asumido por la Ley 3/2026.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado por la disposición derogatoria única.1.c) de la Ley 3/2026"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "consulta_previa_territorio_paisaje",
+      "orden": 0,
+      "plazo_legal_meses": 2,
+      "silencio": "",
+      "norma": "dl14_2020",
+      "articulo": "art. 20.1 y 20.4",
+      "entregables": [
+        {"nombre": "estudio_alternativas_localizacion", "descripcion": "Estudio de alternativas con análisis territorial de adaptación a los criterios del art. 10 (FV) o del Plan Eólico (EOL)", "articulo": "art. 20.1.a"},
+        {"nombre": "certificado_compatibilidad_urbanistica", "descripcion": "Informe-certificado municipal de compatibilidad urbanística de cada alternativa", "articulo": "art. 20.1.c"},
+        {"nombre": "memoria_tecnica_descriptiva", "descripcion": "Memoria de características y distribución de equipos, incluida la infraestructura de evacuación", "articulo": "art. 20.1.d"}
+      ]
+    },
+    {
+      "nombre": "admision_a_tramite",
+      "orden": 1,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "dl14_2020",
+      "articulo": "art. 22.6",
+      "entregables": [
+        {"nombre": "solicitud_conjunta_aap_aac", "descripcion": "Solicitud conjunta y telemática de autorización previa y de construcción al servicio territorial de energía", "articulo": "art. 21.1"},
+        {"nombre": "cartografia_georreferenciada", "descripcion": "Toda la cartografía georreferenciada al sistema oficial, en datos abiertos compatibles con el Institut Cartogràfic Valencià", "articulo": "art. 21.4"},
+        {"nombre": "plan_desmantelamiento_restauracion", "descripcion": "Plan de desmantelamiento y restauración del terreno y entorno, con memoria y presupuesto justificado", "articulo": "art. 21.5"},
+        {"nombre": "acreditacion_capacidad_y_acceso", "descripcion": "Capacidad legal, técnica y económico-financiera, y solicitud del permiso de acceso con resguardo de la garantía ante el gestor de red. Su falta es causa de INADMISIÓN", "articulo": "art. 22.4"}
+      ]
+    },
+    {
+      "nombre": "informacion_publica",
+      "orden": 2,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "dl14_2020",
+      "articulo": "arts. 23.1 y 24.1",
+      "dentro_de": "resolucion_integrada",
+      "entregables": [
+        {"nombre": "anuncio_dogv_y_boletines", "descripcion": "Anuncio en DOGV, boletines provinciales y ayuntamientos, 30 días, conjunto con la declaración de utilidad pública si se solicita. Corre DENTRO del plazo de resolución", "articulo": "art. 23.1"},
+        {"nombre": "consultas_administraciones", "descripcion": "Separatas a administraciones y empresas de servicio afectadas, 30 días. El silencio equivale a falta de objeción salvo informes vinculantes", "articulo": "art. 24.1"}
+      ]
+    },
+    {
+      "nombre": "informe_territorio_y_paisaje",
+      "orden": 3,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "l3_2026",
+      "articulo": "art. 25.1 y 25.2 del DL 14/2020",
+      "dentro_de": "resolucion_integrada",
+      "entregables": [
+        {"nombre": "estudio_integracion_paisajistica", "descripcion": "BLOQUEANTE: 30 días y VINCULANTE. Si es desfavorable se ARCHIVA el procedimiento sin más trámite. Documentación de riesgos naturales, paisaje, infraestructura verde y conectores territoriales", "articulo": "art. 25.1 y 25.2"}
+      ]
+    },
+    {
+      "nombre": "pronunciamiento_ambiental",
+      "orden": 3,
+      "plazo_legal_meses": 2,
+      "silencio": "",
+      "norma": "dl14_2020",
+      "articulo": "art. 26.2",
+      "suspende": "resolucion_integrada",
+      "entregables": [
+        {"nombre": "estudio_impacto_ambiental", "descripcion": "Conforme a la Ley 21/2013: la Comunitat Valenciana ya NO tiene ley propia de evaluación ambiental. Plazo de 45 días prorrogables por otros 45. SUSPENDE el reloj de los 10 meses", "articulo": "art. 26.2"},
+        {"nombre": "estudio_avifauna_preoperacional", "descripcion": "Para parques eólicos, estudio preoperacional de avifauna y estudio de recurso eólico conforme al Plan Eólico", "articulo": "art. 19 bis.3.a.5º"}
+      ]
+    },
+    {
+      "nombre": "resolucion_integrada",
+      "orden": 4,
+      "plazo_legal_meses": 10,
+      "silencio": "desestimatorio",
+      "norma": "dl14_2020",
+      "articulo": "arts. 33.1 y 33.2",
+      "entregables": [
+        {"nombre": "disponibilidad_terrenos", "descripcion": "Acreditación de disponer de los terrenos, sin perjuicio de la expropiación si hay declaración de utilidad pública", "articulo": "art. 30.1"},
+        {"nombre": "permisos_acceso_y_conexion", "descripcion": "Permisos de acceso y conexión obtenidos", "articulo": "art. 30.1"},
+        {"nombre": "aprobacion_plan_desmantelamiento", "descripcion": "La resolución única aprueba el plan de desmantelamiento e impone la garantía económica y el canon municipal", "articulo": "art. 30.1.e y 30.2"}
+      ]
+    },
+    {
+      "nombre": "licencia_urbanistica_municipal",
+      "orden": 5,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "trlotup",
+      "articulo": "arts. 240.1.d, 242.2 y 214.5",
+      "entregables": [
+        {"nombre": "liquidacion_canon_2_por_ciento", "descripcion": "Canon por uso del suelo no urbanizable: 2% de los costes estimados de las obras. Se devenga de una sola vez con la licencia y su IMPAGO produce la caducidad", "articulo": "art. 38 del DL 14/2020"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_explotacion",
+      "orden": 6,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "d88_2005",
+      "articulo": "art. 6.2 y 6.3 (remisión desde el art. 34 del DL 14/2020)",
+      "entregables": [
+        {"nombre": "garantia_desmantelamiento_constituida", "descripcion": "REQUISITO INDISPENSABLE: garantía de desmantelamiento constituida. En FV, la MAYOR de 3% del presupuesto de ejecución material, presupuesto del plan de desmantelamiento, o 20.000 € por MWp", "articulo": "arts. 30.2.c y 37.2"},
+        {"nombre": "certificado_final_de_obra", "descripcion": "Certificado de técnico competente. La explotación se articula en fase provisional para pruebas y fase definitiva", "articulo": "art. 12.2 bis del Decreto 88/2005"},
+        {"nombre": "inscripcion_registro_produccion", "descripcion": "Inscripción previa y definitiva en el Registro administrativo de instalaciones de producción", "articulo": "art. 35 del DL 14/2020"}
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "competencia_estatal",
+      "potencia_min_mw": 50.0,
+      "norma": "dl14_2020",
+      "articulo": "art. 7: quedan excluidas las centrales y parques de aprovechamiento suprautonómico o de potencia superior a 50 MW"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "FV",
+      "potencia_max_mw": 50.0,
+      "norma": "dl14_2020",
+      "articulo": "arts. 7 y 21.1 (procedimiento integrado para FV sobre suelo no urbanizable)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_max_mw": 50.0,
+      "norma": "dl14_2020",
+      "articulo": "arts. 7 y 21.1 (procedimiento integrado para parques eólicos)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "BESS",
+      "potencia_min_mw": 10.0,
+      "potencia_max_mw": 50.0,
+      "norma": "dl14_2020",
+      "articulo": "art. 2.a: el almacenamiento stand-alone de 10 MW o más sigue los trámites de las centrales fotovoltaicas"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "TOPE MUNICIPAL: ocupación máxima del 10% de la superficie agregada de suelo no urbanizable común y protegido de cada municipio para centrales fotovoltaicas, sean de autorización estatal o autonómica. NO computa la superficie con actividad agrícola compatible (agrivoltaica). Queda exceptuado si el proyecto se declara prioritario energético",
+      "tecnologia": "FV",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "art. 8.4.a y 8.4.d"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Incompatibilidad ABSOLUTA de centrales fotovoltaicas en ZEC y ZEPA con norma de gestión aprobada en áreas A y B, reservas naturales, parques naturales, paisajes protegidos, monumentos naturales, zonas húmedas, vías pecuarias, reservas de fauna y microrreservas",
+      "tecnologia": "FV",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "art. 9.4"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Distancia mínima de 500 metros a recursos paisajísticos de primer orden (bienes de interés cultural, monumentos naturales y paisajes protegidos), salvo que el instrumento de paisaje demuestre que no se ven afectados",
+      "tecnologia": "FV",
+      "valor": 500,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "art. 10.1.b"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Alejar el perímetro al menos 100 metros del cauce de los corredores territoriales fluviales regionales y 50 metros del resto de cauces",
+      "tecnologia": "FV",
+      "valor": 100,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "art. 10.1.g"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Evitar ocupar suelos con pendientes superiores al 25%",
+      "tecnologia": "FV",
+      "valor": 25,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "dl14_2020",
+      "articulo": "art. 10.1.c"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Los parques eólicos SOLO pueden implantarse dentro de las zonas Aptas o Aptas con prescripciones del Plan Eólico. Las zonas No Aptas excluyen la implantación, y el resto del territorio no tiene aptitud declarada y requeriría revisar el plan",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "pecv_2001",
+      "articulo": "arts. 20 y 21"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Distancia mínima de 1.000 metros entre cualquier aerogenerador, subestación o edificio auxiliar y cualquier suelo urbano o urbanizable de uso NO industrial",
+      "tecnologia": "EOL",
+      "valor": 1000,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "pecv_2001",
+      "articulo": "art. 24"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "CUPO PRESCRIPTIVO: número máximo de aerogeneradores por zona eólica, no rebasable en ningún caso: 2.720 en total repartidos entre las 15 zonas, con 1.695 MW de potencia de referencia. Recalculable por equivalencia según el diámetro de rotor y redistribuible entre zonas colindantes manteniendo el total",
+      "tecnologia": "EOL",
+      "valor": 2720,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "pecv_2001",
+      "articulo": "arts. 28 y 29. La unidad real son aerogeneradores, no MW"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía de desmantelamiento de centrales fotovoltaicas: la MAYOR de tres cantidades, 3% del presupuesto de ejecución material, presupuesto del plan de desmantelamiento, o 20.000 euros por MWp instalado. Duración mínima 5 años, renovable y actualizable por el IPC",
+      "tecnologia": "FV",
+      "valor": 20000,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "art. 37.2. La unidad real es euros por MWp"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía de los parques eólicos: 2% del presupuesto total de las instalaciones, incluidos los grupos generadores y las infraestructuras de evacuación",
+      "tecnologia": "EOL",
+      "valor": 2,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "pecv_2001",
+      "articulo": "art. 17.2, al que remite el art. 37.3 del DL 14/2020"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "CANON MUNICIPAL: 2% de los costes estimados de las obras de edificación e implantación. Se devenga de una sola vez con la licencia y su impago produce la CADUCIDAD. Reducible hasta un 50% por creación de empleo local, y acumulables 15% (uso agrícola en al menos el 25% de la superficie), 20% (programa de desarrollo rural) y 25% (plan de modernización agraria). En proyectos prioritarios energéticos el pleno municipal puede INCREMENTARLO un 50%",
+      "valor": 2,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "art. 38"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "NO se exige Declaración de Interés Comunitario en NINGÚN caso para renovables. Sí subsiste la licencia urbanística municipal (2 meses, silencio desestimatorio) y el canon del 2%",
+      "bloqueante": false,
+      "norma": "dl14_2020",
+      "articulo": "art. 21.1, en relación con los arts. 216.1 y 215.3 del TRLOTUP"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "ANTIFRAGMENTACIÓN: no se admiten proyectos próximos tramitados simultáneamente cuya suma de potencias supere el límite del art. 3.13.a de la Ley 24/2013, salvo que se acredite que son instalaciones diferenciadas (sociedades distintas, puntos de conexión distintos, autonomía funcional, transformador propio y distancia superior a 500 metros)",
+      "valor": 500,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "arts. 22.4 y 8.4.e"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Los ayuntamientos NO pueden acordar la suspensión general de la tramitación de licencias para instalaciones fotovoltaicas, en ningún caso. La compatibilidad urbanística es general salvo prohibición expresa del planeamiento",
+      "tecnologia": "FV",
+      "bloqueante": false,
+      "norma": "dl14_2020",
+      "articulo": "art. 8.4.b y 8.4.c"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "SOBREDIMENSIONADO OBLIGATORIO de la evacuación: capacidad de al menos el 100% de la potencia instalada si más del 50% de la línea es subterránea, y del 200% en el resto de casos, para posibilitar futuras ampliaciones. Pérdidas máximas del 5% en fotovoltaica y del 2,5% en eólica",
+      "valor": 200,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "dl14_2020",
+      "articulo": "arts. 11.b y 12.2"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "HIBRIDACIÓN: si el almacenamiento se sitúa dentro de la poligonal del proyecto de generación ya autorizado y con evaluación ambiental favorable, queda EXENTO de nueva evaluación ambiental y no requiere nueva autorización previa, solo modificación de la de construcción",
+      "tecnologia": "BESS",
+      "bloqueante": false,
+      "norma": "dl14_2020",
+      "articulo": "art. 21 bis"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "VÍA RÁPIDA VIGENTE: los proyectos de generación de 10 MW o menos y TODOS los de almacenamiento que no requieran evaluación ordinaria ni utilidad pública tienen carácter prioritario y se tramitan por urgencia (plazos a la mitad)",
+      "valor": 10,
+      "unidad": "MW",
+      "bloqueante": false,
+      "norma": "l3_2026",
+      "articulo": "art. 33.1, párrafo segundo, del DL 14/2020"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "VÍA RÁPIDA CADUCADA: el procedimiento de determinación de afecciones ambientales del art. 19 bis, que podía eximir de evaluación ambiental, solo alcanza a solicitudes presentadas antes del 31/12/2024",
+      "bloqueante": false,
+      "norma": "dl14_2020",
+      "articulo": "art. 19 bis.1 y 19 bis.6",
+      "vigente_hasta": "2024-12-31"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "DECLARACIÓN DE PRIORIDAD ENERGÉTICA por el Consell: comporta tramitación de urgencia, compatibilidad territorial y urbanística VINCULANTE para órganos autonómicos y locales, exención de las reglas de ocupación del art. 8.4, y PREVALENCIA sobre las determinaciones territoriales, urbanísticas o sectoriales autonómicas con limitaciones generales",
+      "bloqueante": false,
+      "norma": "l5_2026",
+      "articulo": "art. 71.Uno, nueva redacción del art. 3.5 del DL 14/2020"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Instalaciones eólicas de 3 MW o menos asociadas a autoconsumo: EXCLUIDAS del Plan Eólico y declaradas compatibles con la ordenación territorial sin modificar el planeamiento",
+      "tecnologia": "EOL",
+      "valor": 3,
+      "unidad": "MW",
+      "bloqueante": false,
+      "norma": "pecv_2001",
+      "articulo": "art. 3, en la redacción del art. 6.1 del DL 14/2020"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 2,
+    "informe_simplificada_meses": null,
+    "norma": "dl14_2020",
+    "nota": "El art. 26.2 fija 45 días desde la presentación de toda la documentación, prorrogables por otro plazo igual (codificado como 2 meses; el máximo con prórroga es de 90 días). Ese plazo SUSPENDE el cómputo de los 10 meses de resolución. La Comunitat Valenciana NO tiene desde el 11/07/2024 ninguna ley ni reglamento propio de evaluación ambiental: la Ley 2/1989 y el Decreto 162/1990 fueron derogados, de modo que los umbrales son los de la Ley 21/2013 estatal, sin anexos autonómicos. La hibridación de almacenamiento dentro de la poligonal ya autorizada queda exenta de nueva evaluación."
+  },
+  "notas": "DOS CAMINOS EXCLUYENTES que NO se suman: el procedimiento integrado del DL 14/2020 (FV sobre suelo no urbanizable, parques eólicos y almacenamiento de 10 MW o más) y el del Decreto 88/2005 (FV en cubierta y suelo urbano, BESS de menos de 10 MW, líneas y subestaciones). El reparto NO es tecnológico sino de potencia y clase de suelo. AVISO DE MODELADO: los 10 meses del art. 33.1 NO son la suma de las fases. La información pública, las consultas y el informe de territorio corren DENTRO de ese plazo (marcados con dentro_de) y el pronunciamiento ambiental lo SUSPENDE (marcado con suspende). HALLAZGO PRINCIPAL: en la Comunitat Valenciana NO existe Declaración de Interés Comunitario para renovables; el art. 216.1 del TRLOTUP solo la exige para las letras e, f y g del art. 211.1 y la energía es la letra d. SEGUNDO HALLAZGO: desde el 11/07/2024 no hay ley autonómica de evaluación ambiental, aunque se siga citando la Ley 2/1989 dentro del propio Decreto 88/2005 y del Plan Eólico. TERCER HALLAZGO: la STC 76/2022 anuló el silencio positivo de la licencia ambiental; por eso el campo silencio va vacío en ese hito en lugar de inventarlo. DIVERGENCIA ENTRE FUENTES: la ficha oficial del trámite de la GVA sigue diciendo TRES MESES para el informe de territorio y paisaje; el art. 25.1 vigente desde el 03/07/2026 dice 30 días. Se ha codificado 30 días. PENDIENTE: el consolidado del BOE del DL 14/2020 figura como Desactualizado y no incorpora la Ley 5/2026; no se ha leído la cartografía de zonas del Plan Eólico, que es lo que en la práctica decide la viabilidad de un emplazamiento."
+}

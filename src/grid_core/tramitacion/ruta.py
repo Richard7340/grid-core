@@ -52,6 +52,13 @@ class Hito:
     # exclusión guardada como negación se vuelve ambigua en cuanto aparece una tecnología
     # nueva que nadie tenía en la cabeza al escribirla.
     aplica_a: tuple[str, ...] = ()
+    # Trámites que transcurren DENTRO del plazo de otro hito, no después. La Comunitat
+    # Valenciana da 10 meses para resolver, y la información pública y los informes corren
+    # dentro de ese plazo: sumarlos daría 13 meses donde la ley da 10.
+    dentro_de: str | None = None
+    # Lo contrario: un trámite que PARA el reloj del otro. La evaluación ambiental
+    # valenciana suspende los 10 meses, así que su duración sí se añade al total.
+    suspende: str | None = None
     # Se rellenan al cruzar con lo medido en boletines; nacen vacíos a propósito.
     plazo_real_meses: float | None = None
     plazo_real_casos: int = 0
@@ -88,8 +95,20 @@ class Ruta:
         """
         if not self.hitos or self.hay_caminos_alternativos:
             return None
-        plazos = [h.plazo_legal_meses for h in self.hitos if h.plazo_legal_meses is not None]
+        plazos = [
+            h.plazo_legal_meses
+            for h in self.hitos
+            if h.plazo_legal_meses is not None and h.dentro_de is None
+        ]
         return sum(plazos) if plazos else None
+
+    def hitos_internos_de(self, nombre: str) -> list[str]:
+        """Qué trámites transcurren dentro del plazo de este hito.
+
+        Siguen apareciendo en la ruta aunque no sumen: el promotor tiene que saber que
+        existen y qué entrega en cada uno.
+        """
+        return [h.nombre for h in self.hitos if h.dentro_de == nombre]
 
     @property
     def plazo_real_meses(self) -> float | None:

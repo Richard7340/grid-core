@@ -185,3 +185,62 @@ def test_sin_decir_la_tecnologia_se_devuelven_todos_los_caminos_y_se_avisa():
     assert len(ruta.hitos) == 3
     assert ruta.hay_caminos_alternativos is True
     assert ruta.plazo_legal_meses is None
+
+
+# ---------------------------------------------------------------------------
+# Hitos que corren DENTRO de otro, no después
+# ---------------------------------------------------------------------------
+#
+# La Comunitat Valenciana da 10 meses para resolver, y la información pública, las
+# consultas y el informe de paisaje transcurren DENTRO de ese plazo. Sumarlos al total
+# daría 13 meses donde la ley da 10, e inflaría el cronograma de quien planifica.
+
+RESOLUCION = Hito(
+    comunidad="Comunidad Valenciana", nombre="resolucion", orden=4, plazo_legal_meses=10,
+    norma="DL 14/2020", articulo="art. 33.1",
+)
+PUBLICA = Hito(
+    comunidad="Comunidad Valenciana", nombre="informacion_publica", orden=2,
+    plazo_legal_meses=1, norma="DL 14/2020", articulo="art. 23.1",
+    dentro_de="resolucion",
+)
+PAISAJE = Hito(
+    comunidad="Comunidad Valenciana", nombre="informe_paisaje", orden=3,
+    plazo_legal_meses=1, norma="DL 14/2020", articulo="art. 25.1",
+    dentro_de="resolucion",
+)
+ADMISION = Hito(
+    comunidad="Comunidad Valenciana", nombre="admision", orden=1, plazo_legal_meses=2,
+    norma="DL 14/2020", articulo="art. 22.6",
+)
+VALENCIA = [RESOLUCION, PUBLICA, PAISAJE, ADMISION]
+
+
+def test_un_hito_que_corre_dentro_de_otro_no_se_suma_al_total():
+    ruta = ruta_de("Comunidad Valenciana", VALENCIA)
+
+    assert ruta.plazo_legal_meses == 12  # 2 admisión + 10 resolución, no 14
+
+
+def test_los_hitos_internos_siguen_apareciendo_en_la_ruta():
+    """No se suman, pero el promotor tiene que saber que existen y qué entrega en ellos."""
+    ruta = ruta_de("Comunidad Valenciana", VALENCIA)
+
+    assert "informacion_publica" in [h.nombre for h in ruta.hitos]
+
+
+def test_se_puede_saber_que_hitos_corren_dentro_de_cual():
+    ruta = ruta_de("Comunidad Valenciana", VALENCIA)
+
+    assert ruta.hitos_internos_de("resolucion") == ["informacion_publica", "informe_paisaje"]
+
+
+def test_un_hito_que_suspende_el_plazo_de_otro_se_marca_y_si_suma():
+    """La evaluación ambiental valenciana PARA el reloj de los 10 meses: se suma aparte."""
+    ambiental = Hito(
+        comunidad="Comunidad Valenciana", nombre="ambiental", orden=3, plazo_legal_meses=2,
+        norma="DL 14/2020", articulo="art. 26.2", suspende="resolucion",
+    )
+    ruta = ruta_de("Comunidad Valenciana", VALENCIA + [ambiental])
+
+    assert ruta.plazo_legal_meses == 14  # 2 + 10 + 2 de suspensión

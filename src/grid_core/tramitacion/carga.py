@@ -74,6 +74,8 @@ def hitos_de_ficha(ficha: dict) -> list[Hito]:
             plazo_legal_meses=h.get("plazo_legal_meses"),
             silencio=h.get("silencio", ""),
             aplica_a=tuple(h.get("aplica_a", ())),
+            dentro_de=h.get("dentro_de"),
+            suspende=h.get("suspende"),
             entregables=tuple(
                 Entregable(
                     nombre=e["nombre"],
