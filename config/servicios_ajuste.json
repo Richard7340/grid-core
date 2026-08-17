@@ -1,0 +1,136 @@
+{
+  "verificado_en": "2026-08-17",
+  "fuente_datos": "Red Eléctrica, «Servicios de ajuste e intercambios internacionales», Informe del Sistema Eléctrico 2025 (publicado marzo de 2026), con liquidaciones del Operador del Sistema a finales de enero de 2026.",
+  "aviso": "El arbitraje del mercado diario es SOLO UNA PARTE del ingreso de un almacenamiento. En 2025 los servicios de ajuste supusieron 15,78 €/MWh sobre la demanda frente a los 67,60 €/MWh del mercado diario. Y el reparto sorprende: el dinero grande está en RESTRICCIONES TÉCNICAS, no en la banda de secundaria.",
+
+  "servicios": [
+    {
+      "nombre": "restricciones_tecnicas",
+      "obligatorio": true,
+      "retribuido": true,
+      "participa": ["BESS", "FV", "EOL"],
+      "norma": "Condiciones de servicios de no frecuencia aprobadas por Resolución CNMC de 08/09/2022, modificadas por Resolución de 06/03/2024 (BOE-A-2024-6215) que abre la participación a demanda y almacenamiento",
+      "procedimiento_operacion": "P.O. 3.2",
+      "precio_medio_2025_eur_mwh": {"pdbf_f1_subir": 165.0, "pdbf_f1_bajar": 32.9, "pdbf_f2_subir": 54.1, "pdbf_f2_bajar": 53.9, "tiempo_real_subir": 248.1, "tiempo_real_bajar": -61.0},
+      "energia_2025_gwh": {"pdbf_subir": 21340, "pdbf_bajar": 3611, "tiempo_real_subir": 5091, "tiempo_real_bajar": 1487},
+      "coste_demanda_2025_eur_mwh": 13.88,
+      "variacion_pct": 90.2,
+      "es_locacional": true,
+      "indicadores_esios": {"precio_f1_subir": 705, "precio_f1_bajar": 706, "precio_f2_subir": 707, "precio_f2_bajar": 708, "precio_tr_subir": 722, "precio_tr_bajar": 723, "pmp_diario_subir": 10326, "pmp_diario_bajar": 10327, "pmp_tr_subir": 10340, "pmp_tr_bajar": 10341},
+      "nota": "EL INGRESO MÁS GRANDE HOY, y el que más crece. Participación OBLIGATORIA para todo almacenamiento: la oferta a BAJAR es obligatoria y la de SUBIR potestativa (se oferta según el recurso almacenado). ES LOCACIONAL: depende del nudo, y ahí grid-core tiene ventaja porque ya conoce la geografía de la red. Un BESS en zona con restricciones cobra por absorber barato a bajar y por inyectar caro a subir."
+    },
+    {
+      "nombre": "banda_secundaria",
+      "obligatorio": false,
+      "retribuido": true,
+      "participa": ["BESS", "FV", "EOL"],
+      "norma": "Condiciones de balance modificadas por Resolución CNMC de 25/04/2024 (BOE-A-2024-11535) para MARI y PICASSO",
+      "procedimiento_operacion": "P.O. 7.2",
+      "coste_demanda_2025_eur_mwh": 3.19,
+      "variacion_pct": 12.2,
+      "potencia_minima_proveedor_mw": 100,
+      "potencia_minima_unidad_mw": 1,
+      "indicadores_esios": {"precio_subir": 2130, "precio_bajar": 634, "requerimiento_subir": 630, "requerimiento_bajar": 631, "asignacion_subir": 632, "asignacion_bajar": 633},
+      "nota": "LA BARRERA REAL NO ES 1 MW, SON 100 MW por PROVEEDOR (sumando reserva a subir y a bajar). Un BESS pequeño NO accede solo: entra vía representante o cartera, y hoy las unidades deben estar bajo su titularidad, representación o mismo grupo empresarial. Prometer este ingreso a un proyecto standalone pequeño sin decirlo es prometer algo que no puede capturar. AVISO: el coste publicado por REE MEZCLA banda con el servicio de respuesta activa de la demanda, así que no sirve para derivar el €/MW de la banda. Desde el 19/11/2024 se asigna a subir y a bajar POR SEPARADO, lo que permite a un BESS vender banda a bajar mientras carga."
+    },
+    {
+      "nombre": "energia_secundaria",
+      "obligatorio": false,
+      "retribuido": true,
+      "participa": ["BESS", "FV", "EOL"],
+      "norma": "Art. 21 del Reglamento (UE) 2017/2195. España conectada a PICASSO el 17/06/2025",
+      "procedimiento_operacion": "P.O. 7.2",
+      "precio_medio_2025_eur_mwh": {"subir": 102.4, "bajar": 1.3},
+      "energia_2025_gwh": {"subir": 958, "bajar": 961},
+      "indicadores_esios": {"precio_subir": 682, "precio_bajar": 683, "pmp_subir": 10389, "pmp_bajar": 10390},
+      "nota": "El volumen CAYÓ un 60% a subir y un 38% a bajar en 2025 por el neteo europeo. Modelar la banda y la energía POR SEPARADO: la banda es el ingreso estable, la energía es residual y decreciente."
+    },
+    {
+      "nombre": "terciaria",
+      "obligatorio": false,
+      "retribuido": true,
+      "participa": ["BESS", "FV", "EOL"],
+      "norma": "Art. 20 del Reglamento (UE) 2017/2195. España conectada a MARI el 10/12/2024",
+      "procedimiento_operacion": "P.O. 7.3",
+      "precio_medio_2025_eur_mwh": {"subir": 101.6, "bajar": 19.3},
+      "energia_2025_gwh": {"subir": 3419, "bajar": 3574},
+      "potencia_minima_unidad_mw": 1,
+      "indicadores_esios": {"marginal_subir": 677, "marginal_bajar": 676, "pmp_subir": 10386, "pmp_bajar": 10387},
+      "nota": "LA PUERTA DE ENTRADA MÁS FÁCIL para un BESS: 1 MW de mínimo y SIN el umbral de 100 MW de la secundaria. Creció un 57% a subir en 2025. Y además es requisito del futuro mercado de capacidad: hay que estar habilitado en terciaria para cobrar de él. Tiempo de activación completa: 12,5 minutos."
+    },
+    {
+      "nombre": "reservas_sustitucion",
+      "obligatorio": false,
+      "retribuido": true,
+      "participa": ["BESS", "FV", "EOL"],
+      "norma": "Art. 19 del Reglamento (UE) 2017/2195. España conectada a TERRE desde marzo de 2020",
+      "procedimiento_operacion": "P.O. 3.3",
+      "precio_medio_2025_eur_mwh": {"subir": 95.3, "bajar": 22.4},
+      "energia_2025_gwh": {"subir": 1573, "bajar": 2612},
+      "potencia_minima_unidad_mw": 1,
+      "indicadores_esios": {"precio": 1782, "pmp_subir": 10384, "pmp_bajar": 10385},
+      "nota": "Sigue existiendo y paga bien: 95,3 €/MWh a subir, del orden de la terciaria y muy por encima del diario. Activación manual en 30 minutos o menos."
+    },
+    {
+      "nombre": "regulacion_primaria",
+      "obligatorio": true,
+      "retribuido": false,
+      "participa": [],
+      "norma": "RD 413/2014 y normativa técnica de supervisión",
+      "procedimiento_operacion": "P.O. 7.1",
+      "nota": "INGRESO CERO. Literal de la guía de REE: «servicio complementario de carácter obligatorio y NO RETRIBUIDO». No modelar como ingreso; si acaso, restar del disponible: consume capacidad técnica sin generar nada."
+    },
+    {
+      "nombre": "control_de_tension",
+      "obligatorio": "parcial",
+      "retribuido": "parcial",
+      "participa": ["BESS", "FV", "EOL"],
+      "norma": "Resolución CNMC de 12/06/2025 (BOE-A-2025-13076)",
+      "procedimiento_operacion": "P.O. 7.4",
+      "potencia_minima_mw": 5,
+      "nota": "INGRESO NUEVO A VIGILAR, aún en despliegue. Tres capas: capacidad básica obligatoria y no retribuida (con penalización de 1 €/MVArh si se incumple); seguimiento dinámico de consignas retribuido a 1 €/MVArh; y subastas zonales de capacidad adicional, que AÚN NO ESTÁN EN MARCHA (previstas para finales de 2026). Umbral de 5 MW en red de transporte. NO VERIFICADO si a agosto de 2026 la fase de consignas ya está operativa."
+    },
+    {
+      "nombre": "gestion_de_desvios",
+      "obligatorio": false,
+      "retribuido": false,
+      "participa": [],
+      "norma": "SUPRIMIDO: el P.O. 3.3 se reconvirtió al producto de reservas de sustitución",
+      "estado": "extinto",
+      "nota": "TRAMPA PARA EL MOTOR: el MERCADO de gestión de desvíos ya NO EXISTE. Ni el informe de REE de 2024 ni el de 2025 lo listan entre las energías de balance. Pero los indicadores 668 y 669 SIGUEN en el catálogo de ESIOS como serie histórica y con la descripción sin actualizar, así que es fácil cargarlos creyendo que están vivos. No confundir con la LIQUIDACIÓN de desvíos, que sí sigue viva y es un COSTE, no un ingreso."
+    }
+  ],
+
+  "mercado_capacidad": {
+    "estado": "aprobado_en_europa_pendiente_en_espana",
+    "aprobacion_europea": "La Comisión Europea aprobó el mecanismo español el 29/05/2026 como ayuda de Estado: hasta 9.000 millones de euros, del orden de 900 M€ al año, con duración de diez años desde mayo de 2026.",
+    "norma_espanola": "PENDIENTE. La Orden Ministerial seguía sin aprobar el 01/06/2026 y NO se ha localizado en el BOE a 17/08/2026. Todo lo que sigue procede del PROYECTO sometido a audiencia pública en diciembre de 2024, no del texto final.",
+    "que_retribuiria": "Potencia FIRME en €/MW y año. Potencia firme = potencia instalada × coeficiente de firmeza por tecnología (valor entre 0 y 1). Tope: no puede superar la capacidad de acceso otorgada.",
+    "almacenamiento": "Es de los grandes beneficiados: nuevas inversiones de generación y almacenamiento con período orientado a la mitad de su vida útil y TOPE DE 15 AÑOS; instalaciones existentes, 12 meses. En la subasta principal las nuevas inversiones SOLO pueden ser renovables, almacenamiento o demanda. Mínimo de 1 MW de potencia firme.",
+    "incompatibilidades": [
+      "Con los pagos por capacidad del régimen viejo (Orden ITC/3127/2011)",
+      "Con el servicio de respuesta activa de la demanda y con cualquier producto específico de balance",
+      "Con el régimen retributivo específico (RECORE): excluidas las instalaciones con marco retributivo del art. 14 de la Ley 24/2013"
+    ],
+    "obliga_a": "Estar en unidades de programación habilitadas en el balance estándar de activación manual (terciaria). Es una obligación de apilamiento, no una exclusión.",
+    "no_confundir": "Los «pagos por capacidad» que hoy aparecen en la factura (0,19 €/MWh en 2025) son el mecanismo VIEJO, no este.",
+    "sin_verificar": "Los coeficientes de firmeza y la duración mínima en horas exigida al almacenamiento: el proyecto los remite a cada convocatoria. NO inventarlos."
+  },
+
+  "apilamiento": {
+    "se_pueden_sumar": true,
+    "regla_de_oro": "El límite NO es jurídico, es FÍSICO: el mismo megavatio-hora no se puede vender dos veces. Un BESS participa obligatoriamente en restricciones técnicas y voluntariamente en banda, energía de secundaria, terciaria y reservas de sustitución, además del diario. Pero la reserva asignada obliga a ofertar esa energía, y las restricciones técnicas tienen PRELACIÓN sobre lo que se puede reservar como banda.",
+    "como_modelarlo": "Como una OPTIMIZACIÓN DE CARTERA sobre potencia y estado de carga en pasos de 15 minutos, NO como una suma de líneas independientes. Sumarlas sin restricción daría ingresos que ningún activo puede capturar.",
+    "granularidad": "Todo el balance es ya cuarto-horario, y el mercado diario pasó a periodos de 15 minutos el 01/10/2025. Un modelo en paso horario subestima tanto el arbitraje como la banda.",
+    "recore": "Las instalaciones con régimen retributivo específico SÍ pueden participar en ajuste (superando las pruebas de control de producción del RD 413/2014). Y desde el 01/01/2026 el RD 917/2025 desbloqueó la hibridación: la energía renovable dirigida al almacenamiento cobra retribución operativa y computa en horas equivalentes, que antes era la penalización que la hacía inviable."
+  },
+
+  "esios": {
+    "catalogo_publico": true,
+    "datos_necesitan_token": true,
+    "como_pedirlo": "Token personal y gratuito, por correo a consultasios@ree.es. Se envía en la cabecera 'x-api-key'. Verificado por prueba directa: el catálogo de indicadores responde sin token, pero los datos devuelven 403.",
+    "aviso": "El catálogo dice que el indicador 634 es el precio de banda a BAJAR y el 2130 a SUBIR, pero al menos una fuente secundaria los etiqueta al revés. Y antes del 19/11/2024 la banda era simétrica, así que el 634 era el precio único: las series tienen una discontinuidad de significado en esa fecha. Verificar contra datos reales en cuanto haya token."
+  },
+
+  "notas": "PRIORIDAD PARA EL MOTOR: modelar primero RESTRICCIONES TÉCNICAS y no la banda de secundaria. Es el ingreso más grande (13,88 €/MWh sobre la demanda frente a 3,19), el que más crece (+90% en un año), el de precios más altos (165 y 248 €/MWh contra 67,60 del diario) y, sobre todo, es LOCACIONAL: depende del nudo, y grid-core ya tiene la geografía de 5.739 nudos cargada. Es la única ventaja de este mapa que un modelo genérico no puede replicar. PENDIENTE: el precio de la banda de secundaria en €/MW no está publicado con respaldo; se obtiene con token cruzando los indicadores de precio con los de asignación."
+}
