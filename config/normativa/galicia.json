@@ -1,0 +1,396 @@
+{
+  "comunidad": "Galicia",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "l8_2009",
+      "titulo": "Ley 8/2009, de 22 de diciembre, por la que se regula el aprovechamiento eólico en Galicia y se crean el canon eólico y el Fondo de Compensación Ambiental",
+      "boletin": "DOG núm. 252, de 29/12/2009 (consolidado, última actualización 27/03/2026)",
+      "url": "https://www.boe.es/eli/es-ga/l/2009/12/22/8/con",
+      "objeto": "Procedimiento PROPIO de parques eólicos (Título IV, arts. 27-41), Plan sectorial eólico y áreas de desarrollo eólico (ADE), canon eólico y Fondo de Compensación Ambiental. Es la vía de la EÓLICA.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l9_2021",
+      "titulo": "Ley 9/2021, de 25 de febrero, de simplificación administrativa y de apoyo a la reactivación económica de Galicia",
+      "boletin": "DOG núm. 39, de 26/02/2021 (consolidado a 31/12/2025)",
+      "url": "https://www.boe.es/eli/es-ga/l/2021/02/25/9/con",
+      "objeto": "Procedimiento INTEGRADO (arts. 43-53): la vía de la FOTOVOLTAICA y del ALMACENAMIENTO, porque el art. 43.1 excluye expresamente 'las reguladas por la legislación autonómica específica' (la eólica). Fija además los plazos ambientales autonómicos (art. 38) y el silencio favorable de los informes sectoriales a los 3 meses.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l2_2016",
+      "titulo": "Ley 2/2016, de 10 de febrero, del suelo de Galicia",
+      "boletin": "DOG núm. 34, de 19/02/2016 (consolidado a 31/12/2025)",
+      "url": "https://www.boe.es/eli/es-ga/l/2016/02/10/2/con",
+      "objeto": "Suelo rústico. Art. 35.1.m): admite producción, almacenamiento y transporte de energía. Art. 36.1: permitidas en CUALQUIER categoría de rústico previo título municipal. Art. 36.3: NO exige autorización autonómica urbanística para energía. Licencia municipal 3 meses; con certificación de una entidad colaboradora, 1 mes.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l2_2024",
+      "titulo": "Ley 2/2024, de 7 de noviembre, de promoción de los beneficios sociales y económicos de los proyectos que utilizan los recursos naturales de Galicia",
+      "boletin": "DOG núm. 222, de 15/11/2024 (consolidado a 31/12/2025)",
+      "url": "https://www.boe.es/eli/es-ga/l/2024/11/07/2/con",
+      "objeto": "Aplica a renovables Y a almacenamiento (art. 7.d). Obliga a incorporar beneficios sociales y económicos al estudio de impacto ambiental o, si no hay evaluación, a presentar un estudio de impacto social y económico. Declaración de especial interés público (art. 17) con tramitación de urgencia y plazos a la mitad. Crea el canon a la evacuación de eólica MARINA.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l1_1995",
+      "titulo": "Ley 1/1995, de 2 de enero, de protección ambiental de Galicia",
+      "boletin": "DOG núm. 29, de 10/02/1995 (consolidado a 27/12/2019)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-14602",
+      "objeto": "No fija umbrales autonómicos de evaluación: el art. 7 remite a la normativa básica estatal. HALLAZGO del art. 9 bis: la declaración de impacto ambiental de competencia AUTONÓMICA gallega caduca a los SEIS años sin inicio de ejecución, frente a los cuatro del art. 43.1 de la Ley 21/2013.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l7_2008",
+      "titulo": "Ley 7/2008, de 7 de julio, de protección del paisaje de Galicia",
+      "boletin": "DOG núm. 139, de 18/07/2008 (consolidado a 31/12/2025)",
+      "url": "https://www.boe.es/eli/es-ga/l/2008/07/07/7/con",
+      "objeto": "Art. 11: en TODO proyecto sometido a declaración de impacto ambiental hay que incorporar al estudio un estudio de impacto e integración paisajística. Entregable gallego adicional.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l5_2024",
+      "titulo": "Ley 5/2024, de 27 de diciembre, de medidas fiscales y administrativas de Galicia",
+      "boletin": "DOG núm. 253, de 31/12/2024",
+      "url": "https://www.boe.es/eli/es-ga/l/2009/12/22/8/con",
+      "objeto": "Su art. 30 reescribió el régimen eólico: zonas de aceleración, nuevo canon por altura, repotenciación obligatoria a los 25 años y el bloqueo de nuevas solicitudes en ADE salvo compromiso de PPA.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente",
+      "motivo_estado": "VIGENTE pero IMPUGNADA: recurso de inconstitucionalidad 6810-2025, admitido por providencia del TC de 27/01/2026 contra el art. 30, apartados 2, 13, 17, 19, 20, 21 y 25. La suspensión se levantó por Auto TC 20/2026, pero el fondo sigue pendiente"
+    },
+    {
+      "clave": "l5_2025",
+      "titulo": "Ley 5/2025, de 23 de diciembre, de medidas fiscales y administrativas de Galicia",
+      "boletin": "DOG núm. 249, de 31/12/2025 (en vigor 01/01/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-3385",
+      "objeto": "Última reforma. Su art. 64.7 APLAZA al 1/1/2027 la entrada en vigor del nuevo canon eólico por altura: en 2026 sigue rigiendo el canon por tramos de aerogeneradores.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d9_2017",
+      "titulo": "Decreto 9/2017, de 12 de enero, por el que se establecen los órganos competentes para la resolución de los procedimientos de autorización de instalaciones eléctricas competencia de Galicia",
+      "boletin": "DOG núm. 22, de 01/02/2017",
+      "url": "https://www.xunta.gal/dog/Publicados/2017/20170201/AnuncioG0424-250117-0001_es.html",
+      "objeto": "Reparto de competencia: jefaturas territoriales para líneas de menos de 132 kV y subestaciones de menos de 75.000 kVA; dirección general de energía para centros de producción de cualquier potencia.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "tc_6810_2025",
+      "titulo": "Providencia del Pleno del Tribunal Constitucional de 27 de enero de 2026, recurso de inconstitucionalidad 6810-2025, y Auto TC 20/2026, de 24 de febrero",
+      "boletin": "BOE de 04/02/2026 (BOE-A-2026-2549); Auto en BOE-A-2026-7123",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2549",
+      "objeto": "RIESGO NORMATIVO ABIERTO. Recurso del Gobierno contra los arts. 6, 34.2 y las DA 10ª, 12ª a 14ª y DT 12ª de la Ley 8/2009: zonas de aceleración, repotenciación obligatoria y bloqueo de solicitudes en ADE. Suspensión levantada, fondo pendiente.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d242_2007",
+      "titulo": "Decreto 242/2007, de 13 de diciembre, por el que se regula el aprovechamiento eólico en Galicia",
+      "boletin": "DOG de 2007",
+      "url": "https://www.boe.es/eli/es-ga/l/2009/12/22/8/con",
+      "objeto": "Antiguo régimen eólico basado en participación pública en el capital del promotor. Sigue citándose en documentación antigua.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado expresamente por la disposición derogatoria única de la Ley 8/2009"
+    },
+    {
+      "clave": "l5_2017_iep",
+      "titulo": "Artículos 37, 38, 42, 43 y 44 de la Ley 5/2017 de fomento de la implantación de iniciativas empresariales en Galicia",
+      "boletin": "DOG núm. 203, de 25/10/2017",
+      "url": "https://www.boe.es/eli/es-ga/l/2017/10/19/5/con",
+      "objeto": "Vía rápida muy citada en memorias y notas de mercado ('iniciativa empresarial prioritaria', plazos a la mitad) y antiguo procedimiento conjunto de autorizaciones eléctricas. HOY NO EXISTEN.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Los arts. 37 y 38 derogados por la DD única.1 de la Ley 9/2021; los arts. 42 a 44 suprimidos por el art. 42.1 de la Ley 10/2023, con efectos desde el 01/01/2024"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "informe_previo_afeccion_red_natura",
+      "orden": 0,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "l9_2021",
+      "articulo": "art. 39.4",
+      "entregables": [
+        {"nombre": "solicitud_informe_afeccion_rn2000", "descripcion": "Solicitud al órgano de patrimonio natural. Si no se emite en 2 meses se entiende que SÍ hay afección y el proyecto va a evaluación simplificada", "articulo": "art. 39.1 a 39.4"}
+      ]
+    },
+    {
+      "nombre": "admision_a_tramite_eolico",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "l8_2009",
+      "articulo": "arts. 29 y 33",
+      "aplica_a": ["EOL"],
+      "entregables": [
+        {"nombre": "capacidad_legal_tecnica_economica", "descripcion": "Personalidad propia (quedan EXCLUIDAS las UTE); 3 años de actividad de producción eléctrica, o socio con al menos el 25% que la acredite, o contrato de asistencia técnica de 3 años", "articulo": "art. 30"},
+        {"nombre": "permiso_acceso_y_conexion", "descripcion": "BLOQUEANTE DE ENTRADA: sin el permiso del gestor de red NO se admite la solicitud", "articulo": "arts. 29.2 y 29.4.b)"},
+        {"nombre": "planimetria_shp", "descripcion": "Planimetría de todas las instalaciones en formato SHP", "articulo": "art. 29.4.e)"},
+        {"nombre": "acuerdo_de_solapamiento", "descripcion": "Escritura pública del acuerdo con titulares de parques con los que exista solapamiento, si lo hay", "articulo": "art. 29.4.h)"},
+        {"nombre": "tasas", "descripcion": "Tasa de verificación al presentar y tasa de autorización en 1 mes desde la admisión, so pena de desistimiento", "articulo": "arts. 29.4.g) y 33.4"}
+      ]
+    },
+    {
+      "nombre": "solicitud_tramitacion_integrada",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "l9_2021",
+      "articulo": "arts. 44 y 46",
+      "aplica_a": ["FV", "BESS", "H2", "DC"],
+      "entregables": [
+        {"nombre": "proyecto_y_declaracion_responsable", "descripcion": "Proyecto de ejecución más declaración responsable de cumplimiento de la normativa aplicable", "articulo": "art. 46.a).2"},
+        {"nombre": "garantia_economica", "descripcion": "Resguardo de la garantía de los arts. 59 bis y 66 bis del RD 1955/2000", "articulo": "art. 46.a).5"},
+        {"nombre": "proyecto_sectorial", "descripcion": "Documentación del proyecto sectorial si procede: se pide de forma CONJUNTA con las autorizaciones", "articulo": "arts. 44 y 46.c)"},
+        {"nombre": "estudio_impacto_social_y_economico", "descripcion": "Si el proyecto NO está sometido a evaluación ambiental, estudio de impacto social y económico con informe preceptivo de las consellerías de economía y ambiente", "articulo": "art. 14 Ley 2/2024"}
+      ]
+    },
+    {
+      "nombre": "informacion_publica_y_consultas",
+      "orden": 4,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "l9_2021",
+      "articulo": "art. 47.1",
+      "entregables": [
+        {"nombre": "anuncio_dog_y_web", "descripcion": "Publicación simultánea en el DOG y en la web de la consellería, 30 días. Si se pide utilidad pública, además anuncio en un periódico de cada provincia afectada", "articulo": "art. 47.1"},
+        {"nombre": "condicionados_tecnicos", "descripcion": "Separatas a administraciones y empresas de servicio público: los condicionados se emiten en 1 mes y su silencio equivale a CONFORMIDAD", "articulo": "arts. 47.3 y 51"},
+        {"nombre": "documentos_definitivos_adaptados", "descripcion": "El promotor tiene 1 mes para presentar el proyecto y el estudio ambiental adaptados; si no, se entiende DESISTIDO y se archiva", "articulo": "art. 47.4"}
+      ]
+    },
+    {
+      "nombre": "evaluacion_impacto_ambiental",
+      "orden": 5,
+      "plazo_legal_meses": 3,
+      "silencio": "",
+      "norma": "l9_2021",
+      "articulo": "art. 38",
+      "entregables": [
+        {"nombre": "estudio_impacto_ambiental", "descripcion": "6 meses para elaborarlo desde el documento de alcance, prorrogables hasta 1 año", "articulo": "art. 38.1.c)"},
+        {"nombre": "estudio_impacto_e_integracion_paisajistica", "descripcion": "Documento específico gallego obligatorio en todo proyecto sometido a declaración de impacto; el informe paisajístico se integra en la DIA", "articulo": "art. 11 Ley 7/2008"},
+        {"nombre": "efectos_acumulativos_y_sinergicos", "descripcion": "En eólica, análisis específico de efectos acumulativos con los demás parques de la zona que compartan acceso o evacuación", "articulo": "DA 9ª Ley 8/2009"},
+        {"nombre": "declaracion_impacto_ambiental", "descripcion": "3 meses desde expediente completo, prorrogables 1 mes. SE REDUCE A 1 MES si el estudio está verificado por una entidad de colaboración ambiental. Vigencia de SEIS años, no cuatro", "articulo": "art. 38.1.i) y art. 9 bis Ley 1/1995"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_previa_y_construccion_eolica",
+      "orden": 6,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "l8_2009",
+      "articulo": "arts. 34.1 y 34.3",
+      "aplica_a": ["EOL"],
+      "entregables": [
+        {"nombre": "resolucion_publicada_en_dog", "descripcion": "Se publica íntegramente en el DOG. El plazo de 2 meses cuenta desde la recepción de la documentación COMPLETA", "articulo": "art. 34.1"},
+        {"nombre": "hito_de_tres_anos", "descripcion": "3 años desde el otorgamiento para solicitar la autorización de explotación, bajo pena de revocación. El plazo se suspende si hay recursos judiciales de terceros a petición del titular", "articulo": "art. 34.2"},
+        {"nombre": "fianza_ambiental_de_restitucion", "descripcion": "Fianza previa al inicio de obras; la cuantía la fija el órgano sustantivo a propuesta del órgano ambiental, no está tarifada en la norma", "articulo": "Decreto 455/1996"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_integrada",
+      "orden": 6,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "l9_2021",
+      "articulo": "art. 48",
+      "aplica_a": ["FV", "BESS", "H2", "DC"],
+      "entregables": [
+        {"nombre": "resolucion_unica", "descripcion": "Resolución ÚNICA que equivale a la autorización previa y a la de construcción, publicada íntegramente en el DOG (procedimiento IN408A)", "articulo": "art. 48.1"},
+        {"nombre": "acreditacion_permiso_acceso_y_conexion", "descripcion": "Debe acreditarse previamente al otorgamiento", "articulo": "art. 47.6"}
+      ]
+    },
+    {
+      "nombre": "titulo_habilitante_municipal",
+      "orden": 7,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l2_2016",
+      "articulo": "arts. 143.2 y 146",
+      "entregables": [
+        {"nombre": "licencia_o_comunicacion_previa", "descripcion": "Licencia municipal (3 meses) o comunicación previa (15 días hábiles). Con certificación de conformidad de una entidad colaboradora la licencia baja a 1 mes, y a 15 días naturales en renovables del art. 55.2.b) de la Ley 9/2021", "articulo": "arts. 143.2, 146.1 y 146 bis.3"},
+        {"nombre": "autorizacion_sectorial_en_rustico_especial", "descripcion": "En suelo rústico de especial protección hace falta autorización o informe favorable del órgano sectorial antes del título municipal", "articulo": "art. 36.2"},
+        {"nombre": "orden_temporal", "descripcion": "En eólica el título municipal se tramita DESPUÉS de la autorización previa y de construcción, y nunca antes de la declaración de impacto ambiental", "articulo": "art. 40.2 Ley 8/2009"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_explotacion",
+      "orden": 8,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "l8_2009",
+      "articulo": "art. 35.3 (art. 49.3 de la Ley 9/2021 para el resto de tecnologías)",
+      "entregables": [
+        {"nombre": "certificado_final_de_obra", "descripcion": "Certificado de técnico competente acreditando la ejecución conforme a la autorización de construcción", "articulo": "art. 35.2"},
+        {"nombre": "solicitud_por_provincia", "descripcion": "Si la instalación afecta a más de una provincia hay que pedir una autorización de explotación EN CADA UNA", "articulo": "art. 35.4"}
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 0.1,
+      "norma": "l8_2009",
+      "articulo": "art. 3.2.a)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "FV",
+      "norma": "l9_2021",
+      "articulo": "art. 43.1"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "BESS",
+      "norma": "l9_2021",
+      "articulo": "art. 43.1"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Distancia mínima de los aerogeneradores a suelo de núcleo rural, urbano o urbanizable delimitado: LA MAYOR de 500 metros o 5 VECES la altura total (buje más pala). Se mide desde el centro de la base. Excepciones tasadas para repotenciaciones y para proyectos que perdieron el acceso por el RDL 23/2020, pero siempre con un mínimo de 500 m",
+      "tecnologia": "EOL",
+      "valor": 500,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "disposición adicional quinta"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "PROHIBIDA la implantación de nuevos aerogeneradores en espacios de la Red Natura 2000. Solo se exceptúan modificaciones de parques en explotación que reduzcan al menos el 50% de los aerogeneradores previamente instalados",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "art. 32"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "No pueden implantarse parques eólicos FUERA de las áreas del Plan sectorial eólico de Galicia. Excepciones: modificaciones sustanciales de parques en funcionamiento, proyectos de clara incidencia territorial declarados por el Consello da Xunta, y proyectos de especial interés público del art. 18.2 de la Ley 2/2024",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "art. 6.6 y disposición transitoria segunda"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "BARRERA DE ENTRADA desde el 01/01/2025: NO se admiten nuevas solicitudes de parques eólicos dentro de las áreas de desarrollo eólico salvo compromiso de PPA que cubra al menos el 50% de la energía producida, con consumidores finales locales e industriales gallegos y duración mínima de 5 años. Fuera de las ADE solo caben los proyectos de especial interés público. No se aplica a expedientes anteriores ni a repotenciaciones. Decae si el nuevo Plan sectorial no se aprueba antes del 01/01/2028",
+      "tecnologia": "EOL",
+      "valor": 50,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "disposición transitoria decimosegunda",
+      "vigente_hasta": "2028-01-01"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Prohibición de SOLAPAMIENTO con cualquier parque eólico en explotación, autorizado o en tramitación, salvo acuerdo escriturado. Criterio transitorio: solapan si la distancia horizontal entre aerogeneradores es inferior a 10 diámetros de rotor en los cuadrantes 1 y 3, y a 4 diámetros en los cuadrantes 2 y 4",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "art. 31 y disposición transitoria sexta"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "El solicitante debe tener personalidad propia (EXCLUIDAS las UTE) y acreditar capacidad técnica por una de tres vías: haber producido energía eléctrica en los últimos 3 años, contar con un socio de al menos el 25% del capital que lo acredite, o suscribir un contrato de asistencia técnica de 3 años",
+      "tecnologia": "EOL",
+      "valor": 25,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "art. 30"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "CANON EÓLICO VIGENTE EN 2026: cuota ANUAL por aerogenerador según el tamaño del parque: 0 € (parques de 1 a 3 aerogeneradores), 2.300 € (de 4 a 7), 4.100 € (de 8 a 15) y 5.900 € (más de 15). Se devenga con la autorización de explotación y cada 1 de enero hasta el desmantelamiento",
+      "tecnologia": "EOL",
+      "valor": 5900,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l8_2009",
+      "articulo": "arts. 12, 14, 15 y 16 (redacción vigente hasta el 31/12/2026)",
+      "vigente_hasta": "2026-12-31"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "CANON EÓLICO DESDE EL 01/01/2027: cambia la base a la suma total de la ALTURA en metros de los aerogeneradores (del suelo a la punta de pala) con tipo de 75 € por metro. Se suprimen las bonificaciones. En un parque moderno de pocas máquinas altas puede multiplicar el coste respecto al canon por tramos",
+      "tecnologia": "EOL",
+      "valor": 75,
+      "unidad": "m",
+      "bloqueante": false,
+      "norma": "l5_2024",
+      "articulo": "arts. 11 bis, 14 y 15 de la Ley 8/2009 en la redacción del art. 30"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Fianza en materia ambiental previa al inicio de obras para garantizar la restitución de los terrenos. La norma NO fija importes: la cuantía la determina el órgano sustantivo a propuesta del órgano ambiental en la propia resolución",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "Decreto 455/1996, art. 4"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "El estudio de impacto ambiental debe identificar los beneficios sociales y económicos y los compromisos del promotor (empleo, industria local, reducción de costes energéticos, participación de inversores locales). Si no hay evaluación ambiental, estudio de impacto social y económico. Alcanza a renovables Y a almacenamiento",
+      "bloqueante": true,
+      "norma": "l2_2024",
+      "articulo": "arts. 7, 10, 12.2 y 14"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "VÍA RÁPIDA VOLUNTARIA: declaración de especial interés público por el Consello da Xunta. Requisitos alternativos: PPA de al menos 8 años cubriendo el 50% a consumidores gallegos; o inversión de 0,2 M€ por MW y 1 empleo directo por MW (mínimos de 20 M€ y 100 empleos); o autoconsumo del 50%; o repotenciación que reduzca el 50% de emplazamientos. Efecto: plazos ordinarios REDUCIDOS A LA MITAD y, en eólica, implantación fuera del Plan sectorial si el PPA cubre el 80%",
+      "bloqueante": false,
+      "norma": "l2_2024",
+      "articulo": "arts. 17 y 18"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Las instalaciones de producción, almacenamiento y transporte de energía son uso admisible en CUALQUIER categoría de suelo rústico siempre que no impliquen urbanización. No hace falta autorización autonómica urbanística. En rústico de especial protección sí hace falta autorización o informe favorable del órgano sectorial",
+      "bloqueante": true,
+      "norma": "l2_2016",
+      "articulo": "arts. 35.1.m), 36.1, 36.2 y 36.3"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "REPOTENCIACIÓN OBLIGATORIA de parques eólicos autonómicos que alcancen 25 años desde su puesta en funcionamiento (hasta 30 si la vida útil proyectada era mayor), buscando reducir los aerogeneradores como mínimo a la cuarta parte. Exceptuados los de 10 aerogeneradores o menos. IMPUGNADO ante el Tribunal Constitucional",
+      "tecnologia": "EOL",
+      "valor": 25,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l8_2009",
+      "articulo": "disposición adicional décima"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Modificación NO sustancial de un parque eólico (evita nueva autorización) si se cumplen TODAS: aerogeneradores dentro de la poligonal inicial, variación de potencia no superior al 10% de la autorizada, cumplimiento de los criterios de no solapamiento e informes favorables ambiental y de urbanismo",
+      "tecnologia": "EOL",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l8_2009",
+      "articulo": "arts. 37 y 38"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 3,
+    "informe_simplificada_meses": 3,
+    "norma": "l9_2021",
+    "nota": "Art. 38 de la Ley 9/2021: DIA en 3 meses desde expediente completo, prorrogables 1 mes, y SE REDUCE A 1 MES si el estudio está verificado por una entidad de colaboración ambiental. Documento de alcance 2 meses; elaboración del estudio 6 meses prorrogables a 1 año; información pública 30 días hábiles. El informe previo de afección a Red Natura se emite en 2 meses y su silencio obliga a evaluación simplificada. Galicia NO fija umbrales propios de evaluación: rigen los anexos de la Ley 21/2013. HALLAZGO: la DIA autonómica gallega vale SEIS años sin inicio de ejecución (art. 9 bis Ley 1/1995), frente a los cuatro del art. 43.1 de la Ley 21/2013."
+  },
+  "notas": "GALICIA TIENE DOS CAMINOS: la EÓLICA por el Título IV de la Ley 8/2009 y la FV/BESS por el capítulo III de la Ley 9/2021 (su art. 43.1 excluye lo regulado por legislación autonómica específica). Los plazos son casi calcados (información pública 30 días, resolución 2 meses con silencio desestimatorio, explotación 1 mes) pero los requisitos de ENTRADA son muy distintos. LA BARRERA REAL para eólica nueva desde el 01/01/2025 no es un plazo sino la DT 12ª: dentro de las áreas de desarrollo eólico hay que comprometer un PPA del 50% a 5 años con consumidores gallegos, y fuera hace falta la declaración de especial interés público con PPA del 80%. EL CANON QUE VA AL MODELO FINANCIERO en 2026 es el de TRAMOS por aerogenerador, NO el de 75 €/metro, que no entra hasta el 01/01/2027 (aplazado por el art. 64.7 de la Ley 5/2025). RIESGO NORMATIVO ABIERTO: el recurso de inconstitucionalidad 6810-2025 contra la Ley 5/2024 sigue pendiente de sentencia y afecta justo a las zonas de aceleración, la repotenciación obligatoria y el bloqueo de solicitudes en ADE. La suspensión se levantó por el Auto TC 20/2026, pero una sentencia estimatoria cambiaría el mapa. INFERENCIA (no texto legal): que el BESS autónomo se encauce por el capítulo III de la Ley 9/2021; la ley no nombra el almacenamiento, se deduce de que remite en bloque al art. 53 de la Ley 24/2013 y de que la Ley 2/2024 sí lo incluye en su art. 7.d)."
+}

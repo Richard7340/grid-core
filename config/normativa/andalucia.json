@@ -1,0 +1,313 @@
+{
+  "comunidad": "Andalucía",
+  "procedimiento_propio": false,
+  "remite_a": "Título VII del RD 1955/2000 (remisión expresa de la DA única.1 del Decreto-ley 2/2018), con especialidades autonómicas de umbral (500 kW), declaración responsable de consultas e informe de incidencia territorial",
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "dl2_2018",
+      "titulo": "Decreto-ley 2/2018, de 26 de junio, de simplificación de normas en materia de energía y fomento de las energías renovables en Andalucía",
+      "boletin": "BOJA núm. 127, de 03/07/2018 (consolidado BOE, última modificación 16/02/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOJA-b-2018-90370",
+      "objeto": "Norma cabecera. HALLAZGO: NO crea procedimiento propio. Su DA única.1 remite literalmente al Título VII del RD 1955/2000. Fija el umbral de 500 kW, la regla antifraccionamiento y la declaración responsable de consultas. NO fija ningún plazo de resolución.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "ley2_2007",
+      "titulo": "Ley 2/2007, de 27 de marzo, de fomento de las energías renovables y del ahorro y eficiencia energética de Andalucía",
+      "boletin": "BOJA núm. 70, de 10/04/2007 (consolidada, última modificación 16/02/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-9264",
+      "objeto": "Régimen urbanístico sectorial. Art. 12.1: las renovables en suelo rústico son actuaciones ORDINARIAS. Art. 12.1.b): prestación patrimonial del 10% de la inversión prevista, excluida maquinaria y equipos. Art. 12.1.a): duración limitada y garantía de desmantelamiento.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "ley2_2026",
+      "titulo": "Ley 2/2026, de 12 de marzo, para la Gestión Ambiental de Andalucía",
+      "boletin": "BOJA núm. 55, de 20/03/2026 (BOE-A-2026-7558). En vigor el 20/06/2026",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7558",
+      "objeto": "NORMA AMBIENTAL VIGENTE, sustituye a la GICA. AAU 6 meses ampliables a 8; AAUS 5 meses; licencia ambiental municipal 3 meses; todos con silencio desestimatorio. HALLAZGO: su Anexo I ya NO contiene categoría alguna de eólica ni de almacenamiento, a diferencia de la GICA.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "lista",
+      "titulo": "Ley 7/2021, de 1 de diciembre, de impulso para la sostenibilidad del territorio de Andalucía (LISTA)",
+      "boletin": "BOJA núm. 233, de 03/12/2021 (consolidada, última modificación 07/04/2026)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-20916",
+      "objeto": "Régimen de suelo. Art. 21.1: las renovables son usos ORDINARIOS del suelo rústico (solo licencia municipal). Art. 22.3: las actuaciones extraordinarias exigen Proyecto de Actuación, 6 meses, silencio desestimatorio. Art. 22.5: prestación compensatoria del 10% del presupuesto de ejecución material.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "rglista",
+      "titulo": "Decreto 550/2022, de 29 de noviembre, Reglamento General de la LISTA",
+      "boletin": "BOJA núm. 232, de 02/12/2022",
+      "url": "https://www.juntadeandalucia.es/boja/2022/232/6",
+      "objeto": "Art. 71.1.b)3.º: umbral del informe de incidencia territorial (más de 150 ha, o a menos de 3 km del sistema de asentamientos o de otras infraestructuras iguales). Art. 72.3: informe en 2 meses, silencio desfavorable. Art. 35: prestación compensatoria del 10% del PEM, minorable por ordenanza.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "instr1_2025",
+      "titulo": "Instrucción 1/2025, de 1 de abril, de la Dirección General de Ordenación del Territorio, Urbanismo y Agenda Urbana, sobre implantación en suelo rústico de actuaciones vinculadas a las energías renovables",
+      "boletin": "NO publicada en BOJA; documento oficial firmado, en el Portal de Transparencia de la Junta",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/2025-04/INSTRUCCI%C3%93N%201_2025_RENOVABLES%20EN%20SUELO%20RUSTICO_c.pdf",
+      "objeto": "Criterio administrativo vinculante para los órganos de la Junta (art. 6 Ley 40/2015). CLAVE PARA BESS: las baterías vinculadas a una generación renovable son ordinarias, pero los campos de baterías autónomos (stand-alone) son SIEMPRE actuaciones extraordinarias. Si la instalación ocupa varias categorías de suelo, el conjunto se trata como extraordinaria.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "stc25_2024",
+      "titulo": "Sentencia del Tribunal Constitucional 25/2024, de 13 de febrero (rec. 1413-2022), sobre la Ley 7/2021 de Andalucía",
+      "boletin": "BOE núm. 68, de 18/03/2024 (BOE-A-2024-5836)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-20916",
+      "objeto": "ACOTA el art. 21.1 LISTA por interpretación conforme: los usos de renovables solo son ORDINARIOS en suelo rústico COMÚN; en las restantes subcategorías son extraordinarios. Declaró además nulo un inciso del art. 22.2.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl3_2024",
+      "titulo": "Decreto-ley 3/2024, de 6 de febrero, de medidas de simplificación y racionalización administrativa",
+      "boletin": "BOJA núm. 34, de 16/02/2024",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOJA-b-2024-90030",
+      "objeto": "Última reforma del procedimiento: añadió la comprobación previa del informe de incidencia territorial. AVISO: impugnado ante el Tribunal Constitucional (recurso 3473-2024, admitido a trámite el 17/06/2024); no consta sentencia ni suspensión. Revigilar.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "gica",
+      "titulo": "Ley 7/2007, de 9 de julio, de Gestión Integrada de la Calidad Ambiental de Andalucía (GICA)",
+      "boletin": "BOJA núm. 143, de 20/07/2007",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-15158",
+      "objeto": "Marco ambiental histórico. SIGUE CITÁNDOSE en resoluciones de la Junta de 2026 y en bases comerciales, pero ya no es derecho vivo: solo pervive para expedientes iniciados antes del 20/06/2026 (DT primera de la Ley 2/2026).",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogada con efectos de 20/06/2026 por la disposición derogatoria única.2.a) de la Ley 2/2026, de 12 de marzo"
+    },
+    {
+      "clave": "d50_2008",
+      "titulo": "Decreto 50/2008, de 19 de febrero, por el que se regulan los procedimientos administrativos referidos a las instalaciones de energía solar fotovoltaica en Andalucía",
+      "boletin": "BOJA núm. 45, de 05/03/2008",
+      "url": "https://www.boe.es/buscar/act.php?id=BOJA-b-2018-90370",
+      "objeto": "Antiguo procedimiento propio andaluz para fotovoltaica. SIGUE CIRCULANDO como si fuese aplicable.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado por el art. 1.c) del Decreto-ley 2/2018, salvo el art. 5 y la DA segunda sobre atribución de competencias, que mantienen su vigencia"
+    },
+    {
+      "clave": "d297_1995",
+      "titulo": "Decreto 297/1995, de 19 de diciembre, Reglamento de Calificación Ambiental",
+      "boletin": "BOJA núm. 3, de 11/01/1996",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7558",
+      "objeto": "Regulaba la Calificación Ambiental municipal, figura sustituida por la licencia ambiental.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única.2.b) de la Ley 2/2026, con efectos desde el 20/06/2026"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "informe_incidencia_territorial",
+      "orden": 0,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "rglista",
+      "articulo": "arts. 71.1.b)3.º y 72.3",
+      "entregables": [
+        {"nombre": "documentacion_incidencia_territorial", "descripcion": "Valoración de la incidencia en la ordenación del territorio y el paisaje: afección al sistema de asentamientos, a infraestructuras de comunicaciones, ciclo del agua, energía y telecomunicaciones, y a suelos rústicos protegidos y al espacio litoral", "articulo": "art. 72.2 RGLISTA"},
+        {"nombre": "declaracion_responsable_no_incidencia", "descripcion": "Alternativa si el promotor concluye que no está en ninguno de los supuestos del art. 71: declaración responsable presentada con la solicitud. El órgano puede requerir el análisis en cualquier momento", "articulo": "DA única.4 del Decreto-ley 2/2018"}
+      ]
+    },
+    {
+      "nombre": "proyecto_actuacion_extraordinaria",
+      "orden": 0,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "lista",
+      "articulo": "art. 22.3 LISTA y arts. 32.2 y 32.3 RGLISTA",
+      "entregables": [
+        {"nombre": "proyecto_actuacion", "descripcion": "SOLO para actuaciones EXTRAORDINARIAS (suelo rústico preservado o especialmente protegido, y SIEMPRE para BESS stand-alone). Identificación del promotor, delimitación de terrenos, caracterización física y jurídica y descripción de infraestructuras", "articulo": "art. 33 RGLISTA"},
+        {"nombre": "informacion_publica_y_audiencia", "descripcion": "Información pública no inferior a un mes y audiencia simultánea a las Administraciones afectadas y a los propietarios colindantes", "articulo": "art. 32.2.b) RGLISTA"},
+        {"nombre": "informe_vinculante_ordenacion_territorio", "descripcion": "Informe vinculante de la Consejería de Ordenación del Territorio en dos meses cuando la actuación tenga incidencia supralocal", "articulo": "art. 32.2.c) RGLISTA"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl2_2018",
+      "articulo": "DA única.1",
+      "entregables": [
+        {"nombre": "proyecto_tecnico", "descripcion": "Anteproyecto conforme al Título VII del RD 1955/2000, al que remite la norma andaluza. Andalucía NO fija plazo autonómico para esta fase"},
+        {"nombre": "declaracion_responsable_consultas", "descripcion": "POTESTATIVA: declaración de haber realizado las consultas de los arts. 123.1.d) y 130.3 del RD 1955/2000 con pronunciamientos favorables. Evita el envío de separatas a los órganos cubiertos", "articulo": "DA única.3"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_ambiental_unificada",
+      "orden": 2,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "ley2_2026",
+      "articulo": "arts. 67.1.a) y 71.8",
+      "entregables": [
+        {"nombre": "estudio_impacto_ambiental", "descripcion": "Con el contenido del art. 35 y anexo VI de la Ley 21/2013. La AAU integra la declaración de impacto ambiental: en Andalucía la DIA no se resuelve por separado. Ampliable a 8 meses por resolución motivada", "articulo": "art. 71.2.c)"},
+        {"nombre": "informe_compatibilidad_urbanistica", "descripcion": "BLOQUEANTE: informe municipal de compatibilidad con el planeamiento. El ayuntamiento tiene un mes y, si es desfavorable, la Consejería ARCHIVA el expediente", "articulo": "art. 71.2.b)"},
+        {"nombre": "valoracion_impacto_salud", "descripcion": "Valoración del impacto en la salud cuando lo exija la Ley 16/2011 de Salud Pública de Andalucía", "articulo": "art. 71.2.e)"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_construccion",
+      "orden": 3,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl2_2018",
+      "articulo": "DA única.1",
+      "entregables": [
+        {"nombre": "proyecto_ejecucion", "descripcion": "Proyecto de ejecución conforme al Título VII del RD 1955/2000. La resolución ambiental debe ser PREVIA: sin ella no cabe autorización sustantiva ni de ejecución", "articulo": "art. 53.8 de la Ley 2/2026"}
+      ]
+    },
+    {
+      "nombre": "licencia_urbanistica_municipal",
+      "orden": 4,
+      "plazo_legal_meses": 3,
+      "silencio": "estimatorio",
+      "norma": "lista",
+      "articulo": "arts. 137.1 y 140.2",
+      "entregables": [
+        {"nombre": "proyecto_desmantelamiento", "descripcion": "Debe presentarse al solicitar la licencia; determina la cuantía de la garantía de restitución", "articulo": "art. 12.1.a) de la Ley 2/2007"},
+        {"nombre": "garantia_restitucion", "descripcion": "Garantía a favor del municipio para devolver los terrenos a su estado original, devengada al otorgarse la licencia", "articulo": "art. 12.1.c) de la Ley 2/2007"},
+        {"nombre": "liquidacion_prestacion_patrimonial", "descripcion": "10% de la inversión prevista (vía ordinaria) o 10% del presupuesto de ejecución material (vía extraordinaria)", "articulo": "art. 12.1.b) Ley 2/2007 y art. 22.5 LISTA"},
+        {"nombre": "georreferenciacion_utm", "descripcion": "La solicitud y la resolución deben expresar la actuación georreferenciada con coordenadas UTM de la superficie a ocupar", "articulo": "art. 140.3 LISTA"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_explotacion",
+      "orden": 5,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl2_2018",
+      "articulo": "DA única.1 y .2",
+      "entregables": [
+        {"nombre": "acta_puesta_en_servicio", "descripcion": "Para instalaciones de hasta 500 kW la autorización de explotación se tramita como puesta en servicio por la Orden de 5 de marzo de 2013, no por el RD 1955/2000", "articulo": "DA única.2"}
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "potencia_min_mw": 0.5,
+      "norma": "dl2_2018",
+      "articulo": "DA única.2, párrafo segundo (por encima de 500 kW: autorización previa y de construcción)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "norma": "ley2_2026",
+      "articulo": "arts. 23.1.b) y 67.1.a): los proyectos del anexo I de la Ley 21/2013 van a evaluación ordinaria y a autorización ambiental unificada, que integra la DIA"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "norma": "ley2_2026",
+      "articulo": "arts. 23.2.a) y 79.1.a): los proyectos del anexo II de la Ley 21/2013 van a evaluación simplificada y a autorización ambiental unificada simplificada"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "REGLA ANTIFRACCIONAMIENTO: las instalaciones cuya suma de potencia supere 500 kW y compartan línea de evacuación quedan sometidas a autorización previa y de construcción si están en la misma referencia catastral o a menos de 3.000 metros entre sí",
+      "valor": 3000,
+      "unidad": "m",
+      "bloqueante": false,
+      "norma": "dl2_2018",
+      "articulo": "DA única.2, letras a) y b)"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Las renovables son uso ORDINARIO (licencia directa, sin Proyecto de Actuación) SOLO en suelo rústico común. En suelo rústico preservado y especialmente protegido son EXTRAORDINARIAS y exigen autorización previa. Así lo acota la STC 25/2024 por interpretación conforme del art. 21.1 LISTA",
+      "bloqueante": false,
+      "norma": "instr1_2025",
+      "articulo": "conclusión 3.3.a), en aplicación del art. 21.1 LISTA y de la STC 25/2024"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Si la instalación se localiza sobre VARIAS categorías de suelo rústico, el conjunto se considera actuación EXTRAORDINARIA, aunque quede sometido a una sola autorización sectorial, ambiental y urbanística",
+      "bloqueante": false,
+      "norma": "instr1_2025",
+      "articulo": "conclusión 3.3.b), párrafo segundo"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "CLAVE PARA ALMACENAMIENTO: los campos de baterías autónomos (stand-alone) son actuaciones EXTRAORDINARIAS en CUALQUIER categoría de suelo rústico: exigen Proyecto de Actuación previo (6 meses, silencio negativo) y prestación compensatoria. Las baterías vinculadas a una generación renovable sí forman parte de la actuación ordinaria",
+      "tecnologia": "BESS",
+      "bloqueante": false,
+      "norma": "instr1_2025",
+      "articulo": "conclusión 3.3.d)"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Se exige informe de incidencia territorial cuando la instalación ocupe más de 150 hectáreas de superficie efectiva",
+      "valor": 150,
+      "unidad": "ha",
+      "bloqueante": false,
+      "norma": "rglista",
+      "articulo": "art. 71.1.b)3.º"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Se exige informe de incidencia territorial cuando la instalación se localice a menos de 3 kilómetros del sistema de asentamientos o de otras infraestructuras de igual naturaleza existentes, autorizadas o en tramitación",
+      "valor": 3000,
+      "unidad": "m",
+      "bloqueante": false,
+      "norma": "rglista",
+      "articulo": "art. 71.1.b)3.º"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "CANON VÍA ORDINARIA: prestación patrimonial pública no tributaria del 10% del importe total de la inversión prevista, excluido el valor y los costes de maquinaria y equipos. A favor del municipio, devengada al otorgarse la licencia. Minorable por ordenanza",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "ley2_2007",
+      "articulo": "art. 12.1.b) y c)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "CANON VÍA EXTRAORDINARIA: prestación compensatoria del 10% del presupuesto de ejecución material de las obras, excluido el coste de maquinaria y equipos, destinada al Patrimonio Municipal de Suelo y minorable por ordenanza",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "lista",
+      "articulo": "art. 22.5 LISTA y art. 35 RGLISTA"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Las actuaciones de renovables en suelo rústico tienen duración LIMITADA, aunque renovable, no inferior al plazo de amortización de las inversiones previstas",
+      "bloqueante": false,
+      "norma": "ley2_2007",
+      "articulo": "art. 12.1.a)"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "ORDEN OBLIGATORIO: sin la previa resolución del instrumento de prevención ambiental autonómico no cabe licencia municipal, autorización sustantiva ni de ejecución. Primero la ambiental, después la construcción y la licencia",
+      "bloqueante": true,
+      "norma": "ley2_2026",
+      "articulo": "art. 53.8"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "TRAMITACIÓN DE URGENCIA de los instrumentos ambientales: cuando lo aconsejen razones de interés público los plazos pueden reducirse a la mitad. Prevalecen los proyectos asignados a la Unidad Aceleradora de Proyectos de la Junta",
+      "bloqueante": false,
+      "norma": "ley2_2026",
+      "articulo": "arts. 55.1 y 55.3"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 6,
+    "informe_simplificada_meses": 5,
+    "norma": "ley2_2026",
+    "nota": "En Andalucía la DIA NO se resuelve por separado: se integra en la autorización ambiental unificada, 6 meses ampliables a 8 (art. 71.8). El informe de impacto se integra en la AAU simplificada, 5 meses (art. 82.8). Ambos silencios desestimatorios. El órgano ambiental puede INADMITIR en 20 días hábiles si el proyecto es manifiestamente inviable o el estudio no tiene calidad suficiente (art. 71.3). ATENCIÓN: estos plazos rigen desde el 20/06/2026; los expedientes iniciados antes siguen con la GICA."
+  },
+  "notas": "CAMBIO MAYOR RECIENTE que casi ninguna fuente recoge: la Ley 7/2007 GICA quedó DEROGADA el 20/06/2026 por la Ley 2/2026. La Junta seguía citando la GICA en resoluciones de junio de 2026 porque esos expedientes se iniciaron antes. El nuevo Anexo I elimina las categorías autonómicas de eólica (que pasa a depender solo de la Ley 21/2013) y mantiene solo FV en suelo por debajo de 5 ha. ANDALUCÍA NO TIENE PROCEDIMIENTO PROPIO de autorización de generación: remite al Título VII del RD 1955/2000 sin fijar plazos autonómicos, por eso van a null. DOBLE CANON DEL 10%: por la vía ordinaria el 10% de la INVERSIÓN (Ley 2/2007) y por la extraordinaria el 10% del PEM (LISTA); ambos excluyen maquinaria y equipos y son minorables por ordenanza. LAGUNAS: (a) el silencio estimatorio de la licencia urbanística tiene la salvedad expresa de 'los supuestos previstos en la legislación estatal'; hay que cruzarlo con el art. 11 del TRLSRU antes de usarlo. (b) FV en suelo entre 5 y 10 ha queda sin resolver hasta cruzar con el anexo II de la Ley 21/2013. (c) El Decreto-ley 3/2024 está impugnado ante el TC (recurso 3473-2024) sin sentencia. (d) Pendiente el desarrollo reglamentario de la Ley 2/2026 (2 años). DATO DE CONTRASTE REAL: resolución de la Delegación Territorial de Sevilla de 26/06/2026 sobre una FV con solicitud de 08/04/2024: unos 26 MESES reales."
+}

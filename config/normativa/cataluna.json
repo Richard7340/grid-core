@@ -1,0 +1,400 @@
+{
+  "comunidad": "Cataluña",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "dl16_2019",
+      "titulo": "Decret llei 16/2019, de 26 de novembre, de mesures urgents per a l'emergència climàtica i l'impuls a les energies renovables",
+      "boletin": "DOGC núm. 8012, de 28/11/2019 (consolidado catalán vigencia 14/07/2026; BOE-A-2020-445 actualizado a 30/10/2025)",
+      "url": "https://www.boe.es/eli/es-ct/dl/2019/11/26/16/con",
+      "objeto": "Norma troncal. Procedimiento CONJUNTO de ventanilla única que integra autorización energética, proyecto de actuación específica en suelo no urbanizable, evaluación ambiental y participación local. Para eólica y FV de más de 500 kW y hasta 50 MW en SNU, y para almacenamiento HIBRIDADO.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl24_2021",
+      "titulo": "Decret llei 24/2021, de 26 d'octubre, d'acceleració del desplegament de les energies renovables distribuïdes i participades",
+      "boletin": "DOGC núm. 8531, de 27/10/2021 (BOE-A-2021-21113)",
+      "url": "https://portaljuridic.gencat.cat/eli/es-ct/dl/2021/10/26/24/con/20251031/cat",
+      "objeto": "HALLAZGO: su disposición derogatoria suprime el art. 11 del DL 16/2019, que era la CONSULTA PREVIA de viabilidad del emplazamiento ante la Ponència (3 meses, validez 2 años). Desde el 28/10/2021 esa consulta NO existe. Introdujo el art. 9 bis (aceptación social y participación local del 20%) y redujo la Ponència a órgano de evaluación ambiental.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl22_2025",
+      "titulo": "Decret llei 22/2025, de 28 d'octubre, per augmentar la resiliència del subministrament elèctric a Catalunya",
+      "boletin": "DOGC núm. 9531, de 30/10/2025 (BOE-A-2026-562), en vigor 31/10/2025",
+      "url": "https://portaldogc.gencat.cat/utilsEADOP/PDF/9531/2116795.pdf",
+      "objeto": "Reforma más reciente. Reescribe arts. 6, 9, 9 bis, 12, 14, 14 bis, 15, 19, 21 y 23 del DL 16/2019. Añade la DA 5a (el almacenamiento STAND-ALONE va por el RD 1955/2000) y la DA 6a (repotenciaciones de menos del 25%: plazos a la mitad). Reproduce el contenido del DL 12/2025, que había decaído.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "trlu",
+      "titulo": "Decret legislatiu 1/2010, de 3 d'agost, Text refós de la Llei d'urbanisme de Catalunya",
+      "boletin": "DOGC (consolidado en BOE, ELI es-ct/dlg/2010/08/03/1)",
+      "url": "https://www.boe.es/eli/es-ct/dlg/2010/08/03/1/con",
+      "objeto": "Régimen del suelo no urbanizable. Art. 48.2: el proyecto de actuación específica por la vía general se aprueba en 3 meses (es la ruta del BESS stand-alone). Art. 48 bis: cuando la actuación va por el capítulo 4 del DL 16/2019, se tramita según ese decreto-ley (1 mes del art. 17). Art. 48 bis.3: vigencia del proyecto de actuación de 3 años.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl12_2025",
+      "titulo": "Decret llei 12/2025, de 3 de juny, per augmentar la resiliència del subministrament elèctric a Catalunya",
+      "boletin": "DOGC de 05/06/2025; derogación publicada en el DOGC de 28/07/2025",
+      "url": "https://www.boe.es/eli/es-ct/dl/2019/11/26/16/con",
+      "objeto": "SIGUE CIRCULANDO como derecho vivo y NO LO ES. Su contenido se volvió a aprobar en el DL 22/2025.",
+      "verificacion": "ficha_oficial",
+      "estado": "derogada",
+      "motivo_estado": "DECAYÓ por no ser convalidado por el Parlament: derogado por Acuerdo de la Mesa publicado en el DOGC de 28/07/2025 (Resolución del Parlamento de 22/07/2025)"
+    },
+    {
+      "clave": "d147_2009",
+      "titulo": "Decret 147/2009, de 22 de setembre, pel qual es regulen els procediments administratius aplicables per a la implantació de parcs eòlics i instal·lacions fotovoltaiques a Catalunya",
+      "boletin": "DOGC 2009",
+      "url": "https://www.boe.es/eli/es-ct/dl/2019/11/26/16/con",
+      "objeto": "Sigue citándose en informes y webs sectoriales. Derogado.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria, letra b), del Decret llei 16/2019"
+    },
+    {
+      "clave": "d174_2002",
+      "titulo": "Decret 174/2002, d'11 de juny, regulador de la implantació de l'energia eòlica a Catalunya",
+      "boletin": "DOGC 2002",
+      "url": "https://www.boe.es/eli/es-ct/dl/2019/11/26/16/con",
+      "objeto": "Régimen eólico anterior. Derogado.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria, letra a), del Decret llei 16/2019"
+    },
+    {
+      "clave": "l16_2015",
+      "titulo": "Llei 16/2015, del 21 de juliol, de simplificació de l'activitat administrativa",
+      "boletin": "DOGC 2015 (consolidado vigencia 07/05/2026)",
+      "url": "https://portaljuridic.gencat.cat/eli/es-ct/l/2015/07/21/16/con/20260507/cat",
+      "objeto": "NO es la referencia buena para renovables: sus Títulos I y II y arts. 1 a 6 están derogados, y no regula la evaluación ambiental de proyectos de generación.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Títulos I y II y arts. 1 a 6 derogados por la DD 1.a) de la Llei 18/2020 de facilitació de l'activitat econòmica (el resto de la ley sigue vigente)"
+    },
+    {
+      "clave": "stc87_2019",
+      "titulo": "Sentencia del Tribunal Constitucional 87/2019, de 20 de junio (rec. 5334-2017), sobre la Llei 16/2017 del canvi climàtic",
+      "boletin": "BOE-A-2019-10915",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-10915",
+      "objeto": "AVISO: es la sentencia que se cita mal en este ámbito. Anuló objetivos numéricos de la Llei 16/2017 del cambio climático, NO el DL 16/2019. No consta ninguna sentencia que anule el procedimiento de autorización catalán.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "presentacion_publica_del_proyecto",
+      "orden": 0,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 9 bis, apartados 1 y 6",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "acreditacion_presentacion_publica", "descripcion": "Presentación pública del proyecto a la ciudadanía del municipio, con turno abierto de palabra y réplica oral y canal virtual de contacto. Obligatoria ANTES de la información pública para eólica de más de 10 MW y FV de más de 5 MW en suelo no urbanizable", "articulo": "art. 9 bis 1"},
+        {"nombre": "informe_aceptacion_social", "descripcion": "Informe que valora la aceptación social del proyecto por los vecinos, entregado al órgano sustantivo", "articulo": "art. 9 bis 1"},
+        {"nombre": "comunicacion_previa_ayuntamientos", "descripcion": "Comunicación a los ayuntamientos con 10 días naturales de antelación y publicación en dos medios locales 5 días antes", "articulo": "art. 9 bis 6"}
+      ]
+    },
+    {
+      "nombre": "solicitud_conjunta",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "arts. 12, 13 y 14",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "documentacion_energetica", "descripcion": "Anexo 1: capacidad legal, técnica y económica; proyecto ejecutivo firmado (coordenadas UTM, recurso eólico o bases de diseño FV, planos 1:25.000 y 1:5.000, unifilar, red de tierras, estudio de seguridad y salud, presupuesto y estudio tecnicoeconómico); documentación de acceso y punto de conexión; separata por administración afectada", "articulo": "Anexo 1"},
+        {"nombre": "proyecto_actuacion_especifica", "descripcion": "Anexo 2: proyecto de actuación específica de interés público en suelo no urbanizable, con informe de impacto e integración paisajística", "articulo": "Anexo 2"},
+        {"nombre": "estudio_impacto_ambiental", "descripcion": "Anexo 3: alternativas incluida la cero; efectos directos, indirectos, acumulativos y sinérgicos; en FV sobre suelos de valor agrológico alto, mapa de suelos 1:25.000 del ICGC en capa shape sobre QGIS; programa de vigilancia ambiental. Los estudios de ciclo anual de fauna no se exigen hasta antes de la información pública", "articulo": "Anexo 3"}
+      ]
+    },
+    {
+      "nombre": "comprobacion_suficiencia",
+      "orden": 2,
+      "plazo_legal_meses": 1,
+      "silencio": "estimatorio",
+      "norma": "dl16_2019",
+      "articulo": "art. 15.1",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "subsanacion_documentacion", "descripcion": "Respuesta a las peticiones de enmienda. Si los órganos no responden en plazo, se entiende que no se oponen", "articulo": "art. 15.1"}
+      ]
+    },
+    {
+      "nombre": "informacion_publica",
+      "orden": 3,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 15.2",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "anuncio_informacion_publica_conjunta", "descripcion": "Treinta días (sesenta si aplica el Estatut dels municipis rurals). Surte efectos a la vez sobre los tres procedimientos: autorización energética, actuación urbanística y evaluación ambiental", "articulo": "art. 15.2"}
+      ]
+    },
+    {
+      "nombre": "audiencia_e_informes",
+      "orden": 4,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 15.3",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "informe_municipal", "descripcion": "Informe preceptivo del ayuntamiento o ayuntamientos del ámbito de implantación", "articulo": "art. 15.3"},
+        {"nombre": "informes_patrimonio_y_agricultura", "descripcion": "Consulta obligatoria en todo caso a patrimonio cultural y agricultura. Si no se emiten en plazo, pueden proseguirse las actuaciones", "articulo": "art. 15.3"}
+      ]
+    },
+    {
+      "nombre": "respuesta_a_alegaciones",
+      "orden": 5,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 15.4",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "contestacion_alegaciones", "descripcion": "Contestación del promotor a alegaciones e informes en 30 días. Después, el departamento traslada todo a los ayuntamientos, que tienen 15 días para observaciones", "articulo": "arts. 15.4 y 15.5"}
+      ]
+    },
+    {
+      "nombre": "declaracion_impacto_ambiental",
+      "orden": 6,
+      "plazo_legal_meses": 4,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 16.1",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "expediente_completo", "descripcion": "La Ponència d'Energies Renovables emite la DIA en 4 meses desde que dispone de TODO el expediente. El cómputo arranca con el expediente completo, no desde la solicitud", "articulo": "arts. 16.1 y 16.2"}
+      ]
+    },
+    {
+      "nombre": "aprobacion_urbanistica",
+      "orden": 7,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 17",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "garantia_restitucion_terrenos", "descripcion": "Garantía por el coste real de desmantelamiento. Sin constituirla, la aprobación del proyecto de actuación queda SIN EFECTO. Vigencia del proyecto: 3 años", "articulo": "art. 19 y art. 48 bis.3 TRLU"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_previa_y_construccion",
+      "orden": 8,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 18",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "permisos_acceso_y_conexion", "descripcion": "BLOQUEANTE: no puede otorgarse si el titular no ha obtenido antes los permisos de acceso y conexión. No aplica al autoconsumo sin excedentes", "articulo": "art. 18.2"}
+      ]
+    },
+    {
+      "nombre": "oferta_participacion_local",
+      "orden": 9,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 9 bis 2 a 7",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "acreditacion_oferta_20_por_ciento", "descripcion": "ANTES de la autorización de explotación: oferta de al menos el 20% del presupuesto de ejecución por contrato, en propiedad o financiación, en dos fases (municipio y, 14 días después, comarca o limítrofes), en condiciones de mercado", "articulo": "art. 9 bis 2, 4 y 5"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_explotacion",
+      "orden": 10,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl16_2019",
+      "articulo": "art. 20",
+      "aplica_a": ["FV", "EOL", "BESS_HIB"],
+      "entregables": [
+        {"nombre": "inscripcion_registros", "descripcion": "Inscripción en el Registro de instalaciones de producción de Cataluña a través de la Oficina de Gestió Empresarial. La norma no fija plazo de resolución", "articulo": "art. 20"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_bess_stand_alone",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dl22_2025",
+      "articulo": "DA 5a del DL 16/2019 (añadida por el art. 1.20)",
+      "aplica_a": ["BESS"],
+      "entregables": [
+        {"nombre": "expediente_rd1955_2000", "descripcion": "CAMINO DISTINTO: el almacenamiento INDEPENDIENTE (stand-alone) NO va por el procedimiento catalán del capítulo 4, sino por el RD 1955/2000 estatal, con el proyecto de actuación específica por la vía general del art. 48.2 TRLU (3 meses). La evaluación ambiental del procedimiento energético vale como informe sectorial en el urbanístico", "articulo": "DA 5a, apartados 1 y 2"}
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 0.5,
+      "potencia_max_mw": 50.0,
+      "norma": "dl16_2019",
+      "articulo": "art. 6.1.a"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "FV",
+      "potencia_min_mw": 0.5,
+      "potencia_max_mw": 50.0,
+      "norma": "dl16_2019",
+      "articulo": "art. 6.1.b"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "BESS_HIB",
+      "norma": "dl16_2019",
+      "articulo": "art. 6.1.c"
+    },
+    {
+      "consecuencia": "competencia_estatal",
+      "tecnologia": "BESS",
+      "norma": "dl22_2025",
+      "articulo": "DA 5a: el almacenamiento stand-alone se autoriza por el RD 1955/2000"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "suelo",
+      "descripcion": "El procedimiento conjunto solo se aplica en suelo NO URBANIZABLE o sobre suelos antropizados en régimen de SNU. En suelo urbano, sin utilidad pública ni evaluación ambiental, quedan excluidos",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "arts. 6.1 y 6.3"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Distancia mínima entre aerogeneradores y el límite de los núcleos de población",
+      "tecnologia": "EOL",
+      "valor": 500,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "art. 8.1.d"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Zonas NO compatibles con parques eólicos: espacios naturales de especial protección (ENPE), ZEPA y espacios del PEIN de superficie inferior a 1.000 ha",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "art. 8.2"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Zonas NO compatibles con plantas fotovoltaicas: espacios de la Red Natura 2000, salvo autoconsumo o conexión a distribución de 25 kV o menos que ocupen como máximo 1 hectárea",
+      "tecnologia": "FV",
+      "valor": 1,
+      "unidad": "ha",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "art. 9.2"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Zonas NO compatibles con FV: espacios agrarios de regadío en riego o con infraestructuras ya disponibles, y espacios de nuevos regadíos, salvo cinco supuestos tasados (autoconsumo, superficie reservada mayor que la regable, medidas compensatorias de agua, regadíos delimitados hace 10 años sin desarrollar, y FV sobre balsas de riego)",
+      "tecnologia": "FV",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "art. 9.2"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "TOPE MUNICIPAL: en suelos de secano de clase agrológica III y IV, la ocupación de TODOS los proyectos aprobados no puede superar el 10% de la superficie agrícola de secano del término municipal. Las clases I a IV de secano son suelos de valor agrológico alto",
+      "tecnologia": "FV",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "art. 9.3.a"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "En suelos de clase agrológica I y II solo se admite autoconsumo vinculado a un consumidor, incluidas instalaciones a través de red cuando la distancia entre generación y consumo no supere los 5 km",
+      "tecnologia": "FV",
+      "valor": 5,
+      "unidad": "km",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "art. 9.3.b"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "PARTICIPACIÓN LOCAL OBLIGATORIA: oferta de al menos el 20% del presupuesto de ejecución por contrato, en propiedad o financiación, para eólica de más de 10 MW y FV de más de 5 MW en suelo no urbanizable. Exigible antes de la autorización de explotación. La potencia del almacenamiento hibridado no computa para los umbrales",
+      "valor": 20,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "dl16_2019",
+      "articulo": "art. 9 bis 2 y 9 bis 7"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Ningún partícipe local puede superar el 10% del importe ofertado. Si el proyecto va en sociedad mercantil, el 20% se entiende del capital de la sociedad vehicular",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "dl16_2019",
+      "articulo": "art. 9 bis 4 y 9 bis 5"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Para pedir la declaración de utilidad pública JUNTO con la autorización energética hay que acreditar acuerdo con propietarios del 85% de la superficie privada ocupada (no computan accesos ni líneas de evacuación). Si no, la utilidad pública se pide después",
+      "valor": 85,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "dl16_2019",
+      "articulo": "art. 14.3"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Acreditar disponibilidad o compromiso de más del 50% de los terrenos agrícolas privados sobre los que se proyecta la cimentación",
+      "valor": 50,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "dl16_2019",
+      "articulo": "Anexo 1, letras a).11 y b).11"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "TRAMITACIÓN DE URGENCIA por ley (plazos a la mitad) para generación renovable de 5 MW o menos conectada a distribución de 25 kV o menos, o de autoconsumo industrial; y para proyectos en espacios artificializados o degradados en SNU (embalses, balsas, canales, puertos, antiguos vertederos o canteras)",
+      "valor": 5,
+      "unidad": "MW",
+      "bloqueante": false,
+      "norma": "dl16_2019",
+      "articulo": "art. 14 bis"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Repotenciación por menos del 25% adicional de la potencia instalada originariamente: los plazos sustantivos y ambientales se reducen a la mitad",
+      "valor": 25,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "dl22_2025",
+      "articulo": "DA 6a del DL 16/2019"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 4,
+    "informe_simplificada_meses": 4,
+    "norma": "dl16_2019",
+    "nota": "Art. 16.1: cuatro meses desde que la Ponència d'Energies Renovables dispone de TODO el expediente, no desde la solicitud. El mismo plazo cubre DIA e informe de impacto. Cataluña NO fija umbrales propios de EIA: son los de la Ley 21/2013 estatal (los anexos de la Llei 20/2009 perdieron el apartado de energía por la DA 2a del propio DL 16/2019)."
+  },
+  "notas": "PROCEDIMIENTO CONJUNTO de ventanilla única: integra autorización energética, actuación urbanística en suelo no urbanizable, evaluación ambiental y participación local en un solo expediente. CORRECCIÓN IMPORTANTE: la consulta previa de viabilidad del emplazamiento ante la Ponència (art. 11, 3 meses, validez 2 años) está DEROGADA desde el 28/10/2021 por el DL 24/2021; cualquier cronograma que aún la incluya está desfasado. Hoy la Ponència es el órgano AMBIENTAL y su plazo es el de 4 meses del art. 16.1. DOS CAMINOS SEGÚN CONFIGURACIÓN, no según tecnología: el almacenamiento HIBRIDADO (BESS_HIB) va por el procedimiento catalán; el STAND-ALONE (BESS) va por el RD 1955/2000 estatal con la vía urbanística general de 3 meses del art. 48.2 TRLU. La norma NO fija plazo total ni silencio general para la autorización sustantiva: solo hay silencio desestimatorio en la transmisión (art. 21.3, 3 meses) y positivo en informes para torres de medición de viento (15 días). Por eso el silencio va vacío en el resto de hitos en lugar de inventarlo. Los plazos de 30 días se mapean a 1 mes; la norma dice 'trenta dies' y no aclara si son hábiles o naturales. DISCREPANCIA ENTRE FUENTES OFICIALES: el PDF consolidado del Portal Jurídic omite en el cuerpo la DA 5a (BESS stand-alone) aunque su propia lista de afectaciones dice que fue añadida; el consolidado del BOE sí la recoge íntegra y el DL 22/2025 del DOGC contiene el mandato de añadirla. Se da por vigente, pero conviene reverificar. PENDIENTE DE FUTURO: el PLATER (plan territorial sectorial de renovables) estaba en información pública en 2026 y NO está aprobado; cuando lo esté podrá modificar la zonificación de los arts. 8.2 y 9.2. AVISO DE CADUCIDAD: este procedimiento ha cambiado TRES VECES entre junio de 2025 y julio de 2026. Revisar cada 120 días, no cada 180."
+}
