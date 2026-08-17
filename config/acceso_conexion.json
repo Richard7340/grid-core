@@ -1,0 +1,286 @@
+{
+  "ambito": "estatal",
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "rd1183_2020",
+      "titulo": "Real Decreto 1183/2020, de 29 de diciembre, de acceso y conexión a las redes de transporte y distribución de energía eléctrica",
+      "boletin": "BOE núm. 340, de 30/12/2020 (BOE-A-2020-17278). Consolidado a 23/03/2026",
+      "url": "https://www.boe.es/eli/es/rd/2020/12/29/1183/con",
+      "objeto": "Procedimiento completo de acceso y conexión, garantías, caducidad y concursos de capacidad. Su DA 2ª: los plazos en días son HÁBILES, con el calendario de la comunidad y municipio de la sede del gestor o del solicitante según a quién obligue el plazo.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "rdl23_2020",
+      "titulo": "Real Decreto-ley 23/2020, de 23 de junio, por el que se aprueban medidas en materia de energía y en otros ámbitos para la reactivación económica",
+      "boletin": "BOE-A-2020-6621",
+      "url": "https://www.boe.es/eli/es/rdl/2020/06/23/23/con",
+      "objeto": "Su art. 1 fija los hitos administrativos hasta la explotación. El incumplimiento supone caducidad AUTOMÁTICA del permiso y ejecución inmediata de las garantías.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "rdl7_2026",
+      "titulo": "Real Decreto-ley 7/2026, de 20 de marzo (convalidado por Resolución de 26 de marzo de 2026)",
+      "boletin": "BOE-A-2026-6544, vigencia desde 22/03/2026",
+      "url": "https://www.boe.es/eli/es/rdl/2026/03/20/7",
+      "objeto": "CAMBIO MAYOR. DEROGA el art. 23 bis del RD 1183/2020 (garantías de demanda y almacenamiento) y lo sustituye por la prestación por reserva de capacidad de su art. 11: un pago MENSUAL recurrente, no un aval. Añade el art. 20 quinquies (reserva de almacenamiento en nudos de concurso) y el art. 1.1 bis del RDL 23/2020 (suspensión de plazos por medida cautelar).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "rdl8_2023",
+      "titulo": "Real Decreto-ley 8/2023, de 27 de diciembre",
+      "boletin": "BOE-A-2023-26452",
+      "url": "https://www.boe.es/eli/es/rdl/2023/12/27/8",
+      "objeto": "Su art. 28 extiende excepcionalmente dos hitos del RDL 23/2020 para permisos obtenidos entre el 01/01/2018 y el 28/12/2023: autorización de construcción a 49 meses, y explotación hasta 8 años a solicitud del titular.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "rdl7_2025",
+      "titulo": "Real Decreto-ley 7/2025, de 24 de junio",
+      "boletin": "BOE-A-2025-12857; derogado por Resolución de 22/07/2025 (BOE-A-2025-15313)",
+      "url": "https://www.boe.es/eli/es/rd/2020/12/29/1183/con",
+      "objeto": "AVISO: introdujo el art. 13 bis del RD 1183/2020 con plazos de ejecución de instalaciones de distribución. El Congreso lo derogó, y ese artículo figura hoy en el BOE como «(Sin efecto)». Cualquier fuente que cite esos plazos está desactualizada.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "El Congreso de los Diputados NO lo convalidó: derogado por Resolución de 22 de julio de 2025"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "deposito_garantia_previo",
+      "orden": 0,
+      "plazo_dias_habiles": null,
+      "quien_responde": "promotor",
+      "silencio": "",
+      "norma": "rd1183_2020",
+      "articulo": "art. 6.4",
+      "aplica_red": "ambos",
+      "entregable": "Resguardo de la garantía económica del art. 23 depositada ANTES de solicitar. Sin acreditarlo no se inicia el procedimiento."
+    },
+    {
+      "nombre": "pronunciamiento_sobre_la_garantia",
+      "orden": 1,
+      "plazo_meses": 3,
+      "quien_responde": "organo_autorizante",
+      "silencio": "desestimatorio",
+      "norma": "rd1183_2020",
+      "articulo": "art. 23.3 y DA 3ª de la Ley 24/2013",
+      "aplica_red": "ambos",
+      "entregable": "El órgano competente se pronuncia sobre si la garantía está bien constituida. Silencio NEGATIVO."
+    },
+    {
+      "nombre": "admision_a_tramite",
+      "orden": 2,
+      "plazo_dias_habiles": 20,
+      "quien_responde": "gestor_red",
+      "silencio": "estimatorio",
+      "norma": "rd1183_2020",
+      "articulo": "arts. 10.2 y 10.3",
+      "aplica_red": "ambos",
+      "entregable": "El gestor requiere subsanación o inadmite. Si no lo hace en 20 días, la solicitud se entiende ADMITIDA, salvo que la causa fuera garantía no acreditada o nudo en procedimiento específico. La fecha de admisión es la que cuenta para la prelación temporal (art. 7.2)."
+    },
+    {
+      "nombre": "subsanacion_por_el_promotor",
+      "orden": 3,
+      "plazo_dias_habiles": 20,
+      "quien_responde": "promotor",
+      "silencio": "inadmision",
+      "norma": "rd1183_2020",
+      "articulo": "arts. 10.4 y 10.5",
+      "aplica_red": "ambos",
+      "entregable": "20 días para responder. No contestar supone INADMISIÓN. El gestor puede hacer un máximo de dos requerimientos."
+    },
+    {
+      "nombre": "propuesta_previa_baja_tension",
+      "orden": 4,
+      "plazo_dias_habiles": 15,
+      "quien_responde": "gestor_red",
+      "silencio": "no_regulado",
+      "norma": "rd1183_2020",
+      "articulo": "art. 13.1.a)",
+      "aplica_red": "distribucion",
+      "tension_max_kv": 1,
+      "entregable": "Propuesta de punto de conexión y condiciones. 5 días si es un suministro de hasta 15 kW sin nueva extensión de red."
+    },
+    {
+      "nombre": "propuesta_previa_media_tension",
+      "orden": 4,
+      "plazo_dias_habiles": 30,
+      "quien_responde": "gestor_red",
+      "silencio": "no_regulado",
+      "norma": "rd1183_2020",
+      "articulo": "art. 13.1.b)",
+      "aplica_red": "distribucion",
+      "tension_min_kv": 1,
+      "tension_max_kv": 36,
+      "entregable": "Propuesta de punto de conexión y condiciones técnicas y económicas."
+    },
+    {
+      "nombre": "propuesta_previa_alta_tension",
+      "orden": 4,
+      "plazo_dias_habiles": 40,
+      "quien_responde": "gestor_red",
+      "silencio": "no_regulado",
+      "norma": "rd1183_2020",
+      "articulo": "art. 13.1.c)",
+      "aplica_red": "distribucion",
+      "tension_min_kv": 36,
+      "entregable": "Propuesta de punto de conexión y condiciones."
+    },
+    {
+      "nombre": "propuesta_previa_transporte",
+      "orden": 4,
+      "plazo_dias_habiles": 60,
+      "quien_responde": "gestor_red",
+      "silencio": "no_regulado",
+      "norma": "rd1183_2020",
+      "articulo": "art. 13.1.d)",
+      "aplica_red": "transporte",
+      "tension_min_kv": 220,
+      "entregable": "Propuesta del gestor de la red de transporte. Si hace falta informe de aceptabilidad aguas arriba, el plazo se INCREMENTA en el del informe (art. 13.2)."
+    },
+    {
+      "nombre": "aceptacion_de_la_propuesta",
+      "orden": 5,
+      "plazo_dias_habiles": 30,
+      "quien_responde": "promotor",
+      "silencio": "desestimatorio",
+      "norma": "rd1183_2020",
+      "articulo": "arts. 14.1, 14.2 y 14.6",
+      "aplica_red": "ambos",
+      "entregable": "30 días para aceptar. No responder se considera NO ACEPTACIÓN, lo que desestima la solicitud y devuelve el aval. En tensión de 36 kV o menos hace falta firmar antes un acuerdo de pago (art. 14.9)."
+    },
+    {
+      "nombre": "emision_de_los_permisos",
+      "orden": 6,
+      "plazo_dias_habiles": 20,
+      "quien_responde": "gestor_red",
+      "silencio": "no_regulado",
+      "norma": "rd1183_2020",
+      "articulo": "art. 15.2",
+      "aplica_red": "ambos",
+      "entregable": "El gestor notifica los permisos de acceso y conexión. AQUÍ EMPIEZA EL RELOJ de los hitos del RDL 23/2020."
+    },
+    {
+      "nombre": "contrato_tecnico_de_acceso",
+      "orden": 7,
+      "plazo_meses": 5,
+      "quien_responde": "promotor",
+      "silencio": "",
+      "norma": "rd1183_2020",
+      "articulo": "art. 21.1",
+      "aplica_red": "ambos",
+      "entregable": "Cinco meses desde el último de dos hitos: emisión de permisos y obtención de las autorizaciones del art. 53.1 de la Ley 24/2013."
+    },
+    {
+      "nombre": "conflicto_ante_la_cnmc",
+      "orden": 99,
+      "plazo_meses": 2,
+      "quien_responde": "CNMC",
+      "silencio": "",
+      "norma": "rd1183_2020",
+      "articulo": "art. 29 y art. 33.3 de la Ley 24/2013",
+      "aplica_red": "ambos",
+      "entregable": "LA ÚNICA VÍA si el gestor no responde: la CNMC resuelve en 2 meses ampliables a 2 más. TRAMPA: el conflicto hay que plantearlo en el plazo máximo de UN MES desde que se conoce el hecho que lo motiva."
+    }
+  ],
+  "hitos_hasta_rtb": [
+    {"nombre": "solicitud_permiso_de_conexion", "meses_desde_acceso": 6, "articulo": "art. 1.1 RDL 23/2020", "consecuencia": "caducidad automática y ejecución del aval"},
+    {"nombre": "solicitud_admitida_de_autorizacion_previa", "meses_desde_acceso": 6, "meses_cohorte_antigua": 3, "articulo": "art. 1.1.b).1º RDL 23/2020"},
+    {"nombre": "declaracion_de_impacto_ambiental_favorable", "meses_desde_acceso": 31, "meses_cohorte_antigua": 27, "articulo": "art. 1.1.b).2º RDL 23/2020"},
+    {"nombre": "autorizacion_administrativa_previa", "meses_desde_acceso": 34, "meses_cohorte_antigua": 30, "articulo": "art. 1.1.b).3º RDL 23/2020"},
+    {"nombre": "autorizacion_administrativa_de_construccion", "meses_desde_acceso": 37, "meses_cohorte_antigua": 33, "meses_extendido": 49, "articulo": "art. 1.1.b).4º RDL 23/2020; extensión a 49 meses por el art. 28.1 del RDL 8/2023 para permisos obtenidos entre el 01/01/2018 y el 28/12/2023"},
+    {"nombre": "autorizacion_administrativa_de_explotacion", "meses_desde_acceso": 60, "meses_cohorte_antigua": 60, "meses_extendido": 96, "articulo": "art. 1.1.b).5º RDL 23/2020; extensión hasta 8 años por el art. 28.2 del RDL 8/2023, a solicitud en 3 meses y con silencio DESESTIMATORIO"}
+  ],
+  "garantias": [
+    {
+      "concepto": "Garantía de acceso y conexión de GENERACIÓN",
+      "importe_eur_kw": 40,
+      "aplica_a": ["FV", "EOL", "H2"],
+      "norma": "rd1183_2020",
+      "articulo": "art. 23.1",
+      "tipo": "aval",
+      "se_ejecuta": "Caducidad de los permisos por cualquier causa del art. 26, e incumplimiento de los hitos del art. 1 del RDL 23/2020. Se puede exceptuar si la caducidad viene de que un informe o resolución de una administración impidió construir (art. 23.6).",
+      "se_devuelve": "Al obtener la autorización de explotación definitiva, en un plazo máximo de tres meses desde la solicitud (art. 23.5). También por desestimación, inadmisión o denegación no imputable."
+    },
+    {
+      "concepto": "Reducción por HIBRIDACIÓN",
+      "importe_eur_kw": 20,
+      "aplica_a": ["BESS_HIB"],
+      "norma": "rd1183_2020",
+      "articulo": "arts. 27.6.c) y 28.2.a)",
+      "tipo": "aval",
+      "se_ejecuta": "Igual que la general.",
+      "se_devuelve": "Igual que la general.",
+      "limite": "La potencia instalada de la tecnología que tiene los permisos no puede ser inferior al 40% de la capacidad de acceso otorgada (art. 27.3.e)."
+    },
+    {
+      "concepto": "PRESTACIÓN POR RESERVA DE CAPACIDAD (demanda y almacenamiento)",
+      "importe_eur_kw": null,
+      "aplica_a": ["BESS", "DC"],
+      "norma": "rdl7_2026",
+      "articulo": "art. 11 (sustituye al art. 23 bis del RD 1183/2020, derogado)",
+      "tipo": "pago_mensual",
+      "se_ejecuta": "Caducidad AUTOMÁTICA de los permisos cuando el impago en un trimestre natural supere el 10% de la cuantía que se deba abonar (art. 11.7).",
+      "se_devuelve": "No es un aval, no se devuelve. Los avales YA depositados por demanda se devuelven cuando el pago acumulado supere los 40 €/kW; los de almacenamiento pueden pedirse a los dos meses de la entrada en vigor (DT 5ª).",
+      "cuantia": "Término de potencia del peaje P1 del segmento tarifario multiplicado por un factor k. Factores transitorios (DT 1ª): 6.1TD = 0,4 · 6.2TD = 0,6 · 6.3TD = 1,0 · 6.4TD = 1,5, incrementados cada seis meses desde la obtención del permiso en 0,2 / 0,3 / 0,5 / 0,75. Exención los tres primeros meses. Se minora contra peajes al 100% el primer año y al 80% desde el segundo (art. 11.4)."
+    },
+    {
+      "concepto": "Incautación parcial por solicitar en nudo con capacidad NULA",
+      "importe_eur_kw": null,
+      "aplica_a": [],
+      "norma": "rd1183_2020",
+      "articulo": "art. 8.3",
+      "tipo": "penalizacion",
+      "se_ejecuta": "Se incauta el 20% de la garantía. Se recupera íntegra si se acredita que ese día, a las 8 de la mañana, la plataforma web del gestor mostraba capacidad otorgable en el nudo.",
+      "se_devuelve": "El 80% en tres meses desde la solicitud."
+    },
+    {
+      "concepto": "Anticipo del 10% de la inversión (DEMANDA en más de 36 kV)",
+      "importe_eur_kw": null,
+      "aplica_a": ["DC"],
+      "norma": "rd1183_2020",
+      "articulo": "art. 25.1",
+      "tipo": "anticipo",
+      "se_ejecuta": "No aportarlo en doce meses desde la concesión del permiso produce la caducidad automática (art. 26.8.a).",
+      "se_devuelve": "Si las actuaciones en la red no llegan a realizarse por causas ajenas al solicitante (art. 25.3)."
+    }
+  ],
+  "liberacion_de_capacidad": [
+    {
+      "supuesto": "El promotor no acepta la propuesta o no responde",
+      "plazo": "30 días hábiles",
+      "articulo": "arts. 14.2 y 14.6 del RD 1183/2020",
+      "efecto": "La solicitud queda DESESTIMADA y se devuelve el aval. Matiz importante: no había permiso emitido, así que no hay capacidad reservada que liberar; nunca llegó a detraerse formalmente.",
+      "plazo_de_republicacion": null,
+      "nota": "El RD NO fija plazo para que el gestor republique la capacidad en su plataforma. Eso depende de las Circulares de la CNMC del art. 33.11 de la Ley 24/2013, no leídas todavía."
+    },
+    {
+      "supuesto": "Caducidad de un permiso ya otorgado",
+      "plazo": "5 años sin autorización de explotación, o incumplimiento de cualquier hito del art. 1 del RDL 23/2020",
+      "articulo": "arts. 26.1, 26.2 y 26.9 del RD 1183/2020",
+      "efecto": "Caducidad AUTOMÁTICA, sin necesidad de declaración. El gestor debe comunicarlo a la administración autorizante.",
+      "plazo_de_republicacion": null,
+      "nota": "Tampoco aquí fija el RD plazo de republicación."
+    },
+    {
+      "supuesto": "Nudo con capacidad liberada susceptible de concurso",
+      "plazo": "Bloqueo el mes de la liberación; informe del operador del sistema el primer día hábil del mes siguiente; la Secretaría de Estado de Energía tiene 2 MESES para resolver",
+      "articulo": "arts. 20.1, 20.4 y 20.5 del RD 1183/2020",
+      "efecto": "La capacidad NO se otorga por prelación temporal mientras dura el bloqueo. Si la SEE no resuelve en dos meses, o no incluye el nudo, la capacidad pasa a ser otorgable por el criterio general.",
+      "umbral": "100 MW en el sistema peninsular, 50 MW en territorios no peninsulares (art. 18.3)"
+    },
+    {
+      "supuesto": "Capacidad reservada a concurso que no se convoca o no se adjudica",
+      "plazo": "12 meses desde la resolución de la SEE; si la potencia reservada supera 10 GW, varios concursos con menos de 6 meses entre ellos",
+      "articulo": "art. 20.6 del RD 1183/2020",
+      "efecto": "La capacidad NO queda liberada mientras dura: queda reservada para un futuro concurso en el mismo nudo. Solo pasado el plazo máximo vuelve al criterio de prelación temporal.",
+      "nota": "Es el supuesto que más retrasa la vuelta de capacidad al mercado: más de un año."
+    }
+  ],
+  "notas": "DOS TRAMPAS VERIFICADAS. (1) El silencio positivo SOLO existe en la admisión a trámite (arts. 10.3 y 10.6). Para la propuesta previa (art. 13) y la emisión de permisos (art. 15.2) el RD NO establece efecto de silencio: no hay acto presunto, y la única vía es el conflicto ante la CNMC, que caduca en UN MES desde que se conoce el hecho. (2) El art. 13 bis figura en el índice del BOE pero está «(Sin efecto)»: lo introdujo el RDL 7/2025, que el Congreso derogó. CAMBIO QUE AFECTA AL MODELO FINANCIERO: desde el 22/03/2026 el almacenamiento y la demanda ya no depositan aval sino que pagan una prestación mensual (art. 11 del RDL 7/2026). Deja de ser inmovilizado y pasa a ser gasto recurrente, minorable contra peajes. NOVEDAD: el art. 1.1 bis del RDL 23/2020 permite SUSPENDER el reloj de los hitos si hay medida cautelar judicial, pero obliga a comunicar el levantamiento en 3 meses so pena de caducidad. PENDIENTE: las Circulares de la CNMC 1/2021 (generación) y 1/2024 (demanda) fijan la frecuencia de actualización de las plataformas web; sin ellas no se puede saber la latencia real con que reaparece la capacidad libre. Y los plazos en días son HÁBILES (DA 2ª): convertirlos exige calendario laboral por provincia, no un factor fijo."
+}
