@@ -1,0 +1,162 @@
+{
+  "comunidad": "Castilla y León",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "d46_2022",
+      "titulo": "Decreto 46/2022, de 24 de noviembre, por el que se regulan los procedimientos de autorizaciones administrativas de instalaciones eléctricas en Castilla y León",
+      "boletin": "BOCYL núm. 229, de 28/11/2022",
+      "url": "https://bocyl.jcyl.es/html/2022/11/28/html/BOCYL-D-28112022-1.do",
+      "objeto": "Procedimiento autonómico de autorización previa, de construcción, de explotación, transmisión y cierre. Deroga el Decreto 189/1997 (eólica) y el Decreto 127/2003, y suprime el trámite de competencia de proyectos de parques eólicos.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl2_2022",
+      "titulo": "Decreto-ley 2/2022, de 23 de junio, por el que se adoptan medidas urgentes para la agilización de la gestión de los fondos europeos y el impulso de la actividad económica",
+      "boletin": "BOCYL de 24/06/2022 (consolidado BOCL-h-2022-90195)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOCL-h-2022-90195",
+      "objeto": "Criterios territoriales y paisajísticos de ubicación de eólica y fotovoltaica en suelo rústico (art. 13, sin límite temporal) y vía rápida ambiental (arts. 14 a 16, ventana cerrada el 31/12/2024).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dleg1_2015",
+      "titulo": "Decreto Legislativo 1/2015, de 12 de noviembre, por el que se aprueba el texto refundido de la Ley de Prevención Ambiental de Castilla y León",
+      "boletin": "BOCYL núm. 220, de 13/11/2015 (consolidado a 14/05/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOCL-h-2015-90590",
+      "objeto": "Evaluación ambiental autonómica. Umbral propio: solar de potencia nominal igual o superior a 10 MW a evaluación simplificada, además de los umbrales estatales.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d189_1997",
+      "titulo": "Decreto 189/1997, de 26 de septiembre, por el que se regula el procedimiento para la autorización de las instalaciones de producción de electricidad a partir de la energía eólica",
+      "boletin": "BOCYL",
+      "url": "https://bocyl.jcyl.es/html/2022/11/28/html/BOCYL-D-28112022-1.do",
+      "objeto": "Régimen eólico anterior. NO CITAR como derecho vigente.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado expresamente por la disposición derogatoria del Decreto 46/2022"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_previa",
+      "orden": 1,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "d46_2022",
+      "articulo": "art. 11.1",
+      "entregables": [
+        {"nombre": "proyecto_basico", "descripcion": "Proyecto básico de la instalación"},
+        {"nombre": "fondos_propios", "descripcion": "Acreditación de al menos el 20% de fondos propios necesarios para la viabilidad de todos los proyectos pendientes de ejecución en la provincia", "articulo": "art. 5.3"},
+        {"nombre": "informe_ubicacion", "descripcion": "Informe del Servicio Territorial de sostenibilidad ambiental sobre los criterios de ubicación (20 días). Si es desfavorable, se inadmite la solicitud", "articulo": "DL 2/2022 art. 13.6"},
+        {"nombre": "garantia_desmantelamiento", "descripcion": "Garantía de desmantelamiento", "articulo": "art. 17"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_construccion",
+      "orden": 2,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d46_2022",
+      "articulo": "art. 14.1",
+      "entregables": [
+        {"nombre": "proyecto_ejecucion", "descripcion": "Proyecto de ejecución. Plazo sustantivo: máximo un año desde la notificación de la previa para solicitarla, prorrogable", "articulo": "art. 11.3"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_explotacion",
+      "orden": 3,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "d46_2022",
+      "articulo": "art. 16.1",
+      "entregables": [
+        {"nombre": "certificado_final_obra", "descripcion": "Certificado final de obra"}
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "potencia_min_mw": 10.0,
+      "norma": "dleg1_2015",
+      "articulo": "Anexo I.b"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Parques eólicos no autorizables a menos de 1.000 metros de núcleos urbanos",
+      "tecnologia": "EOL",
+      "valor": 1000,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "dl2_2022",
+      "articulo": "art. 13.1.d"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Plantas fotovoltaicas no autorizables a menos de 500 metros de núcleos urbanos",
+      "tecnologia": "FV",
+      "valor": 500,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "dl2_2022",
+      "articulo": "art. 13.2.e"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Excluidas la Red de Áreas Naturales Protegidas, áreas críticas de especies con plan de conservación, entorno de 500 m de BIC y zonas regables con inversión pública. Excepciones: líneas de evacuación y subestaciones intermedias, instalaciones de hasta 2 MW, autoconsumo de hasta 10 MW, hibridación y repotenciación",
+      "bloqueante": true,
+      "norma": "dl2_2022",
+      "articulo": "art. 13.3.b"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Fotovoltaica excluida de montes arbolados (superficie mayor de 0,5 ha, arbolado de más de 5 m y cobertura de copa superior al 10%)",
+      "tecnologia": "FV",
+      "bloqueante": true,
+      "norma": "dl2_2022",
+      "articulo": "art. 13.2"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Acreditar disponibilidad de al menos el 20% de fondos propios necesarios para la viabilidad de todos los proyectos pendientes de ejecución en la provincia",
+      "valor": 20,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "d46_2022",
+      "articulo": "art. 5.3"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Para la declaración de utilidad pública se exigen acuerdos previos sobre al menos el 50% de las fincas y de la superficie afectada",
+      "valor": 50,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "d46_2022",
+      "articulo": "art. 25.2"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "VÍA RÁPIDA CERRADA: informe de determinación de afección ambiental en 2 meses y tramitación conjunta con plazos reducidos a la mitad, solo para solicitudes presentadas antes del 31/12/2024",
+      "bloqueante": false,
+      "norma": "dl2_2022",
+      "articulo": "arts. 14.3 y 16.1",
+      "vigente_hasta": "2024-12-31"
+    }
+  ],
+  "plazos_ambientales": {
+    "autorizacion_ambiental_meses": 6,
+    "licencia_ambiental_meses": 2,
+    "norma": "dleg1_2015",
+    "nota": "Autorización ambiental 6 meses con silencio desestimatorio (art. 19.3); licencia ambiental 2 meses con silencio estimatorio (art. 33.4). Los plazos de EIA de la Ley 21/2013 se aplican supletoriamente (disposición final primera)."
+  },
+  "notas": "El Decreto 46/2022 NO distingue plazos por tecnología: FV, eólica y almacenamiento siguen el mismo procedimiento. El total de 10 meses es la suma de las tres fases, no una cifra de la norma. El supuesto abreviado de 1 mes (arts. 11.2 y 14.2) NO se aplica a instalaciones de producción no asociadas a autoconsumo. LAGUNA: el art. 13 del DL 2/2022 solo nombra parques eólicos y plantas fotovoltaicas; el BESS stand-alone no está nombrado y no consta cómo lo aplica la Junta. Hay un proyecto de decreto de modificación del Decreto 46/2022 en tramitación (información pública 04/06/2025), sin aprobar. PENDIENTE: régimen urbanístico de suelo rústico de la Ley 5/1999 de Urbanismo de CyL, no revisado."
+}

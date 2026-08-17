@@ -1,0 +1,120 @@
+{
+  "comunidad": "Aragón",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "dl2_2016",
+      "titulo": "Decreto-ley 2/2016, de 30 de agosto, de medidas urgentes para la ejecución de las sentencias dictadas en relación con los concursos convocados en el marco del Decreto 124/2010, de 22 de junio, y el impulso de la producción de energía eléctrica a partir de la energía eólica en Aragón",
+      "boletin": "BOA núm. 168, de 31/08/2016 (consolidado a 31/12/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOA-d-2016-90453",
+      "objeto": "Procedimiento de autorización de parques eólicos de más de 500 kW y hasta 50 MW conectados a red en Aragón. Procedimiento CONJUNTO de autorización previa y de construcción.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l1_2021",
+      "titulo": "Ley 1/2021, de 11 de febrero, de simplificación administrativa (Título V, capítulo primero, arts. 59 a 69 bis)",
+      "boletin": "BOA núm. 39, de 23/02/2021 (consolidado a 31/12/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-4247",
+      "objeto": "Autorización previa, de construcción y de explotación de instalaciones de producción renovable NO eólica, cogeneración y residuos, de más de 500 kW y hasta 50 MW.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l5_2024",
+      "titulo": "Ley 5/2024, de 19 de diciembre, de medidas de fomento de comunidades energéticas y autoconsumo industrial en Aragón",
+      "boletin": "BOA núm. 252, de 31/12/2024",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-1392",
+      "objeto": "Modifica el DL 2/2016 (DF 4.ª) y la Ley 1/2021 (DF 5.ª): sube el umbral de entrada al procedimiento autonómico a 500 kW. Su art. 62 atribuye a Aragón la autorización de aumentos de potencia e hibridación. NO modificó los plazos.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl1_2023",
+      "titulo": "Decreto-ley 1/2023, de 20 de marzo, del Gobierno de Aragón, de medidas urgentes para el impulso de la transición energética y el consumo de cercanía en Aragón",
+      "boletin": "BOA",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-20905",
+      "objeto": "NULO. NO CITAR NUNCA como derecho vigente.",
+      "verificacion": "texto_boletin",
+      "estado": "anulada",
+      "motivo_estado": "Declarado inconstitucional y nulo ÍNTEGRAMENTE por la STC 113/2024, de 10 de septiembre (rec. 8042-2023, BOE-A-2024-20905)"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_previa_no_eolica",
+      "orden": 1,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l1_2021",
+      "articulo": "art. 62.4",
+      "entregables": [
+        {
+          "nombre": "proyecto_basico",
+          "descripcion": "Proyecto básico. Plazo de 3 meses SOLO si previa y construcción se solicitan de forma SUCESIVA; si se piden conjuntas el plazo es de 6 meses",
+          "articulo": "art. 62.4"
+        }
+      ],
+      "aplica_a": [
+        "FV",
+        "BESS",
+        "H2",
+        "DC"
+      ]
+    },
+    {
+      "nombre": "autorizacion_construccion_no_eolica",
+      "orden": 2,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l1_2021",
+      "articulo": "art. 62.4",
+      "entregables": [
+        {
+          "nombre": "proyecto_ejecucion",
+          "descripcion": "Proyecto de ejecución"
+        }
+      ],
+      "aplica_a": [
+        "FV",
+        "BESS",
+        "H2",
+        "DC"
+      ]
+    },
+    {
+      "nombre": "autorizacion_conjunta_eolica",
+      "orden": 1,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "dl2_2016",
+      "articulo": "art. 15.4",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_parque_eolico",
+          "descripcion": "Procedimiento CONJUNTO de autorización previa y de construcción para parques eólicos"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "potencia_min_mw": 0.5,
+      "potencia_max_mw": 50.0,
+      "norma": "l5_2024",
+      "articulo": "DF 4.ª y 5.ª"
+    }
+  ],
+  "condiciones": [],
+  "plazos_ambientales": {
+    "norma": null,
+    "nota": "PENDIENTE: la Ley 11/2014 de Prevención y Protección Ambiental de Aragón aporta plazos de EIA que se suman al procedimiento. No leída todavía."
+  },
+  "notas": "ARAGÓN ES LA ÚNICA DE LAS CUATRO QUE DISTINGUE PLAZO POR TECNOLOGÍA: eólica 6 meses en procedimiento conjunto (art. 15.4 DL 2/2016); no eólica 3 meses por CADA autorización si se piden sucesivas, o 6 si conjuntas (art. 62.4 Ley 1/2021). CORREGIDO respecto a lo que teníamos cargado: el título del DL 2/2016 estaba abreviado y era incorrecto; los umbrales pasaron de 100 kW a 500 kW el 31/12/2024; y el plazo de BESS de 3 meses NO existe en ninguna norma (salía solo de la ficha de trámite) y se ha eliminado. BESS hibridado va por el art. 62.2 de la Ley 1/2021 y el art. 62 de la Ley 5/2024, sin plazo propio. La DF 6.ª de la Ley 5/2024 delegó aprobar en un año un texto refundido de energía aragonesa: a 17/08/2026 NO consta aprobado; conviene revigilar el BOA."
+}

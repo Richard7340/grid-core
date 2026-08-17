@@ -1,0 +1,183 @@
+{
+  "comunidad": "Castilla-La Mancha",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "d80_2007",
+      "titulo": "Decreto 80/2007, de 19 de junio, por el que se regulan los procedimientos de autorización de instalaciones de energía eléctrica a tramitar por la Junta de Comunidades de Castilla-La Mancha y su régimen de revisión e inspección",
+      "boletin": "DOCM núm. 131, Fasc. II, de 22/06/2007",
+      "url": "https://docm.jccm.es/docm/eli/es-cm/d/2007/06/19/80/dof/spa/pdf",
+      "objeto": "Norma procedimental troncal. Clasifica en grupo primero (con declaración de utilidad pública o EIA ordinaria), segundo y tercero. El GRUPO, no la tecnología, es lo que determina el plazo.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d34_2017",
+      "titulo": "Decreto 34/2017, de 2 de mayo, por el que se modifica el Decreto 80/2007",
+      "boletin": "DOCM núm. 88, de 08/05/2017",
+      "url": "https://docm.jccm.es/docm/eli/es-cm/d/2017/05/02/34/dof/spa/pdf",
+      "objeto": "Deroga el Decreto 20/2010 de energía eólica y suprime el concurso previo de asignación de potencia de evacuación: los parques eólicos pasan al procedimiento común. Su DA primera fija las áreas de exclusión de parques eólicos.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l2_2020",
+      "titulo": "Ley 2/2020, de 7 de febrero, de Evaluación Ambiental de Castilla-La Mancha",
+      "boletin": "DOCM (consolidado BOE-A-2020-4474 a 17/07/2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-4474",
+      "objeto": "Evaluación ambiental autonómica con umbrales propios por superficie y por número de aerogeneradores.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l5_2020",
+      "titulo": "Ley 5/2020, de 24 de julio, de Medidas Urgentes para la Declaración de Proyectos Prioritarios en Castilla-La Mancha",
+      "boletin": "DOCM núm. 152, de 31/07/2020 (última modificación 21/03/2024)",
+      "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=068_Codigo_de_Urbanismo_de_Castilla-La_Mancha.pdf",
+      "objeto": "Su DA décima declara AUTOMÁTICO el procedimiento de declaración como prioritarios de los proyectos de generación renovable de competencia autonómica. El art. 12 impone tramitación de urgencia con TODOS los plazos reducidos a la mitad, incluidos los de las corporaciones locales.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "trlotau",
+      "titulo": "Decreto Legislativo 1/2010, de 18 de mayo, Texto Refundido de la Ley de Ordenación del Territorio y de la Actividad Urbanística de Castilla-La Mancha (TRLOTAU), art. 64.5",
+      "boletin": "DOCM (Código de Urbanismo de CLM del BOE, edición 25/09/2025)",
+      "url": "https://www.boe.es/biblioteca_juridica/codigos/abrir_pdf.php?fich=068_Codigo_de_Urbanismo_de_Castilla-La_Mancha.pdf",
+      "objeto": "Calificación urbanística previa a la licencia municipal en suelo rústico: información pública de 20 días y suspensión del plazo de licencia durante los tres meses siguientes, con silencio desestimatorio.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "instruccion8",
+      "titulo": "Instrucción nº 8, de 20 de enero de 2020, de la Dirección General de Planificación Territorial y Urbanismo, sobre reforestación en fotovoltaicas",
+      "boletin": "DOCM núm. 26, de 07/02/2020",
+      "url": "https://urbanismo.castillalamancha.es/sites/default/files/2022-09/instruccion_8.pdf",
+      "objeto": "Las plantas fotovoltaicas NO están sujetas al porcentaje mínimo de reforestación del 50% de la finca del art. 64.2.2º TRLOTAU. Impacta directamente en el coste de terreno.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d20_2010",
+      "titulo": "Decreto 20/2010, de 20 de abril, por el que se regula el aprovechamiento de la energía eólica en la Comunidad Autónoma de Castilla-La Mancha",
+      "boletin": "DOCM",
+      "url": "https://docm.jccm.es/docm/eli/es-cm/d/2017/05/02/34/dof/spa/pdf",
+      "objeto": "Régimen eólico anterior con concurso de potencia. NO CITAR como derecho vigente.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado por la disposición derogatoria del Decreto 34/2017"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_previa",
+      "orden": 1,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "d80_2007",
+      "articulo": "art. 10.1",
+      "entregables": [
+        {"nombre": "proyecto_basico", "descripcion": "Proyecto básico. Grupo primero: proyectos con declaración de utilidad pública o EIA ordinaria, el caso habitual en utility-scale"},
+        {"nombre": "informacion_publica", "descripcion": "Información pública de veinte días mediante anuncio en el DOCM", "articulo": "art. 9.2.a"}
+      ]
+    },
+    {
+      "nombre": "aprobacion_proyecto_ejecucion",
+      "orden": 2,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d80_2007",
+      "articulo": "art. 11.3",
+      "entregables": [
+        {"nombre": "proyecto_ejecucion", "descripcion": "Proyecto de ejecución"}
+      ]
+    },
+    {
+      "nombre": "acta_puesta_en_servicio",
+      "orden": 3,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "d80_2007",
+      "articulo": "art. 12.2",
+      "entregables": [
+        {"nombre": "certificado_final_obra", "descripcion": "Certificado final de obra"}
+      ]
+    },
+    {
+      "nombre": "calificacion_urbanistica",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "trlotau",
+      "articulo": "art. 64.5.b",
+      "entregables": [
+        {"nombre": "solicitud_calificacion", "descripcion": "Calificación urbanística previa a la licencia municipal en suelo rústico, con información pública de 20 días ante el Municipio"}
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 100.0,
+      "norma": "l2_2020",
+      "articulo": "Anexo I, Grupo 3.m"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "superficie_min_ha": 10.0,
+      "superficie_max_ha": 100.0,
+      "norma": "l2_2020",
+      "articulo": "Anexo II, Grupo 4.h"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 30.0,
+      "norma": "l2_2020",
+      "articulo": "Anexo I, Grupo 3.k"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Parques eólicos no autorizables en espacios naturales protegidos, ZEPA, LIC, áreas críticas, refugios de fauna y pesca, BIC y parques arqueológicos delimitados con coordenadas UTM",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "d34_2017",
+      "articulo": "DA primera"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "PROYECTO PRIORITARIO AUTOMÁTICO para renovables de competencia autonómica: reduce a la mitad TODOS los plazos, incluidos los municipales. Requiere umbrales simultáneos de empleo e inversión según tamaño del municipio (de 30 empleos y 10.000.000 € en municipios de más de 30.000 habitantes a 5 empleos y 1.000.000 € en municipios de 5.000 o menos), reducidos a la mitad en zonas escasamente pobladas",
+      "bloqueante": false,
+      "norma": "l5_2020",
+      "articulo": "DA décima, arts. 5.2, 5.4 y 12"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Las plantas fotovoltaicas NO están sujetas al porcentaje mínimo de reforestación del 50% de la finca; la reforestación se fija caso a caso en el procedimiento ambiental",
+      "tecnologia": "FV",
+      "bloqueante": false,
+      "norma": "instruccion8",
+      "articulo": "Instrucción nº 8"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "VÍA RÁPIDA CERRADA: procedimiento simplificado de la Ley 7/2022 con plazos reducidos a la mitad, solo para solicitudes presentadas antes del 31/12/2024",
+      "bloqueante": false,
+      "norma": "d80_2007",
+      "articulo": "DA segunda (añadida por Ley 7/2022)",
+      "vigente_hasta": "2024-12-31"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 4,
+    "informe_simplificada_meses": 3,
+    "norma": "l2_2020",
+    "nota": "DIA en 4 meses (art. 36.4) e informe de impacto ambiental en 3 meses (art. 51.2). La DA cuarta prioriza expedientes eólicos y FV en zonas de sensibilidad baja de la zonificación del MITECO."
+  },
+  "notas": "LA NORMA NO DISTINGUE POR TECNOLOGÍA: desde el Decreto 34/2017 la eólica sigue el mismo procedimiento que la FV. Lo que cambia el plazo es el GRUPO: grupo primero (con DUP o EIA ordinaria) 6+3 meses; grupo segundo (sin DUP y sin EIA ordinaria) 3 meses en tramitación conjunta (art. 14.2). El total de 9 meses es la SUMA de los arts. 10.1 y 11.3, no una cifra de la norma. BESS OMITIDO A PROPÓSITO: no existe ninguna norma autonómica de CLM que regule el almacenamiento (comprobado por búsqueda de texto en la Ley 2/2020 y el Código de Urbanismo: cero coincidencias). PENDIENTE: el buscador del DOCM devuelve HTTP 500 sistemático, así que no se pudo barrer el boletín 2023-2026; reintentar. La vía que SÍ funciona es el ELI del DOCM con el patrón completo."
+}

@@ -432,3 +432,101 @@ CREATE TABLE IF NOT EXISTS tramitacion.proyecto_publicado (
 CREATE INDEX IF NOT EXISTS ix_proyecto_comunidad ON tramitacion.proyecto_publicado (comunidad, tecnologia);
 CREATE INDEX IF NOT EXISTS ix_proyecto_fecha ON tramitacion.proyecto_publicado (fecha_publicacion);
 CREATE INDEX IF NOT EXISTS ix_proyecto_geom ON tramitacion.proyecto_publicado USING gist (geom);
+
+
+-- ---------------------------------------------------------------------------
+-- La legislación de las diecisiete comunidades, consultable
+-- ---------------------------------------------------------------------------
+--
+-- Hoy, para saber qué le piden a una fotovoltaica de 12 MW en Soria hay que leer un
+-- decreto autonómico, una ley ambiental y un reglamento de suelo. Eso es lo que separa a
+-- quien puede desarrollar de quien no, y no es una barrera técnica: es una barrera de
+-- acceso a información que ya es pública.
+--
+-- Estas tablas la ponen en un sitio. Con dos cuidados que gobiernan todo el diseño:
+--
+--   1. NADA sin fundamento. Cada plazo, cada umbral y cada entregable arrastra su norma y
+--      su artículo. Un dato que no se puede comprobar no sirve para planificar.
+--   2. Se guarda lo que NO vale. Una norma derogada o anulada por el Constitucional sigue
+--      circulando por informes y webs; tenerla marcada evita citarla como derecho vivo.
+
+CREATE TABLE IF NOT EXISTS tramitacion.norma (
+    id             bigserial PRIMARY KEY,
+    comunidad      text NOT NULL,
+    titulo         text NOT NULL,
+    boletin        text NOT NULL,
+    url            text NOT NULL,
+    objeto         text,
+    -- Hasta dónde se comprobó: texto_boletin | ficha_oficial | fuente_secundaria.
+    verificacion   text NOT NULL,
+    -- vigente | derogada | anulada. 'anulada' es la lista negra: el Decreto-ley 1/2023 de
+    -- Aragón lo tumbó el Constitucional (STC 113/2024) y aún se cita como aplicable.
+    estado         text NOT NULL DEFAULT 'vigente',
+    motivo_estado  text,              -- qué norma o sentencia la tumbó
+    verificado_en  date,
+    UNIQUE (comunidad, titulo)
+);
+
+-- Los umbrales que deciden qué régimen le toca a un proyecto según lo que ES.
+-- En Castilla y León la solar cambia de régimen a los 10 MW; en Castilla-La Mancha, a las
+-- 100 hectáreas. La misma pregunta medida en magnitudes distintas.
+CREATE TABLE IF NOT EXISTS tramitacion.regla (
+    id                bigserial PRIMARY KEY,
+    comunidad         text NOT NULL,
+    consecuencia      text NOT NULL,   -- eia_ordinaria | eia_simplificada | procedimiento_autonomico | competencia_estatal
+    tecnologia        text,            -- NULL = alcanza a todas
+    potencia_min_mw   numeric,
+    potencia_max_mw   numeric,
+    superficie_min_ha numeric,
+    superficie_max_ha numeric,
+    norma_id          bigint NOT NULL REFERENCES tramitacion.norma(id),
+    articulo          text NOT NULL
+);
+
+-- Las paradas del procedimiento, en orden, con el plazo que la ley da a la administración.
+CREATE TABLE IF NOT EXISTS tramitacion.hito (
+    id                 bigserial PRIMARY KEY,
+    comunidad          text NOT NULL,
+    nombre             text NOT NULL,
+    orden              int NOT NULL,
+    plazo_legal_meses  int,
+    silencio           text,           -- desestimatorio | estimatorio
+    norma_id           bigint NOT NULL REFERENCES tramitacion.norma(id),
+    articulo           text NOT NULL,
+    -- Un hito puede existir solo para cierta tecnología o tamaño (vía simplificada, etc.)
+    aplica_a           text,
+    UNIQUE (comunidad, nombre)
+);
+
+CREATE TABLE IF NOT EXISTS tramitacion.entregable (
+    id           bigserial PRIMARY KEY,
+    hito_id      bigint NOT NULL REFERENCES tramitacion.hito(id) ON DELETE CASCADE,
+    nombre       text NOT NULL,
+    descripcion  text NOT NULL,
+    obligatorio  boolean NOT NULL DEFAULT true,
+    articulo     text
+);
+
+-- Lo que puede tumbar un proyecto antes de empezar, y lo que cuesta dinero.
+-- Castilla y León inadmite una fotovoltaica a menos de 500 m de núcleo urbano: eso no es
+-- un condicionado que se negocia, es una puerta cerrada. Y el canon del 2% de Extremadura
+-- son cientos de miles de euros que casi nunca están en el modelo financiero.
+CREATE TABLE IF NOT EXISTS tramitacion.condicion (
+    id           bigserial PRIMARY KEY,
+    comunidad    text NOT NULL,
+    tipo         text NOT NULL,    -- ubicacion | economica | societaria | suelo
+    descripcion  text NOT NULL,
+    tecnologia   text,
+    valor        numeric,          -- metros, porcentaje, hectáreas
+    unidad       text,
+    bloqueante   boolean NOT NULL DEFAULT false,
+    norma_id     bigint NOT NULL REFERENCES tramitacion.norma(id),
+    articulo     text NOT NULL,
+    -- Las vías rápidas caducan: la de Castilla-La Mancha cerró el 31/12/2024.
+    vigente_hasta date
+);
+
+CREATE INDEX IF NOT EXISTS ix_norma_comunidad ON tramitacion.norma (comunidad, estado);
+CREATE INDEX IF NOT EXISTS ix_regla_comunidad ON tramitacion.regla (comunidad, tecnologia);
+CREATE INDEX IF NOT EXISTS ix_hito_comunidad ON tramitacion.hito (comunidad, orden);
+CREATE INDEX IF NOT EXISTS ix_condicion_comunidad ON tramitacion.condicion (comunidad, tipo);

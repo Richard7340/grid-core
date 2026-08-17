@@ -1,0 +1,146 @@
+{
+  "comunidad": "Extremadura",
+  "procedimiento_propio": false,
+  "remite_a": "RD 1955/2000, Título VII + Ley 24/2013, con las especialidades del Decreto 221/2012",
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "d221_2012",
+      "titulo": "Decreto 221/2012, de 9 de noviembre, sobre determinación de los medios de publicación de anuncios de información pública y resoluciones y de los órganos competentes para la resolución de determinados procedimientos administrativos en los sectores energético y de hidrocarburos",
+      "boletin": "DOE núm. 221, de 15/11/2012",
+      "url": "https://doe.juntaex.es/pdfs/doe/2012/2210o/12040243.pdf",
+      "objeto": "Única norma autonómica vigente sobre el procedimiento de autorización eléctrica en Extremadura. NO crea procedimiento propio: fija medios de publicación y órganos competentes, y remite expresamente al Título VII del RD 1955/2000 para lo no previsto.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d67_2015",
+      "titulo": "Decreto 67/2015, de 14 de abril, por el que se deroga el Decreto 160/2010, de 16 de julio, que regulaba el procedimiento para la autorización de parques eólicos en Extremadura",
+      "boletin": "DOE núm. 74, de 20/04/2015",
+      "url": "https://doe.juntaex.es/pdfs/doe/2015/740o/15040075.pdf",
+      "objeto": "HALLAZGO CLAVE: suprime el único procedimiento autonómico específico que tuvo Extremadura. Su preámbulo remite a los promotores al RD 1955/2000 o normativa estatal que lo sustituya.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l16_2015",
+      "titulo": "Ley 16/2015, de 23 de abril, de protección ambiental de la Comunidad Autónoma de Extremadura",
+      "boletin": "DOE núm. 81, de 29/04/2015 (consolidado con Ley 8/2019, DL 3/2021, Ley 5/2022 y DL 5/2025)",
+      "url": "https://doe.juntaex.es/pdfs/doe/2015/810o/15010016C.pdf",
+      "objeto": "Norma ambiental autonómica que sí fija plazos aplicables. Sus Anexos IV y V fueron vaciados por la Ley 5/2022 y remiten a la legislación estatal básica: no hay umbrales de EIA autonómicos propios para renovables.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "lotus",
+      "titulo": "Ley 11/2018, de 21 de diciembre, de ordenación territorial y urbanística sostenible de Extremadura (LOTUS)",
+      "boletin": "DOE núm. 250, de 27/12/2018 (consolidado, última modificación 23/09/2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-1790",
+      "objeto": "Vía territorial OBLIGATORIA para toda planta en suelo rústico: la calificación rústica es requisito indispensable previo a la licencia municipal.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl1_2023",
+      "titulo": "Decreto-ley 1/2023, de 11 de enero, por el que se declara de interés general la producción de hidrógeno a partir de energía eléctrica procedente de instalaciones aisladas de generación renovable en Extremadura",
+      "boletin": "DOE (publicado también en BOE-A-2023-5262)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-5262",
+      "objeto": "Régimen singular para FV dedicada a hidrógeno: NO requiere autorización administrativa sustantiva. La declaración de interés general conlleva utilidad pública a efectos expropiatorios.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d160_2010",
+      "titulo": "Decreto 160/2010, de 16 de julio, por el que se regula el procedimiento para la autorización de parques eólicos en la Comunidad Autónoma de Extremadura",
+      "boletin": "DOE núm. 139, de 21/07/2010",
+      "url": "https://doe.juntaex.es/pdfs/doe/2010/1390o/10040179.pdf",
+      "objeto": "Fijaba plazos autonómicos propios (3 meses de publicidad, 6 meses de autorización previa). NO VIGENTE: esos plazos no son aplicables desde 2015. Se conserva para evitar que se cite por error.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogado por el artículo único.1 del Decreto 67/2015"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "calificacion_rustica",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "lotus",
+      "articulo": "art. 69.9.c",
+      "entregables": [
+        {"nombre": "solicitud_calificacion_rustica", "descripcion": "Requisito INDISPENSABLE previo a la licencia municipal. Competencia de la Junta cuando hay EIA ordinaria o simplificada, en suelo rústico protegido, sin planeamiento o si afecta a más de un municipio", "articulo": "arts. 69.2 y 69.4"}
+      ]
+    },
+    {
+      "nombre": "declaracion_impacto_ambiental",
+      "orden": 1,
+      "plazo_legal_meses": 4,
+      "silencio": "",
+      "norma": "l16_2015",
+      "articulo": "art. 63.4",
+      "entregables": [
+        {"nombre": "estudio_impacto_ambiental", "descripcion": "Los trámites de información pública y consultas tienen una vigencia de un año desde su finalización; después caducan", "articulo": "art. 63.3"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 2,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d221_2012",
+      "articulo": "art. 6.2",
+      "entregables": [
+        {"nombre": "proyecto", "descripcion": "Tramitación por el Título VII del RD 1955/2000. Información pública mediante anuncio en el DOE; para la declaración de utilidad pública se añaden BOP, un diario de mayor circulación y exposición en los Ayuntamientos", "articulo": "art. 2"}
+      ]
+    }
+  ],
+  "reglas": [],
+  "condiciones": [
+    {
+      "tipo": "economica",
+      "descripcion": "Canon por calificación rústica: mínimo del 2% de la inversión ejecutada",
+      "valor": 2,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "lotus",
+      "articulo": "art. 70.2"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Superficie mínima de suelo de soporte: 1,5 hectáreas",
+      "valor": 1.5,
+      "unidad": "ha",
+      "bloqueante": true,
+      "norma": "lotus",
+      "articulo": "art. 70.3"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Separación no menor de 300 m del límite de suelo urbano o urbanizable con actuación urbanizadora aprobada, con excepciones tasadas",
+      "valor": 300,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "lotus",
+      "articulo": "art. 66.1.c"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "La producción de energías renovables hasta 5 MW es uso PERMITIDO en suelo rústico; por encima de 5 MW es uso AUTORIZABLE",
+      "valor": 5,
+      "unidad": "MW",
+      "bloqueante": false,
+      "norma": "lotus",
+      "articulo": "arts. 67.4.d y 67.5.e"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 4,
+    "informe_simplificada_meses": 3,
+    "autorizacion_ambiental_unificada_meses": 3,
+    "autorizacion_ambiental_integrada_meses": 9,
+    "norma": "l16_2015",
+    "nota": "El Anexo II, Grupo 4 solo somete a AAU instalaciones de COMBUSTIÓN: FV, eólica y baterías NO requieren autorización ambiental unificada. Los umbrales de EIA son los estatales de la Ley 21/2013."
+  },
+  "notas": "HALLAZGO PRINCIPAL: pese a ser una de las comunidades con más FV instalada, Extremadura NO tiene hoy procedimiento autonómico propio de autorización de generación renovable. Verificado a tres bandas: texto de los decretos leído en el DOE, ficha oficial de trámite de la Junta, y una resolución real (FV 'Mares 21', expte. GE-M/25/22, DOE de 2025) que se funda en Ley 24/2013 + Título VII del RD 1955/2000 + art. 6.2 del Decreto 221/2012. DATO DE REALIDAD (no legal): en 'Mares 21' mediaron 32 MESES entre la solicitud (06/09/2022) y la autorización previa (30/04/2025), frente a los 3 meses formales de la ficha. El plazo de 3 meses es nivel ficha_oficial, no norma autonómica. BESS: no hay NINGUNA norma autonómica extremeña que lo mencione; laguna real de encaje en el régimen de suelo rústico. PENDIENTE: Decreto 143/2021 (Reglamento General de la LOTUS), leído solo por cita; e instrucciones internas de la DGIEM."
+}
