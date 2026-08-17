@@ -166,3 +166,90 @@ def coste_fiscal(
         resultado.aplicados.append(tributo.nombre)
 
     return resultado
+
+
+# ---------------------------------------------------------------------------
+# El IVPEE: un calendario, no un porcentaje
+# ---------------------------------------------------------------------------
+#
+# Art. 15 del RDL 18/2026 (BOE-A-2026-14112, convalidado el 23/07/2026), que reescribe el
+# art. 8 de la Ley 15/2012: 3,5% en 2027 y 0% desde 2028 «con vigencia indefinida».
+#
+# Un modelo con el 7% perpetuo —que es lo que lleva casi todo el mercado— INFRAVALORA la
+# TIR de cualquier proyecto con puesta en marcha desde 2027. El error de omitir tributos y
+# el de inflar este no se compensan: van en líneas distintas y con signos distintos.
+
+TIPOS_IVPEE = {2026: 7.0, 2027: 3.5}
+TIPO_IVPEE_DESDE_2028 = 0.0
+
+# Art. 14 del RDL 18/2026: en 2026 la base va minorada por trimestres. Lo que queda sujeto
+# es el complemento de la minoración (10% / 100% / 30% / 40%). El segundo trimestre está
+# minorado al 100%: no paga nada.
+PESOS_TRIMESTRALES_2026 = (0.90, 0.00, 0.70, 0.60)
+
+AVISO_RECORE = (
+    "RÉGIMEN RETRIBUTIVO ESPECÍFICO: la DA 5ª del RDL 18/2026 ordena actualizar los "
+    "parámetros retributivos «para su adaptación como consecuencia de la reducción del "
+    "Impuesto». La rebaja del IVPEE NO se traduce en más TIR: el ahorro se recupera vía "
+    "menor retribución. En merchant y PPA sí es del promotor."
+)
+
+AVISO_REVERSIBLE = (
+    "El 0% desde 2028 es una redacción legal vigente, no una certeza: una ley futura puede "
+    "revertirlo, como ya ha ocurrido con las suspensiones y reactivaciones de este mismo "
+    "impuesto. Conviene un escenario de sensibilidad con vuelta al 7%."
+)
+
+AVISO_2026 = (
+    "En 2026 el IVPEE NO es un porcentaje plano: la base va minorada por trimestres, así "
+    "que depende del perfil de INGRESO del año (no de la energía). Una planta con "
+    "estacionalidad no paga lo mismo que una plana."
+)
+
+
+@dataclass
+class Ivpee:
+    ano: int
+    tipo_pct: float
+    cuota_eur: float | None = None
+    ahorro_es_del_promotor: bool = True
+    norma: str = "Ley 15/2012, art. 8 (redacción del art. 15 del RDL 18/2026)"
+    aviso: str = ""
+
+
+def ivpee_del_ano(
+    ano: int,
+    ingresos_por_trimestre_eur: tuple[float, float, float, float] | None = None,
+    regimen: str = "merchant",
+) -> Ivpee:
+    """El IVPEE de un ejercicio, con su tipo y su cuota si se dan los ingresos.
+
+    Los ingresos van POR TRIMESTRE a propósito: en 2026 la minoración de la base es
+    trimestral, y un total anual no basta para calcularlo. Pedir el desglose evita que el
+    módulo promedie por su cuenta y dé una cifra que no le corresponde a ninguna planta.
+    """
+    tipo = TIPOS_IVPEE.get(ano, TIPO_IVPEE_DESDE_2028)
+    es_recore = regimen.upper() == "RECORE"
+
+    avisos = []
+    if ano == 2026:
+        avisos.append(AVISO_2026)
+    if ano >= 2028:
+        avisos.append(AVISO_REVERSIBLE)
+    if es_recore and tipo < 7.0:
+        avisos.append(AVISO_RECORE)
+
+    cuota = None
+    if ingresos_por_trimestre_eur is not None:
+        pesos = PESOS_TRIMESTRALES_2026 if ano == 2026 else (1.0, 1.0, 1.0, 1.0)
+        base = sum(i * p for i, p in zip(ingresos_por_trimestre_eur, pesos))
+        cuota = base * tipo / 100
+
+    return Ivpee(
+        ano=ano,
+        tipo_pct=tipo,
+        cuota_eur=cuota,
+        # En RECORE el ahorro se lo queda el sistema: la DA 5ª reajusta la retribución.
+        ahorro_es_del_promotor=not es_recore,
+        aviso=" ".join(avisos),
+    )

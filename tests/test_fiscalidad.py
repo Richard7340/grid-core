@@ -182,3 +182,81 @@ def test_avisa_cuando_falta_la_base_para_calcular_un_tributo():
 
     assert "canon_calificacion_rustica" in c.sin_calcular
     assert c.unico_eur == 0
+
+
+# ---------------------------------------------------------------------------
+# El IVPEE no es un porcentaje: es un calendario
+# ---------------------------------------------------------------------------
+#
+# Art. 15 del RDL 18/2026 (convalidado el 23/07/2026), que reescribe el art. 8 de la Ley
+# 15/2012: 3,5% en 2027 y 0% desde 2028 «con vigencia indefinida». Un modelo con 7%
+# perpetuo INFRAVALORA la TIR de cualquier proyecto con puesta en marcha desde 2027.
+#
+# Y en 2026 ni siquiera es un tipo plano: el art. 14 del mismo decreto-ley minora la base
+# por trimestres (10% / 100% / 30% / 40%), así que depende del perfil de INGRESO del año,
+# no de la energía. Una planta con estacionalidad no paga lo mismo que una plana.
+
+from grid_core.finanzas.fiscalidad import ivpee_del_ano, PESOS_TRIMESTRALES_2026
+
+
+def test_el_tipo_del_ivpee_baja_segun_el_calendario_legal():
+    assert ivpee_del_ano(2026).tipo_pct == 7.0
+    assert ivpee_del_ano(2027).tipo_pct == 3.5
+    assert ivpee_del_ano(2028).tipo_pct == 0.0
+
+
+def test_desde_2028_el_tipo_se_mantiene_en_cero_indefinidamente():
+    for ano in (2028, 2035, 2050):
+        assert ivpee_del_ano(ano).tipo_pct == 0.0
+
+
+def test_en_2026_la_base_va_minorada_por_trimestres():
+    """El segundo trimestre está minorado al 100%: ese trimestre no paga nada."""
+    assert PESOS_TRIMESTRALES_2026 == (0.90, 0.00, 0.70, 0.60)
+
+
+def test_una_planta_con_estacionalidad_no_paga_lo_mismo_que_una_plana_en_2026():
+    """El peso depende del INGRESO de cada trimestre, no de la energía ni del promedio."""
+    plana = ivpee_del_ano(2026, ingresos_por_trimestre_eur=(250_000,) * 4)
+    verano = ivpee_del_ano(2026, ingresos_por_trimestre_eur=(100_000, 400_000, 400_000, 100_000))
+
+    assert plana.cuota_eur != verano.cuota_eur
+
+
+def test_el_trimestre_exento_hace_que_concentrar_ingresos_ahi_pague_menos():
+    concentrado_en_t2 = ivpee_del_ano(2026, ingresos_por_trimestre_eur=(0, 1_000_000, 0, 0))
+
+    assert concentrado_en_t2.cuota_eur == 0
+
+
+def test_a_partir_de_2027_ya_no_hay_ponderacion_trimestral():
+    r = ivpee_del_ano(2027, ingresos_por_trimestre_eur=(250_000,) * 4)
+
+    assert r.cuota_eur == 1_000_000 * 0.035
+
+
+# ---------------------------------------------------------------------------
+# La trampa RECORE: bajar el impuesto no siempre mejora la TIR
+# ---------------------------------------------------------------------------
+
+def test_en_recore_la_bajada_del_impuesto_no_se_traduce_en_mas_tir():
+    """DA 5ª del RDL 18/2026: ordena reajustar los parámetros retributivos para
+    neutralizar la rebaja. El ahorro se lo queda el sistema, no el promotor."""
+    r = ivpee_del_ano(2027, ingresos_por_trimestre_eur=(250_000,) * 4, regimen="RECORE")
+
+    assert r.ahorro_es_del_promotor is False
+    assert "recore" in r.aviso.lower() or "retributiv" in r.aviso.lower()
+
+
+def test_en_merchant_y_ppa_el_ahorro_si_es_del_promotor():
+    for regimen in ("merchant", "PPA"):
+        r = ivpee_del_ano(2027, ingresos_por_trimestre_eur=(250_000,) * 4, regimen=regimen)
+
+        assert r.ahorro_es_del_promotor is True
+
+
+def test_el_cero_de_2028_se_marca_como_reversible():
+    """Es una redacción legal, no una ley de la naturaleza: una ley futura puede volver."""
+    r = ivpee_del_ano(2030)
+
+    assert "reversible" in r.aviso.lower() or "futura" in r.aviso.lower()
