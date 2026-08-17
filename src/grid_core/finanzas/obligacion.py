@@ -67,6 +67,103 @@ AVISO_HIBRIDACION = (
 )
 
 
+@dataclass(frozen=True)
+class FormaDeConstituir:
+    """Una manera admitida de aportar la garantía, con lo que le cuesta al promotor.
+
+    La diferencia entre ellas no es formal: el efectivo NO devenga interés alguno por
+    mandato del art. 18, mientras que los valores de deuda del Estado conservan su cupón
+    (art. 34.4). Misma inmovilización, coste económico muy distinto.
+    """
+
+    nombre: str
+    articulo: str
+    efecto_financiero: str  # inmoviliza_capital | coste_anual
+    conserva_rendimiento: bool = False
+    duracion_maxima_anos: int | None = None
+    nota: str = ""
+
+
+# Lista CERRADA del art. 12.2 del RD 937/2020: la Caja no acepta otra modalidad.
+FORMAS_ESTATALES = (
+    FormaDeConstituir(
+        nombre="efectivo",
+        articulo="arts. 12.2.a) y 18 del RD 937/2020",
+        efecto_financiero="inmoviliza_capital",
+        conserva_rendimiento=False,
+        nota="«Las garantías en efectivo se constituirán en euros y no devengarán interés "
+        "alguno». Es la opción más cara en términos económicos reales: inmoviliza el "
+        "capital y no compensa nada.",
+    ),
+    FormaDeConstituir(
+        nombre="aval_entidad_credito",
+        articulo="arts. 12.2.b) y 24 del RD 937/2020",
+        efecto_financiero="coste_anual",
+        duracion_maxima_anos=None,
+        nota="De duración INDEFINIDA por ley: no se puede modelar con vencimiento "
+        "automático a cinco años, sino hasta que la Administración cancele expresamente. "
+        "Consume línea de riesgo y suele exigir contragarantía, así que en la práctica "
+        "inmoviliza capital en parte aunque contablemente sea gasto.",
+    ),
+    FormaDeConstituir(
+        nombre="seguro_caucion",
+        articulo="arts. 12.2.c) y 29 del RD 937/2020",
+        efecto_financiero="coste_anual",
+        duracion_maxima_anos=10,
+        nota="No consume línea bancaria: es la vía habitual para no cargar el balance. "
+        "Tope legal de diez años, suficiente para los cinco ordinarios pero NO para "
+        "bombeo, que puede llegar a doce.",
+    ),
+    FormaDeConstituir(
+        nombre="valores_deuda_estado",
+        articulo="arts. 12.2.d) y 34 del RD 937/2020",
+        efecto_financiero="inmoviliza_capital",
+        conserva_rendimiento=True,
+        nota="Inmoviliza como el efectivo, pero «los rendimientos explícitos generados "
+        "por los valores de deuda pública no quedarán afectos a la garantía»: el cupón "
+        "sigue siendo del promotor. Exige sobre-colateral del 105% del valor de "
+        "realización. Domina estrictamente al efectivo donde esté admitida.",
+    ),
+)
+
+AVISO_FORMAS = (
+    "Las modalidades admitidas cambian según la COMUNIDAD cuando la garantía se deposita "
+    "ante ella (proyectos de menos de 50 MW): Castilla y León admite además fianza y "
+    "participaciones en fondos de inversión, mientras que Andalucía y Galicia solo "
+    "aceptan efectivo, aval y seguro de caución. No dar por hecho el régimen estatal."
+)
+
+RIESGO_DE_PERDIDA = (
+    "La caducidad de los permisos supone la ejecución inmediata de la garantía (art. 23.6 "
+    "del RD 1183/2020). En un aval o una caución eso NO limita la pérdida a la prima: el "
+    "garante repercute los 40 €/kW al promotor. La forma abarata PORTAR la garantía, no "
+    "perderla."
+)
+
+RECUPERACION_PRESTACION = (
+    "NO es coste hundido: tiene la consideración de pago anticipado de los peajes de "
+    "transporte y distribución (art. 11.4 del RDL 7/2026). Se minora al 100% de lo pagado "
+    "el primer año y hasta el 80% los siguientes, con dos topes: se ajusta por la ratio "
+    "entre potencia contratada y capacidad de acceso, y no puede superar el coste por "
+    "peaje de cada periodo. Si el permiso CADUCA se pierde entera."
+)
+
+CESE_DE_LA_PRESTACION = (
+    "Se paga desde que se obtienen los permisos «hasta el inicio de la actividad», y el "
+    "art. 11.1 lo concreta: «se entenderá iniciada la actividad una vez se haya suscrito "
+    "el correspondiente contrato de acceso de terceros a la red»."
+)
+
+AVISO_BESS = (
+    "Un almacenamiento que inyecta tiene DOS permisos, generación y demanda (art. 26.6 "
+    "del RD 1183/2020), pero hoy solo deposita UNA garantía: la de generación. El art. 23 "
+    "bis, que regulaba el aval de demanda, fue derogado el 22/03/2026, y la DT 5ª del RDL "
+    "7/2026 permite recuperar el ya depositado a los dos meses. Solo pagaría la prestación "
+    "mensual si NO adapta sus permisos a la modalidad de acceso flexible (DT 6ª), que a "
+    "día de hoy no consta que la CNMC haya puesto en vigor."
+)
+
+
 @dataclass
 class ObligacionEconomica:
     """Lo que hay que poner, de qué forma, y con qué efecto en la caja."""
@@ -82,6 +179,12 @@ class ObligacionEconomica:
     efecto_financiero: str = ""
     como_se_calcula: str = ""
     aviso: str = ""
+    formas: tuple = ()
+    aviso_de_formas: str = ""
+    riesgo_de_perdida: str = ""
+    es_recuperable: bool = False
+    recuperacion: str = ""
+    cuando_cesa: str = ""
 
     @property
     def importe_total_eur(self) -> float | None:
@@ -97,6 +200,7 @@ def obligacion_economica(
     tension_kv: float | None = None,
     es_autoconsumo: bool = False,
     agrupacion_mw: float | None = None,
+    adaptado_a_acceso_flexible: bool = True,
 ) -> ObligacionEconomica:
     """Qué obligación económica de acceso le corresponde a un proyecto."""
     naturaleza = NATURALEZA.get(tecnologia, "produccion")
@@ -114,13 +218,29 @@ def obligacion_economica(
             efecto_financiero="ninguno",
         )
 
-    if naturaleza in ("demanda", "almacenamiento"):
+    # Un almacenamiento que inyecta deposita la garantía de GENERACIÓN, no la
+    # prestación: el aval de demanda del art. 23 bis fue derogado. Solo pagaría la
+    # prestación si no adapta sus permisos a la modalidad flexible (DT 6ª).
+    if naturaleza == "almacenamiento" and adaptado_a_acceso_flexible:
+        naturaleza_efectiva = "produccion"
+    else:
+        naturaleza_efectiva = naturaleza
+
+    if naturaleza_efectiva in ("demanda", "almacenamiento"):
         return ObligacionEconomica(
             tecnologia=tecnologia,
             naturaleza=naturaleza,
             tipo="prestacion_mensual",
             norma="RDL 7/2026, de 20 de marzo (deroga el art. 23 bis del RD 1183/2020)",
-            articulo="art. 11",
+            articulo=(
+                "art. 11 y DT 6ª: el almacenamiento que no adapta sus permisos a la "
+                "modalidad de acceso flexible queda sujeto a la prestación"
+                if naturaleza == "almacenamiento"
+                else "art. 11"
+            ),
+            es_recuperable=True,
+            recuperacion=RECUPERACION_PRESTACION,
+            cuando_cesa=CESE_DE_LA_PRESTACION,
             potencia_mw=potencia_mw,
             admite_poliza=False,
             efecto_financiero="gasto_recurrente",
@@ -164,5 +284,11 @@ def obligacion_economica(
         admite_poliza=True,
         efecto_financiero="a_eleccion_del_promotor",
         como_se_calcula="Importe fijo por kilovatio instalado.",
-        aviso=AVISO_HIBRIDACION if es_hibridacion else "",
+        formas=FORMAS_ESTATALES,
+        aviso_de_formas=AVISO_FORMAS,
+        riesgo_de_perdida=RIESGO_DE_PERDIDA,
+        aviso=(
+            AVISO_BESS if naturaleza == "almacenamiento"
+            else AVISO_HIBRIDACION if es_hibridacion else ""
+        ),
     )
