@@ -537,3 +537,56 @@ CREATE INDEX IF NOT EXISTS ix_condicion_comunidad ON tramitacion.condicion (comu
 -- qué lectura quiso decir el anuncio y elegir una sería inventarla.
 ALTER TABLE tramitacion.proyecto_publicado
     ADD COLUMN IF NOT EXISTS potencia_dudosa boolean NOT NULL DEFAULT false;
+
+-- ---------------------------------------------------------------------------
+-- Códigos de red: lo que la red exige por el tamaño que tiene el proyecto
+-- ---------------------------------------------------------------------------
+-- Son los costes que aparecen tarde. Se guardan en la base para poder cruzarlos con los
+-- nudos: la categoría depende de la tensión del punto de conexión, así que la misma
+-- potencia en dos nudos distintos puede caer en categorías distintas.
+CREATE SCHEMA IF NOT EXISTS codigos_red;
+
+-- Los umbrales que deciden la letra. Península y territorios no peninsulares tienen
+-- tablas distintas, y la insular es mucho más estricta: tipo C empieza en 1 MW, no en 5.
+CREATE TABLE IF NOT EXISTS codigos_red.umbral (
+    id            bigserial PRIMARY KEY,
+    ambito        text NOT NULL,    -- peninsular | no_peninsular
+    categoria     text NOT NULL,    -- A | B | C | D
+    pmax_min_mw   numeric,
+    pmax_max_mw   numeric,          -- NULL en la categoría D: no tiene techo
+    tension_d_kv  numeric NOT NULL, -- a partir de aquí es tipo D sin mirar la potencia
+    norma         text NOT NULL,
+    articulo      text NOT NULL,
+    UNIQUE (ambito, categoria)
+);
+
+-- Qué se le exige a cada categoría, y si eso implica comprar algo o solo ajustarlo.
+-- La diferencia importa: reajustar una protección no cuesta lo que compensar reactiva.
+CREATE TABLE IF NOT EXISTS codigos_red.requisito (
+    id          bigserial PRIMARY KEY,
+    nombre      text NOT NULL UNIQUE,
+    categorias  text[] NOT NULL,
+    que_exige   text NOT NULL,
+    capex       boolean NOT NULL DEFAULT false,
+    norma       text NOT NULL,
+    articulo    text NOT NULL,
+    -- Los requisitos entran con fecha: el tipo A no soportaba huecos de tensión hasta
+    -- que la Orden TED/82/2026 se lo exigió desde el 12/05/2026.
+    desde       date
+);
+
+-- Los saltos de coste que NO cambian la letra. El de la reactiva está en 15 MW y el del
+-- centro de control en 5 MW: ninguno es frontera de categoría, y los dos mueven el
+-- presupuesto. Son el sitio donde un proyecto se encarece sin que nada lo anuncie.
+CREATE TABLE IF NOT EXISTS codigos_red.escalon (
+    id                       bigserial PRIMARY KEY,
+    nombre                   text NOT NULL UNIQUE,
+    umbral_mw                numeric NOT NULL,
+    umbral_mw_no_peninsular  numeric,
+    que_cambia               text NOT NULL,
+    por_que_importa          text NOT NULL,
+    norma                    text NOT NULL,
+    articulo                 text NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_requisito_capex ON codigos_red.requisito (capex);
