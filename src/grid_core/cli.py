@@ -128,6 +128,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{resumen.subestaciones} subestaciones, {resumen.nudos} nudos, "
                   f"{resumen.capacidades} registros de capacidad, "
                   f"{resumen.capacidades_rdt} registros de capacidad de transporte (RDT)")
+            if resumen.coordenadas_sin_reparar:
+                print(f"AVISO: {resumen.coordenadas_sin_reparar} subestaciones se quedan "
+                      "SIN coordenadas porque su huso UTM es desconocido. No estaran en "
+                      "el mapa; su ausencia no significa que no existan.")
             print(f"reparadas: {resumen.coordenadas_reparadas} coordenadas, "
                   f"{resumen.ccaa_reparadas} CCAA")
             print(f"nudos declarados que REE no publica: {resumen.referencias_huerfanas} "

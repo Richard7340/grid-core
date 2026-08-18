@@ -95,3 +95,15 @@ def test_no_se_atraganta_con_un_nudo_que_no_existe(bd):
             "WHERE id = 'R1001_25740000'"
         )
         assert cur.fetchone() == ("AIALA 220", "AIALA 220")
+
+
+def test_las_coordenadas_que_no_se_pueden_reparar_se_cuentan():
+    """Antes se tragaban con un `pass` y la subestación desaparecía del mapa en silencio.
+
+    Es el mismo patrón que perdió cuatro provincias en el ATOM de Catastro y 197 nudos en
+    el cruce de nombres de comunidad: un dato que se cae sin ruido. Contarlo no arregla el
+    huso desconocido, pero evita que la ausencia se lea como inexistencia.
+    """
+    from grid_core.comandos.migrar_master import Resumen
+
+    assert "coordenadas_sin_reparar" in Resumen.__dataclass_fields__

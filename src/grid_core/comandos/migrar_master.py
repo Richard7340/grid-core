@@ -23,6 +23,12 @@ class Resumen:
     capacidades: int
     capacidades_rdt: int
     coordenadas_reparadas: int
+    # Las que NO se pudieron reparar porque su huso UTM es desconocido. Antes se tragaban
+    # con un `pass` y la subestación se quedaba sin coordenadas sin que nadie se enterase:
+    # el mismo patrón que perdió cuatro provincias en el ATOM y 197 nudos en el cruce de
+    # comunidades. Un dato que se cae en silencio es el modo de fallo más caro que tiene
+    # un sistema como este.
+    coordenadas_sin_reparar: int
     ccaa_reparadas: int
     referencias_huerfanas: int
     nudos_sin_capacidad_leida: int
@@ -33,6 +39,7 @@ def migrar(conn, ruta_master: Path, rehacer: bool = False) -> Resumen:
     lote = leer_master(ruta_master)
 
     coords_reparadas = 0
+    coords_sin_reparar = 0
     ccaa_reparadas = 0
     huerfanas = 0
 
@@ -51,7 +58,9 @@ def migrar(conn, ruta_master: Path, rehacer: bool = False) -> Resumen:
                 sub.lon, sub.lat = utm_a_wgs84(sub.utm_x, sub.utm_y, sub.huso_utm)
                 coords_reparadas += 1
             except HusoDesconocido:
-                pass
+                # No se puede convertir, pero SÍ se puede contar: la subestación se queda
+                # sin coordenadas y quien lea el resumen tiene que saberlo.
+                coords_sin_reparar += 1
 
         if not sub.ccaa:
             resuelta = ccaa_de_provincia(sub.provincia)
@@ -71,6 +80,7 @@ def migrar(conn, ruta_master: Path, rehacer: bool = False) -> Resumen:
         capacidades=len(lote.capacidades),
         capacidades_rdt=filas_capacidad_rdt,
         coordenadas_reparadas=coords_reparadas,
+        coordenadas_sin_reparar=coords_sin_reparar,
         ccaa_reparadas=ccaa_reparadas,
         referencias_huerfanas=huerfanas,
         nudos_sin_capacidad_leida=lote.nudos_con_capacidad_no_interpretada,
