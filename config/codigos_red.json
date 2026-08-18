@@ -1,0 +1,243 @@
+{
+  "fuente": "Reglamento (UE) 2016/631 (RfG), Reglamento (UE) 2016/1388 (DCC), RD 647/2020, Orden TED/749/2020 y Orden TED/82/2026",
+  "verificado_en": "2026-08-18",
+
+  "umbrales": {
+    "peninsular": {
+      "norma": "RD 647/2020",
+      "articulo": "art. 8.1",
+      "tension_d_kv": 110,
+      "categorias": [
+        {"categoria": "A", "pmax_min_mw": 0.0008, "pmax_max_mw": 0.1},
+        {"categoria": "B", "pmax_min_mw": 0.1, "pmax_max_mw": 5},
+        {"categoria": "C", "pmax_min_mw": 5, "pmax_max_mw": 50},
+        {"categoria": "D", "pmax_min_mw": 50, "pmax_max_mw": null}
+      ]
+    },
+    "no_peninsular": {
+      "norma": "RD 647/2020, DA 3ª (añadida por RD 88/2026, DF 4ª)",
+      "articulo": "DA 3ª",
+      "tension_d_kv": 66,
+      "categorias": [
+        {"categoria": "A", "pmax_min_mw": 0.0008, "pmax_max_mw": 0.1},
+        {"categoria": "B", "pmax_min_mw": 0.1, "pmax_max_mw": 1},
+        {"categoria": "C", "pmax_min_mw": 1, "pmax_max_mw": 10},
+        {"categoria": "D", "pmax_min_mw": 10, "pmax_max_mw": null}
+      ]
+    }
+  },
+
+  "techo_europeo": {
+    "norma": "Reglamento (UE) 2016/631",
+    "articulo": "art. 5.2 y cuadro 1 (zona síncrona Europa continental)",
+    "b_mw": 1,
+    "c_mw": 50,
+    "d_mw": 75,
+    "nota": "Es el MÁXIMO que el Reglamento permite fijar a un Estado. España fijó umbrales muy por debajo: B desde 100 kW y C desde 5 MW. Un parque de 6 MW es aquí tipo C y en el techo europeo sería tipo B."
+  },
+
+  "agregacion": {
+    "norma": "RD 647/2020",
+    "articulo": "arts. 8.2 a 8.5",
+    "distancia_continuidad_m": {"EOL": 2000, "FV": 500},
+    "meses_entre_inscripciones": 36,
+    "tension_excluida_kv": 1.0,
+    "reevaluacion_variacion_pct": 20,
+    "nota": "Los módulos que forman una misma unidad económica y comparten punto de conexión se evalúan por capacidad AGREGADA. Unidad económica: comparten instalaciones de conexión, o misma referencia catastral de 14 dígitos + mismo subgrupo del RD 413/2014 + inscripción definitiva con menos de 36 meses de diferencia. Quedan fuera los parques conectados a 1.000 V o menos."
+  },
+
+  "escalones_de_coste": [
+    {
+      "nombre": "reactiva_regimen_completo",
+      "umbral_mw": 15,
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 2.3.2.2",
+      "que_cambia": "Por debajo de 15 MW un parque tipo B o C puede quedarse en la envolvente reducida de la figura 12. A partir de 15 MW se le aplica el régimen completo de tipo D del ap. 2.3.2.1 (±0,3 Q/Pmax en todo el rango de tensión).",
+      "por_que_importa": "La reactiva se exige EN EL PUNTO DE CONEXIÓN, así que hay que compensar también la de la línea de evacuación y los transformadores. Ahí está el CAPEX que no aparece en el presupuesto de módulos."
+    },
+    {
+      "nombre": "centro_de_control",
+      "umbral_mw": 5,
+      "umbral_mw_no_peninsular": 0.5,
+      "norma": "RD 413/2014",
+      "articulo": "art. 7.c)",
+      "que_cambia": "Obligación de estar adscrito a un centro de control de generación que actúe como interlocutor con el operador del sistema. Cuenta la agrupación: instalaciones menores que sumen más de 5 MW también entran.",
+      "por_que_importa": "No hace falta centro de control PROPIO, se puede delegar en uno de mercado. Pero el coste de instalación, mantenimiento y líneas de comunicación es del generador, y la norma lo dice expresamente."
+    },
+    {
+      "nombre": "telemedidas",
+      "umbral_mw": 1,
+      "norma": "RD 413/2014",
+      "articulo": "art. 7.c)",
+      "que_cambia": "Obligación de enviar telemedidas al operador del sistema en tiempo real.",
+      "por_que_importa": "Va unido a la verificación de recepción de telemedidas, que es requisito de la notificación operacional definitiva."
+    }
+  ],
+
+  "requisitos": [
+    {
+      "nombre": "rangos_de_frecuencia",
+      "categorias": ["A", "B", "C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 1.1",
+      "que_exige": "Permanecer conectado: 47,5-48,5 Hz durante 30 minutos; 48,5-51,0 Hz ilimitado; 51,0-51,5 Hz durante 30 minutos.",
+      "capex": false
+    },
+    {
+      "nombre": "rocof",
+      "categorias": ["A", "B", "C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 1.2",
+      "que_exige": "Soportar derivadas de frecuencia de hasta 2 Hz/s medidas en ventana móvil de 500 ms.",
+      "capex": false
+    },
+    {
+      "nombre": "mrpfl_o",
+      "categorias": ["A", "B", "C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 1.3",
+      "que_exige": "Modo limitado a sobrefrecuencia: activación a 50,2 Hz, estatismo 5%.",
+      "capex": false
+    },
+    {
+      "nombre": "huecos_de_tension",
+      "categorias": ["A", "B", "C", "D"],
+      "norma": "Orden TED/749/2020, modificada por Orden TED/82/2026",
+      "articulo": "anexo I, ap. 3.1.1 y figuras 13 a 16",
+      "que_exige": "Permanecer conectado siguiendo el perfil de tensión que corresponda. Parques por debajo de 110 kV: 0,05 pu hasta 0,2 s y rampa hasta 0,85 pu en 1,5 s. Parques tipo D en transporte: 0 pu hasta 0,15 s y rampa hasta 0,85 pu en 1,5 s.",
+      "capex": true,
+      "desde": "2026-05-12",
+      "nota_categoria_a": "El tipo A no tenía este requisito. Se lo añade la Orden TED/82/2026 con efectos desde el 12/05/2026."
+    },
+    {
+      "nombre": "capacidad_de_reactiva",
+      "categorias": ["B", "C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, aps. 2.3.2.1 y 2.3.2.2",
+      "que_exige": "Generar y absorber potencia reactiva de ±0,3 Q/Pmax en el rango 0,95-1,05 pu, medida EN EL PUNTO DE CONEXIÓN. Por debajo de 15 MW cabe la envolvente reducida.",
+      "capex": true
+    },
+    {
+      "nombre": "control_de_tension",
+      "categorias": ["B", "C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 2.3.3",
+      "que_exige": "Pendiente 2%, sin banda muerta (se acepta insensibilidad ≤±0,2%), t1 = 1 s y t2 = 5 s.",
+      "capex": false
+    },
+    {
+      "nombre": "inyeccion_rapida_de_corriente",
+      "categorias": ["B", "C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 2.3.1",
+      "que_exige": "Inyectar corriente aparente por fase de al menos la corriente nominal durante la perturbación, con control de secuencia directa e inversa. Ganancia ajustable 2-6 pu, por defecto 3,5.",
+      "capex": true
+    },
+    {
+      "nombre": "protecciones_y_ajustes",
+      "categorias": ["B", "C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 5.4",
+      "que_exige": "En transporte, el P.O. 12.2. Fuera de transporte, los Criterios Generales de Protección o la ITC-RAT 09. Los AJUSTES los define la normativa técnica de cada gestor de red de distribución.",
+      "capex": false,
+      "riesgo_de_calendario": "Los ajustes los fija cada distribuidora, no la norma estatal, y el acuerdo sobre ellos es documento exigible para energizar."
+    },
+    {
+      "nombre": "mrpf",
+      "categorias": ["C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 1.8",
+      "que_exige": "Regulación potencia-frecuencia con intervalo de respuesta del 8% de Pmax, estatismo 5%, sin banda muerta, activación total en 30 s y sostenida al menos 15 minutos.",
+      "capex": false,
+      "coste_de_oportunidad": "El 8% de Pmax es MARGEN DE POTENCIA. Para renovable sin almacenamiento, la banda a subir solo se da recortando producción."
+    },
+    {
+      "nombre": "mrpfl_u",
+      "categorias": ["C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 1.7",
+      "que_exige": "Modo limitado a subfrecuencia: activación a 49,8 Hz, estatismo 5%.",
+      "capex": false
+    },
+    {
+      "nombre": "modelos_de_simulacion",
+      "categorias": ["C", "D"],
+      "norma": "Reglamento (UE) 2016/631",
+      "articulo": "arts. 15.6.c) y 36.3.b)",
+      "que_exige": "Modelos de simulación validados con valores reales medidos en pruebas y, cuando aplique, caracterización de armónicos.",
+      "capex": true,
+      "nota": "Es coste de INGENIERÍA, no de equipo: PSS/E, PSCAD, estudios de armónicos y validación. Partida que se olvida en los presupuestos."
+    },
+    {
+      "nombre": "limitacion_de_rampas",
+      "categorias": ["C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 5.9",
+      "que_exige": "Aplicar límites a las rampas de subida y bajada que fije el gestor de red, en tiempo real, sobre ventanas de 15 minutos.",
+      "capex": false
+    },
+    {
+      "nombre": "oscilografia_y_registro_de_faltas",
+      "categorias": ["C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 5.6",
+      "que_exige": "Registrar la activación de cualquier relé junto a la oscilografía y facilitarla al gestor de red a petición.",
+      "capex": true
+    },
+    {
+      "nombre": "tratamiento_del_neutro",
+      "categorias": ["C", "D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 5.7",
+      "que_exige": "El devanado de alta del transformador de acoplamiento será preferentemente en triángulo o estrella sin neutro a tierra, con aislamiento pleno y accesible.",
+      "capex": false,
+      "nota": "Condiciona la ESPECIFICACIÓN DE COMPRA del transformador. Barato si se ve a tiempo, caro si se descubre con el transformador comprado."
+    },
+    {
+      "nombre": "calidad_de_producto",
+      "categorias": ["D"],
+      "norma": "Orden TED/749/2020",
+      "articulo": "anexo I, ap. 5.3",
+      "que_exige": "Los tipo D en transporte cumplen los parámetros de calidad del P.O. 12.2.",
+      "capex": true
+    }
+  ],
+
+  "almacenamiento": {
+    "norma": "Orden TED/749/2020, DA 1ª (añadida por Orden TED/82/2026)",
+    "desde": "2026-05-12",
+    "cumple_rfg": true,
+    "cumple_dcc": false,
+    "articulo_exclusion_dcc": "Reglamento (UE) 2016/1388, art. 3.2.b)",
+    "exento_de_certificaciones": true,
+    "umbrales": "los mismos que los módulos de generación, evaluados por la capacidad máxima EN MODO INYECCIÓN",
+    "nota": "El almacenamiento NO cumple los dos códigos de red. El DCC lo excluye expresamente. Cumple el de GENERACIÓN, pero en los dos sentidos del flujo: inyectando y absorbiendo."
+  },
+
+  "demanda": {
+    "norma": "Orden TED/749/2020, anexo II (desarrolla el Reglamento (UE) 2016/1388)",
+    "factor_de_potencia": "0,9 capacitivo a 0,9 inductivo",
+    "umbral_afeccion_significativa_mw": 20,
+    "registrador_muestreo_ms": 50,
+    "articulo": "anexo II, aps. 4, 8 y 10",
+    "nota": "No se le aplica la clasificación A-D: esa es del código de generación."
+  },
+
+  "en_tramitacion": [
+    {
+      "nombre": "rd_requisitos_de_conexion",
+      "fecha": "2026-02-23",
+      "estado": "audiencia_publica",
+      "que_cambiaria": "Huecos de tensión para instalaciones de DEMANDA con capacidad de importación de 20 MW o más, anexo propio de almacenamiento, anexo de híbridas y compensadores síncronos como sujeto regulado.",
+      "a_quien_golpea": "Centros de datos, hidrógeno y grandes consumos.",
+      "aviso": "NO es derecho vigente. No usar para comprometer un presupuesto."
+    }
+  ],
+
+  "capacidad_de_acceso": {
+    "norma": "Orden TED/82/2026",
+    "articulo": "preámbulo",
+    "cita": "El operador del sistema estima que, por cada MW de generación sin esa capacidad, la capacidad de acceso disponible por criterio dinámico disminuye en varias decenas de MW",
+    "nota": "Es la única magnitud oficial publicada, y va en sentido contrario al coste: cumplir con huecos de tensión LIBERA capacidad de acceso en el nudo."
+  }
+}
