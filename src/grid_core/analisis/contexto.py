@@ -1,0 +1,201 @@
+"""Qué sabe el sistema entero de un punto del mapa.
+
+Esta es la consulta que hará la plataforma cada vez que alguien pinche en un sitio, y la
+razón de haber metido todo en la misma base: la red, la normativa, los códigos de red y
+las capas territoriales se cruzan en SQL sobre unas coordenadas.
+
+Dos exigencias de honestidad que condicionan lo que devuelve:
+
+- **Dice qué NO se ha mirado.** Si no hay capas territoriales cargadas de esa zona, lo
+  dice. Presentar el silencio como si fuera «no hay restricciones» sería el error más caro
+  que puede cometer un sistema como este: alguien compraría suelo por un hueco de datos.
+
+- **No elige por el usuario.** Se devuelven varios nudos con su distancia real en vez del
+  «mejor», porque el mejor depende de cosas que el sistema no sabe: quién es el
+  propietario, qué acuerdos hay, cuánto corre prisa.
+"""
+
+from dataclasses import dataclass, field
+
+from grid_core.analisis.dictamen import dictamen_de
+from grid_core.db import conectar
+
+# Radio por defecto para mirar alrededor. 30 km es el orden de magnitud en el que una línea
+# de evacuación deja de ser un detalle y pasa a ser el proyecto.
+RADIO_POR_DEFECTO_KM = 30.0
+
+AVISO_NUDOS_SIN_GEOMETRIA = (
+    "Los nudos de transporte no traen coordenadas propias: se localizan a través de las "
+    "subestaciones enlazadas, y ese enlace solo cubre 162 de 950. Lo que no aparece en el "
+    "mapa puede existir igualmente."
+)
+
+AVISO_SIN_CAPAS = (
+    "No se han consultado capas territoriales en esta zona: no hay ninguna cargada que la "
+    "cubra. Esto NO significa que no haya restricciones, significa que no se ha mirado."
+)
+
+
+@dataclass
+class Contexto:
+    """Todo lo que el sistema sabe de unas coordenadas."""
+
+    lat: float
+    lon: float
+    radio_km: float
+    comunidad: str | None = None
+    nudos: list = field(default_factory=list)
+    capas_consultadas: int = 0
+    capas_que_tocan: list = field(default_factory=list)
+    dictamen: object | None = None
+    aviso: str = ""
+
+    @property
+    def margen_total_mw(self) -> float:
+        """Margen sumado de los nudos del entorno. Techo teórico, no disponible real."""
+        return sum(n["margen_mw"] for n in self.nudos)
+
+
+def _validar(lat: float, lon: float) -> None:
+    if not -90 <= lat <= 90 or not -180 <= lon <= 180:
+        raise ValueError(
+            f"coordenadas imposibles: ({lat}, {lon}). Devolver un contexto vacío ocultaría "
+            f"un error de quien llama."
+        )
+
+
+def _nudos_cercanos(cur, lat: float, lon: float, radio_km: float) -> list:
+    """Los nudos alcanzables desde este punto, ordenados por distancia real.
+
+    Se buscan a través de las SUBESTACIONES, no de los nudos, y la razón es un hueco de
+    datos que conviene tener presente: los 950 nudos de transporte NO traen coordenadas
+    (0 de 950), mientras que 6.039 subestaciones sí. El enlace subestación→nudo solo cubre
+    162 nudos, así que el mapa alcanza hoy a una parte de la red, no a toda.
+
+    La distancia se mide en geografía, no en grados: un grado de longitud en España son
+    unos 80 km y uno de latitud 111, así que medir en grados daría un radio ovalado.
+    """
+    cur.execute(
+        """
+        WITH ultimo AS (SELECT max(periodo) AS p FROM red.capacidad_rdt),
+        punto AS (SELECT ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography AS g)
+        SELECT DISTINCT ON (n.id)
+               n.nombre, n.ccaa, n.tension_kv,
+               coalesce(c.margen_mges_mw, 0),
+               ST_Distance(s.geom::geography, punto.g) / 1000.0 AS km,
+               s.nombre
+        FROM red.subestacion s
+        CROSS JOIN punto
+        JOIN red.nudo_rdt n
+          ON (s.nudo_rdt_id = n.id
+              OR upper(trim(s.nudo_rdt_declarado)) = upper(trim(n.nombre)))
+        LEFT JOIN red.capacidad_rdt c
+               ON c.nudo_id = n.id AND c.periodo = (SELECT p FROM ultimo)
+        WHERE s.geom IS NOT NULL
+          AND ST_DWithin(s.geom::geography, punto.g, %s)
+        ORDER BY n.id, km
+        """,
+        (lon, lat, radio_km * 1000.0),
+    )
+    nudos = [
+        {
+            "nombre": nombre,
+            "comunidad": ccaa,
+            "tension_kv": float(kv) if kv is not None else None,
+            "margen_mw": float(margen),
+            "distancia_km": round(float(km), 2),
+            # La coordenada es la de la subestación que lo materializa, no la del nudo:
+            # el nudo es un concepto de red y no tiene punto propio en nuestros datos.
+            "localizado_por": subestacion,
+        }
+        for nombre, ccaa, kv, margen, km, subestacion in cur.fetchall()
+    ]
+    return sorted(nudos, key=lambda n: n["distancia_km"])[:25]
+
+
+def _capas_que_tocan(cur, lat: float, lon: float) -> list:
+    """Qué capas territoriales cargadas contienen este punto."""
+    cur.execute(
+        """
+        SELECT capa, nombre
+        FROM capas.geometria
+        WHERE ST_Contains(geom, ST_SetSRID(ST_MakePoint(%s, %s), 4326))
+        LIMIT 50
+        """,
+        (lon, lat),
+    )
+    return [{"capa": capa, "nombre": nombre} for capa, nombre in cur.fetchall()]
+
+
+def contexto_de(
+    lat: float,
+    lon: float,
+    radio_km: float = RADIO_POR_DEFECTO_KM,
+    tecnologia: str | None = None,
+    potencia_mw: float | None = None,
+    conn=None,
+) -> Contexto:
+    """Todo lo que el sistema sabe de este punto.
+
+    Si se dice qué proyecto se quiere hacer (tecnología y potencia), añade el dictamen
+    jurídico completo. Si no, devuelve solo el contexto: mirar qué hay en un sitio no
+    exige haber decidido aún qué construir.
+    """
+    _validar(lat, lon)
+
+    propia = conn is None
+    conexion = conectar() if propia else None
+    conn = conexion.__enter__() if propia else conn
+    try:
+        with conn.cursor() as cur:
+            nudos = _nudos_cercanos(cur, lat, lon, radio_km)
+            capas = _capas_que_tocan(cur, lat, lon)
+
+            cur.execute("SELECT count(*) FROM capas.geometria")
+            capas_cargadas = cur.fetchone()[0]
+    finally:
+        if propia:
+            conexion.__exit__(None, None, None)
+
+    # La comunidad se deduce del nudo más cercano que la traiga. No es exacto (un punto
+    # puede estar en otra comunidad que su nudo más próximo), pero es honesto mientras no
+    # haya capa de límites administrativos cargada, y así queda dicho.
+    comunidad = next((n["comunidad"] for n in nudos if n["comunidad"]), None)
+
+    dictamen = None
+    if comunidad and tecnologia and potencia_mw:
+        tension = next((n["tension_kv"] for n in nudos if n["tension_kv"]), None)
+        if tension:
+            try:
+                dictamen = dictamen_de(
+                    comunidad=comunidad, tecnologia=tecnologia,
+                    potencia_mw=potencia_mw, tension_kv=tension,
+                )
+            except (KeyError, ValueError):
+                dictamen = None
+
+    avisos = []
+    if capas_cargadas == 0:
+        avisos.append(AVISO_SIN_CAPAS)
+    elif not capas:
+        avisos.append(
+            f"Ninguna de las {capas_cargadas} geometrías cargadas contiene este punto. "
+            f"Comprueba si la cobertura de las capas alcanza esta zona antes de leerlo "
+            f"como ausencia de restricciones."
+        )
+    avisos.append(AVISO_NUDOS_SIN_GEOMETRIA)
+    if comunidad:
+        avisos.append(
+            "La comunidad se ha deducido del nudo más cercano, no de una capa de límites "
+            "administrativos: cerca de una frontera puede no ser la correcta."
+        )
+
+    return Contexto(
+        lat=lat, lon=lon, radio_km=radio_km,
+        comunidad=comunidad,
+        nudos=nudos,
+        capas_consultadas=len(capas),
+        capas_que_tocan=capas,
+        dictamen=dictamen,
+        aviso=" ".join(avisos),
+    )
