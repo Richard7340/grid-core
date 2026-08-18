@@ -121,6 +121,7 @@ def filtrar(
     parametros: Parametros,
     tir_por_candidato: dict[str, float] | None = None,
     con_dictamen: bool = True,
+    configuracion=None,
 ) -> Resultado:
     """Aplica los criterios del usuario a todos los nudos.
 
@@ -128,7 +129,11 @@ def filtrar(
 
     `con_dictamen` permite quedarse solo con el filtro técnico. Es el motor de quien lo
     usa: si alguien quiere ver la red sin la capa jurídica encima, debe poder.
+
+    `configuracion` decide qué criterios discriminan. Sin ella se comprueban todos, que es
+    lo que debe pasar cuando nadie ha configurado nada: quien no configura, no renuncia.
     """
+    activos = configuracion.activos if configuracion is not None else None
     tires = tir_por_candidato or {}
     umbrales = Umbrales(
         tir_minima=parametros.tir_minima, holgura_suelo=parametros.holgura_suelo,
@@ -147,6 +152,7 @@ def filtrar(
             bloqueantes_comprobados=candidato.bloqueantes_comprobados,
             bloqueantes_encontrados=candidato.bloqueantes_encontrados,
             umbrales=umbrales,
+            criterios_activos=activos,
         )
 
         dictamen = (

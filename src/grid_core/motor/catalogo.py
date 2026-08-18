@@ -219,10 +219,16 @@ CRITERIOS: tuple = (
         discrimina=True,
         fuente="Catastro y capas de suelo",
         unidad="ha",
-        activo_por_defecto=True,
+        # Desactivado y marcado como no disponible porque su tabla está VACÍA. Con él
+        # activo, el motor de fábrica descartaba los 1.453 nudos con margen: cero
+        # hectáreas cargadas se leen como cero hectáreas libres. Un criterio sin datos
+        # no filtra, arrasa.
+        activo_por_defecto=False,
         tabla_de_cobertura="costes.suelo",
-        nota="Sin este dato el filtro técnico no puede concluir, y rellenarlo con ceros "
-             "descarta nudos buenos.",
+        disponible=False,
+        nota="PENDIENTE DE CARGAR. La tabla existe pero está vacía. La fuente está "
+             "identificada: edificios de Catastro por descarga ATOM, filtrando por uso, "
+             "que además resuelve el inventario de polígonos industriales de una pasada.",
     ),
     Criterio(
         clave="radio_autoconsumo",
