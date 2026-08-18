@@ -22,6 +22,14 @@ import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
+class RespuestaNoEsFichero(Exception):
+    """Catastro contestó con una página web donde debía venir un fichero.
+
+    Existe como excepción propia porque el fallo llegaba disfrazado de «BadZipFile» varios
+    pasos más abajo, y ahí ya no se sabía qué URL lo había provocado.
+    """
+
+
 ATOM = "{http://www.w3.org/2005/Atom}"
 FEED_RAIZ = "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml"
 
@@ -149,22 +157,78 @@ def leer_municipios(feed: str) -> list:
     return salida
 
 
+# El XML declara su codificación en la cabecera y los feeds de Catastro vienen en
+# ISO-8859-1, no en UTF-8. Forzar UTF-8 con errors="replace" convertía «ALGUEÑA» en
+# «ALGUE?A» y la URL construida con ese nombre dejaba de existir: siete municipios
+# perdidos por una decodificación silenciosa.
+DECLARACION_ENCODING = re.compile(rb'encoding=["\']([\w-]+)["\']', re.I)
+
+
+def decodificar(crudo: bytes) -> str:
+    """El texto de un XML respetando la codificación que él mismo declara."""
+    casa = DECLARACION_ENCODING.search(crudo[:200])
+    declarada = casa.group(1).decode("ascii") if casa else "utf-8"
+    for codificacion in (declarada, "iso-8859-1", "utf-8"):
+        try:
+            return crudo.decode(codificacion)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    # Último recurso, y solo aquí: si ni siquiera latin-1 funciona, algo va muy mal.
+    return crudo.decode("utf-8", errors="replace")
+
+
+def variantes_de(url: str) -> list:
+    """La URL publicada y las alternativas razonables cuando esa no funciona.
+
+    Catastro publica en el feed nombres donde el apóstrofe se ha vuelto un espacio, así que
+    «LA VALL D\'EBO» aparece como «LA VALL D  EBO» con dos espacios, mientras la carpeta
+    real usa uno. La URL del feed devuelve una página de error.
+
+    Se prueba primero la publicada, siempre: construir rutas a ciegas es justo lo que este
+    módulo evita. Esta es una alternativa acotada y comprobada, no una adivinanza.
+    """
+    import re as _re
+
+    colapsada = _re.sub(r" {2,}", " ", url)
+    return [url] if colapsada == url else [url, colapsada]
+
+
 def descargar(url: str, timeout: int = 120) -> bytes:
     """Trae un fichero de Catastro verificando el certificado.
 
     Se usa urllib y no curl porque la CA de la FNMT está en el almacén de Python y no en
     el del sistema. Desactivar la verificación sería la solución fácil y la equivocada.
     """
+    import urllib.parse
     import urllib.request
 
-    with urllib.request.urlopen(_a_https(url), timeout=timeout) as respuesta:
-        return respuesta.read()
+    # Los nombres de municipio traen espacios y eñes («03900-ALICANTE ALACANT»), y una URL
+    # con un espacio literal no es una URL. Se codifica solo la ruta, dejando intactos los
+    # separadores: pasarle la URL entera a quote() rompería el esquema y el dominio.
+    partes = urllib.parse.urlsplit(_a_https(url))
+    segura = urllib.parse.urlunsplit((
+        partes.scheme, partes.netloc,
+        urllib.parse.quote(partes.path, safe="/"),
+        partes.query, partes.fragment,
+    ))
+
+    with urllib.request.urlopen(segura, timeout=timeout) as respuesta:
+        datos = respuesta.read()
+
+    # Catastro responde 200 con una página de error en vez de 404, así que un fallo se
+    # nota solo mirando el contenido. Sin esta comprobación, el error llegaba disfrazado
+    # de «BadZipFile» varios pasos más abajo, donde ya no se sabe qué pidió qué.
+    if datos[:15].lower().startswith(b"<!doctype html") or datos[:5].lower() == b"<html":
+        raise RespuestaNoEsFichero(
+            f"Catastro devolvió una página HTML en vez del fichero: {segura}"
+        )
+    return datos
 
 
 def provincias() -> list:
     """Las 56 oficinas territoriales, pidiéndolas al feed raíz."""
-    return leer_provincias(descargar(FEED_RAIZ).decode("utf-8", errors="replace"))
+    return leer_provincias(decodificar(descargar(FEED_RAIZ)))
 
 
 def municipios_de(provincia: Provincia) -> list:
-    return leer_municipios(descargar(provincia.url).decode("utf-8", errors="replace"))
+    return leer_municipios(decodificar(descargar(provincia.url)))

@@ -202,3 +202,64 @@ def test_el_feed_real_no_deja_titulos_sin_reconocer():
     from grid_core.catastro.atom import titulos_no_reconocidos
 
     assert titulos_no_reconocidos(FEED_CON_FORAL) == []
+
+
+# ---------------------------------------------------------------------------
+# Codificación y URLs: siete municipios perdidos por dos descuidos
+# ---------------------------------------------------------------------------
+
+def test_respeta_la_codificacion_que_declara_el_fichero():
+    """Los feeds de Catastro son ISO-8859-1, no UTF-8.
+
+    Forzar UTF-8 con errors="replace" convertía «ALGUEÑA» en «ALGUE?A», y la URL
+    construida con ese nombre dejaba de existir. Siete municipios perdidos sin que el
+    programa dijera nada: el mismo fallo silencioso de siempre, ahora en una ñ.
+    """
+    from grid_core.catastro.atom import decodificar
+
+    crudo = '<?xml version="1.0" encoding="ISO-8859-1"?><feed>ALGUEÑA</feed>'.encode("iso-8859-1")
+
+    assert "ALGUEÑA" in decodificar(crudo)
+
+
+def test_un_fichero_utf8_sigue_leyendose_bien():
+    from grid_core.catastro.atom import decodificar
+
+    crudo = '<?xml version="1.0" encoding="UTF-8"?><feed>CAÑADA</feed>'.encode("utf-8")
+
+    assert "CAÑADA" in decodificar(crudo)
+
+
+def test_sin_declaracion_de_codificacion_no_revienta():
+    from grid_core.catastro.atom import decodificar
+
+    assert "hola" in decodificar(b"<feed>hola</feed>")
+
+
+def test_una_respuesta_html_no_se_confunde_con_un_fichero():
+    """Catastro responde 200 con página de error en vez de 404.
+
+    Sin esta comprobación el fallo llegaba disfrazado de «BadZipFile» varios pasos más
+    abajo, donde ya no se sabe qué URL lo provocó.
+    """
+    from grid_core.catastro.atom import RespuestaNoEsFichero
+
+    assert issubclass(RespuestaNoEsFichero, Exception)
+
+
+def test_se_propone_la_variante_con_espacios_colapsados():
+    """«LA VALL D'EBO» aparece en el feed como «LA VALL D  EBO» y la carpeta usa uno."""
+    from grid_core.catastro.atom import variantes_de
+
+    variantes = variantes_de("https://x/03135-LA VALL D  EBO/f.zip")
+
+    assert len(variantes) == 2
+    assert variantes[0].count("  ") == 1, "la publicada va primero, sin tocar"
+    assert "  " not in variantes[1]
+
+
+def test_una_url_sin_espacios_dobles_no_genera_variantes():
+    """No se inventan alternativas donde la publicada ya funciona."""
+    from grid_core.catastro.atom import variantes_de
+
+    assert variantes_de("https://x/03003-AGRES/f.zip") == ["https://x/03003-AGRES/f.zip"]

@@ -22,7 +22,7 @@ import io
 import zipfile
 from dataclasses import dataclass
 
-from grid_core.catastro.atom import descargar
+from grid_core.catastro.atom import RespuestaNoEsFichero, descargar, variantes_de
 from grid_core.catastro.edificio import area_de_cubierta_m2, leer_edificios_gml
 
 # Catastro publica en el huso que corresponda; el número va en el propio fichero, pero
@@ -86,7 +86,19 @@ def ingerir_municipio(conn, codigo: str, url: str) -> ResumenCatastro:
     """
     resumen = ResumenCatastro(municipio=codigo)
 
-    gml = _gml_de_edificios(descargar(url))
+    datos = None
+    for candidata in variantes_de(url):
+        try:
+            datos = descargar(candidata)
+            break
+        except RespuestaNoEsFichero:
+            continue
+    if datos is None:
+        raise RespuestaNoEsFichero(
+            f"ninguna variante de la URL devolvió un fichero: {url}"
+        )
+
+    gml = _gml_de_edificios(datos)
     if gml is None:
         return resumen
 
