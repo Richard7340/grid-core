@@ -86,8 +86,13 @@ def superficie_implantable(
 ) -> SuperficieImplantable:
     """La superficie de ese uso que queda tras restar lo protegido.
 
-    El área se mide en geografía y no en grados: las geometrías están en 4326 y calcular
-    sobre grados daría millonésimas sin sentido físico.
+    La parte restringida se LEE de la columna precalculada. Recalcularla aquí sería
+    correcto y a la vez inservible: seis minutos por provincia, y esta función se llama una
+    vez por municipio.
+
+    Si un edificio tuviera la restricción sin calcular, su solape contaría como cero y la
+    superficie saldría demasiado optimista, así que eso se vigila aparte con un test que
+    comprueba que no queda ninguno a nulo.
     """
     propia = conn is None
     conexion = conectar() if propia else None
@@ -104,19 +109,15 @@ def superficie_implantable(
             )
             edificios, bruta = cur.fetchone()
 
-            # Lo que se solapa con alguna capa de protección. Se usa ST_Union para no
-            # contar dos veces un edificio que caiga en dos figuras a la vez: sumar los
-            # solapes por separado daría más superficie restringida que la que existe.
+            # Se LEE la columna precalculada, no se recalcula. Hacerlo al vuelo con un
+            # ST_Union por edificio tardaba seis minutos por provincia, y este módulo se
+            # llama una vez por municipio del entorno: en un radio de 30 km serían decenas
+            # de llamadas y la consulta se volvía inservible.
             cur.execute(
                 """
-                SELECT coalesce(sum(ST_Area(ST_Intersection(e.geom, p.protegido)::geography)), 0)
-                FROM catastro.edificio e
-                JOIN LATERAL (
-                    SELECT ST_Union(g.geom) AS protegido
-                    FROM capas.geometria g
-                    WHERE ST_Intersects(g.geom, e.geom)
-                ) p ON p.protegido IS NOT NULL
-                WHERE e.municipio = %s AND e.uso = %s
+                SELECT coalesce(sum(restringida_m2), 0)
+                FROM catastro.edificio
+                WHERE municipio = %s AND uso = %s
                 """,
                 (municipio, uso),
             )

@@ -740,3 +740,10 @@ ALTER TABLE catastro.edificio
 ALTER TABLE catastro.edificio
     ADD CONSTRAINT restringida_no_supera_cubierta
     CHECK (restringida_m2 IS NULL OR restringida_m2 <= cubierta_m2 + 1);
+
+-- El índice sobre `geom` NO sirve cuando la consulta hace ST_DWithin(geom::geography, ...):
+-- el cast convierte la expresión en otra cosa y el planificador se va a escaneo completo.
+-- Con 700.000 edificios eso son consultas de media hora, y así se saturó la base entera
+-- durante la carga: nueve peticiones idénticas apiladas, cada una escaneando la tabla.
+CREATE INDEX IF NOT EXISTS ix_edificio_geografia
+    ON catastro.edificio USING gist ((geom::geography));
