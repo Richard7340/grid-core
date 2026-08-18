@@ -715,3 +715,16 @@ CREATE TABLE IF NOT EXISTS catastro.edificio (
 
 CREATE INDEX IF NOT EXISTS ix_edificio_geom ON catastro.edificio USING gist (geom);
 CREATE INDEX IF NOT EXISTS ix_edificio_uso ON catastro.edificio (uso, municipio);
+
+-- El solape con zonas protegidas se PRECALCULA. Hacerlo al vuelo con ST_Union por cada
+-- edificio tardaba 6 minutos en una sola provincia, lo que serían más de 5 horas en toda
+-- España y hace inviable cualquier consulta interactiva.
+ALTER TABLE catastro.edificio
+    ADD COLUMN IF NOT EXISTS restringida_m2 numeric,
+    -- Contra cuántas capas se calculó. Si luego se descargan más, este número delata que
+    -- el cálculo está viejo: sin él, un dato obsoleto sería indistinguible de uno fresco.
+    ADD COLUMN IF NOT EXISTS capas_al_calcular integer,
+    ADD COLUMN IF NOT EXISTS restriccion_calculada_en timestamptz;
+
+CREATE INDEX IF NOT EXISTS ix_edificio_restriccion
+    ON catastro.edificio (municipio, uso) WHERE restringida_m2 IS NOT NULL;
