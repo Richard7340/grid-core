@@ -340,9 +340,17 @@ class Configuracion:
 
     Se guarda y se recupera para que cada desarrollador reciba mes a mes las oportunidades
     filtradas según SU criterio, no según el nuestro.
+
+    Y admite VALORES APORTADOS: cuando el sistema no tiene un dato, quien sí lo sabe puede
+    ponerlo en vez de quedarse sin ese filtro. Un promotor conoce la superficie de su
+    parcela aunque Catastro no esté cargado todavía. Así el motor nunca se queda sin
+    funcionar por un hueco de datos, que era justo lo que había que evitar.
     """
 
     activos: frozenset = field(default_factory=frozenset)
+    # clave del criterio → valor que pone el usuario. Es una hipótesis SUYA, no un dato
+    # del sistema, y el aviso lo dice para que no se confundan al leer el resultado.
+    aportados: dict = field(default_factory=dict)
 
     @classmethod
     def por_defecto(cls) -> "Configuracion":
@@ -355,17 +363,36 @@ class Configuracion:
 
     @classmethod
     def desde_dict(cls, datos: dict) -> "Configuracion":
-        return cls(activos=frozenset(datos.get("activos", ())))
+        return cls(
+            activos=frozenset(datos.get("activos", ())),
+            aportados=dict(datos.get("aportados", {})),
+        )
 
     def como_dict(self) -> dict:
-        return {"activos": sorted(self.activos)}
+        return {"activos": sorted(self.activos), "aportados": dict(self.aportados)}
 
     def con(self, clave: str) -> "Configuracion":
         criterio(clave)  # revienta si no existe: mejor que activar humo
-        return Configuracion(activos=self.activos | {clave})
+        return Configuracion(activos=self.activos | {clave}, aportados=self.aportados)
 
     def sin(self, clave: str) -> "Configuracion":
-        return Configuracion(activos=self.activos - {clave})
+        return Configuracion(activos=self.activos - {clave}, aportados=self.aportados)
+
+    def aportando(self, clave: str, valor) -> "Configuracion":
+        """El usuario pone un dato que el sistema no tiene, y el criterio pasa a contar.
+
+        Activarlo a la vez no es un atajo: aportar un valor y que siguiera sin discriminar
+        sería exactamente lo contrario de lo que quiere quien lo aporta.
+        """
+        criterio(clave)
+        return Configuracion(
+            activos=self.activos | {clave},
+            aportados={**self.aportados, clave: valor},
+        )
+
+    def valor_aportado(self, clave: str):
+        """Lo que puso el usuario para ese criterio, o None si no puso nada."""
+        return self.aportados.get(clave)
 
     @property
     def aviso(self) -> str:
@@ -373,14 +400,26 @@ class Configuracion:
         if not self.activos:
             return AVISO_SIN_CRITERIOS
 
-        no_disponibles = [c for c in self.activos if not criterio(c).disponible]
-        if no_disponibles:
-            nombres = ", ".join(sorted(no_disponibles))
-            return (
-                f"Hay criterios activos cuyo dato aún no está cargado ({nombres}): no "
-                f"filtrarán nada y su ausencia no debe leerse como que no hay restricción."
+        # Lo aportado por el usuario ya no es un hueco, pero tampoco es un dato del
+        # sistema: es una hipótesis suya, y quien lea el resultado tiene que distinguirlo.
+        suplidos = sorted(c for c in self.activos if c in self.aportados)
+        huecos = sorted(
+            c for c in self.activos
+            if not criterio(c).disponible and c not in self.aportados
+        )
+
+        partes = []
+        if huecos:
+            partes.append(
+                f"Criterios activos sin dato cargado ({', '.join(huecos)}): no filtrarán "
+                f"nada, y su ausencia no debe leerse como que no hay restricción."
             )
-        return ""
+        if suplidos:
+            partes.append(
+                f"Criterios con valor aportado por el usuario ({', '.join(suplidos)}): el "
+                f"resultado depende de esa hipótesis, no de un dato del sistema."
+            )
+        return " ".join(partes)
 
 
 def cobertura_real(conn) -> list:

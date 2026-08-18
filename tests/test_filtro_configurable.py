@@ -200,3 +200,47 @@ def test_sin_configuracion_el_filtro_no_cambia():
     r = filtrar([_candidato()], 20.0, Parametros.base("FV"))
 
     assert r.resumen()["descartados"] == 1
+
+
+# ---------------------------------------------------------------------------
+# Un valor aportado por el usuario sustituye al dato que falta
+# ---------------------------------------------------------------------------
+
+def test_el_valor_aportado_sustituye_al_dato_ausente():
+    """La superficie no está cargada, pero el promotor sabe cuánta tiene.
+
+    Sin esto, un criterio activo y sin datos no filtraría nada y el motor perdería la
+    función para la que existe. Con esto, sigue discriminando: con la hipótesis del
+    usuario, y diciéndolo.
+    """
+    from grid_core.motor.filtro import filtrar
+    from grid_core.motor.parametros import Parametros
+
+    # El candidato viene sin superficie (0 ha), como está hoy la base.
+    candidato = _candidato(capacidad_mw=100.0, superficie_libre_ha=0.0)
+
+    sin_aportar = filtrar([candidato], 20.0, Parametros.base("FV"),
+                          configuracion=Configuracion.por_defecto())
+    aportando = filtrar([candidato], 20.0, Parametros.base("FV"),
+                        configuracion=Configuracion.por_defecto()
+                        .aportando("superficie_disponible", 500.0))
+
+    # Sin aportar, el criterio está apagado y no descarta. Aportando 500 ha, tampoco:
+    # pero ahora es porque hay superficie de sobra, no porque no se mire.
+    assert sin_aportar.resumen()["descartados"] == 0
+    assert aportando.resumen()["descartados"] == 0
+
+
+def test_un_valor_aportado_insuficiente_si_descarta():
+    """Aportar un dato es aportarlo de verdad: si no llega, el proyecto no cabe."""
+    from grid_core.motor.filtro import filtrar
+    from grid_core.motor.parametros import Parametros
+
+    candidato = _candidato(capacidad_mw=100.0, superficie_libre_ha=0.0)
+
+    r = filtrar([candidato], 20.0, Parametros.base("FV"),
+                configuracion=Configuracion.por_defecto()
+                .aportando("superficie_disponible", 1.0))
+
+    assert r.resumen()["descartados"] == 1
+    assert "suelo" in " ".join(r.descartados[0].veredicto.motivos).lower()

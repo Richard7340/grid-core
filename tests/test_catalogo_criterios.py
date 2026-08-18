@@ -160,3 +160,47 @@ def test_los_criterios_no_disponibles_se_pueden_listar_aparte():
     assert pendientes
     assert all(not c.disponible for c in pendientes)
     assert all(c.nota for c in pendientes), "un pendiente sin explicación no sirve"
+
+
+# ---------------------------------------------------------------------------
+# Valores aportados por el usuario: que un dato ausente no rompa el motor
+# ---------------------------------------------------------------------------
+
+def test_el_usuario_puede_aportar_un_valor_que_el_sistema_no_tiene():
+    """La superficie no está cargada, pero un promotor SÍ sabe cuánta tiene."""
+    config = Configuracion.por_defecto().aportando("superficie_disponible", 120.0)
+
+    assert config.valor_aportado("superficie_disponible") == 120.0
+
+
+def test_aportar_un_valor_activa_el_criterio():
+    """No tendría sentido aportarlo y que siguiera sin discriminar."""
+    config = Configuracion.por_defecto().aportando("superficie_disponible", 120.0)
+
+    assert "superficie_disponible" in config.activos
+
+
+def test_un_criterio_sin_valor_aportado_no_devuelve_nada():
+    """None y 0 dicen cosas distintas también aquí."""
+    assert Configuracion.por_defecto().valor_aportado("superficie_disponible") is None
+
+
+def test_no_se_puede_aportar_un_valor_a_un_criterio_inexistente():
+    with pytest.raises(KeyError):
+        Configuracion.por_defecto().aportando("inventado", 1.0)
+
+
+def test_los_valores_aportados_se_guardan_con_la_configuracion():
+    """Cada desarrollador reutiliza los suyos mes a mes."""
+    original = Configuracion.por_defecto().aportando("superficie_disponible", 80.0)
+
+    recuperada = Configuracion.desde_dict(original.como_dict())
+
+    assert recuperada.valor_aportado("superficie_disponible") == 80.0
+
+
+def test_el_aviso_distingue_lo_aportado_de_lo_que_falta():
+    """Un criterio suplido por el usuario ya no es un hueco: es una hipótesis suya."""
+    config = Configuracion.por_defecto().aportando("superficie_disponible", 80.0)
+
+    assert "aportado" in config.aviso.lower() or "usuario" in config.aviso.lower()

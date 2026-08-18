@@ -134,6 +134,13 @@ def filtrar(
     lo que debe pasar cuando nadie ha configurado nada: quien no configura, no renuncia.
     """
     activos = configuracion.activos if configuracion is not None else None
+    # Lo que el usuario aporta sustituye al dato que el sistema no tiene. Sin esto, un
+    # criterio activo y sin datos no filtraría nada, y el motor perdería precisamente la
+    # función para la que existe.
+    aportado_superficie = (
+        configuracion.valor_aportado("superficie_disponible")
+        if configuracion is not None else None
+    )
     tires = tir_por_candidato or {}
     umbrales = Umbrales(
         tir_minima=parametros.tir_minima, holgura_suelo=parametros.holgura_suelo,
@@ -146,7 +153,10 @@ def filtrar(
             tecnologia=parametros.tecnologia,
             potencia_mw=potencia_mw,
             capacidad_nudo_mw=candidato.capacidad_mw,
-            superficie_libre_ha=candidato.superficie_libre_ha,
+            superficie_libre_ha=(
+                aportado_superficie if aportado_superficie is not None
+                else candidato.superficie_libre_ha
+            ),
             distancia_nudo_m=candidato.distancia_nudo_m,
             tir=tires.get(candidato.id),
             bloqueantes_comprobados=candidato.bloqueantes_comprobados,
