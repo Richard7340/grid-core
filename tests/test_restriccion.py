@@ -58,10 +58,18 @@ def test_se_puede_detectar_que_el_calculo_esta_desfasado():
 
 
 def test_recalcular_un_municipio_no_toca_los_demas():
-    """Se recalcula por municipio al ingerir: no puede arrastrar al resto."""
+    """Se recalcula por municipio al ingerir: no puede arrastrar al resto.
+
+    Se compara contra UN municipio concreto y no contra la suma global, porque una carga
+    en curso inserta municipios entre las dos lecturas y haría fallar el test por una razón
+    que no tiene nada que ver con lo que quiere comprobar.
+    """
+    testigo = "03002"
+
     with conectar() as conn, conn.cursor() as cur:
         cur.execute(
-            "SELECT sum(restringida_m2) FROM catastro.edificio WHERE municipio <> '03003'"
+            "SELECT sum(restringida_m2) FROM catastro.edificio WHERE municipio = %s",
+            (testigo,),
         )
         antes = cur.fetchone()[0]
 
@@ -69,7 +77,8 @@ def test_recalcular_un_municipio_no_toca_los_demas():
         conn.commit()
 
         cur.execute(
-            "SELECT sum(restringida_m2) FROM catastro.edificio WHERE municipio <> '03003'"
+            "SELECT sum(restringida_m2) FROM catastro.edificio WHERE municipio = %s",
+            (testigo,),
         )
         assert cur.fetchone()[0] == antes
 

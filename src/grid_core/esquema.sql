@@ -728,3 +728,15 @@ ALTER TABLE catastro.edificio
 
 CREATE INDEX IF NOT EXISTS ix_edificio_restriccion
     ON catastro.edificio (municipio, uso) WHERE restringida_m2 IS NOT NULL;
+
+-- La superficie restringida no puede superar a la cubierta: una intersección nunca es
+-- mayor que la geometría que la contiene. El código ya lo capa con least(), pero durante
+-- una carga larga se detectó una fila inconsistente, así que la garantía sube al nivel de
+-- los datos: aquí es imposible por construcción, no por confianza en quien escribe.
+-- El margen de 1 m² absorbe la diferencia entre calcular el área con la fórmula de Gauss
+-- sobre coordenadas métricas y hacerlo en geografía, que difieren en torno al 0,04%.
+ALTER TABLE catastro.edificio
+    DROP CONSTRAINT IF EXISTS restringida_no_supera_cubierta;
+ALTER TABLE catastro.edificio
+    ADD CONSTRAINT restringida_no_supera_cubierta
+    CHECK (restringida_m2 IS NULL OR restringida_m2 <= cubierta_m2 + 1);
