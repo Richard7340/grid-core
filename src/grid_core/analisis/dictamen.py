@@ -29,6 +29,7 @@ from grid_core.autoconsumo.proximidad import (
 )
 from grid_core.finanzas.expropiacion import puede_expropiar, umbral_de_acuerdo
 from grid_core.red.codigos import categoria_de, detalle_de_escalon, exigencias_de
+from grid_core.comunidades import canonica
 from grid_core.tramitacion.carga import fichas
 
 # Orden de lectura: primero lo que cierra la puerta, al final lo que se puede aprovechar.
@@ -103,11 +104,18 @@ class Dictamen:
 
 
 def _ficha_de(comunidad: str) -> dict:
+    """La ficha de esa comunidad, venga el nombre como venga.
+
+    Canonizar aquí no es un detalle: los nudos guardan «Comunidad de Madrid» y la
+    normativa «Madrid», y sin esta traducción el cruce fallaba EN SILENCIO. Aparecían
+    197 nudos como si no tuviéramos su normativa, teniéndola entera.
+    """
+    nombre = canonica(comunidad)
     for f in fichas():
-        if f["comunidad"] == comunidad:
+        if f["comunidad"] == nombre:
             return f
     raise KeyError(
-        f"no hay normativa cargada para '{comunidad}'. Dictaminar sin ella daría un "
+        f"no hay normativa cargada para '{nombre}'. Dictaminar sin ella daría un "
         f"informe incompleto que parecería completo."
     )
 
@@ -288,6 +296,10 @@ def dictamen_de(
     parezca completo es peor que ninguno.
     """
     ficha = _ficha_de(comunidad)
+    # A partir de aquí se trabaja con el nombre canónico: el que entró puede ser una
+    # variante, y devolverlo tal cual haría que dos dictámenes de la misma comunidad
+    # parecieran de comunidades distintas.
+    comunidad = ficha["comunidad"]
 
     avisos = (
         _avisos_de_suelo(ficha, tecnologia)

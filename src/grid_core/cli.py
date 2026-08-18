@@ -6,6 +6,10 @@ import sys
 from pathlib import Path
 
 from grid_core.calidad.boletin import emitir_boletin
+from grid_core.analisis.dictamen import dictamen_de
+from grid_core.comandos.dictaminar import (
+    dictaminar_nudos, formatear_dictamen, formatear_nudos,
+)
 from grid_core.comandos.migrar_master import migrar
 from grid_core.db import DSN_POR_DEFECTO, conectar
 from grid_core.migraciones import aplicar_esquema
@@ -65,7 +69,52 @@ def construir_parser() -> argparse.ArgumentParser:
              "campos nuevos, nunca a la ligera",
     )
 
+    dictamen_cmd = sub.add_parser(
+        "dictamen", help="qué dice la ley de un proyecto concreto, con sus normas"
+    )
+    dictamen_cmd.add_argument("--comunidad", required=True)
+    dictamen_cmd.add_argument("--tecnologia", required=True, help="FV, EOL, BESS, BESS_HIB")
+    dictamen_cmd.add_argument("--potencia", type=float, required=True, help="en MW")
+    dictamen_cmd.add_argument("--tension", type=float, required=True, help="en kV")
+
+    buscar_cmd = sub.add_parser(
+        "buscar", help="nudos con margen que cumplen tus criterios, con su dictamen"
+    )
+    buscar_cmd.add_argument("--tecnologia", required=True)
+    buscar_cmd.add_argument("--potencia", type=float, required=True, help="en MW")
+    buscar_cmd.add_argument("--comunidad", help="limita la búsqueda a una comunidad")
+    buscar_cmd.add_argument("--min-margen", type=float, default=0.0,
+                            help="margen mínimo del nudo en MW")
+    buscar_cmd.add_argument("--sin-alertas", action="store_true",
+                            help="solo los nudos sin nada que comprobar sobre el terreno")
+    buscar_cmd.add_argument("--limite", type=int, default=20)
+
     return parser
+
+
+def _nudos_con_margen(conn, min_margen: float, comunidad: str | None) -> list:
+    """Los nudos de transporte con margen de generación en el último periodo."""
+    sql = """
+        WITH ultimo AS (SELECT max(periodo) AS p FROM red.capacidad_rdt)
+        SELECT n.id, n.nombre, n.ccaa, n.tension_kv, c.margen_mges_mw
+        FROM red.nudo_rdt n
+        JOIN red.capacidad_rdt c ON c.nudo_id = n.id
+        JOIN ultimo ON c.periodo = ultimo.p
+        WHERE c.margen_mges_mw > %s
+          AND n.ccaa IS NOT NULL AND n.tension_kv IS NOT NULL
+    """
+    parametros = [min_margen]
+    if comunidad:
+        sql += " AND n.ccaa = %s"
+        parametros.append(comunidad)
+
+    with conn.cursor() as cur:
+        cur.execute(sql, parametros)
+        return [
+            {"id": i, "nombre": nombre, "comunidad": ccaa,
+             "tension_kv": float(kv), "margen_mw": float(margen)}
+            for i, nombre, ccaa, kv, margen in cur.fetchall()
+        ]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -92,6 +141,21 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.comando == "salud":
             print(emitir_boletin(conn).como_texto())
+            return 0
+
+        if args.comando == "dictamen":
+            print(formatear_dictamen(dictamen_de(
+                comunidad=args.comunidad, tecnologia=args.tecnologia,
+                potencia_mw=args.potencia, tension_kv=args.tension,
+            )))
+            return 0
+
+        if args.comando == "buscar":
+            nudos = _nudos_con_margen(conn, args.min_margen, args.comunidad)
+            print(formatear_nudos(
+                dictaminar_nudos(nudos, args.tecnologia, args.potencia),
+                limite=args.limite, solo_limpios=args.sin_alertas,
+            ))
             return 0
 
         if args.comando == "ingerir":

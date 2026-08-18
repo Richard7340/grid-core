@@ -233,3 +233,33 @@ def test_hoy_ningun_aviso_descarta_un_nudo_por_si_solo():
     assert not fv.bloqueantes_absolutos
     # Pero lo que hay que comprobar sobre el terreno sigue señalado.
     assert fv.bloqueantes_a_comprobar
+
+
+# ---------------------------------------------------------------------------
+# El nombre de la comunidad: donde el cruce fallaba en silencio
+# ---------------------------------------------------------------------------
+
+def test_acepta_el_nombre_largo_de_la_comunidad():
+    """Los nudos guardan «Comunidad de Madrid» y la normativa «Madrid».
+
+    Sin canonizar, el cruce fallaba EN SILENCIO: 197 nudos aparecían como si no
+    tuviéramos su normativa, cuando la teníamos entera. Se vio usando el buscador, no
+    en los tests, porque los tests escribían el nombre canónico a mano.
+    """
+    d = dictamen_de(comunidad="Comunidad de Madrid", tecnologia="FV",
+                    potencia_mw=20, tension_kv=45)
+
+    assert d.comunidad == "Madrid"
+    assert d.avisos
+
+
+@pytest.mark.parametrize("nombre,esperado", [
+    ("Principado de Asturias", "Asturias"),
+    ("Región de Murcia", "Murcia"),
+    ("Comunidad Foral de Navarra", "Navarra"),
+    ("Illes Balears", "Islas Baleares"),
+])
+def test_todas_las_variantes_del_nombre_encuentran_su_normativa(nombre, esperado):
+    d = dictamen_de(comunidad=nombre, tecnologia="FV", potencia_mw=20, tension_kv=45)
+
+    assert d.comunidad == esperado
