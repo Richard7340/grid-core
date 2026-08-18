@@ -67,8 +67,11 @@ FUENTES: tuple = (
            fichero="codigos_red.json"),
     Fuente("capas_territoriales", "Geometrías de restricción", "territorial", "manual",
            "116 servicios WMS/WFS oficiales", tabla="capas.geometria"),
-    Fuente("suelo_disponible", "Superficie libre en el entorno", "territorial", "manual",
-           "Catastro (pendiente de ingerir)", tabla="costes.suelo"),
+    Fuente("edificios_catastro", "Edificios y cubiertas", "territorial", "manual",
+           "Dirección General del Catastro (descarga ATOM por municipio)",
+           tabla="catastro.edificio"),
+    Fuente("suelo_disponible", "Suelo con oferta de precio", "territorial", "manual",
+           "Portales y ofertas recogidas a mano", tabla="costes.suelo"),
 )
 
 

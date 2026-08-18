@@ -686,3 +686,32 @@ CREATE TABLE IF NOT EXISTS suelo.umbral_acuerdo_previo (
 );
 
 CREATE INDEX IF NOT EXISTS ix_umbral_comunidad ON suelo.umbral_acuerdo_previo (comunidad);
+
+-- ---------------------------------------------------------------------------
+-- Catastro: los edificios que dan la superficie implantable
+-- ---------------------------------------------------------------------------
+-- La capa que faltaba para que el motor discrimine de verdad. De una sola descarga salen
+-- dos cosas: agrupando huellas de uso industrial se obtienen los polígonos empresariales,
+-- y el área de esas mismas huellas es la cubierta aprovechable.
+CREATE SCHEMA IF NOT EXISTS catastro;
+
+CREATE TABLE IF NOT EXISTS catastro.edificio (
+    referencia     text PRIMARY KEY,
+    municipio      text NOT NULL,   -- código INE de 5 dígitos
+    uso            text,            -- 3_industrial, 1_residential, 2_agriculture...
+    -- La superficie CONSTRUIDA que declara Catastro. NULL cuando no la publica: cero
+    -- significaría «no tiene», y son cosas distintas.
+    construida_m2  numeric,
+    -- El área del POLÍGONO, que es lo que ve el sol. Se calcula al insertar, en geografía,
+    -- para no depender de la proyección de origen. Confundirla con la construida duplica
+    -- la potencia instalable de cualquier nave de dos plantas.
+    cubierta_m2    numeric NOT NULL,
+    -- Se guarda en 4326 como todo lo demás del sistema, aunque Catastro publique en 25830:
+    -- tener la mitad de las capas en un sistema y la otra mitad en otro es la receta para
+    -- un cruce espacial silenciosamente equivocado.
+    geom           geometry(Polygon, 4326) NOT NULL,
+    cargado_en     timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS ix_edificio_geom ON catastro.edificio USING gist (geom);
+CREATE INDEX IF NOT EXISTS ix_edificio_uso ON catastro.edificio (uso, municipio);

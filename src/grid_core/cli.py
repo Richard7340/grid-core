@@ -10,6 +10,7 @@ from grid_core.analisis.dictamen import dictamen_de
 from grid_core.comandos.dictaminar import (
     dictaminar_nudos, formatear_dictamen, formatear_nudos,
 )
+from grid_core.comandos.catastro import cargar_provincia
 from grid_core.comandos.migrar_master import migrar
 from grid_core.db import DSN_POR_DEFECTO, conectar
 from grid_core.migraciones import aplicar_esquema
@@ -89,6 +90,14 @@ def construir_parser() -> argparse.ArgumentParser:
                             help="solo los nudos sin nada que comprobar sobre el terreno")
     buscar_cmd.add_argument("--limite", type=int, default=20)
 
+    catastro_cmd = sub.add_parser(
+        "catastro", help="carga edificios y cubiertas de una provincia"
+    )
+    catastro_cmd.add_argument("--provincia", required=True, help="código de 2 dígitos")
+    catastro_cmd.add_argument("--limite", type=int, help="solo los N primeros municipios")
+    catastro_cmd.add_argument("--rehacer", action="store_true",
+                              help="vuelve a pedir los municipios ya cargados")
+
     return parser
 
 
@@ -145,6 +154,19 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.comando == "salud":
             print(emitir_boletin(conn).como_texto())
+            return 0
+
+        if args.comando == "catastro":
+            resumen = cargar_provincia(
+                conn, args.provincia, rehacer=args.rehacer, limite=args.limite,
+            )
+            print(f"{resumen.municipios} municipios cargados, {resumen.saltados} saltados")
+            print(f"{resumen.edificios:,} edificios, {resumen.industriales:,} industriales")
+            if resumen.fallidos:
+                print(f"FALLIDOS ({len(resumen.fallidos)}): no estan cargados y su ausencia "
+                      "no significa que no existan edificios ahi")
+                for f in resumen.fallidos[:10]:
+                    print(f"   {f}")
             return 0
 
         if args.comando == "dictamen":

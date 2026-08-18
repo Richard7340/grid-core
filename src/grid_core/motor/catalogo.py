@@ -224,11 +224,15 @@ CRITERIOS: tuple = (
         # hectáreas cargadas se leen como cero hectáreas libres. Un criterio sin datos
         # no filtra, arrasa.
         activo_por_defecto=False,
-        tabla_de_cobertura="costes.suelo",
+        tabla_de_cobertura="catastro.edificio",
+        # Sigue en falso: el ingestor funciona y hay un municipio cargado de los ~8.100.
+        # Marcarlo disponible con esa cobertura sería peor que no tenerlo, porque el motor
+        # descartaría toda España menos un pueblo de Alicante.
         disponible=False,
-        nota="PENDIENTE DE CARGAR. La tabla existe pero está vacía. La fuente está "
-             "identificada: edificios de Catastro por descarga ATOM, filtrando por uso, "
-             "que además resuelve el inventario de polígonos industriales de una pasada.",
+        nota="INGESTOR LISTO, COBERTURA MÍNIMA. Los edificios de Catastro se cargan por "
+             "municipio desde el ATOM y de ahí sale la cubierta. Hasta que la carga cubra "
+             "una parte seria del país, el criterio queda apagado y quien necesite filtrar "
+             "por superficie puede aportar su propio valor en la configuración.",
     ),
     Criterio(
         clave="radio_autoconsumo",
