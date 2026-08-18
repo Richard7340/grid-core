@@ -1,0 +1,653 @@
+{
+  "comunidad": "País Vasco",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-18",
+  "normas": [
+    {
+      "clave": "pv_d48_2020",
+      "titulo": "Decreto 48/2020, de 31 de marzo, por el que se regulan los procedimientos de autorización administrativa de las instalaciones de producción, transporte y distribución de energía eléctrica",
+      "boletin": "BOPV de 2020",
+      "url": "https://www.euskadi.eus/gobierno-vasco/-/eli/es-pv/d/2020/03/31/48/dof/spa/html/",
+      "objeto": "Procedimiento general vasco para FV, BESS, eólica de menos de 500 kW y demás instalaciones eléctricas de alta tensión. HALLAZGO CLAVE: su art. 2 EXCLUYE de su ámbito los parques eólicos de potencia total instalada igual o superior a 500 kW, que se rigen por su normativa específica (Decreto 115/2002). Plazos: AAP 6 meses, AAC 3 meses, autorización de explotación 1 mes, grupo segundo 3 meses conjuntos, transmisión 1 mes, cierre 1 mes; todos con silencio desestimatorio.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "pv_d115_2002",
+      "titulo": "Decreto 115/2002, de 28 de mayo, por el que se regula el procedimiento para la autorización de las instalaciones de producción de energía eléctrica a partir de la energía eólica, a través de Parques Eólicos, en el ámbito de la Comunidad Autónoma del País Vasco",
+      "boletin": "BOPV de 2002",
+      "url": "https://www.euskadi.eus/gobierno-vasco/-/eli/es-pv/d/2002/05/28/115/dof/spa/html/",
+      "objeto": "Procedimiento eólico propio con SELECCIÓN EN COMPETENCIA, aplicable a parques de potencia total instalada igual o superior a 500 kW. Sigue vigente: la disposición derogatoria del Decreto 48/2020 solo derogó el Decreto 282/2002 y dos órdenes, no éste, y el propio art. 2 del D 48/2020 remite a él. En 2024 y 2025 se han resuelto procedimientos de competencia al amparo de este decreto.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "pv_d282_2002",
+      "titulo": "Decreto 282/2002, de 3 de diciembre, por el que se regulan los procedimientos de autorización administrativa para la construcción, modificación, explotación, transmisión y cierre de las instalaciones de producción, transporte y distribución de energía eléctrica, así como de las acometidas, líneas directas e instalaciones de conexión de consumidores",
+      "boletin": "BOPV de 2002",
+      "url": "https://www.euskadi.eus/gobierno-vasco/-/eli/es-pv/d/2020/03/31/48/dof/spa/html/",
+      "objeto": "Antiguo procedimiento general vasco de autorización de instalaciones eléctricas. Sigue citándose en manuales y en fichas desactualizadas, pero está derogado. Junto a él se derogó también la Orden de 11 de julio de 2001, que regulaba el procedimiento administrativo aplicable a determinadas instalaciones de energía solar fotovoltaica.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria del Decreto 48/2020, de 31 de marzo, que lo deroga expresamente junto con la Orden de 30 de noviembre de 2001 y la Orden de 11 de julio de 2001."
+    },
+    {
+      "clave": "pv_l1_2024",
+      "titulo": "Ley 1/2024, de 8 de febrero, de Transición Energética y Cambio Climático",
+      "boletin": "BOPV de 21 de febrero de 2024; BOE núm. 61, de 8 de marzo de 2024",
+      "url": "https://www.boe.es/eli/es-pv/l/2024/02/08/1/con",
+      "objeto": "RESPUESTA A LA PREGUNTA CONCRETA: esta ley NO regula el procedimiento de autorización. Solo contiene una cláusula genérica de simplificación (art. 63), una lista de inversiones prioritarias y urgentes a efectos del art. 33 de la Ley 39/2015 (art. 64), y el CANON DE ENERGÍAS RENOVABLES (arts. 65 a 75), en vigor desde el 1 de enero de 2025. No modifica ni el Decreto 48/2020 ni el Decreto 115/2002.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "pv_l10_2021",
+      "titulo": "Ley 10/2021, de 9 de diciembre, de Administración Ambiental de Euskadi",
+      "boletin": "BOPV de 2021; BOE núm. 17, de 20 de enero de 2022",
+      "url": "https://www.boe.es/eli/es-pv/l/2021/12/09/10/con",
+      "objeto": "LA NORMA MÁS DETERMINANTE PARA VIABILIDAD EN EUSKADI. Fija umbrales AUTONÓMICOS PROPIOS de evaluación de impacto ambiental mucho más estrictos que los estatales (Anexos II.D y II.E), plazos propios de DIA e informe ambiental (arts. 78 y 79) y el régimen de licencia municipal de actividad clasificada (Anexos I.C y I.D, arts. 52 y 53). Texto consolidado leído: última actualización 30/12/2025.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "pv_l2_2006",
+      "titulo": "Ley 2/2006, de 30 de junio, de Suelo y Urbanismo",
+      "boletin": "BOPV de 2006; BOE núm. 260, de 28 de octubre de 2011",
+      "url": "https://www.boe.es/eli/es-pv/l/2006/06/30/2/con",
+      "objeto": "Régimen del suelo no urbanizable. Su art. 28.5.a atribuye a la DIPUTACIÓN FORAL la declaración de interés público en suelo no urbanizable para el caso concreto, previa información pública de 20 días. Su art. 28.7 está ANULADO. Texto consolidado leído: última actualización 29/12/2025.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "pv_d104_2002",
+      "titulo": "Decreto 104/2002, de 14 de mayo, por el que se aprueba definitivamente el Plan Territorial Sectorial de la Energía Eólica en la Comunidad Autónoma del País Vasco",
+      "boletin": "BOPV de 5 de junio de 2002",
+      "url": "https://www.euskadi.eus/gobierno-vasco/contenidos/normativa/legislacion_territorial/es_legis/indice.html",
+      "objeto": "Plan Territorial Sectorial que fija directrices y criterios de selección de emplazamientos eólicos. Figura como VIGENTE en el índice oficial de Legislación de Ordenación Territorial de euskadi.eus, sin nota de derogación ni de revisión. No he localizado ninguna sentencia que lo anule.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "pv_ptsere",
+      "titulo": "Plan Territorial Sectorial de Energías Renovables en Euskadi (PTSERE). Resolución de 26 de enero de 2026, del director de Administración Ambiental, por la que se formula la Declaración Ambiental Estratégica",
+      "boletin": "BOPV núm. 53, de 18 de marzo de 2026",
+      "url": "https://www.euskadi.eus/bopv2/datos/2026/03/2601215a.shtml",
+      "objeto": "AVISO DE CAMBIO. Aprobación inicial por Orden de 27 de abril de 2023, aprobación provisional en diciembre de 2024 y Declaración Ambiental Estratégica de 26 de enero de 2026. NO ESTÁ APROBADO DEFINITIVAMENTE a 18/08/2026: la DAE es un requisito procesal previo, no la aprobación. Cuando se apruebe pasará a ser el criterio de ubicación determinante para eólica y fotovoltaica en Euskadi.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "declaracion_interes_publico_diputacion_foral",
+      "orden": 0,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "pv_l2_2006",
+      "articulo": "28.5.a",
+      "entregables": [
+        {
+          "nombre": "solicitud_declaracion_interes_publico",
+          "descripcion": "Literal: «sean además declaradas de interés público por resolución de la diputación foral correspondiente previo trámite de información pública de veinte días». Es la pieza FORAL del reparto competencial: el Gobierno Vasco autoriza la instalación eléctrica, pero es la Diputación Foral de Álava, Bizkaia o Gipuzkoa la que habilita el uso en suelo no urbanizable. La ley NO fija plazo de resolución ni sentido del silencio",
+          "articulo": "28.5.a"
+        },
+        {
+          "nombre": "encaje_en_planeamiento_territorial",
+          "descripcion": "Los usos admisibles en suelo no urbanizable son los expresamente considerados adecuados por las Directrices de Ordenación del Territorio o por las normas e instrumentos de ordenación territorial",
+          "articulo": "28.3"
+        }
+      ]
+    },
+    {
+      "nombre": "licencia_municipal_actividad_clasificada",
+      "orden": 0,
+      "plazo_legal_meses": 4,
+      "silencio": "desestimatorio",
+      "norma": "pv_l10_2021",
+      "articulo": "53 y Anexo I.C.3",
+      "entregables": [
+        {
+          "nombre": "solicitud_licencia_actividad",
+          "descripcion": "Exigible a toda instalación productora de energía eléctrica, incluidas las de captación y transformación de renovable, con potencia instalada superior a 100 kW. Quedan excluidas las fotovoltaicas en terrenos urbanizados ya consolidados o sobre edificios preexistentes. Por debajo (más de 50 kW y hasta 100 kW) basta comunicación previa de actividad clasificada (Anexo I.D.1)",
+          "articulo": "Anexo I.C.3"
+        },
+        {
+          "nombre": "informe_foral_medidas_correctoras",
+          "descripcion": "En municipios de menos de 10.000 habitantes es PRECEPTIVO Y VINCULANTE el informe del órgano ambiental de la Diputación Foral, a emitir en 15 días. NO es necesario si el proyecto está sujeto a evaluación de impacto ambiental ordinaria o simplificada, en cuyo caso lo suple la DIA o el informe de impacto ambiental",
+          "articulo": "52"
+        }
+      ]
+    },
+    {
+      "nombre": "publicacion_solicitud_y_competencia",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "pv_d115_2002",
+      "articulo": "3 y 4",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "solicitud_inicial",
+          "descripcion": "Dirigida a la Oficina Territorial de Industria del Territorio Histórico correspondiente, o a la Dirección de Energía si el parque es interterritorial. Debe indicar municipios, superficie afectada en coordenadas UTM sobre cartografía oficial, potencia bruta y número de aerogeneradores, más justificación de capacidad legal, técnica y económica",
+          "articulo": "3"
+        },
+        {
+          "nombre": "publicacion_bopv_y_both",
+          "descripcion": "20 DÍAS desde la última publicación para presentar solicitudes en competencia",
+          "articulo": "4"
+        }
+      ]
+    },
+    {
+      "nombre": "documentacion_complementaria_competencia",
+      "orden": 2,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "pv_d115_2002",
+      "articulo": "5",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "anteproyecto_parque_eolico",
+          "descripcion": "Firmado por técnico competente, con memoria de características, razones de la implantación en la zona, criterios de elección de terrenos, descripción del recurso eólico con datos históricos suficientes o modelos fiables, evaluación cuantificada de la energía a transferir a red, planos 1:50.000, 1:10.000 y 1:5.000 con curvas de nivel cada 10 m, producciones previstas, calendario, presupuesto y relación de propietarios afectados",
+          "articulo": "5.1"
+        },
+        {
+          "nombre": "analisis_previo_afecciones_ambientales",
+          "descripcion": "Con las medidas correctoras previstas",
+          "articulo": "5.1"
+        },
+        {
+          "nombre": "estudio_viabilidad_tecnico_economico",
+          "descripcion": "Estudio técnico-económico de viabilidad del proyecto. Subsanación: 10 días o se tiene por desistido",
+          "articulo": "5.1 y 5.2"
+        }
+      ]
+    },
+    {
+      "nombre": "resolucion_concurrencia_de_solicitudes",
+      "orden": 3,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "pv_d115_2002",
+      "articulo": "6",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "resolucion_motivada_seleccion",
+          "descripcion": "La Dirección de Energía selecciona el anteproyecto idóneo valorando: capacidad técnica y financiera; asegurar técnicamente una adecuada relación entre producción energética y afección ambiental; adaptación a la planificación energética de la CAPV; ventajas socioeconómicas; cuantía y rapidez de la inversión; y prioridad en la fecha de presentación. Se ponderan especialmente los periodos de mediciones eólicas en el emplazamiento y la evidencia de buenas prácticas de restauración ambiental",
+          "articulo": "6.2 y 6.3"
+        }
+      ]
+    },
+    {
+      "nombre": "presentacion_proyecto_basico_y_esia",
+      "orden": 4,
+      "plazo_legal_meses": 6,
+      "silencio": "",
+      "norma": "pv_d115_2002",
+      "articulo": "7.1",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_basico",
+          "descripcion": "6 meses desde la notificación de la selección; si no hubo competencia, 6 meses desde el fin del plazo del art. 4. Subsanación 10 días",
+          "articulo": "7.1 y 7.2"
+        },
+        {
+          "nombre": "estudio_impacto_ambiental",
+          "descripcion": "Con el contenido mínimo de la legislación ambiental",
+          "articulo": "7.1"
+        },
+        {
+          "nombre": "compromiso_de_retirada",
+          "descripcion": "Compromiso firmado por el representante legal de retirar la instalación en su totalidad y restituir los terrenos en un plazo máximo de DOS AÑOS desde el cese de la actividad de producción",
+          "articulo": "7.1"
+        },
+        {
+          "nombre": "relacion_bienes_y_derechos",
+          "descripcion": "Relación concreta e individualizada de los bienes y derechos afectados, y separatas técnicas para otras Administraciones",
+          "articulo": "7.1"
+        }
+      ]
+    },
+    {
+      "nombre": "informacion_publica_y_condicionados",
+      "orden": 5,
+      "plazo_legal_meses": 1,
+      "silencio": "estimatorio",
+      "norma": "pv_d115_2002",
+      "articulo": "7.3 y 7.4",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "informacion_publica_conjunta",
+          "descripcion": "Proyecto básico y estudio de impacto ambiental se someten CONJUNTAMENTE a información pública durante 1 mes, con publicación en el BOPV y en el Boletín del Territorio Histórico",
+          "articulo": "7.3"
+        },
+        {
+          "nombre": "condicionados_ayuntamientos_y_diputaciones",
+          "descripcion": "Simultáneamente se piden preceptivamente los condicionados de los Ayuntamientos y de la Diputación o Diputaciones Forales afectadas y de cualquier otro organismo, a emitir en 1 mes. Literal: «se entenderá que todos los condicionados que no hayan sido emitidos en plazo tienen carácter favorable»",
+          "articulo": "7.4"
+        }
+      ]
+    },
+    {
+      "nombre": "declaracion_impacto_ambiental",
+      "orden": 6,
+      "plazo_legal_meses": 3,
+      "silencio": "",
+      "norma": "pv_l10_2021",
+      "articulo": "78.2",
+      "entregables": [
+        {
+          "nombre": "declaracion_impacto_ambiental",
+          "descripcion": "3 meses desde la recepción de la solicitud completa, PRORROGABLES 2 MESES por razones justificadas y debidamente motivadas. Informe preceptivo y VINCULANTE. Caduca si no se comienza la ejecución en 4 años",
+          "articulo": "78.2 y 78.4"
+        },
+        {
+          "nombre": "resolucion_discrepancias",
+          "descripcion": "En el procedimiento eólico, las discrepancias entre el departamento de industria y el órgano ambiental las resuelve el Consejo de Gobierno de la Comunidad Autónoma",
+          "articulo": "pv_d115_2002 art. 7.5"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa_eolica",
+      "orden": 7,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "pv_d115_2002",
+      "articulo": "7.5 y 7.6",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "resolucion_direccion_energia",
+          "descripcion": "Los 6 meses se cuentan desde la presentación de la documentación del art. 7 en el registro del órgano competente. Internamente, tras recibir la DIA la Dirección de Energía dicta resolución en 1 mes. La resolución fija el plazo para presentar el proyecto de ejecución y para la puesta en marcha del parque, que EN NINGÚN CASO PODRÁ SER SUPERIOR A 2 AÑOS, solo ampliable por solicitud motivada y resolución expresa",
+          "articulo": "7.5 y 7.6"
+        }
+      ]
+    },
+    {
+      "nombre": "aprobacion_proyecto_de_ejecucion_eolica",
+      "orden": 8,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "pv_d115_2002",
+      "articulo": "8",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_de_ejecucion",
+          "descripcion": "Debe contener, además de lo exigido por la reglamentación eléctrica, los resultados debidamente justificados de las MEDICIONES EÓLICAS realizadas en el emplazamiento durante un periodo SUPERIOR A 12 MESES. Si se presentó ya en la fase del art. 7, se aprueba en la misma resolución",
+          "articulo": "8.1 y 8.2"
+        }
+      ]
+    },
+    {
+      "nombre": "acta_de_puesta_en_marcha_eolica",
+      "orden": 9,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "pv_d115_2002",
+      "articulo": "9",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "solicitud_acta_puesta_en_marcha",
+          "descripcion": "Dentro del plazo de ejecución fijado en la resolución de autorización, ante la Oficina Territorial o la Dirección de Energía si el parque afecta a más de un Territorio Histórico. Sin ella el parque no puede entrar en funcionamiento",
+          "articulo": "9"
+        },
+        {
+          "nombre": "garantia_2_por_ciento",
+          "descripcion": "En el plazo de 1 mes desde el otorgamiento del acta de puesta en marcha, garantía del 2% del presupuesto de las obras del proyecto, mantenida durante toda la vida de la instalación y actualizada anualmente por el IPC nacional, depositada en la Tesorería General del País Vasco. Se devuelve tras el cese, comprobada la remoción y restitución de terrenos",
+          "articulo": "11"
+        }
+      ]
+    },
+    {
+      "nombre": "informacion_publica",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "pv_d48_2020",
+      "articulo": "10",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "anuncio_extracto",
+          "descripcion": "20 DÍAS, con anuncio en el Boletín del Territorio Histórico donde radique la instalación y en el BOPV. Si la información pública es conjunta con la ambiental o con la declaración de utilidad pública, rige el plazo MÁS LARGO de los procedimientos concurrentes. Traslado de alegaciones al peticionario, plazo no superior a 15 días",
+          "articulo": "10"
+        },
+        {
+          "nombre": "anteproyecto_o_proyecto",
+          "descripcion": "Anteproyecto firmado por técnico competente; en instalaciones sometidas a evaluación de impacto ambiental hay que presentar NECESARIAMENTE el proyecto de ejecución en lugar del anteproyecto. Si afecta a más de un Territorio Histórico, debe delimitar qué partes afectan a cada territorio y tramitarse en cada uno",
+          "articulo": "8.b y 6"
+        },
+        {
+          "nombre": "justificante_aval",
+          "descripcion": "En instalaciones de generación, justificante de haber depositado el aval correspondiente ante el órgano competente",
+          "articulo": "8.f"
+        }
+      ]
+    },
+    {
+      "nombre": "consultas_a_administraciones",
+      "orden": 2,
+      "plazo_legal_meses": 1,
+      "silencio": "estimatorio",
+      "norma": "pv_d48_2020",
+      "articulo": "11",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "separatas",
+          "descripcion": "1 mes para manifestar aceptación u oposición. Literal: «Transcurrido dicho plazo sin respuesta expresa, se entenderá su conformidad con la autorización de la instalación». En caso de oposición, turnos de 15 días. ATAJO: el trámite puede SUPRIMIRSE si el solicitante presenta ya con su solicitud la conformidad o los informes favorables de las Administraciones y empresas afectadas",
+          "articulo": "11"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 3,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "pv_d48_2020",
+      "articulo": "12",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "resolucion_publicada",
+          "descripcion": "6 meses desde la presentación de la solicitud, SALVO que la instalación requiriese evaluación de impacto ambiental, en cuyo caso el plazo se computa desde que se resuelve la evaluación. Se publica en el Boletín del Territorio Histórico y en el BOPV. Fija el plazo para solicitar la autorización administrativa de construcción, con caducidad si no se solicita",
+          "articulo": "12"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_construccion",
+      "orden": 4,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "pv_d48_2020",
+      "articulo": "13",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_de_ejecucion",
+          "descripcion": "Memoria con lo exigido en las ITC, pliego de condiciones, presupuesto, planos y estudios de prevención de riesgos laborales",
+          "articulo": "13.1"
+        },
+        {
+          "nombre": "justificacion_avifauna",
+          "descripcion": "Justificación del cumplimiento de la Orden de 16 de mayo de 2016 de la Consejera de Medio Ambiente y Política Territorial, por la que se delimitan las áreas prioritarias de reproducción, alimentación, dispersión y concentración de las especies de aves amenazadas y se publican las zonas de protección para la avifauna",
+          "articulo": "13.1"
+        },
+        {
+          "nombre": "condicionado_tecnico",
+          "descripcion": "Separatas a las Administraciones afectadas, 1 mes; transcurrido sin respuesta se tienen por aprobadas las especificaciones técnicas del promotor. Traslado al peticionario 15 días y nuevo turno de reparos de 15 días con silencio de conformidad",
+          "articulo": "13.2 a 13.5"
+        },
+        {
+          "nombre": "tramitacion_acumulada",
+          "descripcion": "Si se solicitan simultáneamente la AAP y la AAC, se acumulan en un único procedimiento y concluyen con UNA SOLA RESOLUCIÓN",
+          "articulo": "13.8"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_explotacion",
+      "orden": 5,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "pv_d48_2020",
+      "articulo": "14",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "solicitud_puesta_en_servicio",
+          "descripcion": "1 mes desde la solicitud, previa inspección de una parte significativa de la instalación por la Delegación Territorial. Presentada la solicitud con la documentación, las instalaciones PUEDEN PONERSE EN MARCHA PROVISIONALMENTE bajo responsabilidad del titular y de la dirección de obra",
+          "articulo": "14"
+        },
+        {
+          "nombre": "inscripcion_registro_productores",
+          "descripcion": "Obtenida la autorización de puesta en servicio, hay que solicitar la inscripción en el registro de productores, con la documentación del RD 413/2014 para renovables, cogeneración y residuos",
+          "articulo": "15"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_conjunta_grupo_segundo",
+      "orden": 4,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "pv_d48_2020",
+      "articulo": "16 y 17",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "solicitud_conjunta_aap_y_aac",
+          "descripcion": "Vía abreviada para instalaciones de producción de potencia IGUAL O INFERIOR A 1 MW y líneas de segunda y tercera categoría (hasta 66 kV): AAP y AAC se solicitan conjuntamente y se resuelven en 3 meses. El acta de puesta en servicio sigue el art. 14 pero SIN inspección previa preceptiva",
+          "articulo": "16, 17 y 18"
+        }
+      ]
+    },
+    {
+      "nombre": "transmision_de_titularidad",
+      "orden": 6,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "pv_d48_2020",
+      "articulo": "23 y 24",
+      "entregables": [
+        {
+          "nombre": "acreditacion_capacidad_adquirente",
+          "descripcion": "Capacidad legal, técnica y económica del adquirente y declaración de voluntad de transmitir del titular. 6 meses desde el otorgamiento para transmitir o se declara la caducidad; comunicar la transmisión efectiva en 1 mes",
+          "articulo": "23 y 24"
+        },
+        {
+          "nombre": "contrato_mantenimiento_y_oca",
+          "descripcion": "ESPECÍFICO DE EÓLICA Y SOLAR: hay que presentar un nuevo contrato de mantenimiento y certificado de inspección FAVORABLE realizado por organismo de control con antigüedad inferior a tres años",
+          "articulo": "23"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_cierre",
+      "orden": 7,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "pv_d48_2020",
+      "articulo": "25 a 28",
+      "entregables": [
+        {
+          "nombre": "memoria_y_plan_de_desmantelamiento",
+          "descripcion": "Memoria justificativa, planos actualizados y plan de desmantelamiento. En instalaciones de transporte, informe previo de la Dirección General de Política Energética y Minas, que dispone de 3 meses y cuyo SILENCIO ES DESFAVORABLE. El cierre efectivo se comunica en 15 días y entonces se emite el acta de cierre",
+          "articulo": "25 a 28"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 0.5,
+      "norma": "pv_d115_2002",
+      "articulo": "2 (parque eólico = potencia total instalada igual o superior a 500 kW; camino propio con selección en competencia). Por debajo de 500 kW se aplica el Decreto 48/2020"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "potencia_min_mw": 1,
+      "norma": "pv_d48_2020",
+      "articulo": "3 (Grupo primero: producción de potencia superior a 1 MW, su transformación y sus líneas de evacuación; instalaciones de categoría especial y primera categoría de más de 66 kV; y cualquier otra con declaración de utilidad pública o sujeta a EIA)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "potencia_max_mw": 1,
+      "norma": "pv_d48_2020",
+      "articulo": "3 (Grupo segundo: producción de potencia igual o inferior a 1 MW y líneas de segunda y tercera categoría de hasta 66 kV; tramitación conjunta y abreviada del art. 17)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 10,
+      "norma": "pv_l10_2021",
+      "articulo": "Anexo II.D, Grupo D3, 3.j (5 o más aerogeneradores Y potencia total igual o superior a 10 MW; también si se sitúa a menos de 2 km de otro parque eólico y las magnitudes conjuntas igualan o superan esos umbrales)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 15,
+      "norma": "pv_l10_2021",
+      "articulo": "Anexo II.D, Grupo D3, 3.k (se acumulan las instalaciones colindantes aunque sean de distintos titulares; excluidas las situadas en terrenos urbanizados ya consolidados o sobre edificios preexistentes)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "EOL",
+      "norma": "pv_l10_2021",
+      "articulo": "Anexo II.D, Grupo D10, 10.g (TODO parque eólico, sin umbral, cuando se desarrolle en espacios protegidos o con régimen de protección del art. 13 del DLeg 1/2014 o de los arts. 30, 42 y 50 de la Ley 42/2007)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 3,
+      "norma": "pv_l10_2021",
+      "articulo": "Anexo II.D, Grupo D10, 10.o (solar para venta a red no situada en cubiertas o tejados de edificios existentes, en espacios protegidos)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "EOL",
+      "norma": "pv_l10_2021",
+      "articulo": "Anexo II.E, Grupo E4, 4.g (TODO parque eólico no incluido en el Anexo II.D)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "superficie_min_ha": 5,
+      "superficie_max_ha": 15,
+      "norma": "pv_l10_2021",
+      "articulo": "Anexo II.E, Grupo E4, 4.h (se acumulan las colindantes; excluidas las de terrenos urbanizados consolidados o sobre edificios preexistentes)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "norma": "pv_l10_2021",
+      "articulo": "Anexo II.E, Grupo E4, 4.b (líneas de transmisión de energía eléctrica de tensión igual o superior a 15 kV y longitud igual o superior a 1 km, salvo subterráneas por suelo urbanizado, y sus subestaciones asociadas). En espacios protegidos, el Anexo II.D 10.f lleva a EIA ORDINARIA las líneas de longitud igual o superior a 3 km"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "suelo",
+      "descripcion": "CANON DE ENERGÍAS RENOVABLES, en vigor desde el 1 de enero de 2025. Grava la implantación EN SUELO NO URBANIZABLE de parques eólicos y solares fotovoltaicos para generación eléctrica. Impuesto directo, periódico, extrafiscal y real. TARIFA FV: 700 EUR por hectárea de superficie afectada (incluyendo estructuras, paneles, caminos de acceso y caminos entre filas). TARIFA EÓLICA por aerogenerador y año: hasta 1 MW incluido, 2.600 EUR (1-5 aerogeneradores), 3.400 EUR (6-10), 4.200 EUR (11 o más); desde 1 hasta 5 MW incluido, 3.200 / 4.000 / 4.800 EUR; desde 5 MW, 3.800 / 4.600 / 5.400 EUR. Periodo impositivo el año natural, DEVENGO EL PRIMER DÍA DE CADA AÑO. AVISO: el art. 65.4 lo aplica también a las instalaciones implantadas ANTES de la entrada en vigor de la ley, estén o no en explotación. Contribuyente es quien EXPLOTA el parque, con responsabilidad solidaria del titular de la autorización y del titular de las instalaciones",
+      "bloqueante": false,
+      "norma": "pv_l1_2024",
+      "articulo": "65 a 72 y disposición final octava"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "EXENCIÓN del canon: instalaciones de autoconsumo eléctrico y las de generación de potencia inferior a 5 MW, salvo que unidas a otras del mismo titular o de personas o entidades vinculadas entreguen a la red, a través de la misma línea de evacuación, una potencia igual o superior a 5 MW",
+      "valor": 5,
+      "unidad": "MW",
+      "bloqueante": false,
+      "norma": "pv_l1_2024",
+      "articulo": "67"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "VÍA DE ACELERACIÓN: tendrán carácter de inversiones prioritarias y urgentes, a efectos de planificación, tramitación administrativa y asignación de ayudas, cuando así las declare el departamento competente en energía, las actuaciones que contemplen REGULACIÓN O ALMACENAMIENTO de energía, las de carácter experimental, la REPOTENCIACIÓN de parques eólicos, la HIBRIDACIÓN de instalaciones renovables, la generación en propiedad pública con participación económica de al menos el 20% de las entidades locales afectadas, entidades sin ánimo de lucro o residentes del municipio o de los limítrofes, y las comunidades de energías renovables y ciudadanas de energía",
+      "valor": 20,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "pv_l1_2024",
+      "articulo": "64"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Los usos admisibles en suelo no urbanizable son los expresamente considerados adecuados por las Directrices de Ordenación del Territorio o por los instrumentos de ordenación territorial, y se exige declaración de interés público por resolución de la DIPUTACIÓN FORAL para el caso concreto, previa información pública de 20 días",
+      "bloqueante": true,
+      "norma": "pv_l2_2006",
+      "articulo": "28.3 y 28.5.a"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Plan Territorial Sectorial de la Energía Eólica de la CAPV (Decreto 104/2002): fija directrices y criterios de selección de emplazamientos eólicos desde una perspectiva combinada energético-económica y ambiental. Es además criterio expreso de valoración en la selección en competencia (adaptación a la planificación energética de la CAPV, art. 6.2 del Decreto 115/2002). PENDIENTE DE SUSTITUCIÓN por el PTSERE",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "pv_d104_2002",
+      "articulo": "Decreto 104/2002"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Cumplimiento acreditado de la Orden de 16 de mayo de 2016 de la Consejera de Medio Ambiente y Política Territorial, por la que se delimitan las áreas prioritarias de reproducción, alimentación, dispersión y concentración de las especies de aves amenazadas y se publican las zonas de protección para la avifauna. Es documentación obligatoria de la autorización administrativa de construcción",
+      "bloqueante": true,
+      "norma": "pv_d48_2020",
+      "articulo": "13.1"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía del 2% del presupuesto de las obras del proyecto, constituida en el plazo de 1 mes desde el acta de puesta en marcha, mantenida durante toda la vida de la instalación y actualizada anualmente por el IPC nacional, en la Tesorería General del País Vasco. Garantiza la remoción de instalaciones y la restitución de terrenos a su estado original",
+      "tecnologia": "EOL",
+      "valor": 2,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "pv_d115_2002",
+      "articulo": "11"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Capacidad del solicitante: requisitos del art. 121 del RD 1955/2000. Si la instalación afecta a más de un Territorio Histórico, deben realizarse los trámites PARA CADA TERRITORIO, con documentación que recoja la instalación en su conjunto delimitando qué partes afectan a cada uno",
+      "bloqueante": true,
+      "norma": "pv_d48_2020",
+      "articulo": "6 y 7"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Quedan fuera del Decreto 48/2020: las de competencia estatal; las de tensión nominal igual o inferior a 1 kV salvo que se pida declaración de utilidad pública; las afectadas por el RD 1699/2011; y las de generación para AUTOCONSUMO SIN EXCEDENTES, independientemente de su potencia",
+      "bloqueante": false,
+      "norma": "pv_d48_2020",
+      "articulo": "2"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 3,
+    "informe_simplificada_meses": 3,
+    "norma": "pv_l10_2021",
+    "nota": "Art. 78.2: la DIA se formula en un plazo máximo de 3 meses desde la recepción de la solicitud completa, PRORROGABLE POR DOS MESES MÁS por razones justificadas y debidamente motivadas. Art. 79.2: el informe de impacto ambiental de la evaluación simplificada se emite en un plazo máximo de 3 meses, con 1 mes de plazo de respuesta a las consultas. Art. 77: información pública y consultas en la ordinaria por un plazo MÍNIMO de 30 días. Arts. 78.4 y 79.5: tanto la DIA como el informe pierden vigencia si no se comienza la ejecución del proyecto en 4 años, sin necesidad de resolución expresa. Ambos son informes preceptivos y VINCULANTES."
+  },
+  "notas": "RESPUESTA DIRECTA A LA PREGUNTA SOBRE LA LEY 1/2024: NO regula el procedimiento de autorización. He leído su articulado completo en el texto consolidado del BOE y solo contiene una cláusula genérica de simplificación (art. 63), la lista de inversiones prioritarias (art. 64) y el canon (arts. 65-75). El procedimiento sigue estando en el Decreto 48/2020 y en el Decreto 115/2002, que la Ley 1/2024 no toca. LO MÁS RELEVANTE PARA VIABILIDAD: Euskadi tiene umbrales de EIA propios en la Ley 10/2021 MUCHO más estrictos que los estatales. Un parque eólico de 5 aerogeneradores y 10 MW ya va a EIA ORDINARIA (frente a 50 aerogeneradores o 30 MW del umbral estatal), y una fotovoltaica de 15 ha también (frente a 100 ha estatales). En espacios protegidos, CUALQUIER parque eólico va a ordinaria y la fotovoltaica desde 3 ha. En la práctica, casi cualquier proyecto de tamaño comercial en Euskadi lleva EIA ordinaria. REPARTO COMPETENCIAL CON LAS DIPUTACIONES FORALES (verificado): el Gobierno Vasco autoriza la instalación eléctrica (Dirección competente en energía, art. 5 del D 48/2020); la DIPUTACIÓN FORAL declara el interés público en suelo no urbanizable para el caso concreto (art. 28.5.a de la Ley 2/2006) y emite el informe ambiental preceptivo y vinculante de medidas correctoras en municipios de menos de 10.000 habitantes (art. 52 de la Ley 10/2021), informe que se suple por la DIA o el informe de impacto ambiental cuando hay evaluación; el AYUNTAMIENTO otorga la licencia de actividad clasificada (4 meses, silencio desestimatorio) y la licencia de obras. En lo tributario el canon del art. 65 es AUTONÓMICO, no foral, y su órgano gestor se determinará por decreto (art. 75), que no consta aprobado. NO CONFIRMADO / huecos honestos: (a) no he leído la Ley 4/2019 de Sostenibilidad Energética de la CAPV en fuente oficial; (b) no consta versión consolidada oficial del Decreto 115/2002 (el texto leído es el publicado en el BOPV) ni he localizado modificaciones posteriores; (c) no he localizado sentencia del Tribunal Constitucional ni del TSJPV que anule el Decreto 104/2002 ni otras normas energéticas vascas; (d) el decreto de gestión del canon (art. 75) y el desarrollo reglamentario de los arts. 70 y 73 no constan aprobados; (e) el PTSERE no está aprobado definitivamente a 18/08/2026 pese a tener ya su Declaración Ambiental Estratégica: cuando se apruebe redefinirá los emplazamientos aptos, reverificar. BESS: el almacenamiento autónomo no tiene tratamiento específico, entra por el Decreto 48/2020 según potencia (grupo primero si supera 1 MW), y NO está sujeto al canon, que el art. 65.2 limita a parques eólicos y solares fotovoltaicos."
+}

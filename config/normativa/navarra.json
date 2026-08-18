@@ -1,0 +1,485 @@
+{
+  "comunidad": "Navarra",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "df56_2019",
+      "titulo": "Decreto Foral 56/2019, de 8 de mayo, por el que se regula la autorización de parques eólicos en Navarra",
+      "boletin": "BON núm. 94, de 16 de mayo de 2019 (código del anuncio F1906367)",
+      "url": "https://bon.navarra.es/es/anuncio/-/texto/2019/94/0",
+      "objeto": "Procedimiento PROPIO y completo, pero SOLO para parques eólicos y sus infraestructuras de evacuación (art. 1.2). Fija plazos de todas las fases y coordina la EIA y la autorización de actividad en suelo no urbanizable. Art. 12 verbatim: 'La implantación de parques eólicos y sus infraestructuras de evacuación en suelo no urbanizable, así como sus modificaciones, requerirán de la autorización de actividades autorizables en suelo no urbanizable regulada en la legislación vigente en materia de ordenación del territorio y urbanismo, que será otorgada con anterioridad a la autorización administrativa previa de la instalación.' Art. 13.4: 'La autorización no podrá ser otorgada si su titular no ha obtenido previamente los permisos de acceso y conexión a las redes de transporte o distribución correspondientes.'",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dlf4_2021",
+      "titulo": "Decreto-ley Foral 4/2021, de 14 de abril, por el que se aprueban medidas urgentes para la gestión y ejecución de las actuaciones financiables con fondos europeos provenientes del Instrumento Europeo de Recuperación",
+      "boletin": "BON núm. 93, de 23 de abril de 2021",
+      "url": "https://www.lexnavarra.navarra.es/detalle.asp?r=53712",
+      "objeto": "Su art. 14 es la vía de la FOTOVOLTAICA en Navarra. Verbatim: '1. Para aquellas instalaciones fotovoltaicas y sus infraestructuras de evacuación que estén sometidas a evaluación de impacto ambiental, la persona promotora presentará la solicitud de autorización de actividades en suelo no urbanizable ante la dirección general competente en materia de energía. 2. La presentación de la solicitud de autorización de actividades en suelo no urbanizable se realizará de forma simultánea a la solicitud de inicio de la evaluación de impacto ambiental. 3. La dirección general competente en materia de energía comprobará que la documentación está conforme, requiriendo, en su caso, la subsanación de la misma en el plazo de diez días, y dará traslado de toda la documentación al órgano ambiental y al órgano competente en materia de ordenación del territorio y urbanismo en el plazo de diez días. 4. La autorización de actividades autorizables en suelo no urbanizable... será otorgada con anterioridad a la autorización administrativa previa de la instalación.' NO fija plazo de resolución de la AAP ni de la AAC fotovoltaicas: rigen los del RD 1955/2000.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dlf1_2022",
+      "titulo": "Decreto-ley Foral 1/2022, de 13 de abril, por el que se adoptan medidas urgentes en la Comunidad Foral de Navarra en respuesta a las consecuencias económicas y sociales de la guerra en Ucrania",
+      "boletin": "BON núm. 78, de 22 de abril de 2022 (convalidado por Resolución de 6 de mayo de 2022; texto consolidado a 26/08/2022)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-8642",
+      "objeto": "Su art. 10 es la vía del ALMACENAMIENTO y sigue vigente sin límite temporal: la autoriza el órgano de energía y 'el órgano competente en materia de ordenación del territorio y urbanismo otorgará, en su caso, la autorización de actividades autorizables en suelo no urbanizable en el plazo de dos meses'. Art. 11 (autoconsumo): sin AAP ni AAC hasta 100 kW conectados a red no superior a 1 kV; procedimiento simplificado hasta 5 ha; sin información pública sobre edificaciones y pérgolas de aparcamiento sin límite de potencia. Art. 3: procedimiento simplificado de urgencia con plazos a la mitad y autorización en SNU en 2 meses, pero solo para quien lo solicitara ANTES del 31 de diciembre de 2024. Art. 9: hibridación por la vía del art. 3. Arts. 4 a 8: repotenciación (autorización en SNU en 2 meses, art. 4.5).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dfleg1_2017",
+      "titulo": "Decreto Foral Legislativo 1/2017, de 26 de julio, por el que se aprueba el Texto Refundido de la Ley Foral de Ordenación del Territorio y Urbanismo",
+      "boletin": "BON de 2017; «BOE» de 10/11/2017 (texto consolidado, última modificación 31 de diciembre de 2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-12907",
+      "objeto": "Régimen del suelo no urbanizable y de la autorización de actividades autorizables. Art. 117.1.c verbatim: 'Transcurridos dos meses sin que se hubiera comunicado acto alguno al ayuntamiento por el departamento competente en materia de ordenación del territorio y urbanismo se entenderá denegada la autorización.' Art. 118.1.c: cuando la actividad requiera autorización del departamento de energía y minas, 'La resolución de la autorización por parte del departamento competente en energía y minas sólo podrá concederse con posterioridad a que se haya otorgado la autorización de actividades autorizables en suelo no urbanizable.' Art. 117.4: la autorización caduca a los dos años y obliga a reponer los terrenos en cinco años tras el cese. Art. 113.2: las actividades industriales o terciarias en SNU de preservación quedan sujetas a la cesión al ayuntamiento del 10 % del incremento de valor de los terrenos. Art. 194.7: licencia urbanística en 2 meses con silencio POSITIVO.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "lf17_2020",
+      "titulo": "Ley Foral 17/2020, de 16 de diciembre, reguladora de las Actividades con Incidencia Ambiental",
+      "boletin": "BON núm. 296, de 22 de diciembre de 2020; «BOE» núm. 12, de 14/01/2021 (texto consolidado, última modificación 13 de noviembre de 2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-526",
+      "objeto": "HALLAZGO: Navarra no añade umbrales propios de EIA (art. 10.1 remite a la normativa básica), pero crea una figura propia por debajo de esos umbrales, la EVALUACIÓN DE AFECCIONES AMBIENTALES, con lista propia en el Anejo 2 y plazo propio de 3 meses. Anejo 2, letra E, verbatim: 'a. Líneas eléctricas con voltaje superior a 1 kV y subestaciones de transformación, no sometidas a evaluación de impacto ambiental. [...] c. Instalaciones para el aprovechamiento de la energía solar no instaladas sobre cubiertas o tejados de edificios, no sometidas a evaluación de impacto ambiental. d. Proyectos de grupos de aerogeneradores o aerogeneradores aislados con potencia total superior a 10 kW, no sometidos a evaluación de impacto ambiental.' Art. 13: si el informe o autorización ambiental es negativo, el órgano sustantivo 'dictará resolución motivada poniendo fin al procedimiento y archivará las actuaciones'. Los Anejos 1 (autorización ambiental unificada, 6 meses, silencio desestimatorio) y 3 (licencia de actividad clasificada, 4 meses, silencio desestimatorio) NO incluyen generación fotovoltaica, eólica ni almacenamiento eléctrico.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "lf4_2022",
+      "titulo": "Ley Foral 4/2022, de 22 de marzo, de Cambio Climático y Transición Energética",
+      "boletin": "BON de 2022; «BOE» núm. 88, de 13/04/2022 (texto consolidado, última modificación 30 de diciembre de 2022, por Ley Foral 35/2022)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-6402",
+      "objeto": "Art. 31.1 (eólica) y art. 33.1 (fotovoltaica): 'el Gobierno de Navarra establecerá reglamentariamente, en el plazo máximo de un año, los suelos autorizables y prohibidos en los que pueda o no plantearse la ejecución de una instalación... En los suelos en los que no sea autorizable la instalación solo se permitirán... aquellas que no se incluyan ni en el Anexo I ni en el Anexo II de la Ley 21/2013, de 9 de diciembre, de evaluación ambiental. Se acompañará de un mapa que refleje las distintas categorías de suelo establecidas.' NO he localizado ese desarrollo reglamentario. Art. 36: proyectos de generación renovable con participación local (oferta del 51 % de la propiedad y participación efectiva del 20 %), obligatoria cuando el proyecto se ubique en suelo público. Art. 28: inversiones de interés foral (almacenamiento, repotenciación, hibridación, comunidades energéticas...).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "of64_2006",
+      "titulo": "Orden Foral 64/2006, de 24 de febrero, del Consejero de Medio Ambiente, Ordenación del Territorio y Vivienda, por la que se regulan los criterios y las condiciones ambientales y urbanísticas para la implantación de instalaciones para aprovechar la energía solar en suelo no urbanizable",
+      "boletin": "BON núm. 48, de 21 de abril de 2006",
+      "url": "https://www.lexnavarra.navarra.es/detalle.asp?r=29174",
+      "objeto": "Única norma foral con criterios de ubicación EXPLÍCITAMENTE PROHIBITIVOS para la solar en SNU (art. 3), además de la distancia mínima de 15 metros al borde del relieve (art. 5.b) y del aval por el importe del proyecto de restauración (art. 6). CAVEAT DE VIGENCIA: la ficha oficial de Lexnavarra no la marca derogada, pero su art. 4.1 se apoya en el anejo 2.C.I de la Ley Foral 4/2005 (derogada por la LF 17/2020) y en el art. 117 de la Ley Foral 35/2002 (sustituida por el DFLeg 1/2017); su encaje actual sería a través de la evaluación de afecciones ambientales del Anejo 2.E.c de la LF 17/2020.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "lf14_2025",
+      "titulo": "Ley Foral 14/2025, de 7 de noviembre, de modificación de la Ley Foral 17/2020, de 16 de diciembre, reguladora de las actividades con incidencia ambiental",
+      "boletin": "BON de noviembre de 2025; «BOE» de 2025, referencia BOE-A-2025-23425",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23425",
+      "objeto": "Añade la disposición adicional octava a la LF 17/2020: MORATORIA DEL BIOMETANO. Verbatim: '2. Durante dicho periodo, no se admitirán a trámite nuevos proyectos de instalaciones de biometano por parte de ninguna administración pública competente. 3. Asimismo, los expedientes administrativos ya iniciados y en fase de tramitación quedarán suspendidos cautelarmente...' con excepciones, y 'La suspensión cautelar establecida en esta disposición finalizará, en todo caso, antes del 30 de septiembre de 2026'. No afecta a FV, eólica ni almacenamiento eléctrico.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "df125_1996",
+      "titulo": "Decreto Foral 125/1996, de 26 de febrero, por el que se regula la implantación de parques eólicos",
+      "boletin": "BON de 1996; derogación en BON núm. 94, de 16 de mayo de 2019",
+      "url": "https://bon.navarra.es/es/anuncio/-/texto/2019/94/0",
+      "objeto": "Era el marco histórico de la eólica navarra y todavía se cita en documentación de proyectos antiguos. NO es derecho vigente.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria segunda del Decreto Foral 56/2019, que deroga además el Decreto Foral 200/2004, la Orden Foral 634/2004 y la Orden Foral 224/2005. La disposición derogatoria primera del mismo Decreto Foral extingue todos los proyectos sectoriales de incidencia supramunicipal de parques eólicos con aprobación definitiva y sustituye de pleno derecho los no ejecutados por autorizaciones de actividad en suelo no urbanizable."
+    },
+    {
+      "clave": "lf4_2005",
+      "titulo": "Ley Foral 4/2005, de 22 de marzo, de intervención para la protección ambiental",
+      "boletin": "BON de 2005; derogación con efectos desde el 22 de junio de 2021",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-526",
+      "objeto": "Era la norma ambiental foral y sigue citándose (por ejemplo, en el art. 4.1 de la Orden Foral 64/2006, que remite a su anejo 2.C.I). Sustituida íntegramente por la Ley Foral 17/2020.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única, apartado 1, de la Ley Foral 17/2020, con efectos desde el 22 de junio de 2021."
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_actividad_suelo_no_urbanizable",
+      "orden": 0,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "dfleg1_2017",
+      "articulo": "art. 117.1.c (procedimiento especial de energía en el art. 118.1.c)",
+      "entregables": [
+        {
+          "nombre": "informe_municipal",
+          "descripcion": "Informe del ayuntamiento sobre ajuste al planeamiento urbanístico municipal, adecuación y suficiencia de los servicios urbanísticos y antecedentes administrativos; debe remitirse en 2 meses, pasados los cuales el promotor puede acudir directamente al Departamento",
+          "articulo": "art. 117.1.b"
+        },
+        {
+          "nombre": "justificacion_de_emplazamiento",
+          "descripcion": "Justificación de la necesidad o conveniencia del emplazamiento en suelo no urbanizable y de su idoneidad",
+          "articulo": "art. 119.c)"
+        },
+        {
+          "nombre": "analisis_integracion_paisajistica",
+          "descripcion": "Análisis y medidas correctoras de la integración paisajística de la actuación",
+          "articulo": "art. 119.j)"
+        },
+        {
+          "nombre": "compromiso_reversion_5_anos",
+          "descripcion": "Declaración del promotor comprometiéndose a revertir el suelo a su estado original en un plazo máximo de cinco años en caso de cese de la actividad",
+          "articulo": "art. 119.m)"
+        }
+      ]
+    },
+    {
+      "nombre": "informacion_publica_y_consultas",
+      "orden": 1,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "df56_2019",
+      "articulo": "arts. 7, 8.4 y 9",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "anteproyecto",
+          "descripcion": "Anteproyecto del parque con infraestructuras de evacuación, edificios y accesos, una copia por municipio afectado, archivos vectoriales ETRS89 UTM 30N en formato OGC y relación con el mapa de acogida del Plan Energético de Navarra",
+          "articulo": "art. 6.b)"
+        },
+        {
+          "nombre": "acreditacion_capacidad",
+          "descripcion": "Acreditación de la capacidad legal, técnica y económica del solicitante",
+          "articulo": "art. 6.a)"
+        },
+        {
+          "nombre": "estudio_viabilidad",
+          "descripcion": "Estudio técnico-económico de viabilidad",
+          "articulo": "art. 6.c)"
+        },
+        {
+          "nombre": "estudio_impacto_ambiental",
+          "descripcion": "Estudio de impacto ambiental, con estudio del uso del espacio por la fauna voladora de al menos un ciclo anual completo y datos de CO2 evitado",
+          "articulo": "art. 6.d)"
+        },
+        {
+          "nombre": "compromiso_restauracion",
+          "descripcion": "Declaración de compromiso de restauración del área afectada en un máximo de cinco años tras el cese",
+          "articulo": "art. 6.e)"
+        }
+      ]
+    },
+    {
+      "nombre": "evaluacion_impacto_ambiental",
+      "orden": 2,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "lf17_2020",
+      "articulo": "art. 10.1",
+      "entregables": []
+    },
+    {
+      "nombre": "evaluacion_afecciones_ambientales",
+      "orden": 2,
+      "plazo_legal_meses": 3,
+      "silencio": "",
+      "norma": "lf17_2020",
+      "articulo": "arts. 32.1, 33.2 y 35.1 (Anejo 2, letra E)",
+      "entregables": [
+        {
+          "nombre": "expediente_de_afecciones_ambientales",
+          "descripcion": "Solicitud de inicio ante el órgano sustantivo, que la remite al órgano ambiental. El informe resultante es preceptivo y determinante y pierde vigencia a los cuatro años sin comenzar la ejecución",
+          "articulo": "arts. 34, 35.2 y 37.1"
+        },
+        {
+          "nombre": "declaracion_responsable_final",
+          "descripcion": "Tras ejecutar el proyecto, declaración responsable ante el órgano sustantivo de que se ha desarrollado conforme al proyecto y a las condiciones del informe",
+          "articulo": "art. 36"
+        }
+      ]
+    },
+    {
+      "nombre": "coordinacion_fotovoltaica",
+      "orden": 3,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dlf4_2021",
+      "articulo": "art. 14",
+      "aplica_a": [
+        "FV"
+      ],
+      "entregables": [
+        {
+          "nombre": "solicitud_conjunta_snu_y_eia",
+          "descripcion": "Solicitud de autorización de actividades en suelo no urbanizable ante la DG de energía, simultánea a la solicitud de inicio de la EIA; subsanación en 10 días y traslado al órgano ambiental y al de ordenación del territorio en 10 días",
+          "articulo": "art. 14.2 y 14.3"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_instalacion_almacenamiento",
+      "orden": 3,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "dlf1_2022",
+      "articulo": "art. 10",
+      "aplica_a": [
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "autorizacion_snu_integrada",
+          "descripcion": "El órgano de ordenación del territorio otorga la autorización de actividades autorizables en suelo no urbanizable en el plazo de dos meses y la comunica dentro de ese plazo a la DG de energía; queda integrada en la autorización de la instalación de almacenamiento",
+          "articulo": "art. 10.1.b) y 10.2"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 4,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "df56_2019",
+      "articulo": "art. 13.5 (y art. 13.1: 2 meses desde la comunicación de los trámites ambiental y urbanístico)",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "permisos_acceso_y_conexion",
+          "descripcion": "La autorización no puede otorgarse si el titular no ha obtenido previamente los permisos de acceso y conexión a las redes de transporte o distribución",
+          "articulo": "art. 13.4"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_construccion",
+      "orden": 5,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "df56_2019",
+      "articulo": "art. 16.1",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_de_ejecucion",
+          "descripcion": "Proyecto de ejecución con obras e instalaciones, infraestructuras de evacuación, edificios y accesos, una copia por municipio, certificación de seguridad del aerogenerador, plazo y calendario, presupuesto, estudio de seguridad y salud y adecuación a los objetivos del Plan Energético de Navarra",
+          "articulo": "art. 14.1.a)"
+        },
+        {
+          "nombre": "documento_rsc",
+          "descripcion": "Documento de actuaciones de responsabilidad social corporativa en materia divulgativa, educativa y artística, con valores de igualdad y pluralidad de roles",
+          "articulo": "art. 14.1.b)"
+        },
+        {
+          "nombre": "condicionados_tecnicos",
+          "descripcion": "Separatas a administraciones y empresas de servicio público; el silencio de 30 días equivale a aprobación de las especificaciones del solicitante; conformidad en 15 días y contestación en 15 días",
+          "articulo": "art. 15"
+        }
+      ]
+    },
+    {
+      "nombre": "licencia_urbanistica_municipal",
+      "orden": 6,
+      "plazo_legal_meses": 2,
+      "silencio": "estimatorio",
+      "norma": "dfleg1_2017",
+      "articulo": "art. 194.7 (solo tras la autorización en SNU, art. 117.3)",
+      "entregables": [
+        {
+          "nombre": "proyecto_basico",
+          "descripcion": "Proyecto básico del CTE suscrito por facultativo competente y declaración del técnico redactor de cumplimiento de la normativa urbanística",
+          "articulo": "art. 194.1.b) y c)"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_explotacion",
+      "orden": 7,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "df56_2019",
+      "articulo": "art. 18.5",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "certificado_final_de_obra",
+          "descripcion": "Certificado de final de obra de técnico competente conforme al proyecto de ejecución aprobado y a la reglamentación técnica",
+          "articulo": "art. 18.2.a)"
+        },
+        {
+          "nombre": "capas_shape_georreferenciadas",
+          "descripcion": "Capas en formato shape ETRS89 UTM 30N con la ubicación final de cada aerogenerador, infraestructuras de evacuación y accesos nuevos o modificados",
+          "articulo": "art. 18.2.b)"
+        }
+      ]
+    },
+    {
+      "nombre": "transmision_de_titularidad",
+      "orden": 8,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "df56_2019",
+      "articulo": "art. 24.3 (6 meses para materializar la transmisión, art. 24.4)",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": []
+    },
+    {
+      "nombre": "autorizacion_de_cierre",
+      "orden": 9,
+      "plazo_legal_meses": 6,
+      "silencio": "",
+      "norma": "df56_2019",
+      "articulo": "art. 19.4",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_de_desmantelamiento",
+          "descripcion": "Proyecto de desmantelamiento y restitución de terrenos; se requiere informe del operador del sistema sobre seguridad de suministro y de los órganos de medio ambiente y ordenación del territorio",
+          "articulo": "arts. 19.2 y 19.3"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "FV",
+      "norma": "lf17_2020",
+      "articulo": "Anejo 2, letra E.c) (evaluación de afecciones ambientales)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 0.01,
+      "norma": "lf17_2020",
+      "articulo": "Anejo 2, letra E.d) (evaluación de afecciones ambientales)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "norma": "lf17_2020",
+      "articulo": "Anejo 2, letra E.a): líneas eléctricas de voltaje superior a 1 kV y subestaciones de transformación no sometidas a EIA"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "suelo",
+      "descripcion": "La autorización de actividades autorizables en suelo no urbanizable se otorga SIEMPRE ANTES que la autorización energética, y las licencias municipales solo después de aquella. Es el cuello de botella de todo proyecto navarro en SNU",
+      "bloqueante": true,
+      "norma": "dfleg1_2017",
+      "articulo": "arts. 117.3 y 118.1.c (concordantes: art. 12 del DF 56/2019 y art. 14.4 del DL Foral 4/2021)"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "En suelo no urbanizable de preservación las infraestructuras y servicios solo son autorizables si son conformes con el Plan de Ordenación Territorial de su ámbito y están EXPRESAMENTE PREVISTAS por el planeamiento urbanístico municipal",
+      "bloqueante": true,
+      "norma": "dfleg1_2017",
+      "articulo": "art. 113.1"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Emplazamientos donde NO pueden ubicarse instalaciones solares en suelo no urbanizable: SNU de protección en las subcategorías de suelos de valor ambiental y paisajístico declarados por el planeamiento; espacios naturales protegidos, salvo Parques Naturales cuando la DG de Medio Ambiente considere suficientes las medidas de protección; suelos de alto valor natural para el cultivo; vías pecuarias, Camino de Santiago, yacimientos arqueológicos y demás terrenos de valor cultural e infraestructuras de interés general existentes o previstas; áreas con hábitats prioritarios y de interés de la Directiva 92/43/CEE de alto valor para la conservación y enclaves con flora del Catálogo de Flora Amenazada de Navarra. En los LIC se permiten con garantías suficientes",
+      "tecnologia": "FV",
+      "bloqueante": true,
+      "norma": "of64_2006",
+      "articulo": "art. 3.1"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Cuando la instalación solar se ubique en un relieve sobresaliente, plana o cabezo, la planta debe respetar una distancia no inferior a 15 metros entre el cierre perimetral y el borde del relieve. Además, si el trazado del tendido genera afecciones graves puede exigirse el soterramiento total o parcial de la línea de evacuación",
+      "tecnologia": "FV",
+      "valor": 15,
+      "unidad": "m",
+      "bloqueante": false,
+      "norma": "of64_2006",
+      "articulo": "art. 5.b)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Aval bancario o garantía equivalente al presupuesto del proyecto de restauración del entorno afectado por las obras, con presupuesto independiente del resto de unidades de obra",
+      "tecnologia": "FV",
+      "bloqueante": false,
+      "norma": "of64_2006",
+      "articulo": "arts. 5.c) y 6"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Capacidad técnica del solicitante de un parque eólico: haber ejercido la producción de energía eléctrica al menos los últimos tres años, o contar con un socio con participación igual o superior al 25 % del capital que acredite esa experiencia de tres años, o disponer de personal técnico, integrado o no en la empresa, con tres años de experiencia en producción. Quedan excluidas las uniones temporales de empresas",
+      "tecnologia": "EOL",
+      "valor": 25,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "df56_2019",
+      "articulo": "art. 5"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Proyectos de generación renovable con participación local: oferta fehaciente de al menos el 51 % de la propiedad del proyecto (equivalente al 40 % vehiculado en sociedad mercantil) a personas físicas o jurídicas radicadas en el municipio o limítrofes, con participación efectiva mínima del 20 %. La oferta es OBLIGATORIA siempre que el proyecto se ubique en suelo público",
+      "valor": 51,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "lf4_2022",
+      "articulo": "arts. 36.2, 36.3 y 36.5"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "El anteproyecto de parque eólico debe justificar los criterios medioambientales de elección de la ubicación 'incluyendo la relación con el mapa de acogida previsto en el Plan Energético de Navarra'; el proyecto de ejecución debe justificar su adecuación a los objetivos del Plan Energético de Navarra y su impacto en los indicadores de seguimiento",
+      "tecnologia": "EOL",
+      "bloqueante": false,
+      "norma": "df56_2019",
+      "articulo": "arts. 6.b.1.ª y 14.1.a.5.ª"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Zonificación pendiente: la ley foral ordena aprobar reglamentariamente, en el plazo máximo de un año, los suelos autorizables y prohibidos para eólica y para fotovoltaica, con mapa. En los suelos no autorizables solo se permitirían instalaciones fuera de los anexos I y II de la Ley 21/2013. NO se ha localizado el desarrollo reglamentario, de modo que hoy esta restricción no es directamente aplicable, pero puede activarse en cualquier momento",
+      "bloqueante": false,
+      "norma": "lf4_2022",
+      "articulo": "arts. 31.1 y 33.1"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Las actividades industriales o terciarias en suelo no urbanizable de preservación quedan sujetas al deber de adjudicar al ayuntamiento el aprovechamiento correspondiente al 10 % del incremento de valor de los terrenos afectados, una vez concedida la autorización y previamente al inicio de cualquier actuación. INCIERTO si una planta de generación se califica como actividad industrial (art. 113.2) o como infraestructura (art. 113.1, sin cesión)",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "dfleg1_2017",
+      "articulo": "art. 113.2"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Procedimiento simplificado de urgencia con tramitación conjunta de la autorización previa y de construcción y plazos a la mitad. Solo para quien lo solicitara antes del 31 de diciembre de 2024: vía CADUCADA",
+      "bloqueante": false,
+      "norma": "dlf1_2022",
+      "articulo": "art. 3",
+      "vigente_hasta": "2024-12-31"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Autoconsumo: las instalaciones de potencia nominal no superior a 100 kW conectadas directamente a red de tensión no superior a 1 kV no precisan autorización administrativa previa ni de construcción; las que ocupen hasta 5 hectáreas van por el procedimiento simplificado sustituyendo el informe de determinación de afección ambiental por el informe de afecciones ambientales de la LF 17/2020 y sin información pública si no se pide declaración de utilidad pública; sobre edificaciones y pérgolas de aparcamiento no se requiere información pública sin límite de potencia",
+      "valor": 5,
+      "unidad": "ha",
+      "bloqueante": false,
+      "norma": "dlf1_2022",
+      "articulo": "art. 11"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "La autorización de actividad en suelo no urbanizable agota automáticamente sus efectos si la ejecución o puesta en marcha no se realiza en el plazo máximo de dos años desde su otorgamiento; el cese obliga a reponer los terrenos a su estado original en un máximo de cinco años",
+      "bloqueante": true,
+      "norma": "dfleg1_2017",
+      "articulo": "art. 117.4"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": null,
+    "informe_simplificada_meses": null,
+    "norma": "lf17_2020",
+    "nota": "Navarra NO fija plazos propios de EIA: el art. 10.1 remite la evaluación ambiental a la tramitación y principios de la normativa básica estatal. Lo que sí es propio y tiene plazo propio es la EVALUACIÓN DE AFECCIONES AMBIENTALES para proyectos en suelo no urbanizable del Anejo 2 que quedan por debajo de los umbrales estatales: 3 meses desde la recepción completa del expediente (arts. 33.2 y 35.1), informe preceptivo y determinante, con vigencia de 4 años (art. 37.1). Toda planta solar en suelo, y todo aerogenerador de más de 10 kW, que no llegue a EIA cae en ella. Además, el art. 13 obliga a archivar el expediente si el informe o autorización ambiental es negativo. Los plazos ambientales de la autorización ambiental unificada (6 meses, desestimatorio, art. 22) y de la licencia de actividad clasificada (4 meses, desestimatorio, art. 42) NO aplican a FV, eólica ni almacenamiento eléctrico porque esas tecnologías no figuran en los Anejos 1 y 3."
+  },
+  "notas": "CONFIRMADO leyendo el BON y el consolidado: Navarra tiene procedimiento propio SOLO para eólica (DF 56/2019). Para fotovoltaica el único precepto foral es el art. 14 del DL Foral 4/2021, que coordina la solicitud de autorización en SNU con el inicio de la EIA pero NO fija plazo de resolución de la autorización energética; para almacenamiento, el art. 10 del DL Foral 1/2022. En ambos casos, los plazos de AAP y AAC son los del RD 1955/2000. La secuencia dura es: autorización de actividad en SNU (2 meses, silencio DENEGATORIO) ANTES de la autorización energética; y licencia municipal (2 meses, silencio positivo) después de aquella. CONFIRMADO que Navarra no añade umbrales propios de EIA, pero sí crea una figura por debajo del umbral estatal, la evaluación de afecciones ambientales (3 meses), que atrapa a TODA planta solar en suelo y a todo aerogenerador de más de 10 kW no sometidos a EIA, y también a las líneas de más de 1 kV y subestaciones. En grid-core conviene modelarlo como un hito propio, no como una EIA simplificada. NO CONFIRMADO / LAGUNA 1: no he localizado el Decreto Foral que desarrolle los arts. 31.1 y 33.1 de la LF 4/2022 (suelos autorizables y prohibidos para eólica y FV, con mapa), pese a que el plazo legal era de un año desde marzo de 2022. Es el riesgo regulatorio abierto más grande de Navarra: cuando se apruebe, puede bloquear emplazamientos de golpe. LAGUNA 2: la vigencia formal de la Orden Foral 64/2006 es dudosa (sus dos remisiones normativas están derogadas) aunque la ficha oficial de Lexnavarra no la marca derogada; sus criterios de ubicación del art. 3 son los únicos prohibitivos explícitos que he encontrado para solar. LAGUNA 3: no he podido determinar con fuente oficial si una planta de generación se califica como infraestructura del art. 113.1 del DFLeg 1/2017 (sin cesión) o como actividad industrial del art. 113.2 (cesión del 10 % del incremento de valor al ayuntamiento); es una diferencia relevante de coste y debe consultarse al Departamento. NO he localizado ninguna sentencia del Tribunal Constitucional que anule normativa foral navarra de energía; sí un Acuerdo de la Junta de Cooperación AGE-Navarra de 28/12/2022 (BOE-A-2023-1926) que pacta interpretar los arts. 31 y 33 de la LF 4/2022 'sin perjuicio de lo establecido en la legislación básica' y con criterios de proporcionalidad. AVISO adicional: la LF 14/2025 introdujo una moratoria de biometano vigente como máximo hasta el 30/09/2026; no afecta a FV, eólica ni BESS, pero conviene tenerla en el radar por si se replica el patrón."
+}

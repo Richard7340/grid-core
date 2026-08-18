@@ -1,0 +1,477 @@
+{
+  "comunidad": "Cantabria",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-18",
+  "normas": [
+    {
+      "clave": "d6_2003",
+      "titulo": "Decreto 6/2003, de 16 de enero, por el que se regulan las instalaciones de producción, transporte y distribución de energía eléctrica",
+      "boletin": "BOC núm. 19, de 29 de enero de 2003",
+      "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=45585",
+      "objeto": "Procedimiento general de autorización de instalaciones eléctricas de competencia autonómica. ES LA ÚNICA NORMA CÁNTABRA CON PLAZOS REALES: autorización administrativa 1 mes, aprobación del proyecto de ejecución 1 mes, acta de puesta en servicio 1 mes, transmisión y cierre 3 meses, todos con silencio desestimatorio. Su art. 2.3 remite la eólica a su norma específica y se aplica a ella supletoriamente.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "cb_l7_2013",
+      "titulo": "Ley de Cantabria 7/2013, de 25 de noviembre, por la que se regula el aprovechamiento eólico en la Comunidad Autónoma de Cantabria",
+      "boletin": "BOC de 5 de diciembre de 2013; BOE núm. 302, de 18 de diciembre de 2013",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13232",
+      "objeto": "Ley eólica cántabra. HALLAZGO: tras la reforma del art. 17 de la Ley de Cantabria 7/2014 quedó VACIADA de procedimiento. Se suprimió el capítulo II (autorización en competencia) y se derogaron los arts. 10 a 19; sus arts. 20, 21, 22, 24 y 25 se limitan a remitir a la Ley 24/2013 del Sector Eléctrico «y demás normas de desarrollo, estatales y autonómicas», SIN FIJAR NINGÚN PLAZO. Lo que sí conserva con fuerza propia son el art. 6.3 (prohibición en zonas excluidas por la planificación energética) y el art. 7 (garantías). Texto consolidado leído: última actualización 30/12/2014.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "cb_d19_2009",
+      "titulo": "Decreto 19/2009, de 12 de marzo, por el que se regula la instalación de Parques Eólicos en la Comunidad Autónoma de Cantabria",
+      "boletin": "BOC de 2009",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-13232",
+      "objeto": "Antiguo modelo de asignación de potencia eólica por concurso público. Sigue citándose en documentación de proyectos heredados de aquel concurso, pero está derogado y las asignaciones que produjo quedaron sin efecto.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única, apartado 1, de la Ley de Cantabria 7/2013 (en vigor desde el 17/07/2014). Además, su DA 3ª dejó SIN EFECTO las asignaciones de potencia eólica otorgadas por la Resolución de 18 de noviembre de 2010, resultado del concurso eólico convocado por Resolución de 2 de junio de 2009."
+    },
+    {
+      "clave": "cb_l17_2006",
+      "titulo": "Ley de Cantabria 17/2006, de 11 de diciembre, de Control Ambiental Integrado",
+      "boletin": "BOC de 2006; BOE núm. 15, de 17 de enero de 2007",
+      "url": "https://www.boe.es/eli/es-cb/l/2006/12/11/17/con",
+      "objeto": "Evaluación ambiental estratégica, evaluación de impacto ambiental de proyectos y comprobación ambiental. Sus anexos de proyectos (Anexo B: «ANEXO I [Sic]» ordinaria y «ANEXO II [Sic]» simplificada) reproducen sustancialmente los de la Ley 21/2013 estatal. EL VALOR AUTONÓMICO REAL ESTÁ EN EL ART. 30.6: la DIA se adopta y notifica en 6 MESES desde la recepción del expediente completo. Texto consolidado leído: última actualización 29/07/2026.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "cb_l5_2022",
+      "titulo": "Ley de Cantabria 5/2022, de 15 de julio, de Ordenación del Territorio y Urbanismo de Cantabria",
+      "boletin": "BOC de 22 de julio de 2022; BOE núm. 199, de 19 de agosto de 2022",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13844",
+      "objeto": "Régimen del suelo rústico y autorización de la CROTU (art. 227-228), y el canon periódico de parques eólicos y fotovoltaicos de la DA 8ª. Texto consolidado leído: última actualización 30/04/2026, con las reformas de la Ley 11/2022, la Ley 3/2023 y la Ley 2/2025.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "cb_l2_2025",
+      "titulo": "Ley de Cantabria 2/2025, de 2 de abril, de Simplificación Administrativa de Cantabria",
+      "boletin": "BOC núm. 66, de 4 de abril de 2025; BOE de 2025",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-10884",
+      "objeto": "Su DF 2ª obliga al Gobierno de Cantabria a aprobar, en 6 meses desde la entrada en vigor de la ley, un nuevo Decreto en sustitución del Decreto 6/2003 con el fin principal de establecer un PROCEDIMIENTO INTEGRADO de autorizaciones en materia de energía eléctrica. Su DF 4ª ordena revisar en 3 meses los procedimientos con silencio desestimatorio para otorgarles efectos estimatorios. Añade una DA 13ª a la Ley 4/1990 para aplicar el procedimiento de armonización urbanística a la red de transporte secundario. Modifica los arts. 49, 50 y 228.4 de la Ley 5/2022.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "cb_d35_2014",
+      "titulo": "Decreto 35/2014, de 10 de julio, por el que se aprueba el Plan de Sostenibilidad Energética de Cantabria 2014-2020",
+      "boletin": "BOC núm. 137, de 17 de julio de 2014 (CVE-2014-10307)",
+      "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=271320",
+      "objeto": "Planificación energética autonómica. Es la que da contenido a la prohibición del art. 6.3 de la Ley 7/2013 (zonas excluidas para el desarrollo eólico) y contiene las Directrices Técnicas y Ambientales para parques eólicos. El decreto ordena insertar el documento del Plan en la web del Gobierno de Cantabria, por lo que la cartografía de exclusión NO está en el BOC. Su publicación activó además la entrada en vigor de la Ley 7/2013.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "cb_psec_2030",
+      "titulo": "Plan de Sostenibilidad Energética de Cantabria 2021-2030",
+      "boletin": "BOC (pendiente de verificar; publicación anunciada para agosto de 2026)",
+      "url": "https://www.cantabriaeconomica.com/noticias/cantabria-aprueba-su-plan-de-sostenibilidad-energetica-hasta-2030/",
+      "objeto": "AVISO DE CAMBIO INMINENTE. Según notas de prensa, el Consejo de Gobierno lo aprobó el 13 de agosto de 2026 y entraría en vigor el 19 de agosto de 2026 tras su publicación en el BOC, sustituyendo al PSEC 2014-2020. Al ser la planificación energética a la que remite el art. 6.3 de la Ley 7/2013, REDEFINIRÁ LAS ZONAS EXCLUIDAS PARA EÓLICA. No verificado en fuente oficial a 18/08/2026.",
+      "verificacion": "fuente_secundaria",
+      "estado": "vigente"
+    },
+    {
+      "clave": "cb_consulta_2024",
+      "titulo": "Resolución por la que se acuerda la realización del trámite de consulta pública previa a la futura redacción del Decreto por el que se regulan las instalaciones de producción, transporte y distribución de energía eléctrica",
+      "boletin": "BOC núm. 216, de 7 de noviembre de 2024 (CVE-2024-9075)",
+      "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=411768",
+      "objeto": "Reconocimiento oficial de que el Decreto 6/2003 «por la época de su dictado no está adecuado al nuevo régimen de tecnologías, sujetos, excepciones del régimen básico de autorizaciones ni al nuevo régimen normativo ambiental», citando expresamente el almacenamiento y el autoconsumo. Confirma que a noviembre de 2024 el D 6/2003 seguía siendo el marco vigente.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_suelo_rustico_crotu",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "cb_l5_2022",
+      "articulo": "227 y 228.1",
+      "entregables": [
+        {
+          "nombre": "proyecto_basico",
+          "descripcion": "Firmado por técnico competente, con características del emplazamiento, plano de situación con distancia al suelo urbano y análisis de riesgos naturales o antrópicos y de los valores ambientales, paisajísticos y culturales que pudieran verse gravemente comprometidos, con justificación de las medidas para prevenirlos",
+          "articulo": "228.1.a"
+        },
+        {
+          "nombre": "informacion_publica_15_dias",
+          "descripcion": "15 días con anuncio en el BOC. No es necesaria para infraestructuras lineales si el proyecto ya se sometió a información pública ante la Administración sectorial, ni para medidas compensatorias ya sometidas a ese trámite en el procedimiento ambiental",
+          "articulo": "228.1.b"
+        },
+        {
+          "nombre": "informe_municipal",
+          "descripcion": "Informe del Ayuntamiento en plazo máximo de 1 mes sobre cumplimiento del planeamiento, valores ambientales, riesgos naturales y distancia al suelo urbano. Transcurrido el plazo se entiende FAVORABLE. Suspende el plazo máximo para resolver",
+          "articulo": "228.1.b"
+        }
+      ]
+    },
+    {
+      "nombre": "informacion_publica",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "d6_2003",
+      "articulo": "10",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "anuncio_extracto_boc",
+          "descripcion": "20 DÍAS de información pública. Si se solicita simultáneamente la declaración de utilidad pública, la información pública es conjunta. Traslado de alegaciones al peticionario, plazo no superior a 15 días",
+          "articulo": "10"
+        },
+        {
+          "nombre": "anteproyecto_o_proyecto",
+          "descripcion": "Anteproyecto firmado por técnico competente con memoria (ubicación u origen-recorrido-fin, finalidad y características principales), planos a escala mínima 1:50.000, presupuesto estimado y separatas para las Administraciones afectadas. El peticionario puede presentar directamente el proyecto",
+          "articulo": "8"
+        },
+        {
+          "nombre": "acreditacion_capacidad",
+          "descripcion": "Capacidad legal, técnica y económico-financiera, cumpliendo los arts. 37 y 121 del RD 1955/2000 en lo que resulte de aplicación",
+          "articulo": "7"
+        }
+      ]
+    },
+    {
+      "nombre": "consultas_a_administraciones",
+      "orden": 2,
+      "plazo_legal_meses": null,
+      "silencio": "estimatorio",
+      "norma": "d6_2003",
+      "articulo": "11",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "separatas",
+          "descripcion": "20 DÍAS para conformidad u oposición, más reiteración de 10 DÍAS. Pasado el plazo de reiteración sin contestación se entiende la conformidad. Traslado al solicitante 15 días y nuevo turno de reparos de 15 días con silencio de conformidad",
+          "articulo": "11.2 a 11.4"
+        }
+      ]
+    },
+    {
+      "nombre": "declaracion_impacto_ambiental",
+      "orden": 3,
+      "plazo_legal_meses": 6,
+      "silencio": "",
+      "norma": "cb_l17_2006",
+      "articulo": "30.6",
+      "entregables": [
+        {
+          "nombre": "estudio_impacto_ambiental",
+          "descripcion": "Redactado por profesionales con acreditada capacidad y solvencia técnica ambiental, con el contenido mínimo del art. 28.2. Se somete a información pública conjuntamente con el procedimiento sustantivo (art. 9.2 del Decreto 6/2003)",
+          "articulo": "28"
+        },
+        {
+          "nombre": "declaracion_impacto_ambiental",
+          "descripcion": "6 meses desde la recepción del expediente completo en el órgano ambiental. Se publica en el BOC y se incorpora a la autorización. La DIA señala el plazo para iniciar la ejecución; si no se inicia, pierde toda su eficacia salvo prórroga anterior a su expiración",
+          "articulo": "30.4 y 30.6"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa",
+      "orden": 4,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "d6_2003",
+      "articulo": "12",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "resolucion_publicada_boc",
+          "descripcion": "1 mes, pero si la instalación requirió evaluación ambiental el plazo se computa DESDE QUE SE RESUELVE la evaluación. La resolución fija el período para solicitar la aprobación del proyecto de ejecución, con caducidad si no se solicita, y admite prórrogas justificadas",
+          "articulo": "12.1 y 12.4"
+        }
+      ]
+    },
+    {
+      "nombre": "aprobacion_proyecto_de_ejecucion",
+      "orden": 5,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "d6_2003",
+      "articulo": "13",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_de_ejecucion",
+          "descripcion": "Firmado por técnico competente, con memoria, planos, pliego de condiciones, presupuesto y estudio de seguridad y salud",
+          "articulo": "13.1"
+        },
+        {
+          "nombre": "condicionado_tecnico",
+          "descripcion": "Separatas a las Administraciones afectadas, 20 DÍAS para el condicionado; si transcurren 20 días más 10 de reiteración sin respuesta se tienen por aprobadas las especificaciones técnicas del promotor. Traslado al peticionario 15 días",
+          "articulo": "13.3 y 13.4"
+        },
+        {
+          "nombre": "tramitacion_acumulada",
+          "descripcion": "Los trámites del art. 11.1 a 11.4 y del art. 13.2 a 13.6 pueden hacerse SIMULTÁNEAMENTE a solicitud del titular, y entonces la autorización administrativa y la aprobación del proyecto se otorgan en UNA SOLA RESOLUCIÓN",
+          "articulo": "13.12"
+        }
+      ]
+    },
+    {
+      "nombre": "acta_de_puesta_en_servicio",
+      "orden": 6,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "d6_2003",
+      "articulo": "14",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "certificado_final_de_obra",
+          "descripcion": "Suscrito por técnico facultativo competente, acreditando que la instalación se realizó conforme al proyecto de ejecución aprobado y a la reglamentación técnica. Durante ese mes puede extenderse acta de puesta en servicio para pruebas a petición del titular",
+          "articulo": "14.2 y 14.3"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa_eolica",
+      "orden": 4,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "cb_l7_2013",
+      "articulo": "20",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "solicitud_papel_y_digital",
+          "descripcion": "Dirigida a la Dirección General competente en energía. Literal del art. 20: «se resolverá de acuerdo con lo establecido en la Ley 24/2013, de 26 de diciembre, del Sector Eléctrico, y demás normas de desarrollo, estatales y autonómicas». LA LEY NO FIJA PLAZO PROPIO; el Decreto 6/2003 se aplica supletoriamente (su art. 2.3)",
+          "articulo": "20"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_construccion_eolica",
+      "orden": 5,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "cb_l7_2013",
+      "articulo": "21",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_tecnico_ejecucion",
+          "descripcion": "Se presenta junto con una DECLARACIÓN RESPONSABLE que acredite el cumplimiento de la normativa aplicable",
+          "articulo": "21"
+        },
+        {
+          "nombre": "garantia_2_por_ciento",
+          "descripcion": "En el plazo de 1 mes desde la notificación de la resolución, garantía del 2% del presupuesto de las instalaciones, devuelta al obtener la autorización de explotación. Se constituye en la Caja General de Depósitos de la Consejería de hacienda",
+          "articulo": "7.1"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_explotacion_eolica",
+      "orden": 6,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "cb_l7_2013",
+      "articulo": "22",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "garantia_desmantelamiento",
+          "descripcion": "20.000 EUR por MW instalado, presentada en el plazo de 5 años desde la puesta en servicio, mantenida toda la vida de la instalación y actualizada quinquenalmente por IPC. Se devuelve tras comprobar la remoción y restauración de terrenos",
+          "articulo": "7.2"
+        }
+      ]
+    },
+    {
+      "nombre": "transmision_de_titularidad",
+      "orden": 7,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d6_2003",
+      "articulo": "21",
+      "entregables": [
+        {
+          "nombre": "acreditacion_capacidad_adquirente",
+          "descripcion": "Solicitud del adquirente con acreditación de capacidad legal, técnica y económica y declaración de voluntad de transmitir del titular. 6 meses desde el otorgamiento para transmitir, o caduca. Comunicar la transmisión en 1 mes",
+          "articulo": "19 y 21"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_cierre",
+      "orden": 8,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d6_2003",
+      "articulo": "26",
+      "entregables": [
+        {
+          "nombre": "plan_de_desmantelamiento",
+          "descripcion": "Memoria de circunstancias técnicas, económicas y ambientales, planos actualizados y plan de desmantelamiento. En eólica, la remoción y restauración exigen proyecto suscrito por técnico competente autorizado por la Dirección General de energía, previo INFORME PRECEPTIVO Y VINCULANTE del órgano ambiental",
+          "articulo": "23 y cb_l7_2013 art. 25.3"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 30,
+      "norma": "cb_l17_2006",
+      "articulo": "Anexo B, «ANEXO I [Sic]», Grupo 3.i"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 100,
+      "norma": "cb_l17_2006",
+      "articulo": "Anexo B, «ANEXO I [Sic]», Grupo 3.j"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 6,
+      "norma": "cb_l17_2006",
+      "articulo": "Anexo B, «ANEXO I [Sic]», Grupo 9.a.7º (solo en Espacios Naturales Protegidos, Red Natura 2000 y áreas protegidas por instrumentos internacionales; alternativa: más de 10 aerogeneradores)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 10,
+      "norma": "cb_l17_2006",
+      "articulo": "Anexo B, «ANEXO I [Sic]», Grupo 9.a.18º (solo en Espacios Naturales Protegidos, Red Natura 2000 y áreas protegidas por instrumentos internacionales)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 0.1,
+      "potencia_max_mw": 30,
+      "norma": "cb_l17_2006",
+      "articulo": "Anexo B, «ANEXO II [Sic]», Grupo 4.g (todo parque eólico no incluido en el Anexo I, salvo autoconsumo que no exceda de 100 kW)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "superficie_min_ha": 10,
+      "superficie_max_ha": 100,
+      "norma": "cb_l17_2006",
+      "articulo": "Anexo B, «ANEXO II [Sic]», Grupo 4.i (no incluidas en el Anexo I ni sobre cubiertas o tejados de edificios o en suelos urbanos)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "norma": "d6_2003",
+      "articulo": "2 y 3 (instalaciones radicadas en Cantabria, cuyo transporte o distribución no salga del territorio y cuyo aprovechamiento no afecte a otras Comunidades; excluidas las de tensión igual o inferior a 1 kV)"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "PROHIBICIÓN LEGAL EXPRESA: «No podrán autorizarse parques eólicos dentro de las zonas excluidas para tal desarrollo en la planificación energética de Cantabria o en la legislación sectorial». Las zonas excluidas viven en el documento del Plan de Sostenibilidad Energética de Cantabria, no en el BOC",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "cb_l7_2013",
+      "articulo": "6.3"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "En suelo rústico de ESPECIAL PROTECCIÓN el régimen de usos es el de la legislación sectorial o del instrumento de planificación que lo protege, y las construcciones autorizables no pueden lesionar de manera importante o sustancial el valor que fundamentó la protección. Autoriza la Comisión Regional de Ordenación del Territorio y Urbanismo",
+      "bloqueante": true,
+      "norma": "cb_l5_2022",
+      "articulo": "49.1, 49.3 y 227.1"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "En suelo rústico de PROTECCIÓN ORDINARIA autoriza el Ayuntamiento si hay Plan General, previo informe de la CROTU que es VINCULANTE cuando proponga la denegación fundada en infracción concreta de requisitos de la ley, del planeamiento territorial o de la legislación sectorial. Informe en 2 meses, favorable por silencio. Si no hay Plan General, o si la actuación se extiende a más de un término municipal, autoriza la CROTU",
+      "bloqueante": false,
+      "norma": "cb_l5_2022",
+      "articulo": "227.2 y 228.2.b"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "CANON PERIÓDICO ANUAL por implantación en suelo rústico de parques eólicos y fotovoltaicos. Impuesto directo, periódico, extrafiscal y personal. Contribuyente: el titular de la AUTORIZACIÓN DE EXPLOTACIÓN. Devengo el último día del período impositivo (año natural), autoliquidación en el primer trimestre del año siguiente ante la Agencia Cántabra de Administración Tributaria. TARIFAS: eólica 1-3 aerogeneradores 3.300 EUR/unidad + 9 EUR por metro de altura; 4-8 aerogeneradores 5.000 EUR/unidad + 9 EUR/m; 9-15 aerogeneradores 7.300 EUR/unidad + 9 EUR/m; más de 15 aerogeneradores 8.300 EUR/unidad + 9 EUR/m. FV: 1-3 ha 0,15 EUR/m2; más de 3 y menos de 6 ha 0,20 EUR/m2; más de 6 ha 0,25 EUR/m2. La altura es la máxima que pueden alcanzar las palas medida desde el punto más bajo del terreno en contacto con la base. Bonificaciones de hasta el 36% por ceder al menos el 1% de la producción anual a comunidades o cooperativas energéticas a precio no superior al 25% del pool medio anual anterior, y de hasta el 36% por convenios plurianuales con los municipios. Solo se aplica a parques cuya autorización de explotación se otorgue tras el 22/09/2022",
+      "bloqueante": false,
+      "norma": "cb_l5_2022",
+      "articulo": "Disposición adicional octava"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "EXENCIÓN del canon para instalaciones de autoconsumo y de generación de potencia inferior a 5 MW, salvo que sumadas a otras del mismo titular o de entidades vinculadas (art. 18.2 de la Ley 27/2014) entreguen a la red por la misma línea de evacuación una producción igual o superior a 5 MW",
+      "valor": 5,
+      "unidad": "MW",
+      "bloqueante": false,
+      "norma": "cb_l5_2022",
+      "articulo": "Disposición adicional octava, apartado Cuarto"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía del 2% del presupuesto de las instalaciones, en el plazo de 1 mes desde la notificación de la autorización de construcción, devuelta al obtener la autorización de explotación. Su falta o insuficiencia da lugar a la REVOCACIÓN de la autorización previa y de construcción",
+      "tecnologia": "EOL",
+      "valor": 2,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "cb_l7_2013",
+      "articulo": "7.1 y 7.3"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía de desmantelamiento de 20.000 EUR por MW instalado, presentada en el plazo de 5 años desde la puesta en servicio, mantenida durante toda la vida de la instalación y actualizada quinquenalmente por IPC",
+      "tecnologia": "EOL",
+      "valor": 20000,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "cb_l7_2013",
+      "articulo": "7.2"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "VÍA LIGERA: la instalación de paneles solares o fotovoltaicos para autoconsumo de potencia inferior a 100 kW se autoriza directamente mediante licencia municipal o, en su caso, declaración responsable o comunicación, sin pasar por la CROTU. También quedan libres las catas, sondeos y la instalación provisional de torres de medición para estudios",
+      "tecnologia": "FV",
+      "valor": 100,
+      "unidad": "MW",
+      "bloqueante": false,
+      "norma": "cb_l5_2022",
+      "articulo": "227.3.d y 227.3.g"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Exclusión del ámbito de la ley eólica: las instalaciones experimentales o de investigación (salvo más de un aerogenerador o potencia superior a 7 MW), las de autoconsumo sin conexión a red (salvo más de tres aerogeneradores o potencia superior a 1 MW) y las interconectadas con la red de distribución de potencia igual o inferior a 0,1 MW conectadas en baja tensión",
+      "tecnologia": "EOL",
+      "bloqueante": false,
+      "norma": "cb_l7_2013",
+      "articulo": "2.2"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 6,
+    "informe_simplificada_meses": null,
+    "norma": "cb_l17_2006",
+    "nota": "El art. 30.6 de la Ley 17/2006 fija un plazo autonómico propio de 6 MESES para adoptar y notificar la declaración de impacto ambiental, contados desde la recepción del expediente completo en el órgano ambiental. Es MÁS LARGO que el estatal, ojo al planificar. La Ley 17/2006 NO fija plazo para el informe de impacto ambiental de la evaluación simplificada: su art. 27.2 remite al desarrollo reglamentario (Decreto 19/2010, de 18 de marzo, arts. 55 a 67), que NO se ha leído en esta sesión. El art. 29.2 fija información pública de mínimo 1 mes y máximo 2 meses cuando el procedimiento sustantivo no la prevea; el Decreto 6/2003 sí la prevé (20 días) y su art. 9.2 ordena hacerla conjunta."
+  },
+  "notas": "CONFIRMADO leyendo texto oficial: (1) El Decreto 6/2003 sigue vigente en 2026 y es la única norma cántabra con plazos concretos de autorización eléctrica; la propia Administración lo reconoce en la consulta pública de noviembre de 2024. (2) La Ley 7/2013 quedó vaciada de procedimiento por la Ley 7/2014: para eólica no hay ni concurrencia competitiva ni plazos autonómicos propios, solo la prohibición de zonas excluidas y las garantías. Modelo la eólica con plazos null y la vía general FV/BESS con los del Decreto 6/2003, pero ambos caminos convergen porque el D 6/2003 es supletorio para eólica (su art. 2.3). (3) El canon de la DA 8ª de la Ley 5/2022 es un impuesto ANUAL y solo se aplica a parques cuya autorización de explotación se otorgue tras el 22/09/2022. NO CONFIRMADO / huecos honestos: (a) el Decreto 19/2010, reglamento de la Ley 17/2006, no se ha leído: contiene los trámites y plazos de detalle de la EIA de proyectos; (b) el Decreto 41/2000 (eólico), citado en el art. 2.3 del D 6/2003, solo consta en fuente secundaria como sustituido por el D 19/2009; (c) el PSEC 2021-2030 no está verificado en el BOC y su aprobación cambiará las zonas excluidas del art. 6.3 de la Ley 7/2013: reverificar antes de comprometer un emplazamiento; (d) el nuevo Decreto sustitutivo del 6/2003 que ordena la DF 2ª de la Ley 2/2025 no consta publicado a 18/08/2026, pero su aprobación es previsible y cambiará el procedimiento entero; (e) no he localizado sentencia del Tribunal Constitucional que anule normas energéticas cántabras. AVISO DE REFERENCIA CADUCA: el art. 6.2 de la Ley 7/2013 sigue remitiendo a los arts. 112 y 113 de la Ley de Cantabria 2/2001, sustituida por la Ley 5/2022; hay que reconducir esa remisión a los arts. 227-228 de la ley vigente. El almacenamiento (BESS) no tiene tratamiento específico en ninguna norma cántabra leída y NO está sujeto al canon de la DA 8ª, que solo grava parques eólicos y fotovoltaicos."
+}

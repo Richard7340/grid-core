@@ -1,0 +1,565 @@
+{
+  "comunidad": "Asturias",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-18",
+  "normas": [
+    {
+      "clave": "d43_2008",
+      "titulo": "Decreto 43/2008, de 15 de mayo, sobre procedimientos para la autorización de parques eólicos por el Principado de Asturias",
+      "boletin": "BOPA núm. 128, de 3 de junio de 2008",
+      "url": "https://sede.asturias.es/bopa/2008/06/03/20080603.pdf",
+      "objeto": "Único procedimiento autonómico propio de generación en Asturias, y SOLO para eólica de potencia instalada <= 50 MW (art. 1). Incluye selección de solicitudes en competencia, fianza de 20 EUR/kW y un Anexo de zonificación territorial vinculante. Modificado por los Decretos 216/2012 (1ª), 91/2014 (2ª) y 12/2021 (3ª).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d12_2021",
+      "titulo": "Decreto 12/2021, de 26 de febrero, de tercera modificación del Decreto 43/2008, de 15 de mayo, sobre procedimientos para la autorización de parques eólicos por el Principado de Asturias",
+      "boletin": "BOPA núm. 43, de 4 de marzo de 2021 (cód. 2021-02163)",
+      "url": "https://sede.asturias.es/bopa/2021/03/04/2021-02163.pdf",
+      "objeto": "Reescribe los arts. 2, 3.2, 5, 9.1.c, 10.2, 11, 13, 14, suprime el art. 19.1.c y la DT 1ª. HALLAZGOS: (a) el plazo del promotor para presentar la autorización administrativa de construcción pasa a 18 MESES; (b) la distancia entre aerogeneradores queda en 8 diámetros de rotor CON LÍMITE MÁXIMO DE 1.250 m; (c) el criterio de selección en competencia pasa a ser únicamente la calidad técnica y el grado de definición (Resolución de 31/01/2019); (d) su DA única renombra las autorizaciones a AAP / AAC / autorización de explotación.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d91_2014",
+      "titulo": "Decreto 91/2014, de 22 de octubre, de segunda modificación del Decreto 43/2008, de 15 de mayo",
+      "boletin": "BOPA (fecha exacta no verificada)",
+      "url": "https://sede.asturias.es/bopa/2021/03/04/2021-02163.pdf",
+      "objeto": "Citado literalmente en el texto oficial del Decreto 12/2021 (nueva DT 1ª) como la norma que fijó el plazo límite anterior para la autorización de explotación. Su articulado NO se ha leído en fuente oficial.",
+      "verificacion": "fuente_secundaria",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d216_2012",
+      "titulo": "Decreto 216/2012, de 23 de octubre, de primera modificación del Decreto 43/2008, de 15 de mayo",
+      "boletin": "BOPA (fecha exacta no verificada)",
+      "url": "https://noticias.juridicas.com/base_datos/CCAA/as-d43-2008.html",
+      "objeto": "Primera modificación del Decreto 43/2008. Solo localizada en fuente secundaria; su articulado NO se ha leído en fuente oficial.",
+      "verificacion": "fuente_secundaria",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d42_2008",
+      "titulo": "Decreto 42/2008, de 15 de mayo, por el que se aprueban definitivamente las Directrices Sectoriales de Ordenación del Territorio para el aprovechamiento de la energía eólica",
+      "boletin": "BOPA núm. 128, de 3 de junio de 2008",
+      "url": "https://sede.asturias.es/bopa/2008/06/03/20080603.pdf",
+      "objeto": "Define la zonificación eólica de Asturias (alta capacidad de acogida, baja capacidad, zona central, zona oriental y ZONA DE EXCLUSIÓN). Su contenido de zonificación se reproduce literalmente en el Anexo del Decreto 43/2008, que sí se ha leído verbatim. EN REVISIÓN desde el Acuerdo del Consejo de Gobierno de 19/02/2021 (BOPA 03/03/2021, cód. 2021-01937), sin suspensión de autorizaciones ni moratoria; la ficha oficial de medioambiente.asturias.es declara en febrero de 2024 que la actualización sigue en curso.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "trotu",
+      "titulo": "Decreto Legislativo 1/2004, de 22 de abril, por el que se aprueba el texto refundido de las disposiciones legales vigentes en materia de ordenación del territorio y urbanismo (TROTU)",
+      "boletin": "BOPA núm. 97, de 27 de abril de 2004; BOE núm. 138, de 8 de junio de 2004",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-10070",
+      "objeto": "Régimen del suelo no urbanizable. Texto consolidado leído: última actualización publicada el 27/12/2024. Arts. 123, 128 (canon <= 5% + cesión 10%), 131-132 (autorización previa de la CUOTA), 133-135 (SNU de costas y zona de protección específica de 100 m).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "as_l1_2023",
+      "titulo": "Ley del Principado de Asturias 1/2023, de 15 de marzo, de Calidad Ambiental",
+      "boletin": "BOPA de 24 de marzo de 2023; BOE núm. 96, de 22 de abril de 2023",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-10347",
+      "objeto": "Autorización ambiental integrada ordinaria y simplificada, declaración responsable y comunicación ambiental. HALLAZGO NEGATIVO RELEVANTE: NO establece umbrales autonómicos de EIA; su art. 2 y su art. 79 remiten a la Ley 21/2013 estatal y se limitan a coordinar la AAI con la EIA. Deroga el art. 45 bis del TROTU. Texto consolidado leído: última actualización 31/12/2025.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "res_2023_rdl20",
+      "titulo": "Resolución de 7 de marzo de 2023, conjunta de las Consejerías de Administración Autonómica, Medio Ambiente y Cambio Climático y de Industria, Empleo y Promoción Económica, por la que se acuerda la aplicación del procedimiento previsto en el Real Decreto-ley 20/2022",
+      "boletin": "BOPA de 30 de marzo de 2023 (cód. 2023-02290)",
+      "url": "https://miprincipado.asturias.es/bopa/disposiciones?p_p_id=pa_sede_bopa_web_portlet_SedeBopaDispositionWeb&p_p_lifecycle=0&_pa_sede_bopa_web_portlet_SedeBopaDispositionWeb_mvcRenderCommandName=%2Fdisposition%2Fdetail&p_r_p_dispositionText=2023-02290&p_r_p_dispositionReference=2023-02290&p_r_p_dispositionDate=30%2F03%2F2023",
+      "objeto": "Vía rápida ambiental: determinación de afección ambiental para renovables, almacenamiento e infraestructuras conexas. Remisión del órgano sustantivo al ambiental en 10 días y resolución en 2 meses. VÍA CADUCADA: su propia vigencia terminaba el 31/12/2024 y no se ha localizado prórroga autonómica. No debe citarse como derecho vivo.",
+      "verificacion": "ficha_oficial",
+      "estado": "derogada",
+      "motivo_estado": "Perdió eficacia por sus propios términos el 31/12/2024; no se ha localizado prórroga autonómica ni norma que la sustituya."
+    },
+    {
+      "clave": "d13_1999",
+      "titulo": "Decreto 13/1999, de 11 de marzo, por el que se regula el procedimiento para la instalación de parques eólicos en el Principado de Asturias",
+      "boletin": "BOPA de 1999",
+      "url": "https://sede.asturias.es/bopa/2008/06/03/20080603.pdf",
+      "objeto": "Antiguo procedimiento eólico asturiano. Sigue citándose en foros y en expedientes antiguos, pero está derogado. Solo pervive para procedimientos iniciados antes del 4 de junio de 2008 (DT única del Decreto 43/2008, cuyos plazos límite finales fueron 31/12/2012 y, con prórroga, 31/12/2014).",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única del Decreto 43/2008, de 15 de mayo, que también derogó el Decreto 47/2001 (moratoria) y el Decreto 31/2003 (prórroga de la moratoria)."
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_previa_suelo_no_urbanizable",
+      "orden": 0,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "trotu",
+      "articulo": "131 y 132",
+      "entregables": [
+        {
+          "nombre": "solicitud_autorizacion_previa",
+          "descripcion": "Se presenta en la entidad local, que la eleva a la CUOTA (Comisión de Urbanismo y Ordenación del Territorio del Principado de Asturias) si no tiene la competencia delegada",
+          "articulo": "132.a"
+        },
+        {
+          "nombre": "informacion_publica_15_dias",
+          "descripcion": "Información pública de 15 días en el BOPA, preceptiva cuando la actuación no figura expresamente en el planeamiento como permitida o autorizable",
+          "articulo": "132.b"
+        },
+        {
+          "nombre": "estudio_de_implantacion",
+          "descripcion": "Necesario cuando el Plan General de Ordenación no contempla expresamente la actividad de interés público o social; una vez aprobado, basta la licencia urbanística municipal",
+          "articulo": "128.3"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_costa_zona_proteccion_especifica",
+      "orden": 0,
+      "plazo_legal_meses": 2,
+      "silencio": "desestimatorio",
+      "norma": "trotu",
+      "articulo": "134",
+      "entregables": [
+        {
+          "nombre": "solicitud_autorizacion_especifica_costa",
+          "descripcion": "Solo si la actuación cae en la franja de 100 m contados desde el final de la servidumbre de protección de la Ley 22/1988 de Costas. Se concede con carácter excepcional y solo cuando la utilidad pública o el interés social lo aconsejen por no existir emplazamientos alternativos. Sustituye a la autorización previa del art. 131",
+          "articulo": "134.2"
+        }
+      ]
+    },
+    {
+      "nombre": "informe_urbanistico_municipal",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "9.1.b",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "informe_urbanistico_ayuntamientos",
+          "descripcion": "Plazo de 30 DÍAS; si no se emite se suple con copia de la solicitud. Si es NEGATIVO y llega antes del otorgamiento de la autorización, se archiva el expediente en el ámbito municipal afectado",
+          "articulo": "9.1.b"
+        },
+        {
+          "nombre": "acreditacion_capacidad",
+          "descripcion": "Capacidad legal (excluidas las UTE), técnica (3 años de actividad de producción, o socio >= 25% con esa experiencia, o contrato de asistencia técnica de 3 años) y económico-financiera",
+          "articulo": "8"
+        },
+        {
+          "nombre": "memoria_recurso_eolico",
+          "descripcion": "Mínimo un año completo de mediciones con disponibilidad de velocidad y dirección de al menos el 80%, contrastadas con mediciones de los 3 años anteriores, y acreditación por medio de prueba válido en derecho (p. ej. acta notarial) de la instalación y ubicación de la estación de medida",
+          "articulo": "9.1.c.2"
+        }
+      ]
+    },
+    {
+      "nombre": "solicitudes_en_competencia",
+      "orden": 2,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "11 y 12",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "anuncio_bopa",
+          "descripcion": "Anuncio de la solicitud en el BOPA con solicitante, concejos, coordenadas geográficas del área de implantación, potencia y número de aerogeneradores. Quedan fuera del trámite el autoconsumo, las ampliaciones o repotenciaciones y los parques de investigación que soliciten la exclusión",
+          "articulo": "10.2 y 11"
+        }
+      ]
+    },
+    {
+      "nombre": "resolucion_seleccion_en_competencia",
+      "orden": 3,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "d43_2008",
+      "articulo": "13",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "propuesta_comision_valoracion",
+          "descripcion": "Resolución motivada del titular de la Consejería a favor de la solicitud más idónea según la calidad técnica y el grado de definición de la propuesta, con los criterios de la Resolución de 31 de enero de 2019, previa propuesta de la Comisión de valoración",
+          "articulo": "13.1 y 13.2"
+        }
+      ]
+    },
+    {
+      "nombre": "presentacion_solicitud_construccion_y_esia",
+      "orden": 4,
+      "plazo_legal_meses": 18,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "14.2",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_tecnico_ejecucion",
+          "descripcion": "Con separatas para las Administraciones, organismos y empresas de servicio público afectadas",
+          "articulo": "14.2.a"
+        },
+        {
+          "nombre": "estudio_impacto_ambiental",
+          "descripcion": "Ajustado a la Ley 21/2013. El promotor puede pedir en el primer mes el documento de alcance, y entonces los 18 meses cuentan desde su remisión",
+          "articulo": "14.1 y 14.2.b"
+        },
+        {
+          "nombre": "proyecto_restauracion",
+          "descripcion": "Restauración de los terrenos afectados con las medidas de montaje y desmantelamiento",
+          "articulo": "14.2.c"
+        },
+        {
+          "nombre": "plan_autoproteccion_incendios_forestales",
+          "descripcion": "Planos digitales, indicación de zona de alto riesgo, análisis de combustibilidad, viales interiores con plan de mantenimiento y medidas de minimización del riesgo en construcción",
+          "articulo": "14.2.d"
+        }
+      ]
+    },
+    {
+      "nombre": "informacion_publica",
+      "orden": 5,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "15.1",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "anuncio_extracto",
+          "descripcion": "30 DÍAS de información pública mediante anuncio extracto en el BOPA y en la prensa regional, sobre la solicitud, la memoria, el proyecto eléctrico, el EsIA, el plan de autoprotección y el proyecto de restauración",
+          "articulo": "15.1"
+        }
+      ]
+    },
+    {
+      "nombre": "informes_sectoriales",
+      "orden": 6,
+      "plazo_legal_meses": 2,
+      "silencio": "estimatorio",
+      "norma": "d43_2008",
+      "articulo": "15.2",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "separatas_administraciones",
+          "descripcion": "Plazo máximo de 2 meses. Literal: «Concluido dicho plazo sin la emisión del informe, se entenderá que no hay oposición». Traslado al solicitante 15 días y nuevo turno de reparos de 1 mes con silencio de conformidad",
+          "articulo": "15.2 a 15.4"
+        }
+      ]
+    },
+    {
+      "nombre": "declaracion_impacto_ambiental",
+      "orden": 7,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "16",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "remision_al_organo_ambiental",
+          "descripcion": "Finalizada la información pública, la Consejería de energía remite el expediente y las alegaciones a la competente en medio ambiente. El Decreto NO fija plazo propio: rige la Ley 21/2013 estatal",
+          "articulo": "16"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 8,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "d43_2008",
+      "articulo": "18",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "derechos_acceso_y_conexion",
+          "descripcion": "Requisito previo indispensable: acreditar los derechos de acceso y conexión a la red de transporte o distribución",
+          "articulo": "17"
+        },
+        {
+          "nombre": "resolucion_publicada_en_bopa",
+          "descripcion": "Los 6 meses cuentan desde que el solicitante presentó la documentación del art. 14",
+          "articulo": "18.1 y 18.3"
+        }
+      ]
+    },
+    {
+      "nombre": "plan_especial_urbanistico",
+      "orden": 9,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "21.1",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "plan_especial",
+          "descripcion": "Literal: «Antes de la aprobación del proyecto de ejecución deberá ser aprobado un Plan Especial con arreglo a la legislación urbanística». En supuestos concretos puede exigirse además otro instrumento de planeamiento y nuevos proyectos técnicos o de restauración ajustados al condicionado de la DIA",
+          "articulo": "21.1"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_construccion",
+      "orden": 10,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "d43_2008",
+      "articulo": "21.2",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "fianza_20_eur_kw",
+          "descripcion": "Fianza previa a la aprobación del proyecto de ejecución, de 20 EUR por kW instalado, o el presupuesto de restauración de la fase de construcción si fuese mayor",
+          "articulo": "20.1"
+        }
+      ]
+    },
+    {
+      "nombre": "inicio_de_obras",
+      "orden": 11,
+      "plazo_legal_meses": 12,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "22",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "inicio_efectivo",
+          "descripcion": "Plazo de 1 año desde la aprobación del proyecto de ejecución, solo prorrogable por retraso de la planificación de la red eléctrica regional. Su incumplimiento provoca la caducidad de la autorización",
+          "articulo": "22"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_explotacion",
+      "orden": 12,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "d43_2008",
+      "articulo": "24",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "certificado_final_de_obra",
+          "descripcion": "Acompaña a la solicitud de acta de puesta en marcha",
+          "articulo": "23.1"
+        },
+        {
+          "nombre": "contrato_mantenimiento",
+          "descripcion": "Antes del acta: contrato de mantenimiento o medios propios, con local en Asturias, material y técnico titulado, y al menos un operario especializado por cada 15 MW o fracción con centro de trabajo en el parque",
+          "articulo": "25.1"
+        }
+      ]
+    },
+    {
+      "nombre": "transmision_de_titularidad",
+      "orden": 13,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d43_2008",
+      "articulo": "28",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "acreditacion_capacidad_adquirente",
+          "descripcion": "El adquirente debe reunir las mismas condiciones que el transmitente y subrogarse en sus obligaciones. 6 meses desde el otorgamiento para adquirir la titularidad o caduca. Cualquier operación que dé a un tercero más del 5% del capital social debe comunicarse",
+          "articulo": "27 y 28.2"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_cierre",
+      "orden": 14,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d43_2008",
+      "articulo": "31",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "proyecto_de_cierre",
+          "descripcion": "Memoria, trabajos a realizar y planos del estado final del terreno. Informe del órgano ambiental en 1 mes (silencio: no hay oposición). El desmantelamiento debe hacerse en un plazo que no podrá exceder de 1 año",
+          "articulo": "29, 30 y 31.3"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_max_mw": 50,
+      "norma": "d43_2008",
+      "articulo": "1"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "PROHIBICIÓN ABSOLUTA en la zona de exclusión del Anexo: Parque Nacional de los Picos de Europa; Parques Naturales de Somiedo, Redes, Fuentes del Narcea Degaña e Ibias, Ponga y Las Ubiñas-La Mesa; Reservas Naturales de Muniellos, Peloño, Cueto de Arbás, Barayo, Ría de Villaviciosa y Ría del Eo; Paisajes Protegidos de la Costa Occidental, Cabo Peñas y Costa Oriental; LA TOTALIDAD DE LAS ZEPA Y LOS LIC; la práctica totalidad de la franja costera hasta la coronación de las sierras litorales salvo zonas industriales del centro; suelo no urbanizable de costas; zonas de exclusión arqueológicas, faunísticas (oso pardo, ornitológicas) y forestales enumeradas. Solo se admiten pequeños dispositivos eólicos que suplan deficiencias de abastecimiento",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "5.2 y Anexo, apartado 5"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Zona de BAJA capacidad de acogida (áreas del centro de la región): solo parques convencionales de 15 aerogeneradores o menos, y tope de 150 MW para el conjunto de parques instalados en la zona",
+      "tecnologia": "EOL",
+      "valor": 150,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "Anexo, apartado 2"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "ZONA CENTRAL (concejos industriales): solo dispositivos eólicos de baja potencia, parques de autoconsumo y parques de investigación. Tope de 100 MW para el conjunto de la zona. Un parque convencional NO es viable aquí",
+      "tecnologia": "EOL",
+      "valor": 100,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "Anexo, apartado 3"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "ZONA ORIENTAL: solo dispositivos eólicos de baja potencia y parques de autoconsumo. Tope de 50 MW para el conjunto de la zona. Un parque convencional NO es viable aquí",
+      "tecnologia": "EOL",
+      "valor": 50,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "Anexo, apartado 4"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Si un aerogenerador propuesto está a menos de 8 veces el diámetro del rotor de la mayor de las dos máquinas, con límite máximo de 1.250 m, respecto de otro ya autorizado o seleccionado, se requiere la conformidad de su titular siempre que pueda generarse interferencia aerodinámica apreciable (redacción del Decreto 12/2021)",
+      "tecnologia": "EOL",
+      "valor": 1250,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "5.3"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Emplazamientos adecuados: suelo industrial y suelo no urbanizable, salvo que el planeamiento urbanístico permita otro tipo de suelo",
+      "tecnologia": "EOL",
+      "bloqueante": false,
+      "norma": "d43_2008",
+      "articulo": "5.1"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Informe urbanístico municipal NEGATIVO: la Consejería dicta resolución motivada poniendo fin al procedimiento y archiva las actuaciones en el ámbito municipal afectado, continuándolas en el resto de municipios si los hubiese",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "9.1.b"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Suelo no urbanizable de costas: franja mínima de 500 m desde la ribera del mar. Usos permitidos solo agrícolas y forestales sin edificación; el resto son incompatibles o prohibidos. Además, en la franja de 100 m siguiente a la servidumbre de protección de Costas rige la autorización específica excepcional del art. 134",
+      "valor": 500,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "trotu",
+      "articulo": "133.1 y 135.1"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "CANON MUNICIPAL POTESTATIVO: el Plan General de Ordenación o el Estudio de Implantación pueden prever que el promotor abone, antes de obtener la licencia, un canon de cuantía no superior al 5% del importe del proyecto, destinado por el Ayuntamiento a financiar las obras y costes que la implantación suponga en el medio rural",
+      "valor": 5,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "trotu",
+      "articulo": "128.4"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "CESIÓN OBLIGATORIA: ceder obligatoria y gratuitamente el 10% del aprovechamiento que resulte dentro del propio ámbito, salvo renuncia municipal por razones de interés público acreditadas. Puede satisfacerse en metálico si el Ayuntamiento lo dispone. Se suman los deberes de ceder los viales y costear la urbanización",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "trotu",
+      "articulo": "128.5.b"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Fianza de 20 EUR por kW instalado, previa a la aprobación del proyecto de ejecución, o el presupuesto de restauración de la fase de construcción si fuese superior. Antes de devolverla hay que constituir otra por el presupuesto de ejecución por contrata del desmantelamiento y la restitución de terrenos, IVA incluido",
+      "tecnologia": "EOL",
+      "valor": 20,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "20"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Quedan EXCLUIDAS las uniones temporales de empresas. Capacidad técnica: haber producido energía eléctrica los últimos 3 años, o contar con un socio con al menos el 25% del capital que lo acredite, o tener contrato de asistencia técnica por 3 años con empresa con experiencia",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "8"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Obligación permanente de mantenimiento con LOCAL EN ASTURIAS dotado de material y técnico titulado, y al menos un operario especializado por cada 15 MW o fracción de potencia instalada, con centro de trabajo en el propio parque, hasta el desmantelamiento y cierre",
+      "tecnologia": "EOL",
+      "valor": 15,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "d43_2008",
+      "articulo": "25"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Vía rápida ambiental del RDL 20/2022 aplicada en Asturias por la Resolución conjunta de 7 de marzo de 2023: determinación de afección ambiental en 2 meses. YA NO DISPONIBLE",
+      "bloqueante": false,
+      "norma": "res_2023_rdl20",
+      "articulo": "Resolución de 7 de marzo de 2023",
+      "vigente_hasta": "2024-12-31"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": null,
+    "informe_simplificada_meses": null,
+    "norma": null,
+    "nota": "Asturias NO tiene umbrales ni plazos autonómicos propios de evaluación de impacto ambiental. La Ley del Principado 1/2023 de Calidad Ambiental regula la autorización ambiental integrada y la licencia de actividad, y su art. 79 se limita a coordinar la AAI con la EIA. El portal oficial de Medio Ambiente del Principado remite expresamente a los anexos I, II y III de la Ley 21/2013 estatal. El art. 16 del Decreto 43/2008 remite igualmente a la normativa aplicable sin fijar plazo."
+  },
+  "notas": "CONFIRMADO leyendo texto oficial: (1) El único procedimiento autonómico propio de generación en Asturias es el eólico del Decreto 43/2008, limitado a potencia <= 50 MW. (2) Para FV, BESS y demás instalaciones eléctricas de competencia autonómica NO existe decreto asturiano: la ficha oficial del procedimiento AUTO0301T01 de la Sede Electrónica del Principado lista como normativa aplicable el RD 1955/2000, la Ley 24/2013, el RD 413/2014 y el RD 1183/2020, y declara que el plazo de resolución es «el establecido en la normativa de aplicación en función de lo solicitado» y el silencio «no procede». Por eso he dejado sin hitos autonómicos la vía FV/BESS. (3) La consolidación del Decreto 43/2008 que circula en internet está actualizada solo a 2012; hay que aplicarle encima el Decreto 12/2021, que sí he leído en el BOPA oficial y que cambia plazos y nomenclatura de autorizaciones. NO CONFIRMADO / huecos honestos: (a) no he leído el articulado de los Decretos 216/2012 y 91/2014; (b) no he localizado ninguna cuarta modificación del Decreto 43/2008 posterior a 2021; (c) no he localizado sentencia del Tribunal Constitucional que anule normas energéticas asturianas; (d) el TROTU no fija plazo de resolución ni sentido del silencio para la autorización previa de la CUOTA en suelo no urbanizable, y el Reglamento (ROTU) no se ha leído en esta sesión; (e) hay una discordancia interna en el texto consolidado del art. 134 del TROTU, cuyo apartado 2 atribuye la autorización costera al titular de la Consejería tras la Ley 2/2004 mientras el apartado 5 sigue refiriéndose al acuerdo del Consejo de Gobierno; (f) la revisión de las Directrices Sectoriales del Decreto 42/2008 sigue abierta desde 2021, lo que hace previsible un cambio de la zonificación: reverificar antes de comprometer un emplazamiento. Asturias no tiene canon eólico autonómico propio; la carga local llega por el art. 128 del TROTU y por el ICIO municipal."
+}

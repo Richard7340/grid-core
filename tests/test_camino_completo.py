@@ -79,12 +79,27 @@ def test_la_hibridacion_deposita_la_mitad():
     assert c.garantia.importe_eur_kw == 20
 
 
-def test_una_comunidad_sin_normativa_cargada_conserva_el_tramo_estatal():
-    """El acceso es estatal: se sabe aunque no tengamos la legislación de esa comunidad."""
+def test_una_comunidad_sin_normativa_cargada_conserva_el_tramo_estatal(monkeypatch):
+    """El acceso es estatal: se sabe aunque no tengamos la legislación de esa comunidad.
+
+    Se simula el hueco en vez de nombrar una comunidad real porque ya están las 17: si
+    mañana entra una norma nueva y hay que rehacer una ficha, este comportamiento tiene
+    que seguir probado sin depender de qué comunidad esté a medias.
+    """
+    monkeypatch.setattr("grid_core.tramitacion.camino.fichas", list)
+
     c = camino_hasta_rtb("Canarias", "FV")
 
     assert any(h.ambito == "acceso_conexion" for h in c.hitos)
     assert c.tramo_autonomico_cargado is False
+
+
+def test_canarias_ya_trae_su_tramo_autonomico():
+    """Antes era el ejemplo de comunidad sin cargar. Ya no queda ninguna."""
+    c = camino_hasta_rtb("Canarias", "FV")
+
+    assert c.tramo_autonomico_cargado is True
+    assert any(h.ambito != "acceso_conexion" for h in c.hitos)
 
 
 def test_avisa_de_que_el_silencio_del_gestor_no_otorga_el_permiso():

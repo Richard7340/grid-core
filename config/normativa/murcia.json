@@ -1,0 +1,264 @@
+{
+  "comunidad": "Murcia",
+  "procedimiento_propio": false,
+  "remite_a": "Título VII del RD 1955/2000 por remisión expresa del art. 2.1 de la Orden de 25 de abril de 2001; la CARM solo añade la competencia de la DG de Industria, Energía y Minas, la publicación en el BORM y el acta de puesta en servicio",
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "orden_25_04_2001",
+      "titulo": "Orden de 25 de abril de 2001, de la Consejería de Tecnologías, Industria y Comercio, por la que se establecen procedimientos de autorización de instalaciones de energía eléctrica de tensión superior a 1 kV",
+      "boletin": "BORM núm. 102, de 4 de mayo de 2001, págs. 6703-6704 (anuncio 4622)",
+      "url": "https://www.borm.es/services/boletin/ano/2001/numero/102/pdf",
+      "objeto": "ÚNICA norma autonómica de procedimiento energético. Art. 2.1 verbatim: 'Las instalaciones eléctricas de más de 1 kV que correspondan a producción o distribución de energía eléctrica, tanto de titularidad de particulares como de empresas eléctricas, deberán seguir la tramitación establecida en el Título VII del Real Decreto 1.955/2000, de 1 de diciembre, bien entendido que las solicitudes de autorización habrán de ser presentadas ante esta Dirección General de Industria, Energía y Minas, quien resolverá conforme a dicho procedimiento, insertándose los correspondientes anuncios de información pública en el Boletín Oficial de la Región de Murcia. Estas instalaciones precisarán para su puesta en servicio la obtención de la correspondiente acta extendida por esta Dirección General.' NO fija ningún plazo propio ni sentido del silencio. Confirmada su vigencia práctica en resoluciones de la DG de Industria, Energía y Minas de 2025 (BORM núm. 193, de 22/08/2025).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "res_05_07_2001",
+      "titulo": "Resolución de 5 de julio de 2001, de la Dirección General de Industria, Energía y Minas, por la que se desarrolla la Orden de 25 de abril de 2001 sobre procedimientos de autorización de instalaciones de energía eléctrica de tensión superior a 1 kV",
+      "boletin": "BORM núm. 173, de 27 de julio de 2001, págs. 11233-11234 (anuncio 8090)",
+      "url": "https://www.borm.es/services/boletin/ano/2001/numero/173/pdf",
+      "objeto": "Solo afecta a DISTRIBUCIÓN (punto 1.º), no a producción: sustituye el anuncio-extracto de información pública por la aportación inicial de conformidad de la distribuidora sobre el punto de conexión, declaración de disponibilidad de terrenos, permisos de paso de todos los propietarios y condicionados de organismos. Punto 2.º: se mantiene la información pública si se pide declaración de utilidad pública.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l13_2015",
+      "titulo": "Ley 13/2015, de 30 de marzo, de ordenación territorial y urbanística de la Región de Murcia",
+      "boletin": "BORM núm. 77, de 06/04/2015 (texto consolidado, última actualización 07/07/2026)",
+      "url": "https://www.boe.es/eli/es-mc/l/2015/03/30/13/con",
+      "objeto": "Régimen del suelo. Art. 101.3.e) (introducido por el DL 1/2025): 'Instalaciones de producción de energía renovable, así como las infraestructuras accesorias de acumulación de energía, las cuales no se considerarán como uso industrial sino como infraestructuras energéticas' = uso PERMITIDO por título habilitante. Art. 95.1 lo extiende al SNU protegido por el planeamiento o inadecuado SI el Plan General lo permite; si no, art. 95.2 y art. 94.2 remiten a la autorización excepcional autonómica del art. 104 (20 días de exposición pública, 6 meses con silencio ESTIMATORIO, canon del 1 % del PEM). Arts. 268.4/268.5 y 268 bis.5: licencia urbanística.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l4_2009",
+      "titulo": "Ley 4/2009, de 14 de mayo, de Protección Ambiental Integrada de la Región de Murcia",
+      "boletin": "BORM núm. 116, de 22/05/2009 (texto consolidado, última actualización 07/06/2025)",
+      "url": "https://www.boe.es/eli/es-mc/l/2009/05/14/4/con",
+      "objeto": "HALLAZGO: Murcia NO tiene umbrales propios de EIA. Art. 84.1 verbatim: 'Serán objeto de evaluación de impacto ambiental ordinaria y simplificada en la Comunidad Autónoma de la Región de Murcia únicamente los proyectos comprendidos en la legislación básica estatal.' El Preámbulo, no actualizado desde 2009, sigue anunciando supuestos adicionales para 'plantas de producción de energía solar térmica o fotovoltaica': eso ya NO es derecho vigente. Art. 83: remisión a la legislación estatal de EIA. Art. 84.2: modificación con efectos adversos = incremento >30 %. Anexo I.2 + art. 64.3: licencia municipal de actividad para todo proyecto sometido a EIA ordinaria o simplificada, 6 meses y silencio desestimatorio. Art. 66: licencia de actividad y urbanística en una sola resolución. Arts. 45-47: la autorización ambiental sectorial (3 meses) cubre solo residuos, atmósfera y vertidos al mar.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l10_2006",
+      "titulo": "Ley 10/2006, de 21 de diciembre, de energías renovables y ahorro y eficiencia energética de la Región de Murcia",
+      "boletin": "BORM núm. 2, de 03/01/2007 (texto consolidado, última actualización 16/02/2017)",
+      "url": "https://www.boe.es/eli/es-mc/l/2006/12/21/10/con",
+      "objeto": "Art. 6.2 verbatim: 'Se declaran de utilidad pública las instalaciones de energías renovables, a los efectos de expropiación forzosa de los bienes y derechos necesarios para su establecimiento y de la imposición y ejercicio de la servidumbre de paso, en los términos previstos en la normativa sectorial aplicable.' Art. 6.1: posible declaración de interés regional. Art. 11: manda establecer una 'Autorización de Aprovechamiento' única, cuyo procedimiento y plazos fijaría la consejería: NO se ha localizado desarrollo reglamentario y la práctica de 2025 sigue aplicando el RD 1955/2000. Art. 20 bis figura como '(Anulado)' en el consolidado.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl1_2025",
+      "titulo": "Decreto-ley 1/2025, de 5 de junio, de Simplificación Administrativa de la Región de Murcia",
+      "boletin": "BORM núm. 130, de 7 de junio de 2025, págs. 14343-14416",
+      "url": "https://www.boe.es/buscar/doc.php?id=BORM-s-2025-90130",
+      "objeto": "Cambio de 2025 más relevante. Art. 4 introduce el art. 101.3.e) de la Ley 13/2015 (renovables + almacenamiento como infraestructura energética, no uso industrial). Art. 40.1: los informes preceptivos autonómicos en iniciativas empresariales se emiten en 3 meses. Arts. 43-47: proyectos de interés estratégico; art. 46.2: 'Los plazos ordinarios de los procedimientos y trámites administrativos previstos en las normas regionales, incluidos los trámites, licencias e informes de las corporaciones locales, se reducirán a la mitad cuando afecten a proyectos de interés estratégico, salvo los de presentación de solicitudes y recursos, los de información pública, los relativos a procedimientos de concurrencia competitiva y los de naturaleza fiscal.' Art. 45.9: declaración en 6 meses, silencio desestimatorio.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l11_2015_art12",
+      "titulo": "Ley 11/2015, de 30 de marzo, de modificación de la Ley 10/2006, artículo único apartado 12 (que añadía el art. 20 bis: instalaciones para aprovechamiento y consumo directo de fuentes de energía renovables e instalaciones de intercambio de energía)",
+      "boletin": "BORM de 2015; anulación publicada en BOE núm. 8, de 9 de enero de 2017",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2017-264",
+      "objeto": "Regulaba el autoconsumo y el intercambio de energía en Murcia. Se sigue citando en documentación comercial: NO es derecho vigente.",
+      "verificacion": "ficha_oficial",
+      "estado": "anulada",
+      "motivo_estado": "STC 205/2016, de 1 de diciembre (recurso de inconstitucionalidad 36/2016). Fallo: 'Estimar el recurso y, en consecuencia, declarar la inconstitucionalidad y nulidad del apartado 12 del artículo único de la Ley de la Asamblea Regional de Murcia 11/2015, de 30 de marzo, de modificación de la Ley 10/2006, de 21 de diciembre, de energías renovables y ahorro y eficiencia energética de la Región de Murcia, que añade a esta un nuevo art. 20 bis.' Invasión de las competencias estatales de los arts. 149.1.13.ª y 149.1.25.ª CE."
+    },
+    {
+      "clave": "dl3_2025",
+      "titulo": "Decreto-ley 3/2025, de 2 de octubre, de medidas urgentes en materia de vivienda y ordenación urbanística de la Región de Murcia",
+      "boletin": "BORM núm. 230, de 4 de octubre de 2025; derogación en BORM de 14 de noviembre de 2025",
+      "url": "https://www.boe.es/buscar/doc.php?id=BORM-s-2025-90271",
+      "objeto": "Modificó y añadió preceptos de la Ley 13/2015 y de la Ley 6/2015 de Vivienda. Sus modificaciones NO están vigentes y no figuran en el consolidado actual de la Ley 13/2015.",
+      "verificacion": "ficha_oficial",
+      "estado": "derogada",
+      "motivo_estado": "Acuerdo del Pleno de la Asamblea Regional de Murcia de 31 de octubre de 2025, publicado por Resolución de esa misma fecha (BORM de 14/11/2025). Consta en el análisis jurídico del consolidado de la Ley 13/2015 en el BOE."
+    },
+    {
+      "clave": "l2_2014",
+      "titulo": "Ley 2/2014, de 21 de marzo, de Proyectos Estratégicos, Simplificación Administrativa y Evaluación de los Servicios Públicos de la Comunidad Autónoma de la Región de Murcia",
+      "boletin": "BORM de 2014; derogación parcial en BORM núm. 130, de 7 de junio de 2025",
+      "url": "https://www.boe.es/buscar/doc.php?id=BORM-s-2025-90130",
+      "objeto": "Era la norma habitualmente citada para la declaración de proyecto estratégico en Murcia. Hoy esa figura está en los arts. 43-47 del Decreto-ley 1/2025.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única, apartado 2.b) del Decreto-ley 1/2025: quedan derogados el título preliminar, los títulos I, II y III, las disposiciones adicionales primera, segunda, tercera y quinta y las disposiciones transitorias primera y segunda. Los arts. 33 y 34 de la Ley 10/2018 de Aceleración también quedan derogados (apartado 2.d)."
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_excepcional_suelo_no_urbanizable",
+      "orden": 0,
+      "plazo_legal_meses": 6,
+      "silencio": "estimatorio",
+      "norma": "l13_2015",
+      "articulo": "art. 104 (habilitación en arts. 94.2 y 95.2)",
+      "entregables": [
+        {
+          "nombre": "solicitud_ante_ayuntamiento",
+          "descripcion": "Documentación que justifique el cumplimiento de los requisitos fijados para cada caso; la tramitación se inicia en el ayuntamiento",
+          "articulo": "art. 104.1.º"
+        },
+        {
+          "nombre": "exposicion_publica_20_dias",
+          "descripcion": "Exposición pública municipal mínima de 20 días en el BORM antes de remitir el expediente informado a la Comunidad Autónoma",
+          "articulo": "art. 104.2.º"
+        },
+        {
+          "nombre": "estudio_paisaje",
+          "descripcion": "Justificación de la inserción territorial mediante estudio de paisaje cuando se trate de SNU protegido por el planeamiento o inadecuado",
+          "articulo": "art. 95.2"
+        },
+        {
+          "nombre": "plan_especial",
+          "descripcion": "Si la actuación por su carácter extensivo o complejidad requiere ordenación integral, la autorización señalará la necesidad de formular y aprobar un Plan Especial",
+          "articulo": "art. 103.4"
+        }
+      ]
+    },
+    {
+      "nombre": "evaluacion_impacto_ambiental",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "l4_2009",
+      "articulo": "arts. 83 y 84.1",
+      "entregables": [
+        {
+          "nombre": "estudio_impacto_ambiental",
+          "descripcion": "El contenido y los plazos son los de la legislación básica estatal: Murcia no añade umbrales ni plazos propios"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 2,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "orden_25_04_2001",
+      "articulo": "art. 2.1",
+      "entregables": [
+        {
+          "nombre": "solicitud_dg_industria_energia_minas",
+          "descripcion": "Solicitud ante la Dirección General de Industria, Energía y Minas; la tramitación es la del Título VII del RD 1955/2000 y los anuncios de información pública se insertan en el BORM",
+          "articulo": "art. 2.1"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_construccion",
+      "orden": 3,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "orden_25_04_2001",
+      "articulo": "art. 2.1",
+      "entregables": []
+    },
+    {
+      "nombre": "licencia_actividad",
+      "orden": 4,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "l4_2009",
+      "articulo": "arts. 64.3 y Anexo I.2",
+      "entregables": [
+        {
+          "nombre": "proyecto_de_actividad",
+          "descripcion": "Proyecto suscrito por técnico competente con descripción de emisiones a atmósfera, agua y suelo, sistemas correctores, ruidos, vibraciones, humos, olores y vertidos",
+          "articulo": "art. 64.1.a)"
+        },
+        {
+          "nombre": "dia_o_informe_impacto_ambiental",
+          "descripcion": "DIA o informe de impacto ambiental, o justificación de haber solicitado el inicio de la evaluación. No se concede la licencia hasta que recaiga",
+          "articulo": "art. 64.1.b)"
+        }
+      ]
+    },
+    {
+      "nombre": "licencia_urbanistica",
+      "orden": 5,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l13_2015",
+      "articulo": "arts. 268.4 y 268.5",
+      "entregables": [
+        {
+          "nombre": "proyecto_tecnico_visado",
+          "descripcion": "Proyecto suscrito por técnico competente, visado cuando proceda, con expresión del técnico director de obra",
+          "articulo": "art. 268.3"
+        },
+        {
+          "nombre": "certificacion_de_conformidad",
+          "descripcion": "Opcional: certificación de una entidad colaboradora de certificación urbanística; reduce el plazo de la licencia urbanística a 1 mes",
+          "articulo": "art. 268 bis.5"
+        }
+      ]
+    },
+    {
+      "nombre": "acta_de_puesta_en_servicio",
+      "orden": 6,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "orden_25_04_2001",
+      "articulo": "art. 2.1",
+      "entregables": [
+        {
+          "nombre": "acta_direccion_general",
+          "descripcion": "Acta extendida por la Dirección General de Industria, Energía y Minas, requisito para la puesta en servicio",
+          "articulo": "art. 2.1"
+        }
+      ]
+    }
+  ],
+  "reglas": [],
+  "condiciones": [
+    {
+      "tipo": "suelo",
+      "descripcion": "Las instalaciones de producción de energía renovable y las infraestructuras accesorias de acumulación de energía NO se consideran uso industrial sino infraestructuras energéticas, y se autorizan mediante el título habilitante correspondiente en suelo urbanizable sin sectorizar; en SNU protegido por el planeamiento o inadecuado, por título habilitante solo si el Plan General las permite, y en otro caso por la autorización excepcional del art. 104",
+      "bloqueante": false,
+      "norma": "l13_2015",
+      "articulo": "arts. 101.3.e), 95.1 y 95.2"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "En SNU de protección específica solo se admiten los usos conformes con los instrumentos de ordenación territorial o de protección específica y con la legislación sectorial; en defecto de esos instrumentos, autorización excepcional regional. En todo caso es preceptivo el informe favorable de la Administración sectorial competente",
+      "bloqueante": true,
+      "norma": "l13_2015",
+      "articulo": "art. 94"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Canon por uso excepcional del 1 % del presupuesto de ejecución material sobre la autorización por interés público de usos y edificaciones en suelo no urbanizable, 'excepto aquellos supuestos de titularidad o utilidad pública declarada'. Solo se devenga si el proyecto necesita la autorización excepcional del art. 104",
+      "valor": 1,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l13_2015",
+      "articulo": "art. 104.4.º"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Las instalaciones de energías renovables están declaradas de utilidad pública por ley autonómica a efectos de expropiación forzosa y servidumbre de paso",
+      "bloqueante": false,
+      "norma": "l10_2006",
+      "articulo": "art. 6.2"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Declaración de proyecto de interés estratégico: basta cumplir tres de seis requisitos, entre ellos inversión mínima de 20 millones de euros o creación de 75 empleos indefinidos a jornada completa (o mantenimiento de 250) sostenidos cinco años. Efecto: los plazos ordinarios de los procedimientos regionales y locales se reducen a la mitad, salvo solicitudes, recursos, información pública, concurrencia competitiva y trámites fiscales, y lleva aparejada la DUP para las conexiones exteriores",
+      "bloqueante": false,
+      "norma": "dl1_2025",
+      "articulo": "arts. 43.2, 45.9 y 46"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": null,
+    "informe_simplificada_meses": null,
+    "norma": "l4_2009",
+    "nota": "Murcia NO fija plazos ni umbrales ambientales propios. El art. 83 declara aplicable la legislación estatal de EIA 'sin más particularidades que las contenidas en esta ley' y el art. 84.1 somete a EIA ordinaria y simplificada 'únicamente los proyectos comprendidos en la legislación básica estatal'. Los plazos son, por tanto, los de la Ley 21/2013. Particularidad autonómica: el art. 84.2 define la modificación con efectos adversos significativos (art. 7.2.c Ley 21/2013) como un incremento superior al 30 % de emisiones, vertidos, residuos o uso de recursos naturales, o cualquier afección a espacios naturales protegidos, Red Natura 2000 o al patrimonio cultural."
+  },
+  "notas": "CONFIRMADO leyendo el boletín: Murcia no tiene decreto propio de procedimiento energético. La Orden de 25/04/2001 (BORM 102, de 4/05/2001) remite en bloque al Título VII del RD 1955/2000 y no contiene un solo plazo. Lo he contrastado con una resolución real de otorgamiento de 2025 (Corverita Solar, BORM núm. 193 de 22/08/2025, expte. 4E20ATE23468) que cita literalmente 'el art. 2.1 de la Orden de 25 de abril de 2001' como título de aplicación del RD 1955/2000. Por tanto, en grid-core los plazos de AAP/AAC en Murcia son los estatales, no autonómicos. CONFIRMADO también que Murcia NO tiene umbrales propios de EIA (art. 84.1 Ley 4/2009), pese a que su propio preámbulo, no actualizado desde 2009, siga anunciando supuestos adicionales para plantas solares. El art. 11 de la Ley 10/2006 ordena crear una 'Autorización de Aprovechamiento' única: no he localizado su desarrollo reglamentario y la práctica administrativa vigente demuestra que no se aplica. NO CONFIRMADO: el 'Mapa de adecuación territorial para la generación de energía solar' de la CARM (2021) aparece en notas de prensa y en documentación de EIA, pero no he localizado su publicación como norma en el BORM; hasta que se acredite, trátese como orientativo y no vinculante. NO he localizado zonificación autonómica vinculante de renovables en Murcia ni distancias mínimas autonómicas. TAMPOCO he localizado tasa autonómica específica del procedimiento de autorización energética. Ojo con el canon del art. 104.4.º: solo se devenga cuando el proyecto necesita la autorización excepcional, y la exención por 'utilidad pública declarada' podría alcanzar a las renovables por el art. 6.2 de la Ley 10/2006, pero esa conclusión es INFERENCIA mía, no está escrita en ninguna de las dos normas, y debe validarse con la consejería o con un profesional colegiado."
+}

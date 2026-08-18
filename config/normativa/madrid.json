@@ -1,0 +1,476 @@
+{
+  "comunidad": "Madrid",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "d86_2025",
+      "titulo": "Decreto 86/2025, de 29 de octubre, del Consejo de Gobierno, para la simplificación de los procedimientos de autorización, comunicación, verificación e inspección, responsabilidades y régimen sancionador en materia de instalaciones de energía eléctrica en alta tensión en la Comunidad de Madrid",
+      "boletin": "BOCM núm. 260, de 31 de octubre de 2025",
+      "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2025/10/31/BOCM-20251031-1.PDF",
+      "objeto": "Procedimiento completo de autorización de instalaciones eléctricas de alta tensión. Clasifica en 5 grupos: FV/EOL/residuos/cogeneración >500 kW y almacenamiento que pueda inyectar = grupo QUINTO (art. 3.5.a-b), pero el art. 3.1.e reenvía al grupo PRIMERO cualquier instalación del quinto que requiera procedimiento de EIA, que es el caso de casi todo proyecto en suelo. HALLAZGO ECONÓMICO: art. 38 impone garantía de desmantelamiento = la mayor de (presupuesto del programa de desmantelamiento; 4% del presupuesto del proyecto de construcción), con mínimo de 20 EUR/kW instalado, indefinida y actualizada quinquenalmente por IPC. Entró en vigor al mes de su publicación (DF 2.ª)",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d70_2010",
+      "titulo": "Decreto 70/2010, de 7 de octubre, del Consejo de Gobierno, para la simplificación de los procedimientos de autorización, verificación e inspección, responsabilidades y régimen sancionador en materia de instalaciones de energía eléctrica de alta tensión en la Comunidad de Madrid",
+      "boletin": "BOCM (2010); citado en la disposición derogatoria única.2 del Decreto 86/2025",
+      "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2025/10/31/BOCM-20251031-1.PDF",
+      "objeto": "Procedimiento anterior. SIGUE CITÁNDOSE en anuncios del BOCM de 2025 y en informes de proyectos FV en Madrid. Ya no es derecho vivo salvo para expedientes iniciados antes de la entrada en vigor del Decreto 86/2025 (DT única)",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única, apartado 2, del Decreto 86/2025: «Queda derogado en particular, el Decreto 70/2010, de 7 de octubre»"
+    },
+    {
+      "clave": "l9_2001",
+      "titulo": "Ley 9/2001, de 17 de julio, del Suelo, de la Comunidad de Madrid",
+      "boletin": "BOCM núm. 177, de 27 de julio de 2001; BOE núm. 245, de 12 de octubre de 2001",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2001-18984",
+      "objeto": "Régimen de suelo. Texto consolidado leído con última modificación de 15/06/2026. Arts. 25.a) y 29.2: las infraestructuras de DISTRIBUCIÓN O TRANSPORTE de energía son uso compatible y autorizable en suelo urbanizable no sectorizado y en suelo no urbanizable de protección, sin calificación ni proyecto de actuación especial. Art. 26.1.c): la calificación urbanística solo ampara expresamente la generación destinada a AUTOCONSUMO. Art. 27.1.d): el proyecto de actuación especial ampara los centros de proceso de datos. Arts. 147-150: procedimiento y cargas (canon 5-10% y garantía 10%)",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l9_1995",
+      "titulo": "Ley 9/1995, de 28 de marzo, de Medidas de Política Territorial, Suelo y Urbanismo (Comunidad de Madrid), Título IV: Proyectos de Alcance Regional",
+      "boletin": "BOCM (1995); BOE, referencia BOE-A-1995-18784",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-18784",
+      "objeto": "VÍA RÁPIDA. Texto consolidado leído, última modificación 15/06/2026. La Ley 9/2001 la derogó SALVO los títulos II, III y IV, por lo que el Título IV sigue vivo. Art. 33.1.a) y c)-d): los PAR ordenan infraestructuras regionales de cualquier tipo e instalaciones para actividades económicas de relevancia por inversión o empleo. HALLAZGO: art. 34.1, en suelo no urbanizable de protección o urbanizable no sectorizado, la declaración de interés regional «implicará la innecesariedad de obtener la calificación urbanística o el proyecto de actuación especial», es decir esquiva el canon del 5-10% y la garantía del 10%. Art. 38.1: la aprobación lleva implícita la declaración de utilidad pública y necesidad de ocupación; art. 38.2.b) los promotores privados pueden ser beneficiarios de la expropiación",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l7_2024",
+      "titulo": "Ley 7/2024, de 26 de diciembre, de medidas para un desarrollo equilibrado en materia de medio ambiente y ordenación del territorio (Comunidad de Madrid)",
+      "boletin": "BOCM (2024); BOE núm. 68, de 20 de marzo de 2025, BOE-A-2025-5522",
+      "url": "https://www.boe.es/boe/dias/2025/03/20/pdfs/BOE-A-2025-5522.pdf",
+      "objeto": "REFORMA 2024-2026 DEL PROCEDIMIENTO. Su art. 2 reescribió los arts. 25, 26, 27 y 29 de la Ley 9/2001 y añadió el art. 29 bis (la autorización sectorial de puesta en servicio legitima la ejecución cuando el planeamiento no tiene ordenación pormenorizada, con informe urbanístico municipal de 1 mes y silencio POSITIVO) y la DA 7.ª. Su art. 5 dio nueva redacción a la DT 1.ª.4 de la Ley 4/2014 (umbral ambiental propio de Madrid). Su art. 7 añadió las DA 8.ª y 9.ª a la Ley 2/2002 (vigencia de la DIA en 5 años y prórroga de 30 meses). Su art. 6 añadió una DA única a la Ley 2/2007 permitiendo atender con excepciones las conexiones de nuevos suministros de demanda a 36 kV o superior, previa garantía económica ante el gestor de red y suministro de socorro propio: es la vía madrileña para los centros de datos. Su art. 2, apartado Siete, es el que introdujo los centros de proceso de datos en el art. 27.1.d) de la Ley 9/2001",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l4_2014",
+      "titulo": "Ley 4/2014, de 22 de diciembre, de Medidas Fiscales y Administrativas (Comunidad de Madrid), disposición transitoria primera: régimen transitorio en materia de evaluación ambiental",
+      "boletin": "BOCM de 29 de diciembre de 2014; BOE núm. 49, de 26 de febrero de 2015, BOE-A-2015-1956",
+      "url": "https://www.boe.es/boe/dias/2015/02/26/pdfs/BOE-A-2015-1956.pdf",
+      "objeto": "Madrid NO tiene umbrales propios de EIA por potencia ni superficie: la DT 1.ª.1 aplica directamente la Ley 21/2013 «en tanto que se apruebe una nueva legislación autonómica». Único añadido propio, DT 1.ª.4 en la redacción de la Ley 7/2024: EIA simplificada para proyectos no incluidos en el anexo I ni en el anexo II de la Ley 21/2013 que puedan afectar de forma apreciable a Red Natura 2000 o de forma significativa a espacios naturales protegidos, montes en régimen especial, zonas húmedas y embalses protegidos. DT 1.ª.3: el órgano ambiental es la consejería de Medio Ambiente, pero las actuaciones previas a la EIA ordinaria las tramita el órgano sustantivo",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l2_2002",
+      "titulo": "Ley 2/2002, de 19 de junio, de Evaluación Ambiental de la Comunidad de Madrid",
+      "boletin": "BOCM (2002); BOE, referencia BOE-A-2002-14841",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-14841",
+      "objeto": "Consolidado leído (última modificación 27/12/2024). Nota oficial del BOE: «Norma derogada, con efectos de 1 de enero de 2015, con excepción del Título IV, los artículos 49, 50 y 72, la disposición adicional 7 y el anexo quinto, por la disposición derogatoria única.3 de la Ley 4/2014». Siguen además vigentes las DA 8.ª y 9.ª añadidas por la Ley 7/2024: la DIA madrileña pierde vigencia si no se comienza la ejecución en CINCO años, con prórroga de TREINTA meses; el informe de impacto ambiental caduca a los CINCO años. El Anexo Quinto (evaluación ambiental de actividades, municipal) NO incluye generación renovable ni almacenamiento",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogada con efectos de 01/01/2015 por la disposición derogatoria única.3 de la Ley 4/2014, salvo el Título IV, los arts. 49, 50 y 72, la DA 7.ª y el anexo quinto, a los que se suman las DA 8.ª y 9.ª añadidas por el art. 7 de la Ley 7/2024. Se sigue citando entera como si estuviera viva"
+    },
+    {
+      "clave": "l2_2007",
+      "titulo": "Ley 2/2007, de 27 de marzo, por la que se regula la garantía del suministro eléctrico de la Comunidad de Madrid",
+      "boletin": "BOCM (2007). Su DA única fue añadida por el art. 6 de la Ley 7/2024 (BOE núm. 68, de 20/03/2025)",
+      "url": "https://www.boe.es/boe/dias/2025/03/20/pdfs/BOE-A-2025-5522.pdf",
+      "objeto": "Su art. 18 da cobertura a las autorizaciones provisionales del art. 6 del Decreto 86/2025 (máximo un año). Su DA única, leída verbatim en el texto de la Ley 7/2024, permite atender conexiones de nuevos suministros individuales de demanda a 36 kV o superior con excepciones, sujetas a seis condiciones acumulativas",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "calificacion_urbanistica",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l9_2001",
+      "articulo": "art. 148.2.d)",
+      "entregables": [
+        {
+          "nombre": "informe_tecnico_municipal_viabilidad",
+          "descripcion": "El ayuntamiento emite informe técnico de viabilidad urbanística en 1 mes; si es desfavorable el procedimiento no continúa y se desestima",
+          "articulo": "art. 148.2.b)"
+        },
+        {
+          "nombre": "informes_organismos_afectados",
+          "descripcion": "Informes preceptivos de todos los organismos con competencia afectada, sin plazo fijado en la norma",
+          "articulo": "art. 148.2.c)"
+        },
+        {
+          "nombre": "acreditacion_titularidad_y_viabilidad",
+          "descripcion": "Identidad, titularidad de derecho bastante sobre la unidad mínima, justificación de viabilidad incluso por impacto territorial y ambiental, y características del aprovechamiento",
+          "articulo": "art. 148.2.a)"
+        }
+      ]
+    },
+    {
+      "nombre": "proyecto_actuacion_especial_declaracion_interes_general",
+      "orden": 0,
+      "plazo_legal_meses": 4,
+      "silencio": "desestimatorio",
+      "norma": "l9_2001",
+      "articulo": "art. 150.1.2.º",
+      "entregables": [
+        {
+          "nombre": "informe_previo_vinculante_dg",
+          "descripcion": "Informe previo VINCULANTE de la Dirección General sobre viabilidad urbanística; si no es viable, la Comisión de Urbanismo acuerda la inadmisión",
+          "articulo": "art. 150.1.1.º"
+        },
+        {
+          "nombre": "informacion_publica_1_mes",
+          "descripcion": "Información pública de 1 mes con audiencia simultánea al municipio, propietarios afectados y colindantes, que pueden presentar alternativas en competencia",
+          "articulo": "art. 150.1.1.º"
+        },
+        {
+          "nombre": "estudio_repercusiones_socioeconomicas",
+          "descripcion": "Estudio de repercusiones socioeconómicas, territoriales y ambientales, directas e indirectas, con declaración de su carácter asumible; incluye la EIA y la DIA cuando proceda",
+          "articulo": "art. 149.2.a)"
+        }
+      ]
+    },
+    {
+      "nombre": "proyecto_actuacion_especial_aprobacion",
+      "orden": 0,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "l9_2001",
+      "articulo": "art. 150.1.4.º (plazo contado desde la declaración de interés general)",
+      "entregables": [
+        {
+          "nombre": "concurso_alternativas",
+          "descripcion": "Cuando el promotor es privado y la implantación no requiere concesión administrativa, la Comisión de Urbanismo celebra concurso para considerar posibles alternativas",
+          "articulo": "art. 150.1.3.º"
+        }
+      ]
+    },
+    {
+      "nombre": "proyecto_alcance_regional",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l9_1995",
+      "articulo": "art. 37.d) (plazo contado desde la emisión del informe de la Comisión de Urbanismo, no desde la solicitud)",
+      "entregables": [
+        {
+          "nombre": "informacion_publica_y_audiencia_1_mes",
+          "descripcion": "Tras la aprobación inicial por la Comisión de Urbanismo, información pública y audiencia a los municipios afectados durante 1 mes desde su publicación en el BOCM; los informes sectoriales se emiten en ese mismo plazo salvo norma específica",
+          "articulo": "art. 37.b)"
+        },
+        {
+          "nombre": "aprobacion_definitiva_consejo_gobierno",
+          "descripcion": "Aprobación definitiva por el Consejo de Gobierno, publicada en el BOCM",
+          "articulo": "art. 37.d)"
+        }
+      ]
+    },
+    {
+      "nombre": "informacion_publica",
+      "orden": 1,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "d86_2025",
+      "articulo": "art. 11.1",
+      "entregables": [
+        {
+          "nombre": "anuncio_extracto_bocm",
+          "descripcion": "Anuncio extracto con las características básicas en el BOCM, a costa del solicitante conforme al Decreto Legislativo 1/2002, más publicación en el portal web de la Comunidad",
+          "articulo": "art. 11.1"
+        },
+        {
+          "nombre": "contestacion_alegaciones",
+          "descripcion": "Traslado de alegaciones al peticionario, que responde en plazo no superior a 15 días",
+          "articulo": "art. 11.2"
+        },
+        {
+          "nombre": "informacion_publica_ambiental_simultanea",
+          "descripcion": "Cuando la normativa ambiental exige información pública, se hace en la fase de autorización administrativa previa, conjuntamente con esta",
+          "articulo": "art. 10.2"
+        }
+      ]
+    },
+    {
+      "nombre": "informes_administraciones_afectadas",
+      "orden": 2,
+      "plazo_legal_meses": 1,
+      "silencio": "estimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 12.2",
+      "entregables": [
+        {
+          "nombre": "separatas",
+          "descripcion": "Separata con características generales y cartografía para cada administración, organismo o empresa de servicio público afectada. El silencio de un mes equivale a conformidad. El trámite puede suprimirse si el solicitante aporta ya la conformidad o los informes favorables",
+          "articulo": "arts. 12.2 y 12.5"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 3,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 14.1 (silencio por art. 4.10 y DA 3.ª de la Ley 24/2013)",
+      "entregables": [
+        {
+          "nombre": "anteproyecto_o_proyecto",
+          "descripcion": "Anteproyecto firmado por técnico titulado competente con memoria, cronograma de ejecución, planos y presupuesto estimado; se admite presentar directamente el proyecto",
+          "articulo": "arts. 9.2-9.3 y anexo I.1-I.2"
+        },
+        {
+          "nombre": "shapefile_poligonal",
+          "descripcion": "Planos en formato *.shp para geolocalización; en instalaciones de producción la planta queda definida mediante su poligonal",
+          "articulo": "anexo I.1.d)"
+        },
+        {
+          "nombre": "permisos_acceso_y_conexion",
+          "descripcion": "Permisos de acceso y conexión emitidos por el gestor de la red de transporte o distribución",
+          "articulo": "anexo I.3.g) y art. 4.9"
+        },
+        {
+          "nombre": "acreditacion_capacidad",
+          "descripcion": "Capacidad legal, técnica y económico-financiera conforme a los arts. 37 y 121 del RD 1955/2000; el almacenamiento recibe el mismo tratamiento que la generación",
+          "articulo": "arts. 7.1 y 7.2"
+        },
+        {
+          "nombre": "documentacion_ambiental",
+          "descripcion": "Documentación exigida por el procedimiento ambiental que corresponda",
+          "articulo": "arts. 10.1 y anexo I.3.e)"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_previa_y_construccion_conjunta_grupo_quinto",
+      "orden": 3,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 25.1 y 25.6",
+      "entregables": [
+        {
+          "nombre": "solicitud_unica",
+          "descripcion": "Vía alternativa y más corta, solo si la instalación NO requiere procedimiento de evaluación de impacto ambiental (art. 3.1.e la reenviaría al grupo primero). Solicitud única para ambas autorizaciones con el proyecto de ejecución completo; el capítulo V no impone trámite de información pública y traslada al solicitante la obtención de concesiones y permisos de terceros",
+          "articulo": "arts. 25.2 y 25.4"
+        }
+      ]
+    },
+    {
+      "nombre": "condicionado_tecnico_construccion",
+      "orden": 4,
+      "plazo_legal_meses": 1,
+      "silencio": "estimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 15.2",
+      "entregables": [
+        {
+          "nombre": "conformidad_o_reparos",
+          "descripcion": "Traslado del condicionado al solicitante, que dispone de 15 días para conformidad o reparos; la administración discrepante tiene otros 15 días, y su silencio equivale a conformidad",
+          "articulo": "arts. 15.4 y 15.5"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_construccion",
+      "orden": 5,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 15.7 («La falta de resolución expresa tendrá efectos desestimatorios»)",
+      "entregables": [
+        {
+          "nombre": "proyecto_ejecucion",
+          "descripcion": "Proyecto de ejecución firmado por técnico titulado competente, con cálculos, pliego de condiciones, presupuesto con mediciones y estudio de seguridad y salud",
+          "articulo": "art. 15.1 y anexo I.2 y I.4"
+        },
+        {
+          "nombre": "declaracion_responsable_normativa",
+          "descripcion": "Declaración responsable de cumplimiento de la normativa aplicable según el art. 53 de la Ley 24/2013",
+          "articulo": "anexo I.4.b)"
+        },
+        {
+          "nombre": "documentacion_utilidad_publica",
+          "descripcion": "Si se solicita DUP: justificación del art. 37, certificación de dominio y cargas de cada finca, relación de bienes y derechos en *.xls, planos de parcelas y archivo *.xml con referencias catastrales",
+          "articulo": "anexo I.4.c)"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_explotacion",
+      "orden": 6,
+      "plazo_legal_meses": null,
+      "silencio": "desestimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 16.2 (el plazo es de QUINCE DÍAS, no expresable en meses enteros)",
+      "entregables": [
+        {
+          "nombre": "certificado_direccion_obra",
+          "descripcion": "Certificado de dirección de obra en modelo oficial",
+          "articulo": "anexo I.5.a)"
+        },
+        {
+          "nombre": "certificacion_inspeccion_inicial",
+          "descripcion": "Certificación de inspección inicial favorable de Organismo de Control acreditado; en líneas de tensión igual o inferior a 30 kV puede hacerla un técnico con certificado de cualificación individual",
+          "articulo": "anexo I.5.h)"
+        },
+        {
+          "nombre": "resguardo_garantia_desmantelamiento",
+          "descripcion": "Resguardo acreditativo de haber depositado la garantía del art. 38 en las instalaciones que la requieren",
+          "articulo": "anexo I.5.g)"
+        },
+        {
+          "nombre": "contrato_mantenimiento",
+          "descripcion": "Contrato de mantenimiento o certificado de su existencia",
+          "articulo": "anexo I.5.f)"
+        }
+      ]
+    },
+    {
+      "nombre": "transmision_titularidad",
+      "orden": 7,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 29.1",
+      "entregables": [
+        {
+          "nombre": "materializacion_en_6_meses",
+          "descripcion": "Desde el otorgamiento hay 6 meses para obtener la transmisión; transcurridos, la autorización caduca. El adquirente comunica la transmisión en 1 mes desde que se hace efectiva",
+          "articulo": "arts. 29.2 y 29.3"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_cierre",
+      "orden": 8,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "d86_2025",
+      "articulo": "art. 33.1",
+      "entregables": [
+        {
+          "nombre": "plan_desmantelamiento",
+          "descripcion": "Memoria firmada por técnico competente, planos actualizados y plan de desmantelamiento. La autorización de cierre definitivo impone la obligación de desmantelar y de recuperación medioambiental",
+          "articulo": "arts. 31.3 y 33.2"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "potencia_min_mw": 0.5,
+      "norma": "d86_2025",
+      "articulo": "art. 3.5.a): producción a partir de fuentes renovables, cogeneración y residuos y sus instalaciones de evacuación de potencia superior a 500 kW que requieran autorización administrativa conforme al art. 53 de la Ley 24/2013"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "BESS",
+      "norma": "d86_2025",
+      "articulo": "art. 3.5.b): instalaciones de almacenamiento que puedan inyectar energía en las redes de transporte o distribución, sin umbral de potencia"
+    },
+    {
+      "consecuencia": "competencia_estatal",
+      "norma": "d86_2025",
+      "articulo": "arts. 1.a) y 2.1 a contrario: el decreto solo se aplica cuando el aprovechamiento y la ubicación afectan exclusivamente al ámbito territorial de la Comunidad de Madrid"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "norma": "l4_2014",
+      "articulo": "DT 1.ª.4 (redacción del art. 5 de la Ley 7/2024): proyectos NO incluidos en el anexo I ni en el anexo II de la Ley 21/2013 que puedan afectar de forma apreciable a Red Natura 2000, o de forma significativa a espacios naturales protegidos, montes en régimen especial, zonas húmedas y embalses protegidos. Es el ÚNICO umbral ambiental propio de Madrid; no hay umbrales autonómicos por potencia ni por superficie"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "economica",
+      "descripcion": "Permisos de acceso y conexión EN VIGOR a la red de transporte o distribución y, en su caso, garantías económicas constituidas: sin ellos no cabe otorgar ninguna de las autorizaciones del decreto",
+      "bloqueante": true,
+      "norma": "d86_2025",
+      "articulo": "art. 4.9 y anexo I.3.g)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía de desmantelamiento exigible a instalaciones de almacenamiento hibridado y de producción, incluido autoconsumo con excedentes, que NO estén sobre cubiertas y que hayan pasado evaluación ambiental ordinaria o simplificada. Cuantía = la mayor de (presupuesto del programa de desmantelamiento resultante de la evaluación ambiental; 4% del presupuesto del proyecto de construcción), y si el resultado es inferior a 20 EUR/kW instalado el importe será de 20 EUR/kW. Constitución indefinida a favor de la Dirección General de Energía, actualización quinquenal por IPC. Su falta o su no actualización puede dar lugar a la revocación de las autorizaciones",
+      "valor": 4,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "d86_2025",
+      "articulo": "art. 38"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Suelo mínimo de la garantía de desmantelamiento por potencia instalada",
+      "valor": 20,
+      "unidad": "EUR/kW",
+      "bloqueante": true,
+      "norma": "d86_2025",
+      "articulo": "art. 38.3"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Canon municipal MÍNIMO en proyectos de actuación especial. Solo se devenga en SUELO URBANIZABLE NO SECTORIZADO y solo por la vía del proyecto de actuación especial (art. 149.1). Se calcula sobre el presupuesto total de ejecución de las obras, construcciones, edificaciones e instalaciones a realizar y puede satisfacerse mediante cesión de terrenos de valor equivalente al patrimonio municipal de suelo. Lo fija y percibe el municipio",
+      "valor": 5,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l9_2001",
+      "articulo": "art. 149.2.d)"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Canon municipal MÁXIMO en proyectos de actuación especial, sobre la misma base",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l9_2001",
+      "articulo": "art. 149.2.d)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía ante la Comunidad de Madrid en proyectos de actuación especial, por el 10% del coste total de ejecución de las obras, para cubrir responsabilidades por incumplimientos e infracciones, incluido el plan de restauración de los terrenos. El Gobierno de la Comunidad puede elevarla hasta el 20% atendiendo a las características del proyecto",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l9_2001",
+      "articulo": "art. 149.2.f)"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "VÍA DE ESCAPE: si la actuación se tramita como Proyecto de Alcance Regional, la declaración de interés regional implica la innecesariedad de obtener la calificación urbanística o el proyecto de actuación especial en suelo no urbanizable de protección y en suelo urbanizable no sectorizado. Con ello no se devengan ni el canon del 5-10% ni la garantía del 10-20% del art. 149.2",
+      "bloqueante": false,
+      "norma": "l9_1995",
+      "articulo": "art. 34.1"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Informe urbanístico municipal previo a la ejecución de infraestructuras de transporte y distribución energética por la vía del art. 29 bis: 1 mes, y se entiende POSITIVO si no se evacua. Versa únicamente sobre la coordinación de la implantación",
+      "valor": 1,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l9_2001",
+      "articulo": "art. 29 bis.3 en relación con el art. 160.g)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Conexión de nuevos suministros individuales de demanda a 36 kV o superior tensión: pueden atenderse con excepciones si concurren seis condiciones acumulativas, entre ellas anteproyecto presentado ante el órgano de energía, garantía económica suficiente ante el gestor de la red de distribución, renuncia a los tiempos máximos de reposición y suministro de socorro por fuentes propias independientes de la red mientras dure la excepción. Es la palanca madrileña para centros de datos",
+      "valor": 36,
+      "unidad": "kV",
+      "bloqueante": false,
+      "norma": "l2_2007",
+      "articulo": "DA única, añadida por el art. 6 de la Ley 7/2024"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Los centros de proceso de datos son uso expresamente amparable por proyecto de actuación especial en suelo urbanizable no sectorizado, siempre que se justifique que no es factible en suelo urbano o urbanizable sectorizado y que el planeamiento territorial y urbanístico no lo prohíba",
+      "bloqueante": false,
+      "norma": "l9_2001",
+      "articulo": "arts. 27.1.d) y 27.1 primer párrafo"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": null,
+    "informe_simplificada_meses": null,
+    "norma": "l4_2014",
+    "nota": "Madrid NO fija plazos autonómicos propios para emitir la DIA ni el informe de impacto ambiental: la DT 1.ª.1 de la Ley 4/2014 aplica directamente la Ley 21/2013 estatal, cuyos plazos no se reproducen aquí por indicación expresa. Lo que Madrid SÍ regula por su cuenta es la VIGENCIA del pronunciamiento ambiental: la DIA pierde vigencia si no se comienza la ejecución en cinco años y la prórroga que acuerde el órgano ambiental será de treinta meses adicionales (Ley 2/2002, DA 9.ª.3 y 9.ª.4, añadidas por el art. 7 de la Ley 7/2024); el informe de impacto ambiental caduca si no se autoriza el proyecto en cinco años (DA 9.ª.5). La DA 8.ª permite acordar la tramitación simultánea de EAE y EIA cuando el promotor es único y el órgano sustantivo el mismo. El art. 10.2 del Decreto 86/2025 sitúa la información pública ambiental en la fase de autorización administrativa previa, unificada con la del art. 11."
+  },
+  "notas": "CONFIRMADO leyendo el boletín: todo el articulado del Decreto 86/2025 (BOCM 260 de 31/10/2025, 10 páginas, leído íntegro incluidos anexos), los arts. 25 a 29 bis y 145 a 152 de la Ley 9/2001 consolidada a 15/06/2026, los arts. 33 a 38 de la Ley 9/1995 consolidada a 15/06/2026, la DT 1.ª de la Ley 4/2014 en su publicación original del BOE y su nueva redacción en el art. 5 de la Ley 7/2024, y la nota de derogación y el Anexo Quinto de la Ley 2/2002 consolidada. PLAZOS SUB-MENSUALES que no caben en el campo entero de meses: información pública del proyecto de actuación especial 1 mes (sí cabe), pero autorización de explotación y explotación provisional para pruebas del Decreto 86/2025 son de 15 DÍAS (art. 16.2 y 16.4); contestación a alegaciones 15 días (art. 11.2); conformidad o reparos al condicionado 15 días (arts. 12.3, 12.4, 15.4, 15.5); comunicación de puesta en funcionamiento de equipos de emergencia 48 horas (art. 23.4). LA BIFURCACIÓN CRÍTICA: aunque FV, EOL y BESS caen nominalmente en el grupo quinto (procedimiento conjunto de 3 meses), el art. 3.1.e reenvía al grupo primero cualquier instalación del grupo quinto sujeta a autorización previa que requiera un procedimiento de EIA, ordinario o simplificado. Un proyecto en suelo con EIA recorre por tanto AAP (3 meses) más AAC (3 meses) más información pública (1 mes), no la vía corta. HUECO HONESTO Y RELEVANTE: la Ley 9/2001 NO menciona expresamente la generación eléctrica para venta a red entre los usos amparables en suelo rústico. El art. 26.1.c) solo cita la generación destinada a AUTOCONSUMO, y los arts. 25.a) y 29.2 hablan de infraestructuras de DISTRIBUCIÓN O TRANSPORTE de energía, no de generación. En la práctica los expedientes se encauzan como infraestructura de utilidad pública o interés general (arts. 25.a, 29.2 y 29 bis) o por la vía del Proyecto de Alcance Regional, pero ESTO NO ESTÁ RESUELTO EN EL TEXTO LEGAL: es una inferencia mía, no una cita, y conviene contrastarla con la Dirección General de Urbanismo antes de darla por buena en el modelo. NO ENCONTRÉ criterios de ubicación vinculantes propios de Madrid para renovables: ninguna norma autonómica con rango de ley o decreto fija distancias mínimas, exclusiones por potencia ni zonificación energética; los condicionantes de emplazamiento vienen de la red de espacios protegidos y de la EIA. Sobre control constitucional: el análisis oficial del BOE registra el Recurso 231/2021 contra preceptos de la Ley 9/2001 en la redacción de la Ley 1/2020 y la STC 29/2024, de 28 de febrero, que declaró la extinción por pérdida sobrevenida del objeto; NO leí la sentencia, solo la ficha de análisis, y no consta anulación de ningún precepto vigente. No he leído el Decreto 19/2008 (autorizaciones provisionales) ni el Decreto Legislativo 1/2002 de tasas."
+}

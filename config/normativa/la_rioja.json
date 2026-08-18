@@ -1,0 +1,486 @@
+{
+  "comunidad": "La Rioja",
+  "procedimiento_propio": true,
+  "remite_a": "Solo la EÓLICA tiene decreto autonómico de procedimiento (Decreto 48/1998). Para FV, BESS y el resto de tecnologías no existe decreto autonómico: se aplica la normativa estatal (Ley 24/2013 y RD 1955/2000), y el plazo de 6 meses con silencio negativo consta en la ficha oficial del trámite de la sede electrónica, no en una norma autonómica",
+  "verificado_en": "2026-08-17",
+  "normas": [
+    {
+      "clave": "d48_1998",
+      "titulo": "Decreto 48/1998, de 24 de julio, por el que se regula el procedimiento para la autorización de las instalaciones de producción de energía eléctrica a partir de la energía eólica, en el ámbito de la Comunidad Autónoma de La Rioja",
+      "boletin": "BOR núm. 90, de 28 de julio de 1998 (corrección de errores en BOR núm. 93, de 4 de agosto de 1998)",
+      "url": "https://web.larioja.org/normativa?n=239",
+      "objeto": "Único procedimiento autonómico propio de autorización de generación en La Rioja, limitado a la eólica igual o inferior a 100 MVA (art. 2). Fija plazo de resolución de seis meses con silencio desestimatorio (art. 7.4), concurrencia competitiva por mayor interés regional (art. 8), y una FIANZA del 2% del presupuesto de las instalaciones a constituir en un mes desde el otorgamiento (art. 10). Portal oficial: estado «Modificada», en vigor desde el 29/07/1998",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d25_2002",
+      "titulo": "Decreto 25/2002, de 3 de mayo",
+      "boletin": "BOR núm. 55, de 7 de mayo de 2002",
+      "url": "https://web.larioja.org/normativa?n=239",
+      "objeto": "Su art. 1 suspende temporalmente la disposición adicional primera del Decreto 48/1998 en cuanto a la obligación de planificación anual del número máximo de parques eólicos, zonas de implantación y potencias autorizables. Es el único afectante registrado en el texto oficial consolidado del Decreto 48/1998. Efecto práctico: no hay cupo anual de parques eólicos en La Rioja",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "ficha_at_pee",
+      "titulo": "Ficha oficial del trámite «Producción de energía eléctrica en alta tensión. Autorizaciones administrativas» (modelo AT-PEE), sede electrónica del Gobierno de La Rioja, trámite n=25324",
+      "boletin": "No es un boletín: ficha administrativa oficial de la sede electrónica, fecha de la ficha 28 de julio de 2017, revisión de modelos 26.2",
+      "url": "https://web.larioja.org/oficina-electronica/tramite?n=25324",
+      "objeto": "Fuente oficial no normativa de la que proceden los plazos aplicables a FV, BESS y resto de tecnologías: autorización administrativa y declaración de utilidad pública 6 meses, suspendible cuando se precisen condicionados técnicos e informes preceptivos; inscripción de puesta en servicio 1 mes; sentido del silencio NEGATIVO; recurso de alzada. Exige además informes favorables de compatibilidad urbanística de los ayuntamientos de la planta Y de la línea de evacuación, permisos de acceso y conexión concordantes con las parcelas, archivos GIS y Estudio de Integración Paisajística en su caso. Órgano: Dirección General de Empresa, Energías e Internacionalización. La propia ficha advierte que su contenido «tiene carácter orientativo y no vinculante»",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l5_2006",
+      "titulo": "Ley 5/2006, de 2 de mayo, de Ordenación del Territorio y Urbanismo de La Rioja",
+      "boletin": "BOR (2006); BOE, referencia BOE-A-2006-9008",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-9008",
+      "objeto": "Régimen de suelo no urbanizable. Texto consolidado leído con última modificación de 30/12/2025. Art. 51.2.c) y f): las obras públicas e infraestructuras en general y las instalaciones vinculadas a actividades industriales que deban emplazarse en SNU son usos AUTORIZABLES. Art. 53: procedimiento ante la Comisión de Ordenación del Territorio y Urbanismo de La Rioja (COTUR). Art. 57: en suelo urbanizable no delimitado se aplica el régimen del suelo no urbanizable genérico. NO CONTIENE CANON URBANÍSTICO alguno",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l4_2025",
+      "titulo": "Ley 4/2025, de 1 de julio, del paisaje de La Rioja",
+      "boletin": "BOR núm. 125, de 2 de julio de 2025; BOE, referencia BOE-A-2025-14378",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-14378",
+      "objeto": "LA NORMA DECISIVA. Texto consolidado leído con última modificación de 07/07/2026. Distingue el Estudio de Paisaje (art. 22, solo para PLANES Y PROGRAMAS sometidos a EAE) del Estudio de Integración Paisajística (art. 23, para PROYECTOS en suelo no urbanizable y urbanizable no delimitado, exigible EN TODO CASO a infraestructuras de nueva implantación con informe favorable del órgano de paisaje). Art. 13.3: umbrales automáticos de elevado impacto paisajístico (FV no en cubiertas >5 MW; eólica con 5 o más aerogeneradores, o más de 15 MW, o a menos de 2 km de otro parque; cualquier actuación no soterrada >5 ha; líneas aéreas iguales o superiores a 66 kV y más de 15 km; también por sinergia). Art. 14.1: doce categorías de ZONAS EXCLUIDAS. Art. 24: procedimiento, 3 meses con silencio DESESTIMATORIO. DT 2.ª: prohibición transitoria de FV y eólica en los paisajes del vino y del viñedo y demás paisajes singulares. Entrada en vigor a los veinte días de su publicación en el BOR (DF 3.ª), es decir el 22/07/2025",
+      "verificacion": "texto_boletin",
+      "estado": "vigente",
+      "motivo_estado": "Vigente salvo el inciso «o por acuerdo del Consejo de Ministros» del art. 22.3, declarado inconstitucional y nulo por la STC 44/2026"
+    },
+    {
+      "clave": "stc_44_2026",
+      "titulo": "Pleno del Tribunal Constitucional. Sentencia 44/2026, de 10 de junio de 2026. Recurso de inconstitucionalidad 2525-2026, interpuesto por el Presidente del Gobierno contra los arts. 13.3, 14, 22.3, 23.6, 24, 28 y la disposición transitoria segunda de la Ley 4/2025, de 1 de julio, del paisaje de La Rioja, únicamente en tanto que resulten de aplicación a las actuaciones de competencia estatal. ECLI:ES:TC:2026:44",
+      "boletin": "BOE núm. 164, de 7 de julio de 2026, Sección TC, referencia BOE-A-2026-14760",
+      "url": "https://www.boe.es/boe/dias/2026/07/07/pdfs/BOE-A-2026-14760.pdf",
+      "objeto": "Fallo leído verbatim. Estima PARCIALMENTE el recurso: 1.º declara inconstitucional y nulo ÚNICAMENTE el inciso «o por acuerdo del Consejo de Ministros» del art. 22.3, y el resto del apartado no es inconstitucional si se interpreta conforme al FJ 7; 2.º declara que los arts. 13.3, 14, 23.6, 24, 28 y la DT 2.ª NO son inconstitucionales siempre que se interpreten conforme a los FFJJ 6, 8, 9, 10 y 11. El FJ 9 precisa que el art. 24 «no resulta aplicable a proyectos y actividades de competencia estatal con incidencia en el territorio de la Comunidad Autónoma de La Rioja». CONSECUENCIA PARA GRID-CORE: en un proyecto de competencia AUTONÓMICA (menos de 50 MW y sin conexión a red de transporte) todo el régimen paisajístico, incluidas las zonas excluidas del art. 14 y la prohibición de la DT 2.ª, se aplica ÍNTEGRAMENTE. Lo anulado solo afecta a planes y programas estatales",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l1_2024",
+      "titulo": "Ley 1/2024, de 24 de enero, de medidas temporales y urgentes para la protección del paisaje de La Rioja",
+      "boletin": "BOR (2024); BOE, referencia BOE-A-2024-2665",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-2665",
+      "objeto": "LA MORATORIA, HOY MUERTA PERO MUY CITADA. Su art. 1 suspendía los procedimientos de reconocimiento de utilidad pública de instalaciones de generación y sus infraestructuras de evacuación cuya resolución correspondiese a La Rioja; su art. 2 suspendía «todos los procedimientos administrativos de otorgamiento de autorizaciones de uso y actividades en suelo no urbanizable relativos a instalaciones eléctricas de generación de energía eléctrica y sus infraestructuras de evacuación» del art. 51 de la Ley 5/2006 y del Decreto 18/2019; su art. 3 excluía el autoconsumo y su art. 4 salvaba los expedientes de DUP que ya hubieran superado el trámite del art. 55.2 de la Ley 24/2013",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Nota oficial del BOE en el texto consolidado: «Norma derogada, con efectos de 22 de julio de 2025, por la disposición derogatoria única de la Ley 4/2025, de 1 de julio». La disposición derogatoria única de la Ley 4/2025 la deroga con carácter expreso. La moratoria YA NO ESTÁ EN VIGOR"
+    },
+    {
+      "clave": "l6_2017",
+      "titulo": "Ley 6/2017, de 8 de mayo, de Protección del Medio Ambiente de la Comunidad Autónoma de La Rioja",
+      "boletin": "BOR (2017); BOE, referencia BOE-A-2017-5831, publicado el 26 de mayo de 2017",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-5831",
+      "objeto": "Marco ambiental autonómico. Texto consolidado leído, con la indicación «Última modificación: sin modificaciones». Art. 9.2.a): la EIA se rige «en los términos previstos en la legislación aprobada por el Estado en materia de evaluación ambiental», es decir La Rioja NO tiene umbrales propios de EIA por potencia ni por superficie. Art. 10.3: los proyectos sujetos a EIA no requieren licencia ambiental y la EIA es vinculante para la autoridad local. Art. 11.2: la EIA, la AAI y la EAE corresponden a la Administración General de la Comunidad Autónoma",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l5_2002",
+      "titulo": "Ley 5/2002, de 8 de octubre, de Protección del Medio Ambiente de La Rioja",
+      "boletin": "BOR (2002)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-5831",
+      "objeto": "Se sigue citando indirectamente, a través del Decreto 62/2006, en la ficha oficial del trámite de autorización eléctrica de la sede electrónica riojana",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única, letra a), de la Ley 6/2017: «Queda derogada cualquier norma que contravenga o se oponga a lo establecido en la presente ley y en particular las siguientes: a) La Ley 5/2002, de 8 de octubre, de Protección del Medio Ambiente de La Rioja»"
+    },
+    {
+      "clave": "d62_2006",
+      "titulo": "Decreto 62/2006, de 10 de noviembre, por el que se aprueba el Reglamento de Desarrollo del Título I, «Intervención Administrativa», de la Ley 5/2002, de 8 de octubre, de Protección del Medio Ambiente de La Rioja",
+      "boletin": "BOR (2006)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-5831",
+      "objeto": "La ficha oficial del trámite eléctrico lo sigue citando ENTERO, sin la salvedad. Solo pervive el procedimiento de concesión de licencia ambiental del título IV y el anexo V, y este último solo mientras no se apruebe el decreto previsto en la DT 2.ª de la Ley 6/2017",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única, letra b), de la Ley 6/2017: derogado «excepto el procedimiento administrativo regulado en el título IV, referido a la concesión de la licencia ambiental y el anexo V en tanto no se apruebe el decreto previsto en la Disposición transitoria segunda de esta ley»"
+    },
+    {
+      "clave": "d20_2009",
+      "titulo": "Decreto 20/2009, de 3 de abril, por el que se regula el procedimiento administrativo de evaluación ambiental de Planes y Programas",
+      "boletin": "BOR (2009)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-5831",
+      "objeto": "Procedimiento de EAE autonómico anterior",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Disposición derogatoria única, letra c), de la Ley 6/2017"
+    },
+    {
+      "clave": "d18_2019",
+      "titulo": "Decreto 18/2019, de 17 de mayo, por el que se aprueba la Directriz de Protección del Suelo No Urbanizable de La Rioja (DPSNUR)",
+      "boletin": "BOR (2019)",
+      "url": "https://web.larioja.org/normativa?n=dyn-na02592",
+      "objeto": "Define el catálogo de usos autorizables en suelo no urbanizable y las categorías de protección (VS vegetación singular, ZH zonas húmedas, RR riberas de interés, PG parajes geomorfológicos) que la Ley 4/2025 usa como zonas excluidas, y su art. 23.e) define la infraestructura de transporte y distribución de energía prohibida por la DT 2.ª de la Ley 4/2025. Su vigencia la confirma la DA 2.ª de la Ley 4/2025: la DPSNUR «seguirá siendo aplicable en cuanto no contradiga el contenido de esta ley en materia de paisaje», y la DT 1.ª.3 dispone que «en tanto no se apruebe la Directriz de Paisaje de La Rioja, los usos autorizables serán los previstos en la Directriz de Protección del Suelo No Urbanizable de La Rioja aprobada por el Decreto 18/2019»",
+      "verificacion": "fuente_secundaria",
+      "estado": "vigente",
+      "motivo_estado": "NO he leído su texto oficial: solo he leído las remisiones a él contenidas en el texto consolidado de la Ley 4/2025 (DA 2.ª, DT 1.ª.3 y DT 2.ª.5.º). Su estado de vigencia lo infiero de esas remisiones, no de la ficha del decreto"
+    },
+    {
+      "clave": "d29_2018",
+      "titulo": "Decreto 29/2018, de 20 de septiembre, por el que se aprueba el reglamento de desarrollo del Título I, «Intervención Administrativa», de la Ley 6/2017, de 8 de mayo, de Protección del Medio Ambiente de La Rioja, modificado por el Decreto 26/2024, de 3 de septiembre",
+      "boletin": "BOR (2018); la modificación en BOR núm. 173, de 5 de septiembre de 2024",
+      "url": "https://web.larioja.org/normativa?n=2500",
+      "objeto": "Reglamento ambiental autonómico vigente. Portal oficial: estado «Modificada», texto vigente en vigor desde el 27/09/2018 con versiones anteriores hasta el 05/09/2024. Es la pieza que faltaría para cerrar plazos internos de la evaluación ambiental riojana",
+      "verificacion": "fuente_secundaria",
+      "estado": "vigente",
+      "motivo_estado": "NO he podido leer su texto: la URL oficial de descarga en ias1.larioja.org devolvió error HTTP 500 en dos intentos. Su existencia, número, fecha y estado los tomo de la ficha oficial del portal de normativa de La Rioja"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "autorizacion_uso_suelo_no_urbanizable_cotur",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "estimatorio",
+      "norma": "l5_2006",
+      "articulo": "art. 53.7: «Transcurridos tres meses desde la solicitud de autorización ante la Comisión de Ordenación del Territorio y Urbanismo sin que haya recaído resolución expresa, la autorización se entenderá ESTIMADA por silencio administrativo siempre que conste la realización del trámite de información pública»",
+      "entregables": [
+        {
+          "nombre": "solicitud_ante_ayuntamiento",
+          "descripcion": "La solicitud se presenta ante el Ayuntamiento, que incorpora su informe y traslada el expediente completo a la COTUR. Si el Ayuntamiento entiende que la solicitud no se ajusta al planeamiento vigente, la deniega directamente sin remitirla",
+          "articulo": "arts. 53.3 y 53.4"
+        },
+        {
+          "nombre": "via_directa_a_cotur",
+          "descripcion": "Si transcurren 2 meses desde la presentación sin que el Ayuntamiento remita el expediente, el interesado puede solicitar directamente la autorización ante la COTUR",
+          "articulo": "art. 53.5"
+        },
+        {
+          "nombre": "informacion_publica_20_dias_bor",
+          "descripcion": "La COTUR somete el expediente a información pública mediante anuncio en el Boletín Oficial de La Rioja por plazo de VEINTE DÍAS",
+          "articulo": "art. 53.6"
+        },
+        {
+          "nombre": "licencia_municipal_posterior",
+          "descripcion": "El otorgamiento de la autorización no exime de la licencia municipal, que se otorgará después si el proyecto técnico se ajusta a la normativa municipal y sectorial",
+          "articulo": "art. 53.8"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_paisajistica",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l4_2025",
+      "articulo": "art. 24.9: «Transcurridos tres meses desde la solicitud de autorización ante el órgano competente en paisaje sin que haya recaído resolución expresa, la autorización se entenderá DESESTIMADA por silencio administrativo siempre que conste la realización del trámite de información pública»",
+      "entregables": [
+        {
+          "nombre": "estudio_integracion_paisajistica",
+          "descripcion": "Documento técnico obligatorio para toda petición de uso, actividad o proyecto autorizable en suelo no urbanizable y en suelo urbanizable no delimitado, y en todo caso para infraestructuras de nueva implantación con independencia de la magnitud de la obra. Contenido mínimo: estado del paisaje con análisis de cuenca visual, calidad y fragilidad, estudios de SINERGIAS con proyectos existentes o de previsible existencia, criterios y medidas de integración con análisis de alternativas y su impacto económico, soluciones contra la fragmentación, adecuación a las pendientes naturales evitando taludes sobre la rasante, permeabilidad para flora y fauna, criterios de accesibilidad a las explotaciones agrarias, escala cromática con ortofotos y justificación de la imposibilidad de alternativas con menor impacto paisajístico",
+          "articulo": "arts. 23.2, 23.3 y 23.6"
+        },
+        {
+          "nombre": "solicitud_ante_ayuntamiento",
+          "descripcion": "Se inicia ante el ayuntamiento donde se pretenda realizar el proyecto; si en 2 meses no remite el expediente, el interesado puede acudir directamente al órgano de paisaje. Si el ayuntamiento considera que no se ajusta al planeamiento vigente, deniega directamente",
+          "articulo": "arts. 24.1 y 24.2"
+        },
+        {
+          "nombre": "clasificacion_impacto",
+          "descripcion": "El órgano de paisaje informa si el proyecto es de elevado o de moderado impacto paisajístico",
+          "articulo": "art. 24.3"
+        },
+        {
+          "nombre": "informacion_publica_20_dias_bor",
+          "descripcion": "Información pública mediante anuncio en el Boletín Oficial de La Rioja por plazo de VEINTE DÍAS",
+          "articulo": "art. 24.4"
+        },
+        {
+          "nombre": "informe_vinculante_observatorio_paisaje",
+          "descripcion": "En proyectos de elevado impacto, informe preceptivo y VINCULANTE del Observatorio del Paisaje, y la resolución la firma el titular de la consejería; si además está en zona excluida del art. 14, la firma corresponde igualmente al consejero",
+          "articulo": "arts. 24.5 y 24.7"
+        },
+        {
+          "nombre": "excepcion_silencio_consejo_gobierno",
+          "descripcion": "El sentido desestimatorio puede exceptuarse a instancia del solicitante por acuerdo del Consejo de Gobierno, previos informes preceptivos y vinculantes de la dirección general de paisaje y del Observatorio, oído el ayuntamiento",
+          "articulo": "art. 24.6"
+        }
+      ]
+    },
+    {
+      "nombre": "publicacion_solicitud_y_competencia",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "d48_1998",
+      "articulo": "art. 5 (el plazo es de QUINCE DÍAS para solicitudes en competencia)",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "solicitud_inicial",
+          "descripcion": "Instancia con municipios afectados, superficie con coordenadas poligonales referidas a cartografía oficial, potencia bruta y producciones previstas, más documentación justificativa de la capacidad técnica y financiera",
+          "articulo": "art. 4"
+        },
+        {
+          "nombre": "documentacion_tecnica_15_dias",
+          "descripcion": "Finalizado el plazo de competencia, el solicitante dispone de otros quince días para presentar la documentación técnica del art. 6, incluido el plazo de ejecución del proyecto",
+          "articulo": "art. 6"
+        }
+      ]
+    },
+    {
+      "nombre": "informacion_publica_e_informes",
+      "orden": 2,
+      "plazo_legal_meses": null,
+      "silencio": "estimatorio",
+      "norma": "d48_1998",
+      "articulo": "art. 7.1 (información pública VEINTE DÍAS en el BOR; informes en VEINTE DÍAS; «se entenderá que todos los informes que no hayan sido emitidos en los plazos citados, tendrán carácter favorable»)",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "informe_unidad_instructora",
+          "descripcion": "Finalizada la información pública, la unidad administrativa instructora emite informe en veinte días sobre las alegaciones y los informes de otros organismos",
+          "articulo": "art. 7.2"
+        },
+        {
+          "nombre": "aceptacion_condiciones",
+          "descripcion": "Si procede imponer condiciones, se notifican al interesado, que dispone de diez días para aceptarlas pura y simplemente; recibida la aceptación se dicta resolución motivada en quince días",
+          "articulo": "art. 7.3"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_eolica",
+      "orden": 3,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "d48_1998",
+      "articulo": "art. 7.4: «el plazo para resolver el procedimiento se fija en seis meses a partir de la fecha de entrada de la solicitud en el registro del órgano competente y, transcurrido dicho plazo sin que se dicte resolución, se podrá entender desestimada la solicitud»",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": [
+        {
+          "nombre": "criterio_de_desempate",
+          "descripcion": "Cuando concurren varias solicitudes sobre una misma zona, la autorización se otorga al peticionario con mayor interés regional que asegure técnicamente una mejor relación entre producción energética y afección ambiental y un mayor impacto socioeconómico favorable",
+          "articulo": "art. 8"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_y_declaracion_utilidad_publica",
+      "orden": 3,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "ficha_at_pee",
+      "articulo": "Ficha oficial del trámite n=25324, apartados «Plazos» y «Más información». El plazo puede suspenderse cuando se precisen condicionados técnicos e informes preceptivos a emitir por otros organismos y empresas de servicios",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "informes_compatibilidad_urbanistica",
+          "descripcion": "Informes FAVORABLES de compatibilidad urbanística emitidos por los ayuntamientos afectados tanto por la planta como por la línea de evacuación",
+          "articulo": "ficha n=25324, apartado Requisitos"
+        },
+        {
+          "nombre": "permisos_acceso_conexion_concordantes",
+          "descripcion": "Permisos de acceso y conexión concordantes con las parcelas donde se ubica la instalación según proyecto registrado",
+          "articulo": "ficha n=25324, apartado Requisitos"
+        },
+        {
+          "nombre": "archivos_gis",
+          "descripcion": "Archivos GIS de la instalación, y en la autorización de explotación archivos GIS con la situación final",
+          "articulo": "ficha n=25324, apartado Requisitos"
+        },
+        {
+          "nombre": "mutuos_acuerdos_y_rbda",
+          "descripcion": "Mutuos acuerdos amistosos con los titulares de las parcelas afectadas y relación de bienes y derechos afectados en caso de DUP",
+          "articulo": "ficha n=25324, apartado Requisitos"
+        },
+        {
+          "nombre": "documentacion_ambiental",
+          "descripcion": "Documento ambiental si es EIA simplificada o Estudio de Impacto Ambiental si es ordinaria. La documentación debe recoger TODAS las infraestructuras necesarias para el funcionamiento autónomo, aunque su tramitación ante el órgano sustantivo se haga por expedientes o titulares diferentes",
+          "articulo": "ficha n=25324, apartados Requisitos y Documentación"
+        },
+        {
+          "nombre": "estudio_inundabilidad",
+          "descripcion": "Estudio de inundabilidad en su caso",
+          "articulo": "ficha n=25324, apartado Requisitos"
+        }
+      ]
+    },
+    {
+      "nombre": "acta_puesta_en_marcha_eolica",
+      "orden": 4,
+      "plazo_legal_meses": 6,
+      "silencio": "",
+      "norma": "d48_1998",
+      "articulo": "art. 9 (seis meses a partir del plazo de ejecución del proyecto propuesto por el solicitante; solo ampliable mediante solicitud motivada y resolución expresa; el incumplimiento no genera derecho a indemnización)",
+      "aplica_a": [
+        "EOL"
+      ],
+      "entregables": []
+    },
+    {
+      "nombre": "inscripcion_puesta_en_servicio",
+      "orden": 4,
+      "plazo_legal_meses": 1,
+      "silencio": "desestimatorio",
+      "norma": "ficha_at_pee",
+      "articulo": "Ficha oficial del trámite n=25324, apartado «Plazos»: «Para la inscripción de puesta en servicio de la instalación: 1 mes»",
+      "aplica_a": [
+        "FV",
+        "BESS"
+      ],
+      "entregables": [
+        {
+          "nombre": "certificado_instalacion_at_12e",
+          "descripcion": "Certificado de instalación modelo AT-12E, certificado final de obra, actas de inspección de Organismo de Control Autorizado, informes y protocolos de ensayos y pruebas, contrato de mantenimiento y certificado de instalación de baja tensión para servicios auxiliares",
+          "articulo": "ficha n=25324, apartado Requisitos"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_max_mw": 100,
+      "norma": "d48_1998",
+      "articulo": "art. 2: «Este Decreto será de aplicación a aquellas Instalaciones de Energía Eólica cuya potencia eléctrica instalada sea igual o inferior a 100 MVA» (el texto dice MVA, no MW)"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "FV",
+      "potencia_min_mw": 5,
+      "norma": "l4_2025",
+      "articulo": "art. 13.3.f): son AUTOMÁTICAMENTE proyectos de elevado impacto paisajístico «las instalaciones para la producción de energía eléctrica a partir de la energía solar que no se ubiquen en cubiertas y tejados y que tengan más de cinco megavatios de potencia instalada». Consecuencia: entran en juego las zonas excluidas del art. 14, la firma del consejero y el informe vinculante del Observatorio del Paisaje"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 15,
+      "norma": "l4_2025",
+      "articulo": "art. 13.3.e): elevado impacto paisajístico automático para los parques eólicos «que tengan cinco o más aerogeneradores, o que tengan más de quince megavatios de potencia instalada, o que se encuentren a menos de dos kilómetros de otro parque eólico en funcionamiento, en construcción, con autorización administrativa o con declaración de impacto ambiental». Los tres criterios son ALTERNATIVOS: basta uno"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "superficie_min_ha": 5,
+      "norma": "l4_2025",
+      "articulo": "art. 13.3.c): elevado impacto paisajístico automático para «cualquier actuación, no soterrada, que ocupe una superficie superior a cinco hectáreas», con excepciones tasadas (recursos hídricos para agricultura, regadíos, concentraciones parcelarias, repoblaciones con especies autóctonas y ciertos vertederos) entre las que NO figuran las renovables"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "norma": "l4_2025",
+      "articulo": "art. 13.3.d): elevado impacto paisajístico automático para «las líneas eléctricas aéreas con un voltaje igual o superior a sesenta y seis kilovoltios y una longitud superior a quince kilómetros», salvo repotenciación de líneas anteriores a la ley cuya altura útil final no supere los veinticinco metros. Alcanza a las líneas de evacuación"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "norma": "l4_2025",
+      "articulo": "art. 13.3.g): también son de elevado impacto «los proyectos que por sí solos directamente no concurren en alguno de los supuestos anteriores, pero sí lo hacen debido a su SINERGIA O ACUMULACIÓN con otros proyectos de la zona». Cláusula abierta: un proyecto por debajo de todos los umbrales puede caer igualmente"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "norma": "l4_2025",
+      "articulo": "art. 13.3.a): elevado impacto automático para las construcciones de altura superior a veinticinco metros. Un aerogenerador moderno supera siempre este umbral"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "norma": "l6_2017",
+      "articulo": "art. 9.2.a): La Rioja NO fija umbrales propios. La EIA, ordinaria o simplificada, se determina «en los términos previstos en la legislación aprobada por el Estado en materia de evaluación ambiental»"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "suelo",
+      "descripcion": "PROHIBICIÓN VIGENTE Y BLOQUEANTE. En suelo no urbanizable y en suelo urbanizable no delimitado que a su vez sea una singularidad paisajística, un paisaje singular, un paisaje sobresaliente, un paisaje protegido o un PAISAJE CULTURAL DEL VINO Y DEL VIÑEDO, el terreno se considera suelo de especial protección al paisaje y quedan expresamente prohibidas, entre otras, las «instalaciones o construcciones industriales de producción de energía, plantas solares fotovoltaicas y parques eólicos» (apartado 6.º). ÚNICA EXCEPCIÓN literal: «No será de aplicación esta disposición transitoria a todos aquellos usos y actividades autorizables o autorizables con condicionado que hayan sido declarados de interés general, en el ejercicio de sus competencias, por el Estado o el Gobierno de La Rioja». Rige «en tanto no se desarrolle reglamentariamente esta ley». Superó el control del TC (STC 44/2026, fallo 2.º) para proyectos de competencia autonómica",
+      "bloqueante": true,
+      "norma": "l4_2025",
+      "articulo": "disposición transitoria segunda, apartado 6.º"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "En los mismos suelos de especial protección al paisaje queda prohibida la «infraestructura de transporte y distribución de energía en los términos definidos en el artículo 23.e) de la Directriz de Protección del Suelo No Urbanizable de La Rioja aprobada por el Decreto 18/2019, de 17 de mayo, excepto la repotenciación de líneas existentes con anterioridad a la entrada en vigor de la presente ley que impliquen que la altura útil final de los modificados no supere los veinticinco metros medidos desde el terreno». Alcanza a las líneas de evacuación, no solo a la planta",
+      "valor": 25,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "l4_2025",
+      "articulo": "disposición transitoria segunda, apartado 5.º"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "ZONAS EXCLUIDAS para la instalación de proyectos de elevado impacto paisajístico: a) paisajes relevantes; b) espacios naturales protegidos de la Ley 2/2023 de biodiversidad y patrimonio natural de La Rioja; c) áreas de vegetación singular (VS) según la DPSNUR; d) zonas húmedas (ZH); e) riberas de interés ecológico o ambiental (RR); f) bienes de interés cultural, INCLUIDO EL CAMINO DE SANTIAGO FRANCÉS, de la Ley 7/2004; g) vías pecuarias de la Ley 3/1995; h) yacimientos arqueológicos; i) parajes geomorfológicos singulares de interés paisajístico o faunístico (PG); j) montes de utilidad pública; k) puntos a una distancia mínima de un kilómetro de núcleos urbanos; l) concentraciones parcelarias, regadíos y secanos de alta productividad. ÚNICA SALIDA: el Consejo de Gobierno puede autorizar la implantación excepcional tras solicitud motivada, siempre que el proyecto esté integrado en una planificación de interés nacional o regional y obtenga informes favorables de la dirección general de paisaje y del Observatorio del Paisaje",
+      "bloqueante": true,
+      "norma": "l4_2025",
+      "articulo": "art. 14.1, con la salvedad del art. 14.2"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Distancia mínima a núcleos urbanos: los puntos situados a menos de un kilómetro de un núcleo urbano son zona excluida para proyectos de elevado impacto paisajístico. Redacción literal de la ley: «Puntos a una distancia mínima de un kilómetro de núcleos urbanos»",
+      "valor": 1000,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "l4_2025",
+      "articulo": "art. 14.1.k)"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Concentraciones parcelarias, regadíos y secanos de alta productividad son zona excluida para proyectos de elevado impacto paisajístico. En una comunidad de fuerte peso agrario esto retira del mapa buena parte del suelo llano y accesible",
+      "bloqueante": true,
+      "norma": "l4_2025",
+      "articulo": "art. 14.1.l)"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Estudio de Integración Paisajística exigible EN TODO CASO a las infraestructuras de nueva implantación y a la modificación y adecuación de las existentes, con independencia de la magnitud de la obra, «que deberá ser INFORMADO FAVORABLEMENTE por el órgano competente en materia de paisaje». El informe favorable es condición para seguir",
+      "bloqueante": true,
+      "norma": "l4_2025",
+      "articulo": "art. 23.6"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "El Estudio de Paisaje del art. 22 NO se exige a un proyecto de generación: recae sobre PLANES Y PROGRAMAS sometidos a evaluación ambiental estratégica cuya elaboración y aprobación venga exigida por disposición legal o reglamentaria o por acuerdo del Consejo de Gobierno de La Rioja. Un proyecto renovable solo lo arrastraría si necesitase aprobar o modificar un plan. No tiene plazo propio: se integra en el procedimiento de EAE. El inciso relativo al Consejo de Ministros fue anulado por la STC 44/2026",
+      "bloqueante": false,
+      "norma": "l4_2025",
+      "articulo": "art. 22.3, en la redacción resultante de la STC 44/2026"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Fianza del 2% del presupuesto de las instalaciones, a constituir en el plazo de un mes desde el otorgamiento de la autorización, en la Tesorería de la Administración Pública de la Comunidad Autónoma de La Rioja, en cualquiera de las formas admisibles en derecho. Se devuelve a solicitud del interesado una vez finalizada la actividad del parque. Va unida a la obligación del art. 11 de restituir los terrenos a su estado original",
+      "tecnologia": "EOL",
+      "valor": 2,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "d48_1998",
+      "articulo": "art. 10"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "En eólica, si concurren varias solicitudes sobre una misma zona se confrontan y gana el peticionario con mayor interés regional que asegure técnicamente mejor relación entre producción energética y afección ambiental y mayor impacto socioeconómico favorable. Es un procedimiento de concurrencia, no de simple prelación temporal",
+      "tecnologia": "EOL",
+      "bloqueante": false,
+      "norma": "d48_1998",
+      "articulo": "arts. 5 y 8"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Informes FAVORABLES de compatibilidad urbanística de los ayuntamientos afectados tanto por la planta como por la línea de evacuación, exigidos como requisito de entrada del expediente de autorización administrativa",
+      "bloqueante": true,
+      "norma": "ficha_at_pee",
+      "articulo": "ficha oficial del trámite n=25324, apartado Requisitos"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "En suelo no urbanizable puede autorizarse la conexión privada a redes públicas de servicios e infraestructuras para las actividades y usos autorizables de utilidad pública o vinculados a una actividad económica, justificando que la afección ambiental de la conexión es inferior a la dotación autónoma, garantizando la capacidad de las redes y con todos los gastos por cuenta del promotor. «La dotación de infraestructuras y servicios no alterará la clasificación de suelo». Novedad de la Ley 9/2025, de 29 de diciembre",
+      "bloqueante": false,
+      "norma": "l5_2006",
+      "articulo": "disposición adicional decimotercera, y disposición transitoria novena para las ya autorizadas"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": null,
+    "informe_simplificada_meses": null,
+    "norma": "l6_2017",
+    "nota": "La Rioja NO fija plazos ni umbrales autonómicos propios de evaluación de impacto ambiental: el art. 9.2.a) de la Ley 6/2017 remite a la legislación estatal (Ley 21/2013), cuyos plazos no se reproducen aquí por indicación expresa. El órgano ambiental es la Administración General de la Comunidad Autónoma (art. 11.2) y la EIA es vinculante para la autoridad local, que no puede exigir además licencia ambiental (art. 10.3). NO he podido leer el Decreto 29/2018, reglamento de desarrollo del título I de la Ley 6/2017 modificado por el Decreto 26/2024, que es donde podrían estar plazos internos autonómicos: la URL oficial de descarga devolvió error 500. Este es el único hueco real que dejo abierto en La Rioja."
+  },
+  "notas": "CONFIRMADO leyendo el texto oficial: el Decreto 48/1998 completo desde el PDF oficial del portal de normativa de La Rioja (texto vigente, con la nota final «Afectado-por: Decreto 25/2002, de 3 de mayo»), los arts. 45 a 57 de la Ley 5/2006 consolidada a 30/12/2025, la Ley 4/2025 del paisaje consolidada a 07/07/2026 (arts. 13 a 28 y todas sus disposiciones), el fallo íntegro y los FFJJ 9 y siguientes de la STC 44/2026 desde el BOE, la Ley 1/2024 consolidada con su nota de derogación, y los arts. 9 a 11 y la disposición derogatoria de la Ley 6/2017. RESPUESTA DIRECTA A LAS DOS PREGUNTAS SOBRE PAISAJE: (1) de la STC 44/2026 queda vigente TODO salvo el inciso «o por acuerdo del Consejo de Ministros» del art. 22.3; los arts. 13.3, 14, 23.6, 24, 28 y la DT 2.ª sobreviven con interpretación conforme, cuyo único efecto es que no se aplican a proyectos de competencia ESTATAL, de modo que en el segmento de grid-core (menos de 50 MW, sin conexión a transporte) se aplican enteros. (2) El ESTUDIO DE PAISAJE del art. 22 NO es exigible a un proyecto renovable: es para planes y programas sometidos a EAE y carece de plazo propio. Lo exigible a un proyecto es el ESTUDIO DE INTEGRACIÓN PAISAJÍSTICA del art. 23, obligatorio en suelo no urbanizable y urbanizable no delimitado (art. 23.2) y en todo caso para infraestructuras de nueva implantación con informe favorable vinculante (art. 23.6); su plazo es el del procedimiento del art. 24: TRES MESES con silencio DESESTIMATORIO. HALLAZGO MÁS IMPORTANTE PARA GRID-CORE: la DT 2.ª de la Ley 4/2025 PROHÍBE hoy plantas solares fotovoltaicas, parques eólicos e instalaciones industriales de producción de energía en todo suelo no urbanizable o urbanizable no delimitado que sea paisaje cultural del vino y del viñedo, singularidad paisajística, paisaje singular, sobresaliente o protegido, salvo declaración de interés general por el Estado o el Gobierno de La Rioja, y esa prohibición rige mientras no se desarrolle reglamentariamente la ley. En la Rioja vitivinícola esto es un filtro previo antes de cualquier análisis de capacidad de red. SEGUNDO HALLAZGO: los dos silencios autonómicos van EN SENTIDO OPUESTO, positivo el urbanístico del art. 53.7 de la Ley 5/2006 y negativo el paisajístico del art. 24.9 de la Ley 4/2025, con lo que el paisaje manda en la práctica. PLAZOS SUB-MENSUALES no expresables en meses enteros: información pública de 20 días en el BOR tanto en el art. 53.6 de la Ley 5/2006 como en el art. 24.4 de la Ley 4/2025 y en el art. 7.1 del Decreto 48/1998; 15 días para solicitudes en competencia y otros 15 para documentación técnica en eólica (arts. 5 y 6); 20 días para los informes sectoriales en eólica, con silencio favorable; 10 días para aceptar condiciones y 15 para dictar resolución (art. 7.3); 2 meses de espera al ayuntamiento antes de acudir directamente a la COTUR o al órgano de paisaje. LO QUE NO PUDE VERIFICAR: no leí el Decreto 18/2019 (DPSNUR) ni el Decreto 29/2018 con su modificación por el Decreto 26/2024, porque sus URLs de descarga en ias1.larioja.org devolvieron error 500; ambos son necesarios para cerrar el catálogo exacto de usos autorizables en suelo no urbanizable y los eventuales plazos internos de la evaluación ambiental riojana. El plazo de 6 meses con silencio negativo para FV y BESS procede de la ficha oficial del trámite, que expresamente se declara orientativa y no vinculante: conviene confirmarlo con el Servicio de Industria antes de fijarlo en el modelo. CONFIRMADO que La Rioja NO tiene canon urbanístico: la Ley 5/2006 no lo contempla en el régimen de autorización de usos en suelo no urbanizable."
+}

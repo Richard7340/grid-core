@@ -1,0 +1,462 @@
+{
+  "comunidad": "Islas Baleares",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-18",
+  "normas": [
+    {
+      "clave": "l10_2019",
+      "titulo": "Ley 10/2019, de 22 de febrero, de cambio climático y transición energética",
+      "boletin": "BOIB núm. 27, de 02/03/2019 (consolidado, última actualización publicada el 09/10/2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5579",
+      "objeto": "Núcleo del régimen balear. Art. 45: las renovables son uso compatible con los propios del suelo rústico de régimen común. Art. 46: los planes territoriales insulares DEBEN delimitar zonas de desarrollo prioritario, donde las renovables son uso admitido de aplicación directa. Art. 48.3: no exige declaración de interés general en esas zonas ni en varios supuestos más. Art. 48.5: declara los proyectos renovables inversiones de interés autonómico. Art. 49.6: participación local obligatoria desde 5 MW. Art. 54: exenciones de cómputo urbanístico. DA 10ª: efectos de la declaración de utilidad pública.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l13_2012",
+      "titulo": "Ley 13/2012, de 20 de noviembre, de medidas urgentes para la activación económica en materia de industria y energía, nuevas tecnologías, residuos, aguas, otras actividades y medidas tributarias",
+      "boletin": "BOIB núm. 177, de 29/11/2012 (consolidado, última actualización 13/12/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-355",
+      "objeto": "Art. 2.1: declara de utilidad pública ex lege las instalaciones de generación, transporte y distribución a efectos expropiatorios. Art. 2.3: permite a las renovables pedir el RECONOCIMIENTO de utilidad pública a efectos de la declaración de interés general del art. 24.2 de la Ley 6/1997, «sin que, en caso de inversiones en materia de energías renovables, sea aplicable la prestación compensatoria por usos y aprovechamientos excepcionales, recogida en el artículo 17». Art. 3: el ÚNICO procedimiento propiamente balear, con información pública en el BOIB, informes del consejo insular y de los ayuntamientos en 30 días máximo cuyo silencio implica CONFORMIDAD, y un mes de alegaciones a titulares de bienes afectados.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente",
+      "motivo_estado": "VIGENTE, pero su art. 2.3 queda SIN EFECTO desde el 14/06/2026 para generación no fósil y almacenamiento stand-alone en suelo rústico, por la disposición transitoria cuarta de la Ley 4/2026"
+    },
+    {
+      "clave": "l6_1997",
+      "titulo": "Ley 6/1997, de 8 de julio, del suelo rústico de las Illes Balears",
+      "boletin": "BOIB núm. 88, de 15/07/1997 (consolidado)",
+      "url": "https://www.boe.es/eli/es-ib/l/1997/07/08/6/con",
+      "objeto": "Art. 17.4: prestación compensatoria del 10% del importe de los costes de inversión de la implantación efectiva, EXCLUIDA la correspondiente a maquinaria y equipos, devengada en el momento de la concesión de la licencia municipal; los municipios pueden fijar cuantías inferiores por ordenanza. Art. 24.1.c): los centros de producción de energía eléctrica, incluidas las renovables, son actividad relacionada con infraestructuras públicas. Art. 24.2: si no están previstas en el planeamiento hace falta declaración previa de interés general, salvo que la aprobación del proyecto la lleve implícita por legislación específica. Art. 37: procedimiento de la declaración de interés general.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l12_2016",
+      "titulo": "Ley 12/2016, de 17 de agosto, de evaluación ambiental de las Illes Balears",
+      "boletin": "BOIB núm. 106, de 20/08/2016 (consolidado)",
+      "url": "https://www.boe.es/eli/es-ib/l/2016/08/17/12/con",
+      "objeto": "UMBRALES PROPIOS de evaluación de impacto ambiental en sus anexos 1 y 2, mucho más bajos que los estatales y modulados por las zonas de aptitud del Plan Director Sectorial Energético y por las zonas aptas del plan territorial insular. Art. 17.6: plazos propios (2 meses para consultas previas y documento de alcance, 6 meses para el estudio y la información pública, 3 meses prorrogables 1 para la declaración de impacto ambiental). Art. 17.4: el estudio debe llevar anexo de incidencia paisajística y anexo de impacto sobre consumo energético, punta de demanda, emisiones y vulnerabilidad climática. Art. 18.2: en proyectos sometidos a interés general o utilidad pública, el órgano sustantivo es el que aprueba esa declaración.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l4_2026",
+      "titulo": "Ley 4/2026, de 11 de junio, de medidas urgentes para acelerar proyectos estratégicos que contribuyan a la transformación económica de las Illes Balears y de otras medidas de simplificación y racionalización administrativas",
+      "boletin": "BOIB núm. 74, de 13/06/2026; BOE núm. 173, de 17/07/2026. En vigor el 14/06/2026",
+      "url": "https://www.boe.es/eli/es-ib/l/2026/06/11/4/con",
+      "objeto": "EL CAMBIO MÁS IMPORTANTE DE TODO EL BLOQUE BALEAR. Su disposición transitoria cuarta impone una MORATORIA: hasta que el Plan director sectorial energético incorpore una nueva ordenación territorial de renovables y almacenamiento, quedan sin efecto, para generación eléctrica de fuentes no fósiles y almacenamiento stand-alone en suelo rústico, el art. 2.3 de la Ley 13/2012 y el segundo párrafo del art. 43.1 de la Ley 10/2019. No es retroactiva y excluye los proyectos con permisos de acceso y conexión anteriores, el autoconsumo y las repotenciaciones e hibridaciones. Plazo máximo de 2 años para aprobar la nueva ordenación. Su disposición derogatoria única.1.a) DEROGA la Ley 4/2010, y su nuevo régimen de proyectos estratégicos excluye expresamente lo vinculado en exclusiva a generación, distribución o almacenamiento de energía renovable.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l4_2010",
+      "titulo": "Ley 4/2010, de 16 de junio, de medidas urgentes para el impulso de la inversión en las Illes Balears",
+      "boletin": "BOIB núm. 94, de 22/06/2010",
+      "url": "https://www.boe.es/eli/es-ib/l/2010/06/16/4/con",
+      "objeto": "Era el motor de la vía rápida: art. 6, reducción A LA MITAD de los plazos ordinarios de trámite de los procedimientos previstos en la normativa balear; art. 7, reducción a la mitad de los plazos de planeamiento y de otorgamiento de licencias; art. 8, reducción a la mitad de los plazos de los procedimientos medioambientales, sin perjuicio de los de la legislación básica estatal. El art. 48.5 de la Ley 10/2019 remite a estos artículos y SIGUE HACIÉNDOLO.",
+      "verificacion": "texto_boletin",
+      "estado": "derogada",
+      "motivo_estado": "Derogada por la disposición derogatoria única.1.a) de la Ley 4/2026, de 11 de junio, con efectos desde el 14/06/2026. El art. 48.5 de la Ley 10/2019 quedó remitiendo a una ley derogada"
+    },
+    {
+      "clave": "l7_2024",
+      "titulo": "Ley 7/2024, de 11 de diciembre, de medidas urgentes de simplificación y racionalización administrativas de las administraciones públicas de las Illes Balears",
+      "boletin": "BOIB de 13/12/2024, en vigor el 14/12/2024; BOE núm. 15, de 17/01/2025",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-720",
+      "objeto": "Última reforma de fondo antes de la moratoria: sus arts. 25 y 26 dan la redacción vigente a los arts. 2.4 y 3 de la Ley 13/2012 y a los arts. 43, 48.2, 48.4 y 54 de la Ley 10/2019. Tramitó como ley el Decreto-ley 3/2024, de 24 de mayo, de idéntico título.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl3_2024",
+      "titulo": "Decreto-ley 3/2024, de 24 de mayo, de medidas urgentes de simplificación y racionalización administrativas de las administraciones públicas de las Illes Balears",
+      "boletin": "BOIB de 28/05/2024, en vigor el 29/05/2024; BOE núm. 198, de 16/08/2024",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-16940",
+      "objeto": "Antecedente directo de la Ley 7/2024, con las mismas modificaciones de la Ley 13/2012 y de la Ley 10/2019. Se cita con frecuencia en documentación de proyectos tramitados en 2024.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl6_2025",
+      "titulo": "Decreto-ley 6/2025, de 5 de septiembre, de medidas urgentes para acelerar proyectos estratégicos que contribuyan a la transformación económica de las Illes Balears",
+      "boletin": "BOIB núm. 119, de 06/09/2025, en vigor el 07/09/2025",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOIB-i-2025-90220",
+      "objeto": "Añadió a la Ley 10/2019 un art. 45 bis sobre implantación de zonas de aceleración de renovables en las Illes Balears y principios generales de actuación. Sigue circulando en notas de mercado como si fuera derecho vivo: NO LO ES.",
+      "verificacion": "ficha_oficial",
+      "estado": "derogada",
+      "motivo_estado": "No convalidado por el Parlamento de las Illes Balears en el pleno de 30/09/2025 y derogado por Resolución publicada en el BOIB núm. 134, de 09/10/2025 (BOIB-i-2025-90242). El art. 45 bis de la Ley 10/2019 figura en el texto consolidado como «Sin efecto»"
+    },
+    {
+      "clave": "d96_2005",
+      "titulo": "Decreto 96/2005, de 23 de septiembre, por el que se aprueba definitivamente la revisión del Plan Director Sectorial Energético de las Illes Balears",
+      "boletin": "BOIB de 2005",
+      "url": "https://www.boe.es/eli/es-ib/l/2016/08/17/12/con",
+      "objeto": "Fija las ZONAS DE APTITUD ALTA Y MEDIA que disparan los umbrales de evaluación ambiental de los anexos 1 y 2 de la Ley 12/2016, y sus arts. 25, 26.5 y 26.6 concentran los efectos de la declaración de utilidad pública según el art. 2.5 de la Ley 13/2012 y la DA 10ª de la Ley 10/2019. Es la norma que debe incorporar la nueva ordenación territorial de renovables y almacenamiento tras la moratoria de 2026.",
+      "verificacion": "fuente_secundaria",
+      "estado": "vigente",
+      "motivo_estado": "NO he leído su texto: solo lo he leído CITADO dentro de la Ley 13/2012, la Ley 10/2019 y la Ley 12/2016. Sus zonas de aptitud son determinantes para calcular la EIA y hay que verificarlas antes de usarlas"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "reconocimiento_de_utilidad_publica_o_interes_autonomico_energetico",
+      "orden": 0,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "l13_2012",
+      "articulo": "arts. 2.3, 2.4 y 3",
+      "entregables": [
+        {
+          "nombre": "solicitud_con_documentacion_tecnica",
+          "descripcion": "Solicitud ante la dirección general competente en materia de energía con la documentación técnica que fije orden del consejero",
+          "articulo": "art. 3.1.a)"
+        },
+        {
+          "nombre": "informacion_publica_conjunta",
+          "descripcion": "Anuncio en el BOIB relativo a la autorización administrativa, la utilidad pública o el interés autonómico energético, publicando en web toda la información del expediente. Esta información pública es SUFICIENTE para los trámites de autorización administrativa previa y de construcción",
+          "articulo": "art. 3.1.c).1º"
+        },
+        {
+          "nombre": "informes_del_consell_y_ayuntamientos",
+          "descripcion": "Informe preceptivo del consejo insular y de los ayuntamientos sobre conformidad u oposición al proyecto, en 30 días máximo; la falta de emisión en plazo se entiende como CONFORMIDAD",
+          "articulo": "art. 3.1.c).2º"
+        },
+        {
+          "nombre": "audiencia_a_titulares_afectados",
+          "descripcion": "Comunicación a los titulares de bienes y derechos afectados con un mes para alegar desde la notificación",
+          "articulo": "art. 3.1.c).3º"
+        },
+        {
+          "nombre": "efecto_de_interes_general_y_exencion",
+          "descripcion": "El reconocimiento implica la declaración de interés general del art. 24.2 de la Ley 6/1997 y, en inversiones de renovables, la NO aplicación de la prestación compensatoria del art. 17. SUSPENDIDO por la Ley 4/2026 para lo nuevo en rústico",
+          "articulo": "art. 2.3 y DA 10ª de la Ley 10/2019"
+        }
+      ]
+    },
+    {
+      "nombre": "declaracion_de_interes_general_en_suelo_rustico",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "",
+      "norma": "l6_1997",
+      "articulo": "arts. 26 y 37",
+      "entregables": [
+        {
+          "nombre": "inicio_ante_el_ayuntamiento",
+          "descripcion": "El procedimiento lo inicia el interesado ante el ayuntamiento, que lo remite al órgano del consejo insular que deba declararlo junto con un informe municipal razonado",
+          "articulo": "art. 37.1"
+        },
+        {
+          "nombre": "informacion_publica_15_dias",
+          "descripcion": "Información pública de quince días mediante anuncio en el BOIB y en el punto de acceso electrónico, e informe de los organismos y administraciones competentes en idéntico plazo",
+          "articulo": "art. 37.2"
+        },
+        {
+          "nombre": "plazo_de_tres_meses_para_los_tramites",
+          "descripcion": "Los trámites deben sustanciarse en 3 meses desde la iniciación, salvo interrupciones derivadas de normativa específica; después el órgano competente resuelve de forma motivada. La ley NO fija sentido del silencio",
+          "articulo": "art. 37.3"
+        },
+        {
+          "nombre": "caducidad_por_no_pedir_licencia",
+          "descripcion": "Otorgada la declaración, la licencia municipal debe solicitarse en un plazo máximo de SEIS MESES desde su notificación; si no, se inicia expediente de caducidad de la declaración",
+          "articulo": "art. 37.4"
+        },
+        {
+          "nombre": "supuestos_exentos",
+          "descripcion": "NO necesitan declaración de interés general las renovables en zonas de desarrollo prioritario, las que determine el Plan Director Sectorial Energético, las incluidas y delimitadas con detalle suficiente en un instrumento de planeamiento urbanístico o territorial, las de autoconsumo en edificaciones legales en rústico y las de autosuficiencia de explotaciones agrarias",
+          "articulo": "art. 48.3 de la Ley 10/2019"
+        }
+      ]
+    },
+    {
+      "nombre": "evaluacion_de_impacto_ambiental",
+      "orden": 1,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l12_2016",
+      "articulo": "arts. 17.6 y 25",
+      "entregables": [
+        {
+          "nombre": "documento_de_alcance",
+          "descripcion": "Consultas previas y elaboración del documento de alcance en 2 meses",
+          "articulo": "art. 17.6"
+        },
+        {
+          "nombre": "estudio_de_impacto_ambiental",
+          "descripcion": "6 meses desde la comunicación del documento de alcance para elaborar el estudio y realizar la información pública y las consultas",
+          "articulo": "art. 17.6"
+        },
+        {
+          "nombre": "anexo_de_incidencia_paisajistica",
+          "descripcion": "Documento balear adicional obligatorio: identifica el paisaje afectado, los efectos y las medidas protectoras, correctoras o compensatorias",
+          "articulo": "art. 17.4"
+        },
+        {
+          "nombre": "anexo_de_consumo_energetico_y_clima",
+          "descripcion": "Segundo documento balear adicional: estudio del impacto directo e inducido sobre el consumo energético, la punta de demanda y las emisiones de gases de efecto invernadero, y la vulnerabilidad ante el cambio climático",
+          "articulo": "art. 17.4"
+        },
+        {
+          "nombre": "informe_del_organo_de_energia",
+          "descripcion": "En proyectos con incremento significativo del consumo energético, informe preceptivo y determinante del órgano competente en materia de energía",
+          "articulo": "art. 17.7"
+        },
+        {
+          "nombre": "declaracion_de_impacto_ambiental",
+          "descripcion": "Análisis técnico y formulación de la DIA en 3 meses desde la recepción del expediente completo, prorrogables por un mes justificado. En ningún caso la falta de emisión equivale a evaluación favorable",
+          "articulo": "arts. 17.6 y 25"
+        }
+      ]
+    },
+    {
+      "nombre": "autorizacion_administrativa_previa",
+      "orden": 2,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "l10_2019",
+      "articulo": "art. 48.1",
+      "entregables": [
+        {
+          "nombre": "competencia",
+          "descripcion": "Corresponde a la dirección general competente en materia de energía, salvo las excepciones de la legislación sectorial",
+          "articulo": "art. 48.1"
+        },
+        {
+          "nombre": "excepciones",
+          "descripcion": "No se exige autorización previa ni de construcción a las instalaciones renovables aisladas, al autoconsumo sin excedentes, a la producción conectada con excedentes según la normativa estatal, ni a la pequeña potencia que determine el Plan Director Sectorial Energético",
+          "articulo": "art. 48.2"
+        },
+        {
+          "nombre": "evacuacion_integrada",
+          "descripcion": "A efectos de tramitación y autorización, las instalaciones de evacuación se consideran parte integrante de la instalación renovable. En rústico discurrirán preferentemente por caminos públicos o privados o zonas públicas",
+          "articulo": "art. 48.4"
+        }
+      ]
+    },
+    {
+      "nombre": "aprobacion_del_proyecto_de_ejecucion_y_construccion",
+      "orden": 3,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l10_2019",
+      "articulo": "art. 48.1 (plazo tomado de la ficha oficial de la ventanilla de renovables de la CAIB, no de un texto legal balear)",
+      "entregables": [
+        {
+          "nombre": "solicitud_de_aprobacion_del_proyecto",
+          "descripcion": "Antes de iniciar las obras, en el plazo que fije la resolución de autorización administrativa, salvo tramitación simultánea",
+          "articulo": "paso 10 de la ventanilla de tramitación de renovables de la CAIB"
+        }
+      ]
+    },
+    {
+      "nombre": "licencia_urbanistica_municipal",
+      "orden": 4,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "l6_1997",
+      "articulo": "arts. 35.3 y 37.4",
+      "entregables": [
+        {
+          "nombre": "certificado_previo_de_la_administracion_competente",
+          "descripcion": "En actividades relacionadas con infraestructuras públicas, la solicitud debe incorporar certificado de la administración competente sobre el cumplimiento del art. 24",
+          "articulo": "art. 35.2"
+        },
+        {
+          "nombre": "prestacion_compensatoria",
+          "descripcion": "Se devenga con la concesión de la licencia: 10% de los costes de inversión de la implantación efectiva, excluida la de maquinaria y equipos",
+          "articulo": "art. 17.4"
+        },
+        {
+          "nombre": "plazo_de_resolucion",
+          "descripcion": "La Ley 6/1997 remite al plazo de la normativa general reguladora de los usos, obras y actividades, sin fijar uno propio",
+          "articulo": "arts. 34.2, 35.3 y 37.4"
+        }
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 1,
+      "norma": "l12_2016",
+      "articulo": "anexo 1, grupo 3, apartado 11, segundo guion (instalaciones de más de 1 MW fuera de zona de aptitud alta del PDS energético o de zona apta del plan territorial insular)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "EOL",
+      "norma": "l12_2016",
+      "articulo": "anexo 1, grupo 3, apartado 11, primer guion (más de seis aerogeneradores en zona de aptitud alta del PDS energético o en zona definida como apta por el plan territorial insular)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "EOL",
+      "potencia_min_mw": 0.1,
+      "potencia_max_mw": 1,
+      "norma": "l12_2016",
+      "articulo": "anexo 2, grupo 2, apartado 5 (instalaciones de más de 100 kW, incluidos tendidos de conexión y accesos)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 20,
+      "norma": "l12_2016",
+      "articulo": "anexo 1, grupo 3, apartado 12, primer guion (rústico en zona apta del plan territorial insular y en zona de aptitud alta del PDS energético)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 10,
+      "norma": "l12_2016",
+      "articulo": "anexo 1, grupo 3, apartado 12, segundo guion (rústico en zona de aptitud media del PDS energético)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 2,
+      "norma": "l12_2016",
+      "articulo": "anexo 1, grupo 3, apartado 12, tercer guion (rústico fuera de zonas de aptitud alta o media)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "tecnologia": "FV",
+      "superficie_min_ha": 0.1,
+      "norma": "l12_2016",
+      "articulo": "anexo 1, grupo 3, apartado 12, cuarto guion (más de 1.000 m² en suelo rústico protegido)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "superficie_min_ha": 4,
+      "superficie_max_ha": 20,
+      "norma": "l12_2016",
+      "articulo": "anexo 2, grupo 2, apartado 6, primer guion (rústico en zona apta del PTI y de aptitud alta del PDS)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "superficie_min_ha": 2,
+      "superficie_max_ha": 10,
+      "norma": "l12_2016",
+      "articulo": "anexo 2, grupo 2, apartado 6, segundo guion (rústico en zona de aptitud media del PDS)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "superficie_min_ha": 1,
+      "superficie_max_ha": 2,
+      "norma": "l12_2016",
+      "articulo": "anexo 2, grupo 2, apartado 6, tercer guion (excepto cubiertas y zonas aptas del PTI)"
+    },
+    {
+      "consecuencia": "eia_simplificada",
+      "tecnologia": "FV",
+      "superficie_min_ha": 0.01,
+      "superficie_max_ha": 0.1,
+      "norma": "l12_2016",
+      "articulo": "anexo 2, grupo 2, apartado 6, cuarto guion (más de 100 m² en suelo rústico protegido)"
+    },
+    {
+      "consecuencia": "eia_ordinaria",
+      "norma": "l12_2016",
+      "articulo": "anexo 1, grupo 3, apartados 6, 7 y 8: subestaciones de transformación a partir de 10 MW en suelo rústico; líneas de 15 a 66 kV en rústico con calificación ANEI o ARIP, espacios naturales protegidos o espacios de relevancia ambiental; y líneas de 66 kV o más a partir de 500 m de longitud"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "MORATORIA VIGENTE DESDE EL 14/06/2026. Para instalaciones de producción eléctrica a partir de fuentes no fósiles y de almacenamiento eléctrico independiente (stand-alone) situadas en SUELO RÚSTICO quedan sin efecto el art. 2.3 de la Ley 13/2012 y el segundo párrafo del art. 43.1 de la Ley 10/2019, hasta que se incorpore una nueva ordenación territorial de renovables y almacenamiento al Plan director sectorial energético. No es retroactiva. Quedan EXCLUIDOS de la moratoria los proyectos con permisos de acceso y conexión concedidos antes del 14/06/2026, las instalaciones de autoconsumo y las repotenciaciones e hibridaciones de instalaciones existentes",
+      "bloqueante": true,
+      "norma": "l4_2026",
+      "articulo": "disposición transitoria cuarta, apartados 1, 2 y 3",
+      "vigente_hasta": "2028-06-14"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "ZONIFICACIÓN INSULAR VINCULANTE. Los planes territoriales insulares deben delimitar las zonas de desarrollo prioritario, en cualquier tipo de suelo, donde las renovables tienen la consideración de USO ADMITIDO de aplicación directa que el planeamiento urbanístico debe respetar. Los criterios legales de delimitación incluyen la baja productividad agraria, la disponibilidad o proximidad de capacidad de red y el respeto a las normas de aplicación directa del art. 68 de la Ley 12/2017. La consejería de cambio climático emite informe VINCULANTE previo. En Formentera lo hace un Plan especial regulador de la implantación de infraestructuras energéticas",
+      "bloqueante": true,
+      "norma": "l10_2019",
+      "articulo": "art. 46, apartados 1 a 5"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "VÍA PROVISIONAL AGOTADA. Mientras el plan territorial insular no delimitara las zonas de desarrollo prioritario, y por un plazo máximo de DOS AÑOS desde su entrada en vigor, tenían esa consideración el suelo urbano o urbanizable de uso no residencial, turístico ni dotacional y todo el rústico común salvo el forestal (SRG-F) o de áreas de interés agrario, en zonas de aptitud alta del PDS. Solo cabían instalaciones de hasta 10 hectáreas en Mallorca y 5 en Ibiza, y quedaba fuera todo el rústico protegido. Bajo ese régimen bastaba la licencia urbanística municipal, salvo en potencia superior a 100 kW",
+      "superficie_max_ha": 10,
+      "bloqueante": false,
+      "norma": "l10_2019",
+      "articulo": "disposición transitoria sexta, añadida por la disposición final 4.7 del Decreto-ley 4/2022",
+      "vigente_hasta": "2024-03-31"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Participación local OBLIGATORIA cuando el proyecto de generación renovable esté ubicado en el suelo y tenga potencia igual o superior a 5 MW: hay que ofrecer al menos el 20% de la propiedad del proyecto, o su financiación mediante instrumentos de deuda, a personas físicas o jurídicas, públicas o privadas, radicadas en el municipio o en los limítrofes. Si se vehicula en sociedad, es el 20% de la sociedad vehicular, y si son varias, del conjunto del valor nominal. Si no se agota el 20%, la oferta se amplía a los municipios limítrofes y después a toda la comunidad autónoma",
+      "potencia_min_mw": 5,
+      "valor": 20,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l10_2019",
+      "articulo": "art. 49, apartados 2, 3 y 6"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "PRESTACIÓN COMPENSATORIA POR USOS Y APROVECHAMIENTOS EXCEPCIONALES: 10% del importe de los costes de inversión de la implantación efectiva, EXCLUIDA la correspondiente a maquinaria y equipos, devengada en el momento de la concesión de la licencia municipal. La gestiona el municipio y los recursos van al patrimonio público de suelo o a mejora paisajística y medioambiental en rústico. Los municipios pueden fijar cuantías inferiores por ordenanza. Los actos de las administraciones públicas en el ejercicio de sus competencias propias están exentos",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l6_1997",
+      "articulo": "art. 17, apartados 1 a 5"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "EXENCIÓN DE LA PRESTACIÓN DEL 10% ligada al reconocimiento de utilidad pública: los arts. 2.3 y 2.4 de la Ley 13/2012 y la DA 10ª.1º de la Ley 10/2019 disponen que, en inversiones en materia de energías renovables, NO es aplicable la prestación compensatoria del art. 17 de la Ley 6/1997. El art. 2.3 está SIN EFECTO desde el 14/06/2026 para lo nuevo en rústico por la moratoria de la Ley 4/2026",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l13_2012",
+      "articulo": "arts. 2.3 y 2.4, y DA 10ª.1º de la Ley 10/2019",
+      "vigente_hasta": "2026-06-14"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "VÍA RÁPIDA HOY EN EL AIRE. El art. 48.5 de la Ley 10/2019 declara los proyectos de energías renovables inversiones de interés autonómico «con los efectos regulados en los artículos 5.3, 6, 7 y 8 de la Ley 4/2010», que reducían A LA MITAD los plazos administrativos, urbanísticos y ambientales autonómicos. La Ley 4/2026 derogó la Ley 4/2010 y su nuevo régimen de proyectos estratégicos excluye lo vinculado en exclusiva a generación, distribución o almacenamiento renovable",
+      "valor": 50,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l10_2019",
+      "articulo": "art. 48.5, en relación con los arts. 6, 7 y 8 de la Ley 4/2010",
+      "vigente_hasta": "2026-06-14"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Las instalaciones de producción eléctrica renovable DECLARADAS DE UTILIDAD PÚBLICA ubicadas en suelo rústico no computan urbanísticamente en ocupación ni edificabilidad. Tampoco computan las de autoconsumo o producción situadas en aparcamientos y otras infraestructuras, equipamientos o sistemas generales en rústico, sobre el terreno o sobre cubierta. Las parcelas que se beneficien de esta exención no pueden ampliar después usos lucrativos, salvo los agrarios",
+      "bloqueante": false,
+      "norma": "l10_2019",
+      "articulo": "art. 54, apartados 2, 3 y 5"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Las renovables son uso compatible con los propios del suelo rústico de RÉGIMEN COMÚN y deben adecuarse a las normas territoriales y urbanísticas; se favorece su implantación en zonas de desarrollo prioritario. Los centros de producción de energía eléctrica, incluidas las renovables, son actividad relacionada con infraestructuras públicas: para que el uso sea admitido debe estar previsto en el planeamiento general o en los instrumentos de ordenación territorial, y en su defecto hace falta declaración previa de interés general",
+      "bloqueante": true,
+      "norma": "l6_1997",
+      "articulo": "art. 24.1.c) y 24.2, en relación con el art. 45 de la Ley 10/2019"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Las líneas de media y alta tensión enterradas de hasta 10 km entre cabecera de subestación y último centro de transformación, que discurran por aceras, caminos o viales y con declaración responsable de coordinación con los servicios municipales, quedan sujetas a COMUNICACIÓN PREVIA en vez de licencia y tienen la consideración de uso permitido en rústico común y áreas de transición. Se incluyen expresamente los sistemas de acumulación asociados al sistema. En Formentera queda condicionado a resolución favorable del Pleno del Consejo Insular",
+      "valor": 10000,
+      "unidad": "m",
+      "bloqueante": false,
+      "norma": "l10_2019",
+      "articulo": "art. 48 bis.3"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": 3,
+    "informe_simplificada_meses": null,
+    "norma": "l12_2016",
+    "nota": "Art. 17.6 de la Ley 12/2016: consultas previas y documento de alcance 2 meses; elaboración del estudio de impacto ambiental más información pública y consultas 6 meses desde la comunicación del documento de alcance; análisis técnico y formulación de la declaración de impacto ambiental 3 meses desde la recepción del expediente completo, prorrogables un mes por razones justificadas comunicadas al promotor y al órgano sustantivo. La ley NO fija plazo propio para el informe de impacto ambiental de la simplificada: el art. 17.1 remite a los procedimientos de la normativa básica estatal, y lo mismo hace para efectos, publicidad y vigencia de la DIA. El art. 25 es tajante: en ningún caso la falta de emisión equivale a evaluación ambiental favorable. Baleares SÍ fija UMBRALES PROPIOS y son netamente más bajos que los estatales, modulados por las zonas de aptitud del Plan Director Sectorial Energético y por las zonas aptas del plan territorial insular. Peculiaridad de contenido: el estudio debe incorporar un anexo de incidencia paisajística y un anexo de impacto sobre consumo energético, punta de demanda, emisiones de gases de efecto invernadero y vulnerabilidad climática (art. 17.4). Y art. 18.2: en proyectos sometidos a declaración de interés general o de utilidad pública, el órgano sustantivo es el que aprueba esa declaración, en ese orden."
+  },
+  "notas": "LO PRIMERO QUE HAY QUE MIRAR EN BALEARES YA NO ES UN PLAZO, ES LA MORATORIA. Desde el 14/06/2026, la disposición transitoria cuarta de la Ley 4/2026 deja sin efecto, para generación no fósil y almacenamiento stand-alone en suelo rústico, la vía del reconocimiento de utilidad pública del art. 2.3 de la Ley 13/2012 y la declaración de interés autonómico energético del art. 43.1 de la Ley 10/2019. Un proyecto nuevo en rústico sin permiso de acceso y conexión anterior a esa fecha pierde el atajo que le daba automáticamente la declaración de interés general y que le eximía de la prestación compensatoria del 10%. INFERENCIA MÍA, no texto legal: eso significa en la práctica volver al camino largo del art. 37 de la Ley 6/1997 ante el consejo insular y volver a pagar el 10% del art. 17. Digo inferencia porque el art. 2.4 de la Ley 13/2012 y la DA 10ª.1º de la Ley 10/2019 mantienen su propia redacción exoneratoria y la moratoria no los cita: hay ahí una duda interpretativa real que conviene resolver con la dirección general de energía antes de meterla en un modelo financiero. SEGUNDO AGUJERO: la Ley 4/2026 derogó la Ley 4/2010, pero el art. 48.5 de la Ley 10/2019 sigue remitiendo a sus arts. 5.3, 6, 7 y 8 para reducir los plazos a la mitad, y el nuevo régimen de proyectos estratégicos excluye expresamente lo vinculado en exclusiva a renovables. Que la reducción a la mitad haya dejado de operar es INFERENCIA, no una derogación expresa de ese artículo. EL PROCEDIMIENTO ELÉCTRICO no está regulado por decreto autonómico: la ficha oficial de la sede de la CAIB para instalaciones de más de 500 kW remite a los plazos del RD 1955/2000 y, en su defecto, a 6 meses; el único plazo autonómico verificado es el de la ventanilla de renovables, que da 3 meses con efectos desestimatorios para la aprobación del proyecto de ejecución-construcción, y eso es ficha oficial, no boletín. Lo verdaderamente balear es la capa de suelo (Ley 6/1997 y Ley 10/2019) y la capa ambiental (Ley 12/2016), y ahí los umbrales son durísimos: 1 MW de eólica o 2 hectáreas de fotovoltaica fuera de las zonas de aptitud ya llevan a evaluación ORDINARIA, y 100 kW o 1 hectárea a la simplificada. LO QUE NO PUDE CERRAR: no he leído el Decreto 96/2005 del Plan Director Sectorial Energético, que es quien define las zonas de aptitud alta y media de las que dependen todos esos umbrales, y no he verificado en fuente oficial si algún plan territorial insular ha delimitado ya las zonas de desarrollo prioritario del art. 46 (las fuentes periodísticas dicen que Mallorca lo tramita). Tampoco hay en los anexos de la Ley 12/2016 ningún umbral específico para el almacenamiento stand-alone: se le aplica el grupo 4 del anexo II de la Ley 21/2013 estatal. Y el Decreto-ley 6/2025, que creaba zonas de aceleración de renovables, NO es derecho vivo: el Parlamento no lo convalidó y quedó derogado el 09/10/2025."
+}

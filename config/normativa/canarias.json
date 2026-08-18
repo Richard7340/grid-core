@@ -1,0 +1,422 @@
+{
+  "comunidad": "Canarias",
+  "procedimiento_propio": true,
+  "remite_a": null,
+  "verificado_en": "2026-08-18",
+  "normas": [
+    {
+      "clave": "d141_2009",
+      "titulo": "Decreto 141/2009, de 10 de noviembre, por el que se aprueba el Reglamento por el que se regulan los procedimientos administrativos relativos a la ejecución y puesta en servicio de las instalaciones eléctricas en Canarias",
+      "boletin": "BOC núm. 230, de 24/11/2009 (corrección de errores en BOC núm. 232, de 26/11/2009)",
+      "url": "https://www.gobiernodecanarias.org/boc/2009/230/003.html",
+      "objeto": "Procedimiento general de autorización administrativa y puesta en servicio de instalaciones eléctricas y de generación. Fija los plazos que gobiernan la FV y el almacenamiento: información pública 30 días (art. 10.1), informes de administraciones y del cabildo 20 días con silencio equivalente a conformidad (art. 9.1), resolución en 6 meses si hay información pública y 3 si no la hay, con silencio desestimatorio (art. 11.2), y autorización de puesta en servicio en 40 días con silencio ESTIMATORIO (art. 14.2 y 14.5). JurisCan no registra ninguna modificación posterior del Decreto.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente",
+      "motivo_estado": "VIGENTE pero PARCIALMENTE ANULADO por la Sentencia del Tribunal Supremo de 7 de octubre de 2014 (recurso de casación 3589-2011): nulo el artículo 13 completo, nulo en el art. 8.1 el inciso «deberá ser compatible con la planificación energética aprobada», y nulos incisos de los arts. 29.5, 51.5 y 53.4"
+    },
+    {
+      "clave": "d6_2015",
+      "titulo": "Decreto 6/2015, de 30 de enero, por el que se aprueba el Reglamento que regula la instalación y explotación de los Parques Eólicos en Canarias",
+      "boletin": "BOC núm. 29, de 12/02/2015; modificado por el Decreto 158/2016, de 26 de diciembre (arts. 6, 8.2, 31.3 y 31.4, 33 y 34)",
+      "url": "https://www.gobiernodecanarias.org/libroazul/pdf/72109.pdf",
+      "objeto": "Vía específica de la EÓLICA. Requisitos de entrada (art. 12), prelación por afección eólica según fecha de registro (art. 13), información pública no inferior a 30 días e informes en 30 días con silencio de conformidad (art. 14), resolución en 6 meses con silencio desestimatorio y plazo máximo de 2 años para pedir la puesta en servicio provisional (art. 15), fianza de 20.000 €/MW (art. 10) y distancias mínimas a núcleos habitados (art. 29).",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l11_1997",
+      "titulo": "Ley 11/1997, de 2 de diciembre, de regulación del Sector Eléctrico Canario",
+      "boletin": "BOC núm. 158, de 08/12/1997 (consolidado, última actualización 25/06/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-1461",
+      "objeto": "Su art. 6 bis es LA PIEZA CLAVE canaria: procedimiento excepcional de obras de interés general. Declarado el interés general por la consejería, el proyecto no está sujeto a licencia urbanística ni a otro control municipal o insular (art. 6 bis.2); se consulta a ayuntamiento y cabildo por 1 mes con silencio favorable salvo rústico de protección ambiental (art. 6 bis.3 y 6 bis.4); si hay disconformidad con el planeamiento decide el Gobierno de Canarias (art. 6 bis.6). El art. 7 obliga a los Planes Insulares de Ordenación a reservar suelo para generación de más de 80 MW.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente",
+      "motivo_estado": "VIGENTE con nulidades: la STC 18/2011, de 3 de marzo, declaró inconstitucionales y nulos los arts. 6, 11, 12.2 y otros incisos; la STC 133/2022, de 25 de octubre, declaró nulo el inciso «equivalente a la licencia urbanística municipal, a los efectos de lo previsto en el artículo 100.1 del texto refundido de la Ley reguladora de las haciendas locales... impuesto sobre construcciones, instalaciones y obras» del art. 6 bis.4 en la redacción de la Ley 2/2011"
+    },
+    {
+      "clave": "l4_2017",
+      "titulo": "Ley 4/2017, de 13 de julio, del Suelo y de los Espacios Naturales Protegidos de Canarias",
+      "boletin": "BOC núm. 138, de 19/07/2017 (consolidado; art. 72 en la redacción del Decreto-ley 5/2024)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-10295",
+      "objeto": "Régimen de suelo rústico y títulos habilitantes. Art. 72.1: la FV y la eólica son uso de interés público y social en rústico de protección económica (salvo agraria) y en rústico común «siempre que no exista prohibición expresa en el plan insular de ordenación o en el planeamiento de los espacios naturales protegidos». Art. 79: declaración insular en 3 meses con silencio contrario. Art. 331.1.j): exención de licencia urbanística para renovables con autorización sectorial energética. Art. 38: canon del 5% al 10%. Art. 58.2.e): prohibición de emplazamiento en pendiente natural superior al 50%.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "l5_2021",
+      "titulo": "Ley 5/2021, de 21 de diciembre, de medidas urgentes de impulso de los sectores primario, energético, turístico y territorial de Canarias",
+      "boletin": "BOC núm. 265, de 27/12/2021 (en vigor 28/12/2021)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-2543",
+      "objeto": "Art. 2: declaró la urgencia y redujo A LA MITAD los plazos del Decreto 141/2009 y del Decreto 6/2015 y de las evaluaciones ambientales autonómicas incidentales, DURANTE DOS AÑOS. Art. 3.1: obliga a justificar en la solicitud la conformidad o disconformidad con el planeamiento insular, territorial, urbanístico y de espacios naturales. Art. 3.2: el informe municipal favorable expreso permite entender el proyecto eximido de licencia por el art. 331.1.j) y la autorización sustantiva pasa a equivaler a la licencia a efectos del ICIO y del canon por aprovechamiento en suelo rústico. Art. 5: define modificación sustancial NO relevante (cambio de tecnología e incorporación de almacenamiento en fase de ejecución sin ampliar superficie ni tocar la infraestructura de MT/AT), que evita información pública.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente",
+      "motivo_estado": "VIGENTE, pero la reducción de plazos del art. 2 tenía vigencia de DOS AÑOS desde el 28/12/2021, es decir hasta el 28/12/2023. La disposición final decimoséptima.2 habilita al Gobierno a prorrogarla por decreto; NO se ha verificado que exista prórroga"
+    },
+    {
+      "clave": "l6_2022",
+      "titulo": "Ley 6/2022, de 27 de diciembre, de cambio climático y transición energética de Canarias",
+      "boletin": "BOC núm. 257, de 31/12/2022 (en vigor 31/03/2023)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-2941",
+      "objeto": "No regula por sí el procedimiento de autorización: su disposición final cuarta se limita a mandatar a las administraciones canarias que dicten normas de simplificación. Sí alberga el art. 64, participación local en proyectos de generación renovable, que el Decreto-ley 1/2026 ha convertido en obligación con umbral de potencia.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl5_2024",
+      "titulo": "Decreto-ley 5/2024, de 24 de junio, por el que se modifica la Ley 6/2022, de 27 de diciembre, de cambio climático y transición energética de Canarias",
+      "boletin": "BOC núm. 123, de 25/06/2024 (convalidado por Resolución del Parlamento de Canarias, BOC núm. 155, de 07/08/2024)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-23635",
+      "objeto": "Crea las zonas de aceleración de energías renovables (DA 3ª) y el procedimiento de determinación de no afección ambiental (DT 4ª): informe del órgano ambiental en 2 meses como máximo que sustituye a la evaluación ambiental de la Ley 21/2013, con vigencia de 2 años y validez como cumplimiento de los hitos del RDL 23/2020. Da nueva redacción al art. 72 de la Ley 4/2017 y añade la DA 25ª sobre cubiertas fotovoltaicas.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "dl1_2026",
+      "titulo": "Decreto-ley 1/2026, de 26 de enero, de modificación de la Ley 6/2022, de 27 de diciembre, de cambio climático y transición energética de Canarias, del Decreto-ley 5/2024, de 24 de junio, y de la Ley 4/2017, de 13 de julio, del Suelo y de los Espacios Naturales Protegidos de Canarias",
+      "boletin": "BOC núm. 17, de 27/01/2026 (convalidado por Resolución del Parlamento de Canarias, BOC núm. 45, de 06/03/2026)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8593",
+      "objeto": "DOS CAMBIOS QUE AFECTAN A CUALQUIER PROYECTO. Primero, reescribe el art. 64 de la Ley 6/2022: la oferta de participación local del 20% pasa a ser OBLIGATORIA para renovables en suelo con potencia superior a 2 MW y debe acreditarse antes de la información pública. Segundo, ESTRECHA la DA 3ª del Decreto-ley 5/2024: el procedimiento de no afección ambiental queda reservado a los proyectos «situados en las zonas de aceleración de energías renovables», y en esas zonas no se aplica la regla de la pendiente natural del art. 58.2.e) de la Ley 4/2017.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "orden266_2025",
+      "titulo": "Orden de la Consejería de Transición Ecológica y Energía núm. 266/2025, de 23 de julio de 2025, por la que se dictan instrucciones sobre la tramitación del procedimiento excepcional para obras de interés general del artículo 6 bis de la Ley 11/1997 en relación con las instalaciones de generación a partir de fuentes renovables e instalaciones de almacenamiento mediante baterías",
+      "boletin": "No se publica en el BOC: se publica en el portal web de la Consejería de Transición Ecológica y Energía (Orden nº 266/2025, libro 2622, de 23/07/2025)",
+      "url": "https://www.gobiernodecanarias.org/energia/descargas/SCyER/Portal/Renovables/Normativa/20250723-Instrucciones-6-bis-OrdenCTEE_266_2025.pdf",
+      "objeto": "PRIMERA NORMA CANARIA QUE TRATA EXPRESAMENTE EL BESS. Exige disponibilidad de suelo del 80% en eólica y del 100% en fotovoltaica y almacenamiento; obliga a la FV de más de 5 MW a hibridar almacenamiento de al menos el 20% de la producción media diaria con potencia de descarga igual a la de acceso, agregando las plantas del mismo grupo que evacúen a la misma subestación o dentro de 5 km; restringe la vía del art. 6 bis a rústico común y de protección de infraestructuras en islas sin protocolo de zona de aceleración; y la subordina al agotamiento previo del procedimiento ordinario del art. 79 de la Ley 4/2017. Deja sin efecto las instrucciones de 23/06/2021 y sus modificaciones.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "res_dge_2025",
+      "titulo": "Resolución de 29 de octubre de 2025, de la Dirección General de Energía, por la que se establecen criterios interpretativos sobre la aplicación del grupo 4 del anexo II de la Ley 21/2013 a instalaciones de almacenamiento y generación renovable de pequeña entidad",
+      "boletin": "Publicada en el portal web de la Consejería de Transición Ecológica y Energía (DGE-1535)",
+      "url": "https://www.gobiernodecanarias.org/energia/descargas/SCyER/Portal/Renovables/Normativa/20251029_DGE-1535-InstruccionesAlmacenamiento.pdf",
+      "objeto": "Interpreta que solo queda sujeto al grupo 4 del anexo II de la Ley 21/2013 el almacenamiento que sea «industria energética en sentido estricto», excluyendo el autoconsumo sin excedentes, el acogido a compensación simplificada y el autoconsumo con excedentes sin compensación de uso no residencial. Es un criterio interpretativo, no una norma con umbrales.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "sts_2014",
+      "titulo": "Sentencia del Tribunal Supremo, Sala de lo Contencioso-Administrativo, de 7 de octubre de 2014, recurso de casación 3589-2011",
+      "boletin": "Publicidad dada por Resolución de 17/11/2014 de la Dirección General de Industria y Energía",
+      "url": "https://www.gobiernodecanarias.org/juriscan/ficha.jsp?id=62204",
+      "objeto": "Anuló el art. 13 del Reglamento del Decreto 141/2009 y varios incisos: en el art. 8.1 el que exigía compatibilidad con la planificación energética aprobada; en el art. 29.5 el de invalidación o rectificación del documento; el art. 51.5; y en el art. 53.4 el de prohibición de subcontratar el mantenimiento. Casó parcialmente la STSJ de Canarias 21/2011.",
+      "verificacion": "ficha_oficial",
+      "estado": "vigente"
+    },
+    {
+      "clave": "stc133_2022",
+      "titulo": "Sentencia del Pleno del Tribunal Constitucional 133/2022, de 25 de octubre de 2022, cuestión de inconstitucionalidad 1913-2022",
+      "boletin": "BOE núm. 288, de 01/12/2022 (BOE-A-2022-20177)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-20177",
+      "objeto": "RIESGO FISCAL VIVO. Declaró inconstitucional y nulo el inciso «equivalente a la licencia urbanística municipal, a los efectos de lo previsto en el artículo 100.1 del texto refundido de la Ley reguladora de las haciendas locales, aprobado por Real Decreto Legislativo 2/2004, de 5 de marzo, con relación al devengo y a la liquidación municipal de oficio o a la autoliquidación del impuesto sobre construcciones, instalaciones y obras» del art. 6 bis.4 de la Ley 11/1997, en la redacción de la Ley 2/2011, por invadir la competencia estatal sobre tributos locales. El caso de origen era el Parque Eólico La Morra, de 20 MW, en Villa de Arico.",
+      "verificacion": "texto_boletin",
+      "estado": "vigente"
+    },
+    {
+      "clave": "d32_2006",
+      "titulo": "Decreto 32/2006, de 27 de marzo, por el que se regula la instalación y explotación de los parques eólicos en el ámbito de la Comunidad Autónoma de Canarias, y sus modificaciones por los Decretos 7/2011, de 20 de enero, y 121/2011, de 17 de mayo",
+      "boletin": "BOC de 2006, 2011",
+      "url": "https://www.gobiernodecanarias.org/energia/materias/energias-renovables/normativa/",
+      "objeto": "Antiguo régimen eólico canario, con sus concursos de asignación de potencia de 2007. Sigue apareciendo citado en memorias y en due diligences de proyectos antiguos.",
+      "verificacion": "ficha_oficial",
+      "estado": "derogada",
+      "motivo_estado": "Derogado a nivel general por el Decreto 6/2015, de 30 de enero"
+    },
+    {
+      "clave": "d161_2006",
+      "titulo": "Decreto 161/2006, de 8 de noviembre, por el que se regulan la autorización, conexión y mantenimiento de las instalaciones eléctricas en el ámbito de la Comunidad Autónoma de Canarias",
+      "boletin": "BOC de 2006",
+      "url": "https://www.gobiernodecanarias.org/juriscan/ficha.jsp?id=62204",
+      "objeto": "Régimen anterior de autorización y conexión de instalaciones eléctricas en Canarias.",
+      "verificacion": "ficha_oficial",
+      "estado": "derogada",
+      "motivo_estado": "Derogado a nivel general por el Decreto 141/2009, de 10 de noviembre"
+    }
+  ],
+  "hitos": [
+    {
+      "nombre": "declaracion_insular_interes_publico_o_social",
+      "orden": 0,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l4_2017",
+      "articulo": "arts. 77 y 79.3",
+      "entregables": [
+        {"nombre": "solicitud_ante_el_ayuntamiento", "descripcion": "El procedimiento se inicia SIEMPRE en el ayuntamiento, que lo remite al cabildo para que declare si existe prohibición en el planeamiento insular y si hay interés público o social", "articulo": "art. 79.1"},
+        {"nombre": "informacion_publica_y_audiencia_colindantes", "descripcion": "La sustancia el cabildo, con audiencia a propietarios incluidos y colindantes, y recaba de forma simultánea los informes sectoriales", "articulo": "art. 79.2"},
+        {"nombre": "garantia_10_por_ciento_obra", "descripcion": "Garantía por importe del 10% del coste total de las obras para cubrir incumplimientos, infracciones o restauración de terrenos", "articulo": "art. 78.1.d)"},
+        {"nombre": "solucion_de_conexion_a_redes", "descripcion": "Solución del funcionamiento de las instalaciones financiada íntegramente por el promotor, incluidas las obras de conexión con las redes generales", "articulo": "art. 78.1.b)"},
+        {"nombre": "publicacion_declaracion_en_boc", "descripcion": "La declaración de interés público o social se publica motivada en el boletín oficial de la comunidad autónoma", "articulo": "art. 79.6"}
+      ]
+    },
+    {
+      "nombre": "declaracion_de_interes_general_energetico",
+      "orden": 0,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "l11_1997",
+      "articulo": "art. 6 bis.1",
+      "entregables": [
+        {"nombre": "acreditacion_de_via_ordinaria_agotada", "descripcion": "Para FV y baterías solo cabe proponer la declaración si el procedimiento del art. 79 de la Ley 4/2017 fue inadmitido, no se resolvió en plazo por causa ajena al promotor, o han pasado 3 meses desde la solicitud sin que el cabildo abriera la información pública", "articulo": "instrucción 1.3 Orden 266/2025"},
+        {"nombre": "disponibilidad_de_suelo", "descripcion": "Acuerdos de disponibilidad del 80% de la superficie en eólica y del 100% en fotovoltaica y almacenamiento, excluidas líneas subterráneas de evacuación por linderos", "articulo": "instrucción 1.1.b) Orden 266/2025"},
+        {"nombre": "almacenamiento_hibridado_obligatorio", "descripcion": "La FV debe incorporar almacenamiento de al menos el 20% de la producción media diaria y potencia de descarga igual a la de acceso; exentos los proyectos de potencia nominal no superior a 5 MW, con agregación de las plantas del mismo grupo que evacúen a la misma subestación o dentro de 5 km", "articulo": "instrucción 1.1.c) Orden 266/2025"},
+        {"nombre": "acceso_conexion_y_pronunciamiento_ambiental", "descripcion": "Para elevar el expediente al Gobierno de Canarias hace falta permiso de acceso y conexión concedido y vigente y declaración o informe ambiental favorable, o certificado de exención", "articulo": "instrucción 4.1 Orden 266/2025"}
+      ]
+    },
+    {
+      "nombre": "solicitud_autorizacion_administrativa",
+      "orden": 1,
+      "plazo_legal_meses": null,
+      "silencio": "",
+      "norma": "d141_2009",
+      "articulo": "arts. 5 y 7 (art. 12 del Decreto 6/2015 para eólica)",
+      "entregables": [
+        {"nombre": "punto_de_conexion_previo", "descripcion": "BLOQUEANTE DE ENTRADA: antes de iniciar el procedimiento hay que disponer del punto de conexión a la red de distribución o transporte y de los permisos de ocupación o vuelo del suelo", "articulo": "art. 5 párrafo 2º"},
+        {"nombre": "documento_tecnico_de_diseno", "descripcion": "Proyecto de ejecución firmado por técnico competente; en eólica, además, certificado del fabricante con la vida útil de los aerogeneradores", "articulo": "art. 7.a) y art. 12.2.b) y d) del Decreto 6/2015"},
+        {"nombre": "justificacion_de_conformidad_con_el_planeamiento", "descripcion": "Justificación expresa de la conformidad o disconformidad del proyecto con el planeamiento insular, territorial, urbanístico y de los espacios naturales protegidos", "articulo": "art. 3.1 Ley 5/2021"},
+        {"nombre": "capacidad_legal_tecnica_y_economica", "descripcion": "Personalidad propia, quedando EXCLUIDAS las uniones temporales de empresas; experiencia de 3 años en generación por sí o por un socio con al menos el 25% del capital, o contrato de asistencia técnica de 3 años; y estudio técnico económico de viabilidad", "articulo": "arts. 7.e) y 8.4"},
+        {"nombre": "aval_de_los_arts_59_bis_y_66_bis", "descripcion": "Copia del aval bancario de los arts. 59 bis y 66 bis del RD 1955/2000", "articulo": "art. 7.e) y art. 12.2.i) del Decreto 6/2015"},
+        {"nombre": "oferta_de_participacion_local", "descripcion": "Si el proyecto está en suelo y supera 2 MW, oferta fehaciente de al menos el 20% del proyecto a personas físicas o jurídicas radicadas en la isla, incluidos ayuntamiento y cabildo. Debe acreditarse ANTES de la información pública", "articulo": "art. 64.2, 64.4 y 64.5 Ley 6/2022 en la redacción del Decreto-ley 1/2026"},
+        {"nombre": "separatas_a_administraciones_afectadas", "descripcion": "Tantas copias o separatas como entidades afectadas en sus bienes y derechos, o informe ya emitido por ellas", "articulo": "art. 7.b)"}
+      ]
+    },
+    {
+      "nombre": "informacion_publica",
+      "orden": 2,
+      "plazo_legal_meses": 1,
+      "silencio": "",
+      "norma": "d141_2009",
+      "articulo": "art. 10.1 (art. 14.1 del Decreto 6/2015 para eólica)",
+      "entregables": [
+        {"nombre": "anuncio_en_boc_y_web", "descripcion": "Anuncio extracto en el Boletín Oficial de Canarias y en la web del centro directivo de energía durante 30 días, a costa del solicitante. En eólica el plazo es «no inferior a 30 días»", "articulo": "art. 10.1"},
+        {"nombre": "copia_al_cabildo_en_islas_no_capitalinas", "descripcion": "Si afecta a islas no capitalinas hay que remitir copia del proyecto a la corporación insular o local ANTES de publicar el anuncio; presentarla sellada permite arrancar la información pública", "articulo": "art. 10.2"},
+        {"nombre": "informacion_publica_conjunta", "descripcion": "La información pública de utilidad pública y la de impacto ambiental se hacen CONJUNTAMENTE con la de la autorización sustantiva", "articulo": "art. 10.3"}
+      ]
+    },
+    {
+      "nombre": "informes_de_administraciones_y_del_cabildo",
+      "orden": 3,
+      "plazo_legal_meses": 1,
+      "silencio": "estimatorio",
+      "norma": "d141_2009",
+      "articulo": "art. 9.1",
+      "entregables": [
+        {"nombre": "informe_de_adecuacion_al_planeamiento_insular", "descripcion": "En generación de más de 100 kW es preceptivo el informe del Cabildo Insular sobre adecuación al planeamiento insular. Plazo de 20 días y, si no se emite, se prosigue entendiendo que no hay objeciones. NO es vinculante salvo que lo imponga la normativa básica estatal", "articulo": "art. 9.1 párrafos 2º y 4º"},
+        {"nombre": "informe_municipal_sobre_cobertura", "descripcion": "Hay que pedir expresamente informe al ayuntamiento sobre si el proyecto tiene cobertura expresa en el planeamiento urbanístico con grado de precisión suficiente. Si es favorable, exime de licencia; si dice que no hay cobertura, se aplica el camino de los arts. 77 y 79 de la Ley 4/2017", "articulo": "art. 3.2 Ley 5/2021"},
+        {"nombre": "traslado_al_solicitante", "descripcion": "Los informes se trasladan al solicitante, que dispone de 10 días para conformarse o formular reparos; su silencio equivale a ausencia de objeciones", "articulo": "art. 9.2"}
+      ]
+    },
+    {
+      "nombre": "consulta_a_ayuntamiento_y_cabildo_por_interes_general",
+      "orden": 3,
+      "plazo_legal_meses": 1,
+      "silencio": "estimatorio",
+      "norma": "l11_1997",
+      "articulo": "arts. 6 bis.3 y 6 bis.4",
+      "entregables": [
+        {"nombre": "informe_de_conformidad_con_el_planeamiento", "descripcion": "Ayuntamiento y cabildo informan en 1 mes sobre conformidad o disconformidad con el planeamiento territorial o urbanístico. El silencio equivale a informe FAVORABLE, salvo que el proyecto afecte a suelo rústico de protección ambiental o categoría equivalente, o contravenga de forma manifiesta parámetros básicos", "articulo": "art. 6 bis.4"},
+        {"nombre": "elevacion_al_gobierno_de_canarias", "descripcion": "Si hay disconformidad, inexistencia de planeamiento o ausencia de ordenación concreta, decide el Gobierno de Canarias, que además ordena adaptar el planeamiento en su primera modificación sustancial", "articulo": "arts. 6 bis.5 y 6 bis.6"}
+      ]
+    },
+    {
+      "nombre": "resolucion_de_autorizacion_administrativa",
+      "orden": 4,
+      "plazo_legal_meses": 6,
+      "silencio": "desestimatorio",
+      "norma": "d141_2009",
+      "articulo": "art. 11.2 (art. 15.1 y 15.2 del Decreto 6/2015 para eólica)",
+      "entregables": [
+        {"nombre": "plazo_diferenciado", "descripcion": "6 meses para las instalaciones que requieren información pública y 3 meses para las que no, contados desde la presentación de la solicitud. La falta de resolución expresa tiene efectos DESESTIMATORIOS", "articulo": "art. 11.2"},
+        {"nombre": "plazo_maximo_para_puesta_en_servicio", "descripcion": "La resolución debe fijar expresamente el plazo máximo para pedir la puesta en servicio; en eólica ese plazo NO puede superar los 2 años, y su incumplimiento provoca caducidad y archivo", "articulo": "art. 11.5 y art. 15.5 del Decreto 6/2015"},
+        {"nombre": "resolucion_de_discrepancias", "descripcion": "Las discrepancias entre departamentos autonómicos las resuelve el Gobierno de Canarias; las mantenidas con el cabildo, el consejero de energía", "articulo": "art. 11.3"}
+      ]
+    },
+    {
+      "nombre": "licencia_urbanistica_municipal",
+      "orden": 5,
+      "plazo_legal_meses": 3,
+      "silencio": "desestimatorio",
+      "norma": "l4_2017",
+      "articulo": "arts. 343.1 y 344.1.b).iii)",
+      "entregables": [
+        {"nombre": "exencion_de_licencia", "descripcion": "Puede evitarse: el art. 331.1.j) exime de licencia a la construcción, ampliación, traslado, desmantelamiento y modificación sustancial de instalaciones renovables con autorización sectorial energética, si el informe municipal es favorable en cuanto a legalidad urbanística o se entiende favorable por no emitirse en plazo y el proyecto no está en rústico de protección ambiental. También están exentas las obras de interés general del art. 6 bis (art. 331.1.i)", "articulo": "art. 331.1.i) y j)"},
+        {"nombre": "canon_por_aprovechamiento_en_suelo_rustico", "descripcion": "Se devenga con el otorgamiento de la licencia o título equivalente y la eficacia de esta queda condicionada a su abono efectivo", "articulo": "art. 38.2"},
+        {"nombre": "silencio_negativo", "descripcion": "El silencio es NEGATIVO en obras de construcción e implantación de instalaciones de nueva planta en suelo rústico y en movimientos de tierra y explanaciones", "articulo": "art. 344.1.b) i) y iii)"}
+      ]
+    },
+    {
+      "nombre": "autorizacion_de_puesta_en_servicio",
+      "orden": 6,
+      "plazo_legal_meses": 2,
+      "silencio": "estimatorio",
+      "norma": "d141_2009",
+      "articulo": "arts. 14.2 y 14.5",
+      "entregables": [
+        {"nombre": "certificado_de_direccion_y_finalizacion_de_obra", "descripcion": "Emitido por el técnico director y visado por el colegio profesional cuando el proyecto sea preceptivo", "articulo": "art. 12.a)"},
+        {"nombre": "certificado_de_instalacion", "descripcion": "De la empresa instaladora autorizada, con medidas de tensión de paso y contacto", "articulo": "art. 12.b)"},
+        {"nombre": "acreditaciones_ambientales", "descripcion": "Certificaciones, mediciones e informes exigidos por los actos ambientales previos y por los condicionantes de otras administraciones", "articulo": "art. 12.c)"},
+        {"nombre": "fianza_eolica", "descripcion": "En eólica, garantía de 20.000 € por MW instalado presentada junto con la solicitud de puesta en servicio definitiva, actualizable cada cinco años por el IPC autonómico y mantenida durante toda la vida de la instalación", "articulo": "art. 10 del Decreto 6/2015"},
+        {"nombre": "fase_provisional_o_de_pruebas", "descripcion": "En eólica la puesta en servicio se desarrolla en dos fases: provisional o de pruebas, con duración máxima de 6 meses, y definitiva", "articulo": "art. 21 del Decreto 6/2015"}
+      ]
+    }
+  ],
+  "reglas": [
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "FV",
+      "norma": "d141_2009",
+      "articulo": "arts. 2 y 6"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "BESS",
+      "norma": "d141_2009",
+      "articulo": "arts. 2 y 6"
+    },
+    {
+      "consecuencia": "procedimiento_autonomico",
+      "tecnologia": "EOL",
+      "norma": "d6_2015",
+      "articulo": "arts. 2 y 11"
+    }
+  ],
+  "condiciones": [
+    {
+      "tipo": "ubicacion",
+      "descripcion": "BLOQUEO DE ZONIFICACIÓN INSULAR. La FV y la eólica solo pueden autorizarse como uso de interés público y social en suelo rústico de protección económica (excepto la subcategoría agraria) y en rústico común «siempre que no exista prohibición expresa en el plan insular de ordenación o en el planeamiento de los espacios naturales protegidos que resulten aplicables». En rústico de protección agraria solo con cobertura en el planeamiento insular y por la vía de los arts. 77 y 79",
+      "bloqueante": true,
+      "norma": "l4_2017",
+      "articulo": "art. 72.1 y 72.2, en la redacción del Decreto-ley 5/2024"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "En defecto de determinaciones expresas del planeamiento, las instalaciones NO pueden emplazarse en terrenos cuya pendiente natural supere el 50%. Esta regla NO se aplica dentro de las zonas de aceleración de energías renovables",
+      "valor": 50,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l4_2017",
+      "articulo": "art. 58.2.e) y DA 3ª del Decreto-ley 5/2024 en la redacción del Decreto-ley 1/2026"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Distancia mínima de los aerogeneradores a núcleo habitado, cuando el planeamiento aplicable no imponga separaciones mayores: 250 metros para aerogeneradores de potencia inferior a 900 kW y 400 metros para los de potencia superior. Respecto de viviendas aisladas hay que asegurar que no se superan los 50 dB(A) en la edificación",
+      "tecnologia": "EOL",
+      "valor": 400,
+      "unidad": "m",
+      "bloqueante": true,
+      "norma": "d6_2015",
+      "articulo": "art. 29.2"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Separación entre máquinas: mínimo 2 diámetros de rotor entre aerogeneradores de una misma línea y 5 diámetros entre líneas de un mismo parque. Reducible de forma justificada si el fabricante acredita que la pérdida de eficiencia no supera el 10%",
+      "tecnologia": "EOL",
+      "valor": 2,
+      "unidad": "m",
+      "bloqueante": false,
+      "norma": "d6_2015",
+      "articulo": "art. 29.1"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "Prelación por AFECCIÓN EÓLICA: las solicitudes que se afecten entre sí se ordenan por fecha de entrada en registro; las posteriores se desestiman salvo acuerdo acreditado entre promotores. Establecida la prelación, no puede alterarse con documentación posterior",
+      "tecnologia": "EOL",
+      "bloqueante": true,
+      "norma": "d6_2015",
+      "articulo": "art. 13"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Participación local OBLIGATORIA desde el Decreto-ley 1/2026: en proyectos de generación renovable ubicados en el suelo y de potencia superior a 2 MW hay que ofrecer fehacientemente al menos el 20% del proyecto a personas físicas o jurídicas radicadas en la isla, incluidos el ayuntamiento y el cabildo, y acreditarlo antes de la información pública. Si se devenga el canon del art. 38 de la Ley 4/2017, la oferta al ayuntamiento puede equivaler al importe del canon, pero solo si el ayuntamiento lo acepta previamente; en su defecto hay que abonar el canon",
+      "valor": 20,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "dl1_2026",
+      "articulo": "art. 1.Dos, que reescribe el art. 64.2, 64.4 y 64.5 de la Ley 6/2022"
+    },
+    {
+      "tipo": "societaria",
+      "descripcion": "Quedan EXCLUIDAS las uniones temporales de empresas como solicitantes de autorizaciones de generación. La capacidad técnica se acredita con experiencia de tres años en generación por sí mismo o por un socio con al menos el 25% del capital, o con contrato de asistencia técnica de tres años",
+      "valor": 25,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "d141_2009",
+      "articulo": "art. 8.4.a) y b) (art. 12.2.f) y g) del Decreto 6/2015 para eólica)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "CANON POR APROVECHAMIENTO EN SUELO RÚSTICO: porcentaje que fija cada ayuntamiento entre un mínimo del 5% y un máximo del 10% (entre el 1% y el 5% en asentamiento rural) sobre el valor del aprovechamiento, entendido como el COSTE DE EJECUCIÓN MATERIAL del presupuesto del proyecto, excluidos tributos, precios públicos, honorarios profesionales y beneficio empresarial del contratista. Se devenga con la licencia o título equivalente y la eficacia de esta queda condicionada a su pago. Se exige aunque no se ejecute la obra o caduque la licencia. Puede pagarse en especie por dación previa aceptación municipal",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l4_2017",
+      "articulo": "art. 38, apartados 1 a 8"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Garantía del 10% del coste total de las obras a prestar en el procedimiento de actos y usos de interés público o social en suelo rústico, para cubrir incumplimientos, infracciones y restauración de los terrenos",
+      "valor": 10,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "l4_2017",
+      "articulo": "art. 78.1.d)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "Fianza eólica de 20.000 euros por megavatio instalado para asegurar el desmantelamiento y la restauración de los terrenos. Se presenta con la solicitud de puesta en servicio definitiva, se actualiza cada cinco años por el IPC autonómico y se mantiene toda la vida de la instalación. Su falta o insuficiencia provoca la REVOCACIÓN de la autorización administrativa",
+      "tecnologia": "EOL",
+      "valor": 20000,
+      "unidad": "MW",
+      "bloqueante": true,
+      "norma": "d6_2015",
+      "articulo": "art. 10"
+    },
+    {
+      "tipo": "suelo",
+      "descripcion": "Disponibilidad de terrenos exigida en la vía del art. 6 bis: acuerdos sobre el 80% de la superficie afectada en eólica y sobre el 100% en fotovoltaica y en almacenamiento, excluidas las líneas subterráneas de evacuación que discurran por linderos. Los terrenos públicos computan como disponibles salvo oposición motivada de la administración titular. No se exige para subestaciones que sirvan a varias instalaciones ni para ampliaciones de subestaciones existentes",
+      "valor": 100,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "orden266_2025",
+      "articulo": "instrucción primera, apartado 1.1.b)"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "HIBRIDACIÓN OBLIGATORIA EN LA VÍA DEL ART. 6 BIS: la fotovoltaica debe incorporar almacenamiento hibridado con capacidad de al menos el 20% de la producción media diaria y potencia de descarga igual a la potencia de acceso. Exentos los proyectos de potencia nominal no superior a 5 MW. Si un mismo promotor o grupo evacua a la misma subestación de transporte, a la misma colectora o a puntos de distribución separados menos de 5 km, se suman todas las potencias",
+      "tecnologia": "FV",
+      "potencia_min_mw": 5,
+      "valor": 20,
+      "unidad": "%",
+      "bloqueante": true,
+      "norma": "orden266_2025",
+      "articulo": "instrucción primera, apartado 1.1.c)"
+    },
+    {
+      "tipo": "ubicacion",
+      "descripcion": "En islas SIN protocolo de zona de aceleración ni documentos provisionales de planificación insular, la vía del art. 6 bis solo cabe en Suelo Rústico Común y en Suelo Rústico de Protección de Infraestructuras. Se exceptúan líneas de evacuación enterradas por otras categorías de rústico que no superen 500 metros lineales ni el 15% de la longitud total de la línea. En Suelo Rústico de Protección Agraria solo cabe en superficies cultivables en abandono prolongado sin técnicas singulares (gavias, jable orgánico, enarenado) y fuera de los 1.500 metros alrededor de infraestructuras públicas de regadío, o en instalaciones agrovoltaicas",
+      "bloqueante": true,
+      "norma": "orden266_2025",
+      "articulo": "instrucción primera, apartados 1.2.1 y 1.2.2"
+    },
+    {
+      "tipo": "economica",
+      "descripcion": "VÍA RÁPIDA CADUCADA: el art. 2 de la Ley 5/2021 declaró la urgencia y redujo A LA MITAD todos los plazos del Decreto 141/2009 y del Decreto 6/2015, y también el plazo de consultas del art. 6 bis.3 y los de las evaluaciones ambientales autonómicas incidentales. Su vigencia era de DOS AÑOS desde el 28/12/2021. La disposición final decimoséptima.2 permite prorrogarla por decreto",
+      "valor": 50,
+      "unidad": "%",
+      "bloqueante": false,
+      "norma": "l5_2021",
+      "articulo": "art. 2 y disposición final decimoséptima.2",
+      "vigente_hasta": "2023-12-28"
+    }
+  ],
+  "plazos_ambientales": {
+    "dia_ordinaria_meses": null,
+    "informe_simplificada_meses": null,
+    "norma": "dl5_2024",
+    "nota": "Canarias NO fija umbrales ni plazos propios de evaluación de impacto ambiental de proyectos: rigen los anexos y los plazos de la Ley 21/2013. Lo que sí ha creado es una VÍA PARALELA: el procedimiento de determinación de no afección ambiental de la DT 4ª del Decreto-ley 5/2024. El órgano sustantivo remite la documentación al órgano ambiental en 10 días y este formula el informe de determinación de afección ambiental en un plazo máximo de DOS MESES desde la recepción; el informe decide si el proyecto sigue sin evaluación ambiental o si debe someterse a ella, y pierde vigencia si el proyecto no se autoriza en 2 años. En los proyectos del art. 1 del RDL 23/2020 sirve además para cumplir los hitos de sus apartados 1.a).2º y 1.b).2º. El informe no es recurrible de forma autónoma. Tras el Decreto-ley 1/2026 esta vía queda RESERVADA a los proyectos situados en zonas de aceleración de energías renovables. Quedan excluidos en todo caso los ubicados en Red Natura 2000, en espacios naturales protegidos del art. 28 de la Ley 42/2007, en el medio marino, y las líneas aéreas de 220 kV o más con longitud superior a 15 km. La documentación exige analizar efectos sinérgicos con proyectos situados a 10 km o menos en eólica, 5 km en fotovoltaica y 2 km en tendidos."
+  },
+  "notas": "CANARIAS TIENE DOS PROCEDIMIENTOS SECTORIALES Y DOS PUERTAS DE SUELO. Sectorialmente, la eólica va por el Decreto 6/2015 y la FV y el almacenamiento por el Decreto 141/2009; los plazos coinciden casi (información pública 30 días, resolución 6 meses con silencio desestimatorio) pero divergen los requisitos de entrada. En cuanto al suelo, la puerta ORDINARIA es la declaración insular de interés público o social del art. 79 de la Ley 4/2017 (3 meses, silencio contrario) y la puerta EXCEPCIONAL es la declaración de interés general del art. 6 bis de la Ley 11/1997, que exime de licencia; desde la Orden 266/2025 la segunda es SUBSIDIARIA de la primera y añade condiciones muy duras (100% de suelo en FV y BESS, hibridación obligatoria por encima de 5 MW). El interlocutor insular es el CABILDO, no la comunidad autónoma: informa la adecuación al planeamiento insular en generación de más de 100 kW (art. 9.1 del Decreto 141/2009), declara el interés público o social (art. 79) y colabora en la propuesta de zonas de aceleración. LO QUE NO ESTÁ: a 18/08/2026 NO hay Decreto del Gobierno de Canarias que apruebe las zonas de aceleración, pese a que el plazo del Decreto-ley 5/2024 vencía el 26/06/2025; en la web oficial de la Consejería solo constan protocolos de colaboración con cabildos (Lanzarote y La Graciosa 22/07/2025, La Gomera 30/07/2025, El Hierro 19/05/2026). Como el Decreto-ley 1/2026 reservó la vía de no afección ambiental a los proyectos SITUADOS en esas zonas, hoy esa vía está en gran medida vacía de contenido: es una INFERENCIA, no un texto legal, y conviene comprobar caso por caso si el protocolo insular basta. RIESGO FISCAL QUE HAY QUE MODELAR: la STC 133/2022 anuló el inciso que equiparaba la autorización especial del art. 6 bis a la licencia a efectos del ICIO, pero el texto vigente reproduce esa misma equiparación en el art. 6 bis.7 (redacción de la Ley 5/2021) y el art. 3.2 de la Ley 5/2021 la repite añadiendo el canon del art. 38. NO se afirma que el texto actual sea nulo (nadie lo ha declarado), pero su redacción es materialmente la que el Tribunal Constitucional ya tumbó. NO VERIFICADO: si se prorrogó por decreto la reducción de plazos a la mitad del art. 2 de la Ley 5/2021, que expiraba el 28/12/2023; tampoco se han leído los Planes Insulares de Ordenación de cada isla, que son los que en último término pueden prohibir el emplazamiento por el art. 72.1. El almacenamiento stand-alone no está nombrado en el Decreto 141/2009 (de 2009): que se encauce por él es INFERENCIA, apoyada en que la Orden 266/2025 sí lo trata expresamente como instalación tramitable por el art. 6 bis."
+}
