@@ -92,6 +92,8 @@ def test_el_resumen_cuenta_las_cuatro_categorias():
 
     assert resultado.resumen() == {
         "viables": 1, "marginales": 0, "descartados": 1, "sin_determinar": 1,
+        # Estos candidatos no llevan comunidad, así que no hay dictamen que alertar.
+        "con_alertas_juridicas": 0,
     }
 
 

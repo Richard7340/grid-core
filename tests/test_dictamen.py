@@ -31,7 +31,8 @@ def test_un_bess_greenfield_avisa_de_que_no_hay_palanca_sobre_el_suelo():
 
     suelo = [a for a in d.avisos if "expropiar" in a.titulo.lower()]
     assert suelo
-    assert suelo[0].gravedad == "bloqueante"
+    # No es "bloqueante": no impide el proyecto, obliga a cerrar el suelo por acuerdo.
+    assert suelo[0].gravedad == "atencion"
 
 
 def test_una_fotovoltaica_no_recibe_ese_aviso():
@@ -191,3 +192,44 @@ def test_el_dictamen_no_inventa_ningun_coste():
                     potencia_mw=20, tension_kv=132)
 
     assert d.coste_estimado_eur is None
+
+
+# ---------------------------------------------------------------------------
+# Absoluto frente a condicionado: la distinción que evita descartar nudos buenos
+# ---------------------------------------------------------------------------
+
+def test_no_poder_expropiar_no_depende_de_donde_este_el_proyecto():
+    """Es propiedad de la tecnología: mover el proyecto a otro nudo no lo arregla."""
+    d = dictamen_de(comunidad="Castilla y León", tecnologia="BESS",
+                    potencia_mw=10, tension_kv=45)
+
+    aviso = [a for a in d.avisos if "expropiar" in a.titulo.lower()][0]
+    assert aviso.condicionado_a_ubicacion is False
+
+
+def test_una_prohibicion_de_emplazamiento_esta_condicionada_a_donde_caiga():
+    """La Rioja prohíbe en el paisaje del vino, no en toda La Rioja."""
+    d = dictamen_de(comunidad="La Rioja", tecnologia="FV",
+                    potencia_mw=10, tension_kv=45)
+
+    ubicacion = [a for a in d.avisos
+                 if a.gravedad == "bloqueante" and "ubicacion" in a.titulo]
+    assert ubicacion
+    assert all(a.condicionado_a_ubicacion for a in ubicacion)
+
+
+def test_hoy_ningun_aviso_descarta_un_nudo_por_si_solo():
+    """Se probó lo contrario contra datos reales y tiraba 1.170 nudos de 1.371.
+
+    Lo que la ley dice son requisitos y alertas, no descartes geográficos. El descarte
+    por emplazamiento lo decide el cruce con capas territoriales, no el dictamen.
+    """
+    bess = dictamen_de(comunidad="La Rioja", tecnologia="BESS",
+                       potencia_mw=10, tension_kv=45)
+    fv = dictamen_de(comunidad="La Rioja", tecnologia="FV",
+                     potencia_mw=10, tension_kv=45)
+
+    assert not bess.bloqueantes_absolutos
+    assert not fv.bloqueantes_absolutos
+    # Pero lo que hay que comprobar sobre el terreno sigue señalado.
+    assert fv.bloqueantes_a_comprobar

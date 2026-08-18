@@ -34,6 +34,10 @@ from grid_core.tramitacion.carga import fichas
 # Orden de lectura: primero lo que cierra la puerta, al final lo que se puede aprovechar.
 ORDEN_GRAVEDAD = {"bloqueante": 0, "coste": 1, "ventana": 2, "atencion": 3}
 
+# Qué tipos de condición dependen de DÓNDE se ponga el proyecto. Las otras (societarias,
+# económicas) dependen del promotor y viajan con él a cualquier emplazamiento.
+TIPOS_LIGADOS_AL_EMPLAZAMIENTO = ("ubicacion", "suelo")
+
 # Cerca del umbral de categoría conviene avisar: entre 4,9 y 5,1 MW hay seis requisitos de
 # diferencia, y bajar un poco la potencia puede salir muy a cuenta.
 MARGEN_AVISO_UMBRAL_MW = 1.0
@@ -49,6 +53,11 @@ class Aviso:
     detalle: str
     norma: str
     articulo: str = ""
+    # Si este aviso depende de DÓNDE caiga el proyecto. Que La Rioja prohíba la
+    # fotovoltaica en el paisaje del vino sí depende del sitio, y por eso no descarta el
+    # nudo: obliga a comprobarlo sobre el terreno. Que una tecnología no pueda expropiar
+    # no depende del sitio, pero tampoco impide el proyecto: obliga a cerrarlo por acuerdo.
+    condicionado_a_ubicacion: bool = False
 
 
 @dataclass
@@ -66,6 +75,28 @@ class Dictamen:
     @property
     def hay_bloqueantes(self) -> bool:
         return any(a.gravedad == "bloqueante" for a in self.avisos)
+
+    @property
+    def bloqueantes_absolutos(self) -> list:
+        """Bloqueos que no admiten comprobación sobre el terreno: descartan el nudo.
+
+        Hoy está vacío a propósito, y conviene saber por qué. Se probó a meter aquí el
+        «no puede expropiar» y descartaba 1.170 nudos de 1.371, cuando en realidad ese
+        aviso solo obliga a cerrar el suelo por acuerdo. El mecanismo se mantiene para
+        cuando aparezca un bloqueo que de verdad impida el proyecto en cualquier sitio.
+        """
+        return [
+            a for a in self.avisos
+            if a.gravedad == "bloqueante" and not a.condicionado_a_ubicacion
+        ]
+
+    @property
+    def bloqueantes_a_comprobar(self) -> list:
+        """Los que dependen de dónde caiga el proyecto. No descartan: obligan a mirar."""
+        return [
+            a for a in self.avisos
+            if a.gravedad == "bloqueante" and a.condicionado_a_ubicacion
+        ]
 
     def por_gravedad(self, gravedad: str) -> list:
         return [a for a in self.avisos if a.gravedad == gravedad]
@@ -89,12 +120,18 @@ def _avisos_de_suelo(ficha: dict, tecnologia: str) -> list:
         if c.get("tecnologia") and c["tecnologia"] != tecnologia:
             continue
         if c.get("bloqueante"):
+            ligado_al_sitio = c["tipo"] in TIPOS_LIGADOS_AL_EMPLAZAMIENTO
             avisos.append(Aviso(
-                gravedad="bloqueante",
+                # Solo lo ligado al emplazamiento puede bloquear un NUDO. Una condición
+                # societaria (por ejemplo, exigir tres años de experiencia al promotor)
+                # viaja con quien promueve y no dice nada del sitio: tratarla como
+                # bloqueo geográfico descartaría nudos perfectamente buenos.
+                gravedad="bloqueante" if ligado_al_sitio else "atencion",
                 titulo=f"Condición bloqueante de {ficha['comunidad']} ({c['tipo']})",
                 detalle=c["descripcion"],
                 norma=_titulo_de_norma(ficha, c["norma"]),
                 articulo=c.get("articulo", ""),
+                condicionado_a_ubicacion=ligado_al_sitio,
             ))
         elif c["tipo"] == "economica" and c.get("valor"):
             avisos.append(Aviso(
@@ -124,11 +161,17 @@ def _avisos_de_suelo_expropiable(comunidad: str, tecnologia: str) -> list:
 
     if facultad.puede is False:
         avisos.append(Aviso(
-            gravedad="bloqueante",
+            # NO es "bloqueante": no impide el proyecto, obliga a cerrarlo por acuerdo.
+            # Marcarlo como bloqueante descartaba 1.170 nudos de 1.371 en una prueba con
+            # datos reales, que es justo el error que esta clasificación quiere evitar.
+            gravedad="atencion",
             titulo="Esta tecnología NO puede expropiar",
             detalle=facultad.nota,
             norma=facultad.norma,
             articulo=facultad.articulo,
+            # Es una propiedad de la tecnología, no del emplazamiento: mover el proyecto
+            # a otro nudo no lo arregla.
+            condicionado_a_ubicacion=False,
         ))
         return avisos
 
