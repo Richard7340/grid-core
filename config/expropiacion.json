@@ -1,0 +1,74 @@
+{
+  "ambito": "expropiacion_utilidad_publica",
+  "verificado_en": "2026-08-18",
+  "aviso": "El almacenamiento electroquímico stand-alone NO tiene declaración de utilidad pública, y no es un olvido. La tuvo 29 días: se la dio el RDL 7/2025 tras el apagón de abril de 2025, el Congreso derogó ese decreto el 22/07/2025 y la perdió. Cuando el Gobierno volvió al asunto en marzo de 2026, reintrodujo la utilidad pública SOLO para el bombeo hidráulico. Es una exclusión deliberada, verificada versión por versión del art. 54.1 de la Ley 24/2013.",
+
+  "quien_puede_expropiar": [
+    {"tecnologia": "FV", "puede": true, "norma": "Ley 24/2013", "articulo": "art. 54.1", "nota": "Como instalación eléctrica de generación."},
+    {"tecnologia": "EOL", "puede": true, "norma": "Ley 24/2013", "articulo": "art. 54.1", "nota": "Como instalación eléctrica de generación. En Galicia el procedimiento propio está en el art. 44 de la Ley 8/2009."},
+    {"tecnologia": "BESS", "puede": false, "norma": "Ley 24/2013", "articulo": "art. 54.1 y art. 6.1.h)", "nota": "★ El almacenamiento electroquímico stand-alone NO aparece en el art. 54.1, y el art. 6.1.h) lo configura como sujeto DISTINTO del productor. Sin utilidad pública no hay palanca expropiatoria: el suelo deja de ser una variable negociable y pasa a ser condición previa. Si el propietario dice que no, el proyecto se mueve o muere."},
+    {"tecnologia": "BOMBEO", "puede": true, "norma": "Ley 24/2013", "articulo": "art. 54.1, párrafo 2º, añadido por el RDL 7/2026", "nota": "El bombeo hidráulico sí la tiene, y con umbral de acuerdos previos rebajado al 25%."},
+    {"tecnologia": "BESS_HIB", "puede": null, "norma": "Ley 24/2013", "articulo": "art. 54.1", "nota": "LAGUNA. La ley estatal no lo resuelve expresamente. Cataluña sí lo nombra al fijar su umbral del 85%, lo que presupone que puede pedirla. En el Estado sería inferencia, no cita."},
+    {"tecnologia": "LINEA", "puede": true, "norma": "Ley 24/2013", "articulo": "art. 54.1", "nota": "Las líneas de evacuación y subestaciones sí, como instalación de transporte o distribución. Y NO les aplica el umbral del 50%, que solo habla de producción y bombeo."},
+    {"tecnologia": "LINEA_DIRECTA", "puede": false, "norma": "RD 1955/2000", "articulo": "art. 141", "nota": "Excluidas por completo de la utilidad pública y del régimen de expropiación y servidumbres."}
+  ],
+
+  "umbrales_de_acuerdo_previo": [
+    {"ambito": "estatal", "comunidad": null, "pct_superficie": 50, "pct_fincas": null, "tecnologias": ["FV", "EOL"], "norma": "Ley 24/2013", "articulo": "art. 55.2 bis b), vigente desde el 22/03/2026", "nota": "Hay que acreditar por declaración responsable acuerdos sobre el 50% de la superficie afectada ANTES de pedir la utilidad pública. Es el cambio de fondo: la expropiación ya no es la primera carta, es la última."},
+    {"ambito": "estatal", "comunidad": null, "pct_superficie": 25, "pct_fincas": null, "tecnologias": ["BOMBEO"], "norma": "Ley 24/2013", "articulo": "art. 55.2 bis b)", "nota": "Umbral rebajado para el bombeo hidráulico."},
+    {"ambito": "autonomico", "comunidad": "Cataluña", "pct_superficie": 85, "pct_fincas": null, "tecnologias": ["FV", "EOL", "BESS_HIB"], "norma": "Decreto ley 16/2019", "articulo": "art. 14.3, redacción vigente desde el 31/10/2025", "nota": "El más alto de España, y anterior al estatal. Nombra expresamente el almacenamiento hibridado con baterías. La superficie de accesos y líneas de evacuación NO computa."},
+    {"ambito": "autonomico", "comunidad": "Castilla y León", "pct_superficie": 50, "pct_fincas": 50, "tecnologias": ["FV", "EOL"], "norma": "Decreto 46/2022", "articulo": "arts. 24 y 25", "nota": "Más duro que el estatal aunque el porcentaje coincida: exige el 50% de las FINCAS y de la superficie. Un solo propietario con muchas parcelas pequeñas puede bloquear el proyecto aunque se tenga la superficie."}
+  ],
+
+  "instalacion_estrategica": {
+    "que_es": "La única vía para superar el umbral de acuerdos previos por expropiación",
+    "requisitos": ["12 meses de negociación sin acuerdo", "declaración de instalación energética estratégica"],
+    "norma": "Ley 24/2013",
+    "articulo": "art. 55.2 bis b)",
+    "problema": "LAGUNA NORMATIVA REAL. El concepto no está definido en la Ley del Sector Eléctrico: aparece una sola vez, en ese mismo precepto. En el RDL 7/2026 figura como categoría otorgada por Acuerdo de Consejo de Ministros, sin procedimiento reglado publicado. Consecuencia práctica: un promotor que se quede en el 45% hoy no tiene puerta."
+  },
+
+  "que_no_se_puede_expropiar": [
+    {"supuesto": "Servidumbre sobre edificios, patios, corrales, centros escolares, campos deportivos, jardines y huertos anejos a viviendas ya existentes, si jardines y huertos ocupan menos de media hectárea", "norma": "Ley 24/2013", "articulo": "art. 58.a)", "nota": "Hay discrepancia de fecha de referencia entre la ley y el reglamento; prevalece la ley."},
+    {"supuesto": "Servidumbre sobre propiedad particular si la línea puede ir por dominio público o por linderos, la variación no supera el 10% en longitud o altura y es técnicamente posible", "norma": "Ley 24/2013", "articulo": "art. 58.b)", "nota": "La variante se considera no admisible si cuesta más del 10% del presupuesto de la parte de línea afectada."},
+    {"supuesto": "Líneas directas: excluidas por completo", "norma": "RD 1955/2000", "articulo": "art. 141", "nota": null},
+    {"supuesto": "Almacenamiento electroquímico stand-alone: no cabe expropiar para él porque no tiene utilidad pública", "norma": "Ley 24/2013", "articulo": "art. 54.1", "nota": "La restricción más relevante para un modelo de negocio de baterías."}
+  ],
+
+  "franja_de_restriccion": {
+    "que_prohibe": "Aunque no se expropia el dominio, en la franja de proyección de los conductores extremos más las distancias reglamentarias queda LIMITADA la plantación de árboles y PROHIBIDA la construcción de edificios e instalaciones industriales",
+    "norma": "RD 1955/2000",
+    "articulo": "art. 162.3",
+    "vía_de_escape_del_propietario": "Si la servidumbre hace antieconómica la explotación, el propietario puede exigir que se le expropie la finca ENTERA (art. 152). Es un riesgo de coste al alza que rara vez se presupuesta."
+  },
+
+  "valoracion": {
+    "metodo": "Capitalización de la renta anual real o potencial de la explotación, la que sea superior",
+    "norma": "RDLeg 7/2015 (TRLS)",
+    "articulo": "art. 36.1.a)",
+    "tipo_de_capitalizacion": "Promedio de tres años de la rentabilidad de las Obligaciones del Estado a 30 años publicada por el Banco de España",
+    "factor_de_localizacion_maximo": 2.0,
+    "factor_norma": "RD 1492/2011, art. 17.2: «no podrá ser superior a dos»",
+    "premio_de_afeccion_pct": 5,
+    "premio_norma": "Ley de Expropiación Forzosa, art. 47",
+    "coeficientes_por_cultivo": "ANULADOS por sentencia del Tribunal Supremo de 8 de junio de 2020. No hay sustituto reglamentario.",
+    "arrendatarios": "El justiprecio del propietario NO se minora por la indemnización que corresponda a los arrendatarios (STS 1154/2021). Para el promotor, el coste de una finca arrendada es propietario MÁS arrendatario.",
+    "trampa_de_la_renta_potencial": "El reglamento de valoraciones clasifica como explotación en suelo rural la de «generar energía en tiempo real, como las instalaciones de parques solares y eólicos». Es el gancho con el que los expropiados reclaman renta potencial fotovoltaica. Choca con la prohibición de computar plusvalías derivadas del propio proyecto expropiante. Cómo se resuelve en la práctica es jurisprudencia NO verificada.",
+    "sin_verificar": "Los porcentajes que el Tribunal Supremo aplica al valor de la servidumbre de vuelo respecto del pleno dominio. Circulan cifras del 50%, 75% y 90%, pero el buscador oficial de jurisprudencia devuelve error a la consulta programática y no se ha leído ninguna sentencia. No se cita ningún porcentaje."
+  },
+
+  "plazos": [
+    {"hito": "Resolución de la utilidad pública", "meses": 6, "silencio": "desestimatorio (inferido: el reglamento calla y se aplica la regla general de la Ley 39/2015)", "norma": "RD 1955/2000", "articulo": "art. 148"},
+    {"hito": "Información pública", "meses": 1, "silencio": null, "norma": "RD 1955/2000", "articulo": "art. 144", "nota": "30 días. Para instalaciones de competencia estatal con evaluación ambiental ordinaria, trámite único de 45 días desde el RDL 7/2026."},
+    {"hito": "Informes de administraciones", "meses": 1, "silencio": "estimatorio para el promotor", "norma": "RD 1955/2000", "articulo": "art. 146.1", "nota": "30 días; transcurridos sin contestar, se entiende que no hay objeción."},
+    {"hito": "Ocupación tras el depósito previo", "meses": 0.5, "silencio": null, "norma": "Ley de Expropiación Forzosa", "articulo": "art. 52.6", "nota": "15 días, sin que el poseedor pueda entablar interdictos."},
+    {"hito": "Pago del justiprecio una vez determinado", "meses": 6, "silencio": null, "norma": "Ley de Expropiación Forzosa", "articulo": "art. 48.1"},
+    {"hito": "Resolución del Jurado de Expropiación", "meses": null, "silencio": null, "norma": "Ley de Expropiación Forzosa", "articulo": "arts. 32 a 35", "nota": "★ NO EXISTE PLAZO LEGAL, ni en la ley ni en su reglamento. La única penalización es el interés legal a partir de los seis meses. Para un modelo financiero, la contingencia por justiprecio es un pasivo abierto de duración indeterminada, no una partida de cierre."}
+  ],
+
+  "asimetria_clave": {
+    "titulo": "La ocupación es rápida; el dinero, lentísimo",
+    "explicacion": "La utilidad pública lleva implícita la urgente ocupación de forma automática, sin acuerdo de Consejo de Ministros. Entre acta previa, depósito y ocupación pueden pasar semanas. Pero el depósito previo se calcula capitalizando el líquido imponible CATASTRAL, una cifra muy inferior al justiprecio real, y el Jurado no tiene plazo para resolver.",
+    "norma": "Ley 24/2013 art. 56.1; Ley de Expropiación Forzosa arts. 52.4 y 56"
+  }
+}
