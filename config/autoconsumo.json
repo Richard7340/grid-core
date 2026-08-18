@@ -1,0 +1,173 @@
+{
+  "ambito": "autoconsumo",
+  "verificado_en": "2026-08-18",
+  "aviso": "El radio de proximidad ha cambiado SEIS veces desde 2019, y una de ellas fue una REVERSIÓN: el RDL 7/2025 subió a 5.000 m en junio de 2025 y el Congreso lo derogó en julio, volviendo a 2.000. Cualquier nota de mercado escrita entre esas dos fechas tiene el dato mal. Lo vigente hoy son los 5.000 m del RDL 7/2026, este sí convalidado.",
+
+  "criterios_de_proximidad": [
+    {
+      "clave": "red_interior",
+      "titulo": "Red interior del consumidor o línea directa",
+      "distancia_max_m": null,
+      "potencia_max_mw": null,
+      "tecnologias": [],
+      "tipo": "red_interior",
+      "norma": "RD 244/2019",
+      "articulo": "art. 3.g).i",
+      "vigente_desde": "2019-04-07",
+      "nota": "Única categoría que admite autoconsumo colectivo SIN excedentes. También está en el art. 9.2 de la Ley 24/2013 como mínimo legal indisponible."
+    },
+    {
+      "clave": "mismo_centro_de_transformacion",
+      "titulo": "Misma red de baja tensión derivada del mismo centro de transformación",
+      "distancia_max_m": null,
+      "potencia_max_mw": null,
+      "tecnologias": [],
+      "tipo": "a_traves_de_la_red",
+      "norma": "RD 244/2019",
+      "articulo": "art. 3.g).ii",
+      "vigente_desde": "2019-04-07",
+      "nota": "SIN límite de distancia y SIN límite de potencia. Es el criterio más potente en pueblo y en polígono con CT compartido, y el más infravalorado. Exige conocer la asignación CUPS→centro de transformación."
+    },
+    {
+      "clave": "distancia_500",
+      "titulo": "Menos de 500 m entre equipos de medida",
+      "distancia_max_m": 500,
+      "potencia_max_mw": null,
+      "tecnologias": [],
+      "tipo": "a_traves_de_la_red",
+      "norma": "RD 244/2019",
+      "articulo": "art. 3.g).iii, párrafo primero",
+      "vigente_desde": "2021-12-23",
+      "nota": "Regla general: cualquier tecnología, cualquier potencia, cualquier tensión. Hasta el 22/12/2021 exigía que generación y consumo estuvieran ambos en baja tensión; el RDL 29/2021 suprimió ese requisito. Distancia en proyección ortogonal en planta."
+    },
+    {
+      "clave": "distancia_5000",
+      "titulo": "Menos de 5.000 m, fotovoltaica o eólica de hasta 5 MW",
+      "distancia_max_m": 5000,
+      "potencia_max_mw": 5,
+      "tecnologias": ["FV", "EOL"],
+      "tipo": "a_traves_de_la_red",
+      "norma": "Real Decreto-ley 7/2026, de 20 de marzo, DF 14ª.Uno",
+      "articulo": "art. 3.g).iii, párrafo segundo",
+      "vigente_desde": "2026-03-22",
+      "nota": "★ LA VENTANA GRANDE, y es de hace cinco meses. Respecto de la redacción anterior CAEN tres restricciones: ya no exige cubierta ni suelo industrial ni estructura artificial, ya admite eólica además de fotovoltaica, y la distancia pasa de 2.000 a 5.000 m. Se mantiene el tope de 5 MW. Hace viable la planta en suelo rústico barato a 3-4 km de un polígono."
+    },
+    {
+      "clave": "misma_referencia_catastral",
+      "titulo": "Misma referencia catastral en sus primeros 14 dígitos",
+      "distancia_max_m": null,
+      "potencia_max_mw": null,
+      "tecnologias": [],
+      "tipo": "a_traves_de_la_red",
+      "norma": "RD 244/2019",
+      "articulo": "art. 3.g).iv",
+      "vigente_desde": "2019-04-07",
+      "nota": "Sin cambios desde 2019. Los 14 primeros dígitos identifican la PARCELA; los seis siguientes, el inmueble dentro de ella. Es un join directo contra Catastro, sin geometría: la vía más limpia para naves y para polígonos con parcela matriz única."
+    }
+  ],
+
+  "regimenes_por_potencia": [
+    {
+      "clave": "hasta_100_kw",
+      "potencia_max_kw": 100,
+      "compensacion_simplificada": true,
+      "garantia_40_eur_kw": false,
+      "autorizacion_administrativa": false,
+      "inscripcion_raipree": false,
+      "nota": "El régimen bueno. Compensación simplificada, sin aval (salvo agrupación de más de 1 MW), inscripción de oficio en el registro de autoconsumo, y activación en 2 meses con descuento automático a cargo de la distribuidora si se pasa.",
+      "norma": "Ley 24/2013 art. 9.3, 9.5 y 9.6; RD 1183/2020 art. 23.2.b); RD 244/2019 art. 16 bis"
+    },
+    {
+      "clave": "de_100_a_500_kw",
+      "potencia_max_kw": 500,
+      "compensacion_simplificada": false,
+      "garantia_40_eur_kw": true,
+      "autorizacion_administrativa": false,
+      "inscripcion_raipree": true,
+      "nota": "Se pierde la compensación simplificada pero se conserva la exención de autorización administrativa previa y de construcción.",
+      "norma": "RD 1955/2000 art. 115.5, versión vigente desde el 24/07/2025"
+    },
+    {
+      "clave": "mas_de_500_kw",
+      "potencia_max_kw": null,
+      "compensacion_simplificada": false,
+      "garantia_40_eur_kw": true,
+      "autorizacion_administrativa": true,
+      "inscripcion_raipree": true,
+      "nota": "Tramitación energética completa.",
+      "norma": "Ley 24/2013 art. 53; RD 1955/2000 art. 115.5 a contrario"
+    }
+  ],
+
+  "ventana_de_concurso": {
+    "norma": "Real Decreto-ley 7/2026, de 20 de marzo",
+    "articulo": "DA 10ª",
+    "pct_capacidad_liberada": 10,
+    "ratio_p1_sobre_generacion": 0.5,
+    "vigente_desde": "2026-03-22",
+    "vigente_hasta": "2028-03-22",
+    "otorgamiento": "prelación temporal",
+    "que_es": "Libera el 10% de la capacidad que en cada nudo está reservada para concurso, y la otorga por orden de llegada, a renovables asociadas a una modalidad de autoconsumo cuyo cociente entre potencia contratada en P1 y potencia de generación instalada sea de al menos 0,5.",
+    "por_que_importa": "Es capacidad que hoy está bloqueada esperando un concurso y que se puede pedir directamente. Dura dos años. Con los nudos mapeados se puede calcular ese 10% nudo a nudo y buscar en el radio de 5.000 m consumidores cuya potencia contratada sumada llegue a la mitad de la potencia proyectada."
+  },
+
+  "exenciones": [
+    {
+      "que": "Permisos de acceso y conexión, modalidad SIN excedentes",
+      "umbral": "cualquier potencia",
+      "norma": "RDL 15/2018, DA 2ª.a); RD 1183/2020 art. 17.1.a)"
+    },
+    {
+      "que": "Permisos de acceso y conexión, CON excedentes en suelo urbanizado con dotaciones y servicios",
+      "umbral": "hasta 15 kW",
+      "norma": "RDL 15/2018, DA 2ª.b); RD 1183/2020 art. 17.1.b)"
+    },
+    {
+      "que": "Garantía económica de 40 €/kW",
+      "umbral": "hasta 100 kW, salvo agrupación de más de 1 MW",
+      "norma": "RD 1183/2020 art. 23.2.b), en la redacción del RDL 29/2021"
+    },
+    {
+      "que": "Autorización administrativa previa y de construcción",
+      "umbral": "hasta 500 kW",
+      "norma": "RD 1955/2000 art. 115.5"
+    },
+    {
+      "que": "Inscripción en el registro de producción (RAIPREE)",
+      "umbral": "hasta 100 kW con excedentes",
+      "norma": "Ley 24/2013 art. 9.3"
+    }
+  ],
+
+  "lo_que_el_mercado_cuenta_mal": [
+    {
+      "bulo": "El autoconsumo baja el término de potencia de la factura",
+      "realidad": "No por sí solo. Ahorra el término de ENERGÍA y los cargos variables sobre la energía tomada de la red. Los cargos fijos se aplican sobre la potencia a facturar. Solo baja el término de potencia si permite contratar menos potencia.",
+      "norma": "RD 244/2019 arts. 17.2.a) y 18.2.A.a)"
+    },
+    {
+      "bulo": "La compensación de excedentes se guarda para el mes siguiente",
+      "realidad": "No. El saldo es SOLO económico y sobre el término de energía, nunca puede ser negativo, y el periodo de facturación no puede exceder de un mes. El excedente sobrante se pierde.",
+      "norma": "RD 244/2019 art. 14.3 in fine"
+    },
+    {
+      "bulo": "El autoconsumo está exento de licencia urbanística",
+      "realidad": "NO existe norma estatal que lo exima. La sustitución de licencia por declaración responsable del RDL 29/2021 es SOLO para puntos de recarga de vehículo eléctrico. Y el silencio es NEGATIVO.",
+      "norma": "RDLeg 7/2015 (TRLS) art. 11.4.b)"
+    },
+    {
+      "bulo": "El radio de proximidad son 2.000 metros",
+      "realidad": "Caducado desde el 22/03/2026. Son 5.000 m para FV o eólica de hasta 5 MW, sin restricción de ubicación.",
+      "norma": "RD 244/2019 art. 3.g).iii, en la redacción del RDL 7/2026"
+    }
+  ],
+
+  "sin_verificar": [
+    {
+      "que": "La cuantía por utilización de la red de distribución en autoconsumo a través de la red",
+      "norma": "RD 244/2019 art. 17.5, remite a la CNMC",
+      "ultimo_dato_conocido": "FAQ de la Oficina de Autoconsumo del IDAE, marzo de 2023: 0 €/kWh en conexiones de baja tensión",
+      "riesgo": "ALTO. Es el único parámetro económico del esquema de 5.000 m que está en blanco, y no está confirmado ni para 2026 ni para media o alta tensión, que es justo donde estarían los proyectos de polígono. Merece consulta directa a la CNMC."
+    }
+  ]
+}
