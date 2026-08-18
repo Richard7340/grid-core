@@ -590,3 +590,99 @@ CREATE TABLE IF NOT EXISTS codigos_red.escalon (
 );
 
 CREATE INDEX IF NOT EXISTS ix_requisito_capex ON codigos_red.requisito (capex);
+
+-- ---------------------------------------------------------------------------
+-- Autoconsumo y comunidades energéticas
+-- ---------------------------------------------------------------------------
+-- Se guardan en la base para poder cruzarlos con la geografía: el radio de proximidad se
+-- traza desde un punto, y la definición de zona de reto demográfico se resuelve contra el
+-- padrón. Con esto en SQL, el mapa puede pintar dónde alcanza cada criterio.
+CREATE SCHEMA IF NOT EXISTS autoconsumo;
+
+-- Por qué vías puede una instalación considerarse próxima a un consumo. La que más alcance
+-- da NO es de distancia: compartir centro de transformación no tiene límite de metros ni
+-- de potencia, y es la que casi nadie explota.
+CREATE TABLE IF NOT EXISTS autoconsumo.criterio_proximidad (
+    clave            text PRIMARY KEY,
+    titulo           text NOT NULL,
+    distancia_max_m  integer,          -- NULL: no es un criterio de distancia
+    potencia_max_mw  numeric,          -- NULL: sin tope de potencia
+    tecnologias      text[] NOT NULL DEFAULT '{}',  -- vacío: el precepto no distingue
+    tipo             text NOT NULL,    -- red_interior | a_traves_de_la_red
+    norma            text NOT NULL,
+    articulo         text NOT NULL,
+    vigente_desde    date NOT NULL,
+    nota             text
+);
+
+-- Lo que decide el régimen económico es la potencia, no la distancia. El corte está en
+-- 100 kW: por debajo hay compensación simplificada y no hay que depositar aval.
+CREATE TABLE IF NOT EXISTS autoconsumo.regimen (
+    clave                     text PRIMARY KEY,
+    potencia_max_kw           numeric,   -- NULL en el tramo sin techo
+    compensacion_simplificada boolean NOT NULL,
+    garantia_40_eur_kw        boolean NOT NULL,
+    autorizacion_administrativa boolean NOT NULL,
+    inscripcion_raipree       boolean NOT NULL,
+    norma                     text NOT NULL,
+    nota                      text
+);
+
+-- Las dos figuras de comunidad energética. La que más se anuncia es la que peor está
+-- regulada: la ciudadana remite a un reglamento que a día de hoy no existe.
+CREATE TABLE IF NOT EXISTS autoconsumo.figura_comunitaria (
+    clave              text PRIMARY KEY,   -- CER | CCE
+    nombre             text NOT NULL,
+    operativa          boolean NOT NULL,
+    exige_proximidad   boolean NOT NULL,
+    proximidad_km      integer,
+    solo_renovables    boolean NOT NULL,
+    quien_puede_ser_socio text NOT NULL,
+    norma              text NOT NULL,
+    nota               text
+);
+
+-- Qué aporta cada comunidad autónoma. Solo cuatro tienen norma propia localizada, y no
+-- haberla encontrado en las demás no prueba que no exista.
+CREATE TABLE IF NOT EXISTS autoconsumo.normativa_comunitaria (
+    comunidad            text PRIMARY KEY,
+    norma                text NOT NULL,
+    regimen_completo     boolean NOT NULL DEFAULT false,
+    suelo_publico        text,      -- directo | reservable | concurso_reservado
+    poligono_industrial  boolean NOT NULL DEFAULT false,
+    que_aporta           text NOT NULL,
+    aviso                text
+);
+
+-- ---------------------------------------------------------------------------
+-- Suelo: la facultad de expropiar
+-- ---------------------------------------------------------------------------
+-- Decide si el suelo es una variable negociable con palanca detrás o una condición previa.
+CREATE SCHEMA IF NOT EXISTS suelo;
+
+CREATE TABLE IF NOT EXISTS suelo.facultad_expropiar (
+    tecnologia text PRIMARY KEY,
+    -- NULL a propósito: hay tecnologías cuya facultad la ley NO resuelve, y elegir una
+    -- respuesta sería inventar. El híbrido de baterías es exactamente ese caso.
+    puede      boolean,
+    norma      text NOT NULL,
+    articulo   text NOT NULL,
+    nota       text
+);
+
+-- Desde marzo de 2026 la expropiación dejó de ser la primera carta: hay que acreditar
+-- acuerdos previos. Y el umbral autonómico manda sobre el estatal cuando existe.
+CREATE TABLE IF NOT EXISTS suelo.umbral_acuerdo_previo (
+    id              bigserial PRIMARY KEY,
+    comunidad       text,        -- NULL: umbral estatal
+    pct_superficie  numeric NOT NULL,
+    -- Castilla y León mide además FINCAS, y eso es más duro aunque el porcentaje coincida:
+    -- un propietario con muchas parcelas pequeñas bloquea sin tener la superficie.
+    pct_fincas      numeric,
+    tecnologias     text[] NOT NULL,
+    norma           text NOT NULL,
+    articulo        text NOT NULL,
+    nota            text
+);
+
+CREATE INDEX IF NOT EXISTS ix_umbral_comunidad ON suelo.umbral_acuerdo_previo (comunidad);
