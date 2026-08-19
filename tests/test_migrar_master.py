@@ -218,3 +218,25 @@ def test_la_migracion_del_master_deja_constancia_de_su_propia_carga(bd):
         cur.execute("SELECT count(*) FROM red.capacidad WHERE carga_id IS NULL")
         assert cur.fetchone()[0] == 0
     assert resumen.capacidades > 0
+
+
+@pytest.mark.db
+def test_las_subestaciones_y_los_nudos_saben_de_que_carga_vienen(bd):
+    """Una subestación sin procedencia no se puede contrastar con el fichero oficial.
+
+    Es la entidad sobre la que se apoya todo lo demás: su coordenada decide dónde se
+    dibuja el anillo, y su enlace decide de qué nudo se lee el margen. Si no se sabe de
+    dónde salió, no hay forma de comprobar ninguna de las dos cosas.
+    """
+    migrar(bd, FIXTURE)
+
+    with bd.cursor() as cur:
+        cur.execute("SELECT count(*) FROM red.subestacion WHERE carga_id IS NULL")
+        assert cur.fetchone()[0] == 0
+        cur.execute("SELECT count(*) FROM red.nudo_rdt WHERE carga_id IS NULL")
+        assert cur.fetchone()[0] == 0
+        cur.execute(
+            "SELECT c.fuente, c.fichero FROM red.subestacion s JOIN red.carga c "
+            "ON c.id = s.carga_id LIMIT 1"
+        )
+        assert cur.fetchone() == ("master", "master_v22_muestra.json")

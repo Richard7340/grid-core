@@ -239,7 +239,10 @@ def resumen_de_frescura(conn=None) -> dict:
 # Tablas cuyas filas apuntan a la carga que las trajo. La trazabilidad de fila es lo que
 # permite volver al fichero original y comparar número a número contra lo que publicó el
 # proveedor. Sin ella solo se sabe que la tabla se tocó, no de dónde salió cada dato.
-TABLAS_CON_CARGA = ("red.capacidad", "red.capacidad_rdt")
+TABLAS_CON_CARGA = (
+    "red.capacidad", "red.capacidad_rdt", "red.zona_rdt", "red.margen_criterio_rdt",
+    "red.subestacion", "red.nudo_rdt",
+)
 
 
 def filas_sin_procedencia(conn=None) -> list:
@@ -289,20 +292,23 @@ def enlazar_cargas_huerfanas(conn=None) -> dict:
     try:
         enlazadas = {}
         with conn.cursor() as cur:
-            cur.execute(
-                """
-                WITH unica AS (
-                    SELECT periodo, min(id) AS carga_id
-                    FROM red.carga
-                    WHERE servicio = 'rdt' AND estado = 'ok'
-                    GROUP BY periodo HAVING count(*) = 1
+            # Todo lo que sale del mismo Excel de REE comparte carga: la capacidad del
+            # nudo, su zona de capacidad compartida y sus márgenes por criterio.
+            for tabla in ("red.capacidad_rdt", "red.zona_rdt", "red.margen_criterio_rdt"):
+                cur.execute(
+                    f"""
+                    WITH unica AS (
+                        SELECT periodo, min(id) AS carga_id
+                        FROM red.carga
+                        WHERE servicio = 'rdt' AND estado = 'ok'
+                        GROUP BY periodo HAVING count(*) = 1
+                    )
+                    UPDATE {tabla} t SET carga_id = u.carga_id
+                    FROM unica u
+                    WHERE t.periodo = u.periodo AND t.carga_id IS NULL
+                    """
                 )
-                UPDATE red.capacidad_rdt c SET carga_id = u.carga_id
-                FROM unica u
-                WHERE c.periodo = u.periodo AND c.carga_id IS NULL
-                """
-            )
-            enlazadas["red.capacidad_rdt"] = cur.rowcount
+                enlazadas[tabla] = cur.rowcount
 
             # En distribución la carga es por distribuidora y servicio, no solo por
             # periodo: cada una publica su propio fichero. La fuente se alcanza desde la

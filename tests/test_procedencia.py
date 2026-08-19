@@ -122,7 +122,7 @@ def test_enlaza_las_filas_huerfanas_con_la_carga_que_las_trajo(conn):
     """
     aplicar_esquema(conn)
     with conn.cursor() as cur:
-        cur.execute("TRUNCATE red.capacidad_rdt, red.nudo_rdt, red.carga CASCADE")
+        cur.execute("TRUNCATE red.capacidad_rdt, red.zona_rdt, red.nudo_rdt, red.carga CASCADE")
         cur.execute("INSERT INTO red.nudo_rdt (id, nombre) VALUES ('N 220', 'N')")
         anotar_carga(conn, fuente="REE", periodo="2026-08", fichero="agosto.xlsx",
                      sha256="a", filas=1, estado="ok", servicio="rdt")
@@ -135,11 +135,18 @@ def test_enlaza_las_filas_huerfanas_con_la_carga_que_las_trajo(conn):
             "INSERT INTO red.capacidad_rdt (nudo_id, periodo, servicio) VALUES "
             "('N 220', '2026-08', 'generacion'), ('N 220', '2026-07', 'generacion')"
         )
+        cur.execute(
+            "INSERT INTO red.zona_rdt (id, periodo, criterio) VALUES "
+            "('Z1', '2026-08', 'estatico'), ('Z1', '2026-07', 'estatico')"
+        )
     conn.commit()
 
     enlazadas = enlazar_cargas_huerfanas(conn)
 
     assert enlazadas["red.capacidad_rdt"] == 1
+    assert enlazadas["red.zona_rdt"] == 1
     with conn.cursor() as cur:
         cur.execute("SELECT periodo FROM red.capacidad_rdt WHERE carga_id IS NULL")
+        assert cur.fetchone()[0] == "2026-07"
+        cur.execute("SELECT periodo FROM red.zona_rdt WHERE carga_id IS NULL")
         assert cur.fetchone()[0] == "2026-07"

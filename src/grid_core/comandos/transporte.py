@@ -155,7 +155,7 @@ def guardar_periodo_de_transporte(
         incidencias=sorted(set(lote.columnas_no_encontradas)),
     )
 
-    guardar_nudos(conn, lote.nudos)
+    guardar_nudos(conn, lote.nudos, carga_id=carga_id)
     try:
         guardar_capacidad_rdt(conn, lote.capacidades, carga_id=carga_id, rehacer=rehacer)
     except PeriodoYaCargado:
@@ -167,7 +167,7 @@ def guardar_periodo_de_transporte(
     # CSV no trae la hoja de Zonas). Sin ellas la capacidad EFECTIVA no se puede calcular,
     # pero su ausencia no debe tumbar una ingesta que sí trajo nudos y capacidad.
     zonas = leer_zonas(contenido, periodo=periodo)
-    resumen.zonas = guardar_zonas(conn, zonas)
+    resumen.zonas = guardar_zonas(conn, zonas, carga_id=carga_id)
 
     anotar_carga(
         conn, fuente=FUENTE, periodo=periodo, servicio="rdt",

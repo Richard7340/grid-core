@@ -43,10 +43,13 @@ class Resumen:
 
 def _anotar_carga_del_master(conn, ruta_master: Path, lote, servicio: str) -> int:
     """Deja constancia de qué fichero master originó estas filas, y con qué huella."""
-    filas = len(lote.capacidades) if servicio == "rdd" else len(lote.capacidades_rdt)
-    periodos = {c.periodo for c in (
-        lote.capacidades if servicio == "rdd" else lote.capacidades_rdt
-    )}
+    if servicio == "entidades":
+        filas = len(lote.subestaciones) + len(lote.nudos)
+        periodos = set()
+    else:
+        origen = lote.capacidades if servicio == "rdd" else lote.capacidades_rdt
+        filas = len(origen)
+        periodos = {c.periodo for c in origen}
     return anotar_carga(
         conn, fuente="master", periodo=max(periodos) if periodos else "desconocido",
         servicio=servicio, fichero=ruta_master.name,
@@ -110,8 +113,12 @@ def migrar(
                 sub.ccaa = resuelta
                 ccaa_reparadas += 1
 
-    guardar_nudos(conn, lote.nudos)
-    guardar_subestaciones(conn, lote.subestaciones)
+    # Las entidades tambien llevan su procedencia, no solo la capacidad: la coordenada de
+    # una subestacion decide donde se dibuja el anillo y su enlace decide de que nudo se
+    # lee el margen. Sin saber de que fichero salio, ninguna de las dos se puede contrastar.
+    carga_entidades = _anotar_carga_del_master(conn, ruta_master, lote, servicio="entidades")
+    guardar_nudos(conn, lote.nudos, carga_id=carga_entidades)
+    guardar_subestaciones(conn, lote.subestaciones, carga_id=carga_entidades)
     if solo_entidades:
         filas_capacidad = 0
         filas_capacidad_rdt = 0
@@ -126,7 +133,7 @@ def migrar(
         filas_capacidad_rdt = guardar_capacidad_rdt(
             conn, lote.capacidades_rdt, carga_id=carga_rdt
         )
-        guardar_criterios_rdt(conn, lote.criterios_rdt)
+        guardar_criterios_rdt(conn, lote.criterios_rdt, carga_id=carga_rdt)
 
     return Resumen(
         subestaciones=len(lote.subestaciones),

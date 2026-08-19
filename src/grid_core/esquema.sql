@@ -50,6 +50,19 @@ ALTER TABLE red.nudo_rdt ADD COLUMN IF NOT EXISTS coord_muestras integer;
 
 ALTER TABLE red.subestacion ADD COLUMN IF NOT EXISTS nudo_rdt_declarado text;
 
+-- Procedencia de las entidades, no solo de la capacidad. Una subestacion es la pieza
+-- sobre la que se apoya todo lo demas: su coordenada decide donde se dibuja el anillo de
+-- prospeccion y su enlace decide de que nudo se lee el margen. Sin saber de que fichero
+-- salio, ninguna de las dos cosas se puede contrastar contra el original.
+ALTER TABLE red.subestacion ADD COLUMN IF NOT EXISTS carga_id bigint
+    REFERENCES red.carga(id);
+ALTER TABLE red.nudo_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
+    REFERENCES red.carga(id);
+ALTER TABLE red.zona_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
+    REFERENCES red.carga(id);
+ALTER TABLE red.margen_criterio_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
+    REFERENCES red.carga(id);
+
 CREATE TABLE IF NOT EXISTS red.capacidad (
     entidad_id      text    NOT NULL,
     entidad_tipo    text    NOT NULL CHECK (entidad_tipo IN ('rdt', 'rdd')),

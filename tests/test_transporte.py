@@ -69,3 +69,31 @@ def test_cada_fila_de_capacidad_de_transporte_sabe_de_que_carga_viene(conn):
         assert cur.fetchone()[0] == 0
         cur.execute("SELECT estado FROM red.carga WHERE fuente = 'REE'")
         assert cur.fetchone()[0] == "ok"
+
+
+@pytest.mark.db
+def test_las_zonas_y_los_criterios_vienen_del_mismo_fichero_y_asi_consta(conn):
+    """Zonas y criterios salen del mismo Excel que la capacidad, y deben apuntar a él.
+
+    La capacidad EFECTIVA de un nudo es el mínimo entre su margen y el de su zona, así
+    que la zona decide tanto como el nudo. Si no se sabe de qué fichero salió, tampoco
+    se puede comprobar el número que acaba mandando.
+    """
+    aplicar_esquema(conn)
+    with conn.cursor() as cur:
+        cur.execute(
+            "TRUNCATE red.capacidad_rdt, red.margen_criterio_rdt, red.zona_rdt, "
+            "red.nudo_zona, red.nudo_rdt, red.carga CASCADE"
+        )
+    conn.commit()
+    contenido = (Path(__file__).parent / "fixtures" / "ree_2026_08_generacion.xlsx").read_bytes()
+
+    guardar_periodo_de_transporte(
+        conn, contenido=contenido, url="https://www.ree.es/x/2026_08_01_GRT_generacion.xlsx",
+        periodo="2026-08",
+    )
+
+    with conn.cursor() as cur:
+        for tabla in ("red.zona_rdt", "red.margen_criterio_rdt", "red.nudo_rdt"):
+            cur.execute(f"SELECT count(*) FROM {tabla} WHERE carga_id IS NULL")
+            assert cur.fetchone()[0] == 0, f"{tabla} tiene filas sin procedencia"

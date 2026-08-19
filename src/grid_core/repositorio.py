@@ -13,9 +13,9 @@ from grid_core.dominio import (
 
 SQL_NUDO = """
 INSERT INTO red.nudo_rdt (id, nombre, tension_kv, ccaa, nudo_cero, limitado_scc,
-                          coord_origen, coord_muestras, geom)
+                          coord_origen, coord_muestras, carga_id, geom)
 VALUES (%(id)s, %(nombre)s, %(tension_kv)s, %(ccaa)s, %(nudo_cero)s, %(limitado_scc)s,
-        %(coord_origen)s, %(coord_muestras)s,
+        %(coord_origen)s, %(coord_muestras)s, %(carga_id)s,
         CASE WHEN %(lon)s::double precision IS NULL OR %(lat)s::double precision IS NULL THEN NULL
              ELSE ST_SetSRID(ST_MakePoint(%(lon)s::double precision, %(lat)s::double precision), 4326) END)
 ON CONFLICT (id) DO UPDATE SET
@@ -30,16 +30,17 @@ ON CONFLICT (id) DO UPDATE SET
     coord_origen = CASE WHEN EXCLUDED.geom IS NULL THEN red.nudo_rdt.coord_origen
                         ELSE EXCLUDED.coord_origen END,
     coord_muestras = CASE WHEN EXCLUDED.geom IS NULL THEN red.nudo_rdt.coord_muestras
-                          ELSE EXCLUDED.coord_muestras END
+                          ELSE EXCLUDED.coord_muestras END,
+    carga_id = COALESCE(EXCLUDED.carga_id, red.nudo_rdt.carga_id)
 """
 
 SQL_SUBESTACION = """
 INSERT INTO red.subestacion (id, distribuidora, codigo, nombre, tension_kv,
                              municipio, provincia, ccaa, nudo_rdt_id,
-                             nudo_rdt_declarado, geom)
+                             nudo_rdt_declarado, carga_id, geom)
 VALUES (%(id)s, %(distribuidora)s, %(codigo)s, %(nombre)s, %(tension_kv)s,
         %(municipio)s, %(provincia)s, %(ccaa)s, %(nudo_rdt_id)s,
-        %(nudo_rdt_declarado)s,
+        %(nudo_rdt_declarado)s, %(carga_id)s,
         CASE WHEN %(lon)s::double precision IS NULL OR %(lat)s::double precision IS NULL THEN NULL
              ELSE ST_SetSRID(ST_MakePoint(%(lon)s::double precision, %(lat)s::double precision), 4326) END)
 ON CONFLICT (id) DO UPDATE SET
@@ -52,15 +53,16 @@ ON CONFLICT (id) DO UPDATE SET
     ccaa = COALESCE(EXCLUDED.ccaa, red.subestacion.ccaa),
     nudo_rdt_id = EXCLUDED.nudo_rdt_id,
     nudo_rdt_declarado = EXCLUDED.nudo_rdt_declarado,
-    geom = COALESCE(EXCLUDED.geom, red.subestacion.geom)
+    geom = COALESCE(EXCLUDED.geom, red.subestacion.geom),
+    carga_id = COALESCE(EXCLUDED.carga_id, red.subestacion.carga_id)
 """
 
 
-def guardar_nudos(conn, nudos: Iterable[NudoRdt]) -> int:
-    filas = [n.model_dump(include={
+def guardar_nudos(conn, nudos: Iterable[NudoRdt], carga_id: int | None = None) -> int:
+    filas = [{**n.model_dump(include={
         "id", "nombre", "tension_kv", "ccaa", "nudo_cero", "limitado_scc", "lat", "lon",
         "coord_origen", "coord_muestras",
-    }) for n in nudos]
+    }), "carga_id": carga_id} for n in nudos]
     if not filas:
         return 0
     with conn.cursor() as cur:
@@ -69,12 +71,14 @@ def guardar_nudos(conn, nudos: Iterable[NudoRdt]) -> int:
     return len(filas)
 
 
-def guardar_subestaciones(conn, subestaciones: Iterable[Subestacion]) -> int:
-    filas = [s.model_dump(include={
+def guardar_subestaciones(
+    conn, subestaciones: Iterable[Subestacion], carga_id: int | None = None
+) -> int:
+    filas = [{**s.model_dump(include={
         "id", "distribuidora", "codigo", "nombre", "tension_kv",
         "municipio", "provincia", "ccaa", "nudo_rdt_id", "nudo_rdt_declarado",
         "lat", "lon",
-    }) for s in subestaciones]
+    }), "carga_id": carga_id} for s in subestaciones]
     if not filas:
         return 0
     with conn.cursor() as cur:
@@ -229,14 +233,15 @@ ON CONFLICT (nudo_id, periodo, servicio) DO UPDATE SET
 
 SQL_MARGEN_CRITERIO_RDT = """
 INSERT INTO red.margen_criterio_rdt (nudo_id, periodo, wscr_mw, estatico_generacion_mw,
-                                     estatico_almacenamiento_mw, dinamico_mw)
+                                     estatico_almacenamiento_mw, dinamico_mw, carga_id)
 VALUES (%(nudo_id)s, %(periodo)s, %(wscr_mw)s, %(estatico_generacion_mw)s,
-        %(estatico_almacenamiento_mw)s, %(dinamico_mw)s)
+        %(estatico_almacenamiento_mw)s, %(dinamico_mw)s, %(carga_id)s)
 ON CONFLICT (nudo_id, periodo) DO UPDATE SET
     wscr_mw = EXCLUDED.wscr_mw,
     estatico_generacion_mw = EXCLUDED.estatico_generacion_mw,
     estatico_almacenamiento_mw = EXCLUDED.estatico_almacenamiento_mw,
-    dinamico_mw = EXCLUDED.dinamico_mw
+    dinamico_mw = EXCLUDED.dinamico_mw,
+    carga_id = COALESCE(EXCLUDED.carga_id, red.margen_criterio_rdt.carga_id)
 """
 
 
@@ -303,10 +308,13 @@ def guardar_capacidad_rdt(
     return len(filas)
 
 
-def guardar_criterios_rdt(conn, criterios: Iterable[MargenCriterioRdt]) -> int:
+def guardar_criterios_rdt(
+    conn, criterios: Iterable[MargenCriterioRdt], carga_id: int | None = None
+) -> int:
     """Guarda los márgenes por criterio técnico. Mismo cuidado que `guardar_capacidad_rdt`."""
     conocidos = _nudos_existentes(conn)
-    filas = [c.model_dump() for c in criterios if c.nudo_id in conocidos]
+    filas = [{**c.model_dump(), "carga_id": carga_id}
+             for c in criterios if c.nudo_id in conocidos]
     if not filas:
         return 0
     with conn.cursor() as cur:
@@ -316,12 +324,13 @@ def guardar_criterios_rdt(conn, criterios: Iterable[MargenCriterioRdt]) -> int:
 
 
 SQL_ZONA_RDT = """
-INSERT INTO red.zona_rdt (id, periodo, criterio, capacidad_mw, margen_mw)
-VALUES (%(id)s, %(periodo)s, %(criterio)s, %(capacidad_mw)s, %(margen_mw)s)
+INSERT INTO red.zona_rdt (id, periodo, criterio, capacidad_mw, margen_mw, carga_id)
+VALUES (%(id)s, %(periodo)s, %(criterio)s, %(capacidad_mw)s, %(margen_mw)s, %(carga_id)s)
 ON CONFLICT (id, periodo) DO UPDATE SET
     criterio = EXCLUDED.criterio,
     capacidad_mw = EXCLUDED.capacidad_mw,
-    margen_mw = EXCLUDED.margen_mw
+    margen_mw = EXCLUDED.margen_mw,
+    carga_id = COALESCE(EXCLUDED.carga_id, red.zona_rdt.carga_id)
 """
 
 SQL_NUDO_ZONA = """
@@ -331,7 +340,7 @@ ON CONFLICT (nudo_id, zona_id, periodo) DO NOTHING
 """
 
 
-def guardar_zonas(conn, zonas: Iterable[ZonaRdt]) -> int:
+def guardar_zonas(conn, zonas: Iterable[ZonaRdt], carga_id: int | None = None) -> int:
     """Guarda las zonas de capacidad compartida y la pertenencia de cada nudo.
 
     `nudo_zona` NO tiene clave ajena a `red.nudo_rdt` a propósito (ver esquema.sql): la
@@ -346,7 +355,8 @@ def guardar_zonas(conn, zonas: Iterable[ZonaRdt]) -> int:
 
     filas_zona = [
         {"id": z.id, "periodo": z.periodo, "criterio": z.criterio,
-         "capacidad_mw": z.capacidad_mw, "margen_mw": z.margen_mw}
+         "capacidad_mw": z.capacidad_mw, "margen_mw": z.margen_mw,
+         "carga_id": carga_id}
         for z in zonas
     ]
     filas_pertenencia = [
