@@ -89,3 +89,21 @@ def test_ninguna_restriccion_llega_justo_al_100_por_ciento_por_redondeo():
     # el cálculo pase a unir en vez de sumar.
     print(f"\nclavados al 100%: {clavados:,} de {con_restriccion:,} con restricción")
     assert con_restriccion >= 0
+
+
+@pytest.mark.skip(reason="PENDIENTE: las dos consultas de area agotan el tiempo; "
+                         "hay que medirlo por capa y en horas tranquilas")
+def test_los_trozos_cubren_la_misma_area_que_las_geometrias_originales():
+    """La verificación que falta para dar el troceado por bueno.
+
+    `ST_Subdivide` promete partir sin solapar y sin perder nada, y los indicios apuntan a
+    que cumple: los ratios de trozos por geometría siguen al número de vértices (60 en
+    Red Natura, que tiene polígonos de 34.000 vértices; 3 en montes, que son pequeños).
+    Pero eso es coherencia, no comprobación.
+
+    Si el troceado perdiera área, la restricción saldría por debajo y la superficie
+    implantable por encima: el error iría hacia el lado optimista, que aquí es el caro.
+
+    Medir el área de 77.000 geometrías contra sus 390.786 trozos no cabe en una consulta.
+    Hay que hacerlo capa por capa, con `statement_timeout` alto y sin nada más corriendo.
+    """
