@@ -14,8 +14,12 @@ España: debe avisar y dejar que quien sepa el valor lo ponga.
 
 import pytest
 
+from grid_core.ingesta.registro import anotar_carga
+from grid_core.migraciones import aplicar_esquema
 from grid_core.calidad.procedencia import (
-    estado_de_los_datos, fuentes_desactualizadas, resumen_de_frescura,
+    enlazar_cargas_huerfanas, estado_de_los_datos, filas_sin_procedencia,
+    fuentes_desactualizadas,
+    resumen_de_frescura,
 )
 
 pytestmark = pytest.mark.db
@@ -77,3 +81,65 @@ def test_una_fuente_vacia_se_marca_como_tal():
     vacias = [e for e in estado if e["filas"] == 0]
     for e in vacias:
         assert e["estado"] == "vacía"
+
+
+def test_delata_las_filas_que_no_saben_de_que_carga_vienen(conn):
+    """Saber que una tabla se actualizó no es saber de dónde salió cada fila.
+
+    El registro de cargas guarda fichero, sha256 y fecha de cada ingesta, pero una fila
+    que no apunta a su carga no se puede comparar contra el fichero oficial: no hay
+    contra qué compararla. Y desde fuera se ve idéntica a una trazada.
+    """
+    aplicar_esquema(conn)
+    with conn.cursor() as cur:
+        cur.execute("TRUNCATE red.capacidad_rdt, red.nudo_rdt, red.carga CASCADE")
+        cur.execute("INSERT INTO red.nudo_rdt (id, nombre) VALUES ('N 220', 'N')")
+        carga = anotar_carga(
+            conn, fuente="REE", periodo="2026-08", fichero="f.xlsx", sha256="abc",
+            filas=1, estado="ok", servicio="rdt",
+        )
+        cur.execute(
+            "INSERT INTO red.capacidad_rdt (nudo_id, periodo, servicio, carga_id) "
+            "VALUES ('N 220', '2026-08', 'generacion', %s), "
+            "       ('N 220', '2026-08', 'almacenamiento', NULL)",
+            (carga,),
+        )
+    conn.commit()
+
+    huecos = {h["tabla"]: h for h in filas_sin_procedencia(conn)}
+
+    assert huecos["red.capacidad_rdt"]["total"] == 2
+    assert huecos["red.capacidad_rdt"]["sin_carga"] == 1
+    assert huecos["red.capacidad_rdt"]["trazadas_pct"] == 50.0
+
+
+def test_enlaza_las_filas_huerfanas_con_la_carga_que_las_trajo(conn):
+    """Las filas que entraron antes de que se guardara el enlace se pueden recuperar.
+
+    Solo cuando la correspondencia es única: si de un periodo hay una sola carga buena,
+    esas filas vinieron de ahí y es un hecho, no una suposición. Con dos cargas del mismo
+    periodo no se puede saber cuál, y entonces no se toca.
+    """
+    aplicar_esquema(conn)
+    with conn.cursor() as cur:
+        cur.execute("TRUNCATE red.capacidad_rdt, red.nudo_rdt, red.carga CASCADE")
+        cur.execute("INSERT INTO red.nudo_rdt (id, nombre) VALUES ('N 220', 'N')")
+        anotar_carga(conn, fuente="REE", periodo="2026-08", fichero="agosto.xlsx",
+                     sha256="a", filas=1, estado="ok", servicio="rdt")
+        # Dos cargas buenas para julio: no se puede saber de cuál vino la fila.
+        anotar_carga(conn, fuente="REE", periodo="2026-07", fichero="julio.xlsx",
+                     sha256="b", filas=1, estado="ok", servicio="rdt")
+        anotar_carga(conn, fuente="REE", periodo="2026-07", fichero="julio-bis.xlsx",
+                     sha256="c", filas=1, estado="ok", servicio="rdt")
+        cur.execute(
+            "INSERT INTO red.capacidad_rdt (nudo_id, periodo, servicio) VALUES "
+            "('N 220', '2026-08', 'generacion'), ('N 220', '2026-07', 'generacion')"
+        )
+    conn.commit()
+
+    enlazadas = enlazar_cargas_huerfanas(conn)
+
+    assert enlazadas["red.capacidad_rdt"] == 1
+    with conn.cursor() as cur:
+        cur.execute("SELECT periodo FROM red.capacidad_rdt WHERE carga_id IS NULL")
+        assert cur.fetchone()[0] == "2026-07"

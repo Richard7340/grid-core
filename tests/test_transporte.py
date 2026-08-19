@@ -1,11 +1,15 @@
 """Ingesta de la capacidad de la red de transporte de REE."""
 
+from pathlib import Path
+
 import pytest
 
 from grid_core.comandos.transporte import (
     PAGINA_REE,
+    guardar_periodo_de_transporte,
     urls_candidatas,
 )
+from grid_core.migraciones import aplicar_esquema
 
 
 def test_la_pagina_de_ree_es_la_oficial():
@@ -37,3 +41,31 @@ def test_para_meses_recientes_no_propone_el_patron_viejo():
 def test_todas_las_urls_son_del_dominio_de_ree():
     for url in urls_candidatas("2026-05"):
         assert url.startswith("https://www.ree.es/sites/default/files/")
+
+
+@pytest.mark.db
+def test_cada_fila_de_capacidad_de_transporte_sabe_de_que_carga_viene(conn):
+    """Sin `carga_id` no se puede volver al fichero de REE a comparar el número.
+
+    El registro de cargas guardaba fichero, sha256 y fecha, pero las filas no apuntaban
+    a él: la auditoría existía y no llegaba al dato. Se anota la carga ANTES de guardar,
+    en estado `en_curso`, para tener el id; solo pasa a `ok` cuando el dato ya entró, así
+    que un guardado a medias sigue sin contar como periodo cargado.
+    """
+    aplicar_esquema(conn)
+    with conn.cursor() as cur:
+        cur.execute("TRUNCATE red.capacidad_rdt, red.nudo_rdt, red.carga CASCADE")
+    conn.commit()
+    contenido = (Path(__file__).parent / "fixtures" / "ree_2026_08_generacion.xlsx").read_bytes()
+
+    resumen = guardar_periodo_de_transporte(
+        conn, contenido=contenido, url="https://www.ree.es/x/2026_08_01_GRT_generacion.xlsx",
+        periodo="2026-08",
+    )
+
+    assert resumen.capacidades > 0
+    with conn.cursor() as cur:
+        cur.execute("SELECT count(*) FROM red.capacidad_rdt WHERE carga_id IS NULL")
+        assert cur.fetchone()[0] == 0
+        cur.execute("SELECT estado FROM red.carga WHERE fuente = 'REE'")
+        assert cur.fetchone()[0] == "ok"

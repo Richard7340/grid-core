@@ -6,6 +6,8 @@ from pathlib import Path
 from grid_core.calidad.boletin import Boletin, emitir_boletin
 from grid_core.calidad.ccaa import ccaa_de_provincia
 from grid_core.calidad.coordenadas import HusoDesconocido, utm_a_wgs84
+from grid_core.ingesta.descarga import huella
+from grid_core.ingesta.registro import anotar_carga
 from grid_core.origen.master_v22 import leer_master
 from grid_core.repositorio import (
     guardar_capacidad,
@@ -37,6 +39,19 @@ class Resumen:
     enlaces_en_conflicto: int
     nudos_sin_capacidad_leida: int
     boletin: Boletin
+
+
+def _anotar_carga_del_master(conn, ruta_master: Path, lote, servicio: str) -> int:
+    """Deja constancia de qué fichero master originó estas filas, y con qué huella."""
+    filas = len(lote.capacidades) if servicio == "rdd" else len(lote.capacidades_rdt)
+    periodos = {c.periodo for c in (
+        lote.capacidades if servicio == "rdd" else lote.capacidades_rdt
+    )}
+    return anotar_carga(
+        conn, fuente="master", periodo=max(periodos) if periodos else "desconocido",
+        servicio=servicio, fichero=ruta_master.name,
+        sha256=huella(ruta_master.read_bytes()), filas=filas, estado="ok",
+    )
 
 
 def migrar(
@@ -101,9 +116,16 @@ def migrar(
         filas_capacidad = 0
         filas_capacidad_rdt = 0
     else:
-        guardar_capacidad(conn, lote.capacidades, rehacer=rehacer)
+        # El master es dato de segunda mano: su capacidad no se bajó de REE ni de la
+        # distribuidora, viene de un JSON armado antes. Queda registrado como fuente
+        # propia para que esas filas no se confundan con las descargadas del original.
+        carga_id = _anotar_carga_del_master(conn, ruta_master, lote, servicio="rdd")
+        guardar_capacidad(conn, lote.capacidades, carga_id=carga_id, rehacer=rehacer)
         filas_capacidad = len(lote.capacidades)
-        filas_capacidad_rdt = guardar_capacidad_rdt(conn, lote.capacidades_rdt)
+        carga_rdt = _anotar_carga_del_master(conn, ruta_master, lote, servicio="rdt")
+        filas_capacidad_rdt = guardar_capacidad_rdt(
+            conn, lote.capacidades_rdt, carga_id=carga_rdt
+        )
         guardar_criterios_rdt(conn, lote.criterios_rdt)
 
     return Resumen(

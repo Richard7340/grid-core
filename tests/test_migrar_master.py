@@ -196,3 +196,25 @@ def test_la_base_guarda_de_donde_sale_la_coordenada_del_nudo(bd):
             "SELECT coord_origen, coord_muestras FROM red.nudo_rdt WHERE id = 'PROMEDIADO 400'"
         )
         assert cur.fetchone() == ("centroide_rdd", 88)
+
+
+@pytest.mark.db
+def test_la_migracion_del_master_deja_constancia_de_su_propia_carga(bd):
+    """El master es dato de segunda mano y eso tiene que constar.
+
+    Su capacidad no la bajamos de REE ni de la distribuidora: viene de un JSON armado
+    antes. Sin registrarlo, esas filas parecen tan oficiales como las descargadas del
+    fichero original, y no hay forma de saber contra qué compararlas.
+    """
+    resumen = migrar(bd, FIXTURE)
+
+    with bd.cursor() as cur:
+        cur.execute(
+            "SELECT fichero, estado FROM red.carga WHERE fuente = 'master' AND servicio = 'rdd'"
+        )
+        fichero, estado = cur.fetchone()
+        assert fichero == "master_v22_muestra.json"
+        assert estado == "ok"
+        cur.execute("SELECT count(*) FROM red.capacidad WHERE carga_id IS NULL")
+        assert cur.fetchone()[0] == 0
+    assert resumen.capacidades > 0

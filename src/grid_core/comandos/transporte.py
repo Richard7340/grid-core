@@ -121,6 +121,22 @@ def ingerir_transporte(conn, periodo: str, rehacer: bool = False) -> ResumenTran
         return resumen
 
     contenido, url = descarga
+    return guardar_periodo_de_transporte(
+        conn, contenido=contenido, url=url, periodo=periodo, rehacer=rehacer
+    )
+
+
+def guardar_periodo_de_transporte(
+    conn, contenido: bytes, url: str, periodo: str, rehacer: bool = False
+) -> ResumenTransporte:
+    """Interpreta el fichero de REE y lo mete en la base, dejando cada fila trazada.
+
+    Separado de la descarga porque son dos cosas distintas: bajar el fichero depende de
+    la red y de que REE lo tenga publicado; interpretarlo y guardarlo, no.
+    """
+    from grid_core.ingesta.descarga import huella
+
+    resumen = ResumenTransporte(periodo=periodo)
     lote = leer_transporte(contenido, periodo=periodo)
 
     if not lote.nudos:
@@ -128,11 +144,20 @@ def ingerir_transporte(conn, periodo: str, rehacer: bool = False) -> ResumenTran
         resumen.detalle = "el fichero se descargó pero no se pudo interpretar"
         return resumen
 
-    from grid_core.ingesta.descarga import huella
+    # La carga se abre ANTES de guardar, para que cada fila pueda apuntar a ella y se
+    # pueda volver al fichero original a comparar. Nace en `en_curso` y solo pasa a `ok`
+    # cuando el dato ya entró: un guardado a medias no cuenta como periodo cargado, que
+    # era la razón por la que antes se anotaba al final.
+    carga_id = anotar_carga(
+        conn, fuente=FUENTE, periodo=periodo, servicio="rdt",
+        fichero=url.rsplit("/", 1)[-1], sha256=huella(contenido),
+        filas=len(lote.nudos), estado="en_curso",
+        incidencias=sorted(set(lote.columnas_no_encontradas)),
+    )
 
     guardar_nudos(conn, lote.nudos)
     try:
-        guardar_capacidad_rdt(conn, lote.capacidades, rehacer=rehacer)
+        guardar_capacidad_rdt(conn, lote.capacidades, carga_id=carga_id, rehacer=rehacer)
     except PeriodoYaCargado:
         resumen.estado = "ya_cargado"
         resumen.nudos = len(lote.nudos)
@@ -144,9 +169,6 @@ def ingerir_transporte(conn, periodo: str, rehacer: bool = False) -> ResumenTran
     zonas = leer_zonas(contenido, periodo=periodo)
     resumen.zonas = guardar_zonas(conn, zonas)
 
-    # La constancia se deja DESPUÉS de que el dato entre de verdad. Anotarla antes deja
-    # un registro que dice "ok" sin datos detrás si el guardado falla, y luego el sistema
-    # cree que ese periodo ya está cargado y no vuelve a intentarlo.
     anotar_carga(
         conn, fuente=FUENTE, periodo=periodo, servicio="rdt",
         fichero=url.rsplit("/", 1)[-1], sha256=huella(contenido),

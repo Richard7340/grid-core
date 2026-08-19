@@ -234,3 +234,98 @@ def resumen_de_frescura(conn=None) -> dict:
         "sin_fecha": len([e for e in estado if e["filas"] > 0 and not e["actualizado_en"]]),
         "filas_totales": sum(e["filas"] for e in estado),
     }
+
+
+# Tablas cuyas filas apuntan a la carga que las trajo. La trazabilidad de fila es lo que
+# permite volver al fichero original y comparar número a número contra lo que publicó el
+# proveedor. Sin ella solo se sabe que la tabla se tocó, no de dónde salió cada dato.
+TABLAS_CON_CARGA = ("red.capacidad", "red.capacidad_rdt")
+
+
+def filas_sin_procedencia(conn=None) -> list:
+    """Cuántas filas de cada tabla no saben de qué carga vienen.
+
+    Una fila sin carga no se puede auditar: no hay fichero, ni sha256, ni fecha contra
+    la que contrastarla. Y desde fuera se ve exactamente igual que una trazada, que es
+    lo que la hace peligrosa.
+    """
+    propia = conn is None
+    conexion = conectar() if propia else None
+    conn = conexion.__enter__() if propia else conn
+    try:
+        huecos = []
+        with conn.cursor() as cur:
+            for tabla in TABLAS_CON_CARGA:
+                cur.execute(
+                    f"SELECT count(*), count(*) FILTER (WHERE carga_id IS NULL) FROM {tabla}"
+                )
+                total, sin_carga = cur.fetchone()
+                huecos.append({
+                    "tabla": tabla,
+                    "total": total,
+                    "sin_carga": sin_carga,
+                    "trazadas_pct": round(100.0 * (total - sin_carga) / total, 1) if total else None,
+                })
+        return huecos
+    finally:
+        if propia:
+            conexion.__exit__(None, None, None)
+
+
+def enlazar_cargas_huerfanas(conn=None) -> dict:
+    """Devuelve a cada fila sin trazar la carga que la trajo, cuando se puede saber.
+
+    La regla es estricta a propósito: solo se enlaza si para ese periodo hay **una sola**
+    carga buena. Con dos, la fila pudo venir de cualquiera de las dos y elegir sería
+    inventarse la procedencia, que es peor que no tenerla: un origen falso no se
+    distingue de uno verdadero, y el hueco sí se ve.
+
+    Solo escribe `carga_id`. No toca ningún valor de capacidad: el histórico sigue
+    siendo inmutable.
+    """
+    propia = conn is None
+    conexion = conectar() if propia else None
+    conn = conexion.__enter__() if propia else conn
+    try:
+        enlazadas = {}
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                WITH unica AS (
+                    SELECT periodo, min(id) AS carga_id
+                    FROM red.carga
+                    WHERE servicio = 'rdt' AND estado = 'ok'
+                    GROUP BY periodo HAVING count(*) = 1
+                )
+                UPDATE red.capacidad_rdt c SET carga_id = u.carga_id
+                FROM unica u
+                WHERE c.periodo = u.periodo AND c.carga_id IS NULL
+                """
+            )
+            enlazadas["red.capacidad_rdt"] = cur.rowcount
+
+            # En distribución la carga es por distribuidora y servicio, no solo por
+            # periodo: cada una publica su propio fichero. La fuente se alcanza desde la
+            # subestación a la que pertenece la fila.
+            cur.execute(
+                """
+                WITH unica AS (
+                    SELECT fuente, periodo, servicio, min(id) AS carga_id
+                    FROM red.carga
+                    WHERE servicio IN ('gen', 'dem') AND estado = 'ok'
+                    GROUP BY fuente, periodo, servicio HAVING count(*) = 1
+                )
+                UPDATE red.capacidad c SET carga_id = u.carga_id
+                FROM red.subestacion s, unica u
+                WHERE c.entidad_id = s.id AND c.entidad_tipo = 'rdd'
+                  AND s.distribuidora = u.fuente
+                  AND c.periodo = u.periodo AND c.servicio = u.servicio
+                  AND c.carga_id IS NULL
+                """
+            )
+            enlazadas["red.capacidad"] = cur.rowcount
+        conn.commit()
+        return enlazadas
+    finally:
+        if propia:
+            conexion.__exit__(None, None, None)
