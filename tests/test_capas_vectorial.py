@@ -213,3 +213,31 @@ def test_a_un_arcgis_se_le_pregunta_en_su_idioma():
     pruebas = urls_de_prueba(Candidata("https://ejemplo.es/rest/services/X/MapServer", "ArcGIS-REST"))
 
     assert pruebas == ["https://ejemplo.es/rest/services/X/MapServer?f=json"]
+
+
+@pytest.mark.db
+def test_un_servicio_que_ya_era_vectorial_no_hace_falta_sondearlo(conn):
+    """Su propia URL ES el canal: gastar una petición en confirmarlo sobra.
+
+    Y si no queda marcado, el inventario de capas lo salta y se pierden justo los
+    servicios que mejor funcionan, que son los que ya servían geometría.
+    """
+    aplicar_esquema(conn)
+    with conn.cursor() as cur:
+        cur.execute("TRUNCATE capas.servicio CASCADE")
+        cur.execute(
+            "INSERT INTO capas.servicio (id, organismo, ambito, tema, severidad, url, "
+            "protocolo, estado) VALUES ('nativo', 'IEPNB', 'nacional', 'red_natura_2000', "
+            "'bloqueante', 'https://iepnb.es/wfs', 'WFS', 'vivo')"
+        )
+    conn.commit()
+
+    def _no_deberia_pedirse(url, protocolo):
+        raise AssertionError(f"no habia que sondear {url}")
+
+    sondear_canales_vectoriales(conn, pedir=_no_deberia_pedirse)
+
+    with conn.cursor() as cur:
+        cur.execute("SELECT vectorial_estado, url_vectorial, protocolo_vectorial "
+                    "FROM capas.servicio WHERE id='nativo'")
+        assert cur.fetchone() == ("con_canal", "https://iepnb.es/wfs", "WFS")

@@ -182,6 +182,18 @@ def sondear_canales_vectoriales(conn, solo: str | None = None, pedir=None) -> Re
     pedir = pedir or _pedir_por_red
     resumen = ResumenSondeo()
 
+    # Los que ya nacieron vectoriales: su propia URL es el canal, y confirmarlo por red
+    # seria gastar una peticion en algo que ya consta. Si no se marcan, el inventario de
+    # capas los salta y se pierden justo los servicios que mejor funcionan.
+    with conn.cursor() as cur:
+        cur.execute(
+            "UPDATE capas.servicio SET url_vectorial = url, protocolo_vectorial = protocolo, "
+            "vectorial_estado = 'con_canal', "
+            "vectorial_detalle = 'el servicio ya publica geometria por su propia URL' "
+            "WHERE protocolo IN ('WFS', 'ArcGIS-REST') AND vectorial_estado = 'sin_sondear'"
+        )
+    conn.commit()
+
     with conn.cursor() as cur:
         cur.execute(
             "SELECT id, url FROM capas.servicio "

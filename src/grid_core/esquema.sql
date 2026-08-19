@@ -321,6 +321,25 @@ ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS vectorial_estado      text
 ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS vectorial_detalle     text;
 ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS vectorial_sondeado_en timestamp with time zone;
 
+-- Las capas que sirve el canal VECTORIAL, que no son las del WMS. Un servicio puede
+-- publicar doscientas capas por WMS y solo veinte por WFS, y son esas veinte las unicas
+-- que se pueden descargar o intersecar.
+--
+-- `ref` es lo que de verdad se le manda al servidor: el typename en un WFS
+-- («urb:clasificacion_suelo») o el indice numerico de la capa en un ArcGIS, porque la
+-- consulta va a `/MapServer/{id}/query`. Sin esa referencia el canal esta localizado
+-- pero no se puede usar.
+CREATE TABLE IF NOT EXISTS capas.capa_vectorial (
+    servicio_id text   NOT NULL REFERENCES capas.servicio(id) ON DELETE CASCADE,
+    ref         text   NOT NULL,
+    titulo      text   NOT NULL DEFAULT '',
+    temas       text[] NOT NULL DEFAULT '{}',
+    PRIMARY KEY (servicio_id, ref)
+);
+
+CREATE INDEX IF NOT EXISTS ix_capa_vectorial_temas
+    ON capas.capa_vectorial USING gin (temas);
+
 -- Geometrías de las capas oficiales, traídas a casa.
 --
 -- Preguntar a los servidores públicos punto por punto no escala: 7.607 subestaciones por
