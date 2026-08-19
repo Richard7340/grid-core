@@ -52,6 +52,34 @@ def test_toda_licencia_trae_su_url_y_la_fecha_en_que_se_leyo():
         assert lic.consultada_en
 
 
+def test_toda_licencia_cubre_fuentes_que_existen_de_verdad():
+    """Una licencia que ampara una fuente inexistente no ampara nada, y no se nota.
+
+    Es el fallo de siempre con otro disfraz: el registro parece más completo de lo que
+    está, porque cuenta permisos que no cuelgan de ningún dato real.
+    """
+    from grid_core.calidad.licencias import LICENCIAS
+    from grid_core.calidad.procedencia import FUENTES
+
+    reales = {f.clave for f in FUENTES}
+    for lic in LICENCIAS:
+        huerfanas = [f for f in lic.fuentes if f not in reales]
+        assert not huerfanas, f"{lic.clave} dice cubrir fuentes que no existen: {huerfanas}"
+
+
+def test_una_licencia_sin_fuentes_no_cuenta_como_cobertura():
+    """Se puede leer una licencia ANTES de tener el ingestor, y eso está bien.
+
+    Lo que no puede pasar es que una licencia leída por adelantado infle el recuento y
+    parezca que cubre datos que todavía no existen.
+    """
+    from grid_core.calidad.licencias import LICENCIAS, licencia_de
+
+    for lic in LICENCIAS:
+        if not lic.fuentes:
+            assert all(licencia_de(f) is not lic for f in ("capacidad_rdt", "edificios_catastro"))
+
+
 def test_solo_se_marca_verificada_la_que_alguien_leyo_de_verdad():
     """Verificada significa «se leyó el texto oficial», no «lo dice una web que lo resume»."""
     for lic in LICENCIAS:

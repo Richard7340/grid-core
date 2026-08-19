@@ -402,6 +402,86 @@ NORMATIVA = Licencia(
 )
 
 
+# Condiciones que REE comunica al emitir el token de la API de e·sios. No están en una
+# página pública: llegan por correo con el token, y por eso se transcriben aquí literalmente.
+# Son bastante más concretas que el aviso legal general del sitio, y sobre todo NO prohíben
+# publicar aplicaciones con sus datos: las regulan.
+ESIOS_API = Licencia(
+    clave="esios_api_token",
+    nombre="Condiciones de uso del token de la API de e·sios",
+    titular="Red Eléctrica de España (Sistema de Información del Operador del Sistema)",
+    documento=(
+        "Correo de concesión del token personal de la API de e·sios, recibido el "
+        "2026-08-19 desde consultasios@ree.es. No hay versión pública de estas condiciones."
+    ),
+    fecha_documento="2026-08-19",
+    url="https://www.esios.ree.es/es",
+    consultada_en="2026-08-19",
+    verificada=True,
+    # Todavía no cubre ninguna fuente: el token acaba de llegar y no hay ingestor de
+    # e·sios. Se lee y se registra ANTES de usar la API, que es el orden correcto, pero
+    # sin apuntarla a un dato inexistente para no inflar la cobertura.
+    fuentes=(),
+    clausulas=(
+        Clausula(
+            materia="redistribucion_original",
+            permitido="condicionado",
+            condicion=(
+                "Hay que servir los datos desde servidor propio: las aplicaciones públicas "
+                "no pueden apuntar a los sistemas de REE"
+            ),
+            referencia="Correo de concesión del token, condición 1",
+            literal=(
+                "Si va a dar acceso público a los proyectos desarrollados por Vd. "
+                "(aplicaciones, páginas web, scripts…) que utilizan datos recuperados de "
+                "la API de e·sios, debe llevarse la información que devuelve la API a un "
+                "servidor de su propiedad, de tal forma que esas aplicaciones, páginas o "
+                "scripts accedan a los datos almacenados en su servidor y no a los "
+                "sistemas de REE."
+            ),
+        ),
+        Clausula(
+            materia="cesion_del_token",
+            permitido="no",
+            condicion="El token es personal del solicitante; cada persona pide el suyo",
+            referencia="Correo de concesión del token, encabezado",
+            literal="Este token se emite para uso personal del solicitante.",
+        ),
+        Clausula(
+            materia="intensidad_descarga",
+            permitido="condicionado",
+            condicion=(
+                "Prohibidas las peticiones masivas, redundantes o innecesarias: no volver "
+                "a pedir lo ya descargado ni lo que se sabe que no ha cambiado"
+            ),
+            referencia="Correo de concesión del token, condición 2",
+            literal=(
+                "Uso responsable de la API: no realice peticiones masivas, redundantes o "
+                "innecesarias, tal como información ya descargada con anterioridad o "
+                "información que se sabe que no se ha modificado, así como peticiones a "
+                "indicadores inexistentes."
+            ),
+        ),
+    ),
+    cuestiones_abiertas=(
+        {
+            "asunto": (
+                "Qué alcance tiene «uso personal del solicitante»: si limita a quién se "
+                "cede el token o también a que el uso no sea comercial"
+            ),
+            "por_que": (
+                "Las dos lecturas caben en la frase. La condición siguiente contempla "
+                "expresamente publicar aplicaciones con estos datos, lo que encaja mal con "
+                "una prohibición de uso comercial, pero eso es una lectura mía y no una "
+                "respuesta de REE. Conviene preguntarlo por escrito antes de cobrar por "
+                "nada que los incluya."
+            ),
+            "preguntar_a": "consultasios@ree.es",
+        },
+    ),
+)
+
+
 DISTRIBUIDORAS = Licencia(
     clave="edistribucion_aviso_legal",
     nombre="Aviso legal de e-distribución (Endesa)",
@@ -459,7 +539,9 @@ DISTRIBUIDORAS = Licencia(
 )
 
 
-LICENCIAS: tuple = (CATASTRO, MITECO, RED_ELECTRICA, NORMATIVA, DISTRIBUIDORAS)
+LICENCIAS: tuple = (
+    CATASTRO, MITECO, RED_ELECTRICA, ESIOS_API, NORMATIVA, DISTRIBUIDORAS,
+)
 
 
 def _licencia_por_fuente() -> dict:
