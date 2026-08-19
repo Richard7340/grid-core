@@ -856,3 +856,18 @@ CREATE TABLE IF NOT EXISTS mercado.descarga_esios (
     filas integer NOT NULL DEFAULT 0,
     PRIMARY KEY (indicador, desde, hasta)
 );
+
+-- Las capas de protección, partidas en trozos manejables.
+-- Un espacio protegido puede tener 45.000 vértices, y cruzar cada edificio contra una
+-- geometría así, miles de veces por municipio, mataba el proceso del servidor: PostgreSQL
+-- se veía obligado a reiniciar entero para proteger la integridad. ST_Subdivide parte esos
+-- polígonos en piezas pequeñas sin cambiar el área que cubren, y el índice espacial pasa a
+-- descartar de verdad en vez de abrir monstruos.
+CREATE TABLE IF NOT EXISTS capas.troceada (
+    id serial PRIMARY KEY,
+    capa text NOT NULL,
+    geom geometry(Geometry, 4326) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS ix_troceada_geom ON capas.troceada USING gist (geom);
+CREATE INDEX IF NOT EXISTS ix_troceada_capa ON capas.troceada (capa);

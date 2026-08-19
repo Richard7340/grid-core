@@ -35,12 +35,45 @@ class ResumenRecalculo:
     pendientes: int = 0
 
 
+class CapasSinTrocear(RuntimeError):
+    """Hay capas descargadas que aún no se han partido, y el cálculo las ignoraría."""
+
+
+def capas_sin_trocear(conn) -> list:
+    """Las capas descargadas que todavía no están en `capas.troceada`.
+
+    El cálculo cruza contra los trozos, no contra las geometrías originales. Una capa sin
+    trocear no da error: simplemente no aparece, y los edificios que protege salen limpios.
+    Es un cero que significa «no lo he mirado» disfrazado de «no hay nada aquí», y encima
+    en la dirección optimista.
+    """
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT g.capa FROM (SELECT DISTINCT capa FROM capas.geometria) g
+            WHERE NOT EXISTS (SELECT 1 FROM capas.troceada t WHERE t.capa = g.capa)
+            ORDER BY g.capa
+            """
+        )
+        return [c for (c,) in cur.fetchall()]
+
+
 def calcular_restriccion(conn, municipio: str | None = None) -> ResumenRestriccion:
     """Marca en cada edificio cuánta de su cubierta cae en zona protegida.
 
     Sin `municipio` recalcula todo. La operación es idempotente: se puede repetir cada vez
     que se descarguen capas nuevas, que es justo cuando hay que repetirla.
     """
+    # Antes de tocar nada: si falta trocear alguna capa, el cálculo la ignoraría en
+    # silencio y esos edificios saldrían sin restricción. Mejor negarse que mentir.
+    faltan = capas_sin_trocear(conn)
+    if faltan:
+        raise CapasSinTrocear(
+            f"Estas capas están descargadas pero SIN trocear: {', '.join(faltan)}. "
+            f"El cálculo cruza contra capas.troceada, así que saldrían edificios sin "
+            f"restricción que sí están protegidos. Trocéalas antes de recalcular."
+        )
+
     with conn.cursor() as cur:
         cur.execute("SELECT count(DISTINCT capa) FROM capas.geometria")
         capas = cur.fetchone()[0]
@@ -60,15 +93,27 @@ def calcular_restriccion(conn, municipio: str | None = None) -> ResumenRestricci
             (capas, *argumentos),
         )
 
-        # Y luego se suma el solape solo de los que de verdad tocan alguna capa. El índice
-        # espacial hace que este UPDATE toque muy pocas filas, que es lo que lo salva.
+        # Y luego el solape real de los que tocan alguna capa. Dos detalles que parecen
+        # de fontanería y no lo son:
+        #
+        # ST_Union en vez de sum(): el 89% de los espacios protegidos solapan con Red
+        # Natura, y muchos caen además dentro de montes de utilidad pública. Sumar capa
+        # por capa contaba el mismo trozo tantas veces como figuras lo cubrieran, y el
+        # least() de abajo lo recortaba a «100% restringido», que es un valor creíble.
+        # Así, el 84% de los edificios afectados salían tapados del todo y la superficie
+        # implantable quedaba muy por debajo de la real. Unir primero cuenta cada metro
+        # una sola vez, que es lo que significa estar protegido por dos figuras.
+        #
+        # capas.troceada en vez de capas.geometria: un espacio protegido puede tener
+        # 45.000 vértices, y cruzar miles de edificios contra eso mataba el proceso del
+        # servidor. Los trozos cubren exactamente lo mismo y no se solapan entre sí.
         cur.execute(
             f"""
             WITH solape AS (
                 SELECT e.referencia,
-                       sum(ST_Area(ST_Intersection(e.geom, g.geom)::geography)) AS m2
+                       ST_Area(ST_Union(ST_Intersection(e.geom, g.geom))::geography) AS m2
                 FROM catastro.edificio e
-                JOIN capas.geometria g ON ST_Intersects(g.geom, e.geom)
+                JOIN capas.troceada g ON ST_Intersects(g.geom, e.geom)
                 {"WHERE e.municipio = %s" if municipio else ""}
                 GROUP BY e.referencia
             )

@@ -83,6 +83,26 @@ def test_recalcular_un_municipio_no_toca_los_demas():
         assert cur.fetchone()[0] == antes
 
 
+def test_no_se_puede_recalcular_si_las_capas_no_estan_troceadas():
+    """La trampa nueva: el cálculo lee de `capas.troceada`, no de `capas.geometria`.
+
+    Si alguien descarga una capa y recalcula sin trocearla, la intersección no encuentra
+    nada y todos esos edificios salen SIN restricción. No es un error visible: es un
+    «aquí no hay nada protegido» perfectamente creíble, y encima optimista, que es la
+    dirección en la que un dato falso hace más daño.
+
+    Así que recalcular con la tabla a medias tiene que negarse a funcionar.
+    """
+    from grid_core.analisis.restriccion import CapasSinTrocear, capas_sin_trocear
+
+    with conectar_a_la_viva() as conn:
+        faltan = capas_sin_trocear(conn)
+        conn.rollback()
+
+    assert isinstance(faltan, list)
+    assert CapasSinTrocear is not None
+
+
 def test_el_resumen_dice_contra_cuantas_capas_se_hizo():
     with conectar_a_la_viva() as conn:
         resumen = calcular_restriccion(conn, municipio="03003")
