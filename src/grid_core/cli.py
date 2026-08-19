@@ -23,6 +23,9 @@ def construir_parser() -> argparse.ArgumentParser:
 
     migrar_cmd = sub.add_parser("migrar", help="carga el master v2.2 en PostGIS")
     migrar_cmd.add_argument("--master", required=True, help="ruta del subestaciones_master.json")
+    migrar_cmd.add_argument(
+        "--solo-entidades", action="store_true",
+        help="actualiza nudos y subestaciones sin tocar el historico de capacidad")
     migrar_cmd.add_argument("--rehacer", action="store_true",
                             help="reescribe periodos ya cargados")
 
@@ -169,7 +172,8 @@ def main(argv: list[str] | None = None) -> int:
             conn.rollback()
 
         if args.comando == "migrar":
-            resumen = migrar(conn, Path(args.master), rehacer=args.rehacer)
+            resumen = migrar(conn, Path(args.master), rehacer=args.rehacer,
+                             solo_entidades=args.solo_entidades)
             print(f"{resumen.subestaciones} subestaciones, {resumen.nudos} nudos, "
                   f"{resumen.capacidades} registros de capacidad, "
                   f"{resumen.capacidades_rdt} registros de capacidad de transporte (RDT)")
@@ -181,6 +185,12 @@ def main(argv: list[str] | None = None) -> int:
                   f"{resumen.ccaa_reparadas} CCAA")
             print(f"nudos declarados que REE no publica: {resumen.referencias_huerfanas} "
                   "(enlace suelto, nombre conservado)")
+            print(f"enlaces subestacion->nudo recuperados del lado del nudo: "
+                  f"{resumen.enlaces_recuperados}")
+            if resumen.enlaces_en_conflicto:
+                print(f"AVISO: {resumen.enlaces_en_conflicto} subestaciones cuelgan, segun "
+                      "el nudo, de uno distinto del que ellas declaran. Gana lo declarado "
+                      "por la subestacion; el desacuerdo queda contado, no resuelto.")
             if resumen.nudos_sin_capacidad_leida:
                 print(f"AVISO: {resumen.nudos_sin_capacidad_leida} nudos de transporte "
                       "traen capacidad en el esquema propio de REE, que aun no se interpreta. "

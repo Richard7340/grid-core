@@ -12,8 +12,10 @@ from grid_core.dominio import (
 )
 
 SQL_NUDO = """
-INSERT INTO red.nudo_rdt (id, nombre, tension_kv, ccaa, nudo_cero, limitado_scc, geom)
+INSERT INTO red.nudo_rdt (id, nombre, tension_kv, ccaa, nudo_cero, limitado_scc,
+                          coord_origen, coord_muestras, geom)
 VALUES (%(id)s, %(nombre)s, %(tension_kv)s, %(ccaa)s, %(nudo_cero)s, %(limitado_scc)s,
+        %(coord_origen)s, %(coord_muestras)s,
         CASE WHEN %(lon)s::double precision IS NULL OR %(lat)s::double precision IS NULL THEN NULL
              ELSE ST_SetSRID(ST_MakePoint(%(lon)s::double precision, %(lat)s::double precision), 4326) END)
 ON CONFLICT (id) DO UPDATE SET
@@ -22,7 +24,13 @@ ON CONFLICT (id) DO UPDATE SET
     ccaa = EXCLUDED.ccaa,
     nudo_cero = EXCLUDED.nudo_cero,
     limitado_scc = EXCLUDED.limitado_scc,
-    geom = COALESCE(EXCLUDED.geom, red.nudo_rdt.geom)
+    geom = COALESCE(EXCLUDED.geom, red.nudo_rdt.geom),
+    -- La procedencia acompaña a la coordenada: si se conserva la vieja, se conserva la
+    -- suya. Quedarse con el origen nuevo sobre el punto viejo sería mentir sobre el dato.
+    coord_origen = CASE WHEN EXCLUDED.geom IS NULL THEN red.nudo_rdt.coord_origen
+                        ELSE EXCLUDED.coord_origen END,
+    coord_muestras = CASE WHEN EXCLUDED.geom IS NULL THEN red.nudo_rdt.coord_muestras
+                          ELSE EXCLUDED.coord_muestras END
 """
 
 SQL_SUBESTACION = """
@@ -51,6 +59,7 @@ ON CONFLICT (id) DO UPDATE SET
 def guardar_nudos(conn, nudos: Iterable[NudoRdt]) -> int:
     filas = [n.model_dump(include={
         "id", "nombre", "tension_kv", "ccaa", "nudo_cero", "limitado_scc", "lat", "lon",
+        "coord_origen", "coord_muestras",
     }) for n in nudos]
     if not filas:
         return 0

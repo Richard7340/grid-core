@@ -33,6 +33,20 @@ class LoteMaster:
     capacidades: list[Capacidad] = field(default_factory=list)
     capacidades_rdt: list[CapacidadRdt] = field(default_factory=list)
     criterios_rdt: list[MargenCriterioRdt] = field(default_factory=list)
+    nudo_de_subestacion: dict[str, str] = field(default_factory=dict)
+    subestaciones_reclamadas_por_varios: set[str] = field(default_factory=set)
+    """Subestaciones que más de un nudo de transporte dice tener colgando.
+
+    No se enlazan a ninguno. Con un diccionario ganaba el último nudo leído y el
+    resultado dependía del orden del fichero, que es la peor clase de error: el que
+    cambia solo y nunca avisa.
+    """
+    """De qué nudo de transporte cuelga cada subestación, según el propio nudo.
+
+    El master declara el enlace por los dos lados: la subestación nombra su nudo en
+    `transporte.nudo_rdt`, y el nudo lista las suyas en `subestaciones_conectadas`.
+    Ninguno de los dos está completo, así que hacen falta ambos.
+    """
     nudos_con_capacidad_no_interpretada: int = 0
     """Nudos de REE que traen capacidad en un esquema que este lector no entiende.
 
@@ -129,20 +143,71 @@ def _capacidad_rdt_de(
     return capacidades, criterios
 
 
+# Tensiones normalizadas de la red española en las que REE nombra sus nudos. La lista es
+# cerrada a propósito: sirve para no confundir un número cualquiera del nombre con una
+# tensión, porque una tensión inventada atraviesa los umbrales de los códigos de red sin
+# que nadie la mire, mientras que un hueco se ve.
+TENSIONES_DE_RED_KV = frozenset({30.0, 45.0, 66.0, 110.0, 132.0, 220.0, 400.0})
+
+
+def _tension_del_nombre(nombre: str) -> float | None:
+    """REE nombra sus nudos «SITIO 220»: la tensión va dentro del nombre, no en un campo."""
+    cola = nombre.rsplit(" ", 1)[-1].replace(",", ".")
+    try:
+        valor = float(cola)
+    except ValueError:
+        return None
+    return valor if valor in TENSIONES_DE_RED_KV else None
+
+
+def _procedencia_coordenada(fuente: str | None) -> dict:
+    """Traduce el `coord_source` del master a origen y número de muestras.
+
+    El master codifica dos cosas distintas en una cadena: `gridkit` es un punto tomado
+    de OpenStreetMap, y `rdd_centroid_N` es el promedio de las N subestaciones de
+    distribución que cuelgan del nudo. Con N=1 el promedio ES la subestación; con N=88
+    no es ningún sitio real.
+    """
+    if not fuente:
+        return {}
+    if fuente.startswith("rdd_centroid_"):
+        cola = fuente.removeprefix("rdd_centroid_")
+        return {
+            "coord_origen": "centroide_rdd",
+            "coord_muestras": int(cola) if cola.isdigit() else None,
+        }
+    # gridkit da la posición de un elemento concreto del mapa, no un promedio.
+    return {"coord_origen": fuente, "coord_muestras": 1}
+
+
 def leer_master(ruta: Path) -> LoteMaster:
     """Lee el master v2.2 y devuelve entidades del dominio."""
     datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
     lote = LoteMaster()
 
     for clave, nudo in (datos.get("nudos_rdt") or {}).items():
+        ubicacion = nudo.get("ubicacion") or {}
         lote.nudos.append(
             NudoRdt(
                 id=clave,
                 nombre=nudo.get("nombre") or clave,
-                tension_kv=_a_float(nudo.get("tension_kv")),
+                tension_kv=_a_float(nudo.get("tension_kv")) or _tension_del_nombre(clave),
                 ccaa=nudo.get("ccaa") or None,
+                lat=_a_float(ubicacion.get("lat")),
+                lon=_a_float(ubicacion.get("lon")),
+                **_procedencia_coordenada(ubicacion.get("coord_source")),
             )
         )
+        for sub_id in nudo.get("subestaciones_conectadas") or []:
+            if sub_id in lote.subestaciones_reclamadas_por_varios:
+                continue
+            previo = lote.nudo_de_subestacion.get(sub_id)
+            if previo is None:
+                lote.nudo_de_subestacion[sub_id] = clave
+            elif previo != clave:
+                del lote.nudo_de_subestacion[sub_id]
+                lote.subestaciones_reclamadas_por_varios.add(sub_id)
+
         bloque = nudo.get("capacidad") or {}
         capacidades_rdt, criterios_rdt = _capacidad_rdt_de(bloque, clave)
         if bloque and not capacidades_rdt:

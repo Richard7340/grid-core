@@ -40,6 +40,14 @@ CREATE TABLE IF NOT EXISTS red.subestacion (
 -- El nudo que declara la distribuidora, tal cual viene, sin clave ajena. En el master
 -- real 1.127 subestaciones nombran nudos que REE no publica en `nudos_rdt`: si solo
 -- guardásemos la clave ajena perderíamos ese dato. Aquí se conserva siempre.
+-- De dónde sale la coordenada del nudo de transporte. REE no publica la posición de sus
+-- nudos, así que TODAS las que tenemos son reconstruidas: unas de OpenStreetMap y otras
+-- como centro de masas de las subestaciones que cuelgan del nudo. Con `coord_muestras`
+-- se distingue el punto de una subestación concreta (1) del promedio de decenas, que no
+-- está en ningún sitio real y no sirve para dibujar un anillo de prospección.
+ALTER TABLE red.nudo_rdt ADD COLUMN IF NOT EXISTS coord_origen   text;
+ALTER TABLE red.nudo_rdt ADD COLUMN IF NOT EXISTS coord_muestras integer;
+
 ALTER TABLE red.subestacion ADD COLUMN IF NOT EXISTS nudo_rdt_declarado text;
 
 CREATE TABLE IF NOT EXISTS red.capacidad (

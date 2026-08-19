@@ -24,7 +24,7 @@ def test_migrar_desde_la_cli(capsys):
     salida = capsys.readouterr().out
 
     assert codigo == 0
-    assert "2 subestaciones" in salida
+    assert "3 subestaciones" in salida
 
 
 @pytest.mark.db

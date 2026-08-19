@@ -10,3 +10,6 @@ dist/
 
 # Los ficheros descargados de las distribuidoras no van al repo
 datos/
+
+# Copias de seguridad de la base: pesan giga y no son codigo.
+copias/
