@@ -72,6 +72,13 @@ FUENTES: tuple = (
            tabla="catastro.edificio"),
     Fuente("suelo_disponible", "Suelo con oferta de precio", "territorial", "manual",
            "Portales y ofertas recogidas a mano", tabla="costes.suelo"),
+    # Se publica en tiempo casi real, pero la ingesta la dispara una persona pidiendo un
+    # periodo: por eso «manual». Marcarla mensual haría que el sistema la diera por rota
+    # cada vez que nadie hubiera pedido nada, que es distinto de que la fuente falle.
+    Fuente("esios_indicadores", "Indicadores del sistema eléctrico (restricciones, banda)",
+           "mercado", "manual",
+           "Red Eléctrica · API de e·sios (token personal)",
+           tabla="mercado.valor_indicador"),
 )
 
 

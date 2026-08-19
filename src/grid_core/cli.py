@@ -101,6 +101,14 @@ def construir_parser() -> argparse.ArgumentParser:
     catastro_cmd.add_argument("--rehacer", action="store_true",
                               help="vuelve a pedir los municipios ya cargados")
 
+    esios_cmd = sub.add_parser(
+        "esios", help="indicadores del sistema electrico (restricciones tecnicas, banda)"
+    )
+    esios_cmd.add_argument("--buscar", help="busca indicadores por su nombre")
+    esios_cmd.add_argument("--indicador", type=int, help="id del indicador a descargar")
+    esios_cmd.add_argument("--desde", help="fecha inicial AAAA-MM-DD")
+    esios_cmd.add_argument("--hasta", help="fecha final AAAA-MM-DD")
+
     licencias_cmd = sub.add_parser(
         "licencias",
         help="que se puede hacer con cada dato, con la clausula literal que lo sostiene",
@@ -202,6 +210,38 @@ def main(argv: list[str] | None = None) -> int:
                       "no significa que no existan edificios ahi")
                 for f in resumen.fallidos[:10]:
                     print(f"   {f}")
+            return 0
+
+        if args.comando == "esios":
+            from grid_core.mercado.esios import (
+                cargar_catalogo, descargar_serie, indicadores_que_buscan,
+            )
+
+            resumen = cargar_catalogo(conn)
+            conn.commit()
+
+            if args.buscar:
+                hallados = indicadores_que_buscan(conn, args.buscar)
+                print(f"{len(hallados)} indicadores contienen «{args.buscar}»:")
+                for i in hallados[:40]:
+                    print(f"   [{i['id']:>6}] {i['nombre'][:88]}")
+                if len(hallados) > 40:
+                    print(f"   ... y {len(hallados) - 40} mas")
+                return 0
+
+            if args.indicador:
+                if not args.desde or not args.hasta:
+                    print("Indica --desde y --hasta")
+                    return 2
+                r = descargar_serie(conn, args.indicador, args.desde, args.hasta)
+                conn.commit()
+                print(r.motivo)
+                if r.pedidas:
+                    print(f"{r.pedidas:,} valores recibidos, {r.guardadas:,} guardados.")
+                return 0
+
+            print(f"Catalogo de e-sios: {resumen.indicadores:,} indicadores.")
+            print("Usa --buscar TEXTO para localizar uno, o --indicador N --desde --hasta.")
             return 0
 
         if args.comando == "licencias":

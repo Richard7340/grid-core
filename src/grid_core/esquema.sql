@@ -815,3 +815,44 @@ CREATE TABLE IF NOT EXISTS licencia.cuestion (
     resuelta boolean NOT NULL DEFAULT false,
     UNIQUE (licencia, asunto)
 );
+
+-- ---------------------------------------------------------------------------
+-- Indicadores de e·sios (Red Eléctrica)
+-- ---------------------------------------------------------------------------
+-- El valor de estos datos para un almacenamiento no está en el precio medio nacional,
+-- que es público y no distingue emplazamientos, sino en que las restricciones técnicas
+-- son LOCACIONALES: se pagan donde la red las necesita. Por eso la dimensión geográfica
+-- viaja en la clave primaria y no como un adorno.
+CREATE TABLE IF NOT EXISTS mercado.indicador (
+    id integer PRIMARY KEY,
+    nombre text NOT NULL,
+    descripcion text,
+    actualizado_en timestamptz
+);
+
+CREATE TABLE IF NOT EXISTS mercado.valor_indicador (
+    indicador integer NOT NULL REFERENCES mercado.indicador(id) ON DELETE CASCADE,
+    momento timestamptz NOT NULL,
+    -- Un mismo indicador se publica por zonas: sin el geo_id, dos zonas distintas se
+    -- pisarían y el sistema perdería exactamente lo que hace útil este dato.
+    geo_id integer NOT NULL DEFAULT 0,
+    geo_nombre text,
+    valor double precision NOT NULL,
+    PRIMARY KEY (indicador, momento, geo_id)
+);
+
+CREATE INDEX IF NOT EXISTS ix_valor_indicador_momento
+    ON mercado.valor_indicador (indicador, momento);
+
+-- Qué se ha pedido ya. No es un registro de auditoría: es la condición de uso del token
+-- convertida en código. REE prohíbe «peticiones redundantes, tal como información ya
+-- descargada con anterioridad», y la única forma de cumplirlo de verdad es que el cliente
+-- tenga que consultar esta tabla antes de abrir una conexión.
+CREATE TABLE IF NOT EXISTS mercado.descarga_esios (
+    indicador integer NOT NULL REFERENCES mercado.indicador(id) ON DELETE CASCADE,
+    desde date NOT NULL,
+    hasta date NOT NULL,
+    pedido_en timestamptz NOT NULL DEFAULT now(),
+    filas integer NOT NULL DEFAULT 0,
+    PRIMARY KEY (indicador, desde, hasta)
+);

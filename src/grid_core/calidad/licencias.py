@@ -418,10 +418,7 @@ ESIOS_API = Licencia(
     url="https://www.esios.ree.es/es",
     consultada_en="2026-08-19",
     verificada=True,
-    # Todavía no cubre ninguna fuente: el token acaba de llegar y no hay ingestor de
-    # e·sios. Se lee y se registra ANTES de usar la API, que es el orden correcto, pero
-    # sin apuntarla a un dato inexistente para no inflar la cobertura.
-    fuentes=(),
+    fuentes=("esios_indicadores",),
     clausulas=(
         Clausula(
             materia="redistribucion_original",
