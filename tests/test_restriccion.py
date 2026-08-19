@@ -11,21 +11,21 @@ capas y otro calculado contra treinta no valen lo mismo, y desde fuera parecen i
 import pytest
 
 from grid_core.analisis.restriccion import calcular_restriccion
-from grid_core.db import conectar
+from grid_core.db import conectar_a_la_viva
 
 pytestmark = pytest.mark.db
 
 
 def test_todos_los_edificios_quedan_con_su_restriccion_calculada():
     """Un NULL suelto significa «no se ha mirado», y no se distingue de «no está protegido»."""
-    with conectar() as conn, conn.cursor() as cur:
+    with conectar_a_la_viva() as conn, conn.cursor() as cur:
         cur.execute("SELECT count(*) FROM catastro.edificio WHERE restringida_m2 IS NULL")
         assert cur.fetchone()[0] == 0
 
 
 def test_la_restriccion_nunca_supera_la_cubierta():
     """Si pasara, el solape estaría contándose más de una vez."""
-    with conectar() as conn, conn.cursor() as cur:
+    with conectar_a_la_viva() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT count(*) FROM catastro.edificio WHERE restringida_m2 > cubierta_m2 + 1"
         )
@@ -34,7 +34,7 @@ def test_la_restriccion_nunca_supera_la_cubierta():
 
 def test_se_guarda_contra_cuantas_capas_se_calculo():
     """Sin ese número, un cálculo viejo es indistinguible de uno recién hecho."""
-    with conectar() as conn, conn.cursor() as cur:
+    with conectar_a_la_viva() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT count(*) FROM catastro.edificio "
             "WHERE restringida_m2 IS NOT NULL AND capas_al_calcular IS NULL"
@@ -44,7 +44,7 @@ def test_se_guarda_contra_cuantas_capas_se_calculo():
 
 def test_se_puede_detectar_que_el_calculo_esta_desfasado():
     """Descargar capas nuevas invalida lo precalculado, y eso tiene que poder verse."""
-    with conectar() as conn, conn.cursor() as cur:
+    with conectar_a_la_viva() as conn, conn.cursor() as cur:
         cur.execute("SELECT count(DISTINCT capa) FROM capas.geometria")
         capas_ahora = cur.fetchone()[0]
         cur.execute(
@@ -66,7 +66,7 @@ def test_recalcular_un_municipio_no_toca_los_demas():
     """
     testigo = "03002"
 
-    with conectar() as conn, conn.cursor() as cur:
+    with conectar_a_la_viva() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT sum(restringida_m2) FROM catastro.edificio WHERE municipio = %s",
             (testigo,),
@@ -84,7 +84,7 @@ def test_recalcular_un_municipio_no_toca_los_demas():
 
 
 def test_el_resumen_dice_contra_cuantas_capas_se_hizo():
-    with conectar() as conn:
+    with conectar_a_la_viva() as conn:
         resumen = calcular_restriccion(conn, municipio="03003")
         conn.rollback()
 

@@ -7,9 +7,7 @@ fuerza el tipo D, recortar potencia no quita ningún requisito.
 
 import pytest
 
-from grid_core.db import conectar
-from grid_core.migraciones import aplicar_esquema
-from grid_core.red.deposito_codigos import volcar_codigos_red
+from grid_core.db import conectar_a_la_viva
 from grid_core.red.exigencias_por_nudo import (
     donde_importa_la_potencia, reparto_por_categoria,
 )
@@ -19,11 +17,19 @@ pytestmark = pytest.mark.db
 
 @pytest.fixture
 def conn():
-    with conectar() as c:
-        aplicar_esquema(c)
-        volcar_codigos_red(c)
-        c.commit()
+    """La red REAL, en solo lectura.
+
+    Estas comprobaciones no valen contra una base vacía: preguntan cuántos nudos quedan
+    forzados a tipo D por su tensión, y sin nudos la respuesta sería «cero de cero», que
+    pasa en verde sin haber medido nada.
+
+    Tampoco aplica el esquema ni vuelca configuración, aunque antes lo hiciera: una
+    auditoría que escribe en producción puede romper lo que venía a vigilar, y además
+    chocaba con las cargas largas y reventaba la suite entera.
+    """
+    with conectar_a_la_viva() as c:
         yield c
+        c.rollback()
 
 
 def test_una_potencia_pequena_no_evita_el_tipo_d_en_alta_tension(conn):

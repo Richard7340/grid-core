@@ -24,7 +24,7 @@ ALICANTE = (38.35, -0.53)
 # Lo que el sistema sí sabe
 # ---------------------------------------------------------------------------
 
-def test_reune_los_nudos_del_entorno():
+def test_reune_los_nudos_del_entorno(auditoria):
     e = expediente_de(*ALICANTE, tecnologia="FV", radio_km=30)
 
     assert e.contexto.nudos
@@ -49,7 +49,7 @@ def test_una_ocupacion_mayor_da_mas_potencia():
     assert mucha.potencia_instalable_mw >= poca.potencia_instalable_mw
 
 
-def test_incluye_el_dictamen_juridico():
+def test_incluye_el_dictamen_juridico(auditoria):
     e = expediente_de(*ALICANTE, tecnologia="FV", radio_km=30)
 
     assert e.contexto.dictamen is not None

@@ -35,14 +35,14 @@ def test_la_neta_nunca_supera_la_bruta():
     assert r.neta_m2 <= r.bruta_m2
 
 
-def test_dice_contra_cuantas_capas_se_ha_cruzado():
+def test_dice_contra_cuantas_capas_se_ha_cruzado(auditoria):
     """Sin esto, «implantable» es una palabra sin respaldo."""
     r = superficie_implantable(municipio=AGRES, uso="3_industrial")
 
     assert r.capas_cruzadas >= 1
 
 
-def test_dice_cuantas_capas_del_catalogo_siguen_sin_descargar():
+def test_dice_cuantas_capas_del_catalogo_siguen_sin_descargar(auditoria):
     """Es la diferencia entre lo que se ha mirado y lo que se podría mirar."""
     r = superficie_implantable(municipio=AGRES, uso="3_industrial")
 
@@ -70,7 +70,7 @@ def test_se_puede_preguntar_por_cualquier_uso():
     assert residencial.bruta_m2 > 0
 
 
-def test_se_pueden_listar_las_capas_disponibles_para_cruzar():
+def test_se_pueden_listar_las_capas_disponibles_para_cruzar(auditoria):
     """Quien configura el motor tiene que saber qué restricciones se van a aplicar."""
     capas = capas_disponibles_para_cruce()
 

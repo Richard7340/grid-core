@@ -13,7 +13,7 @@ from grid_core.comandos.dictaminar import (
 from grid_core.comandos.catastro import cargar_espana, cargar_provincia
 from grid_core.comandos.migrar_master import migrar
 from grid_core.db import DSN_POR_DEFECTO, conectar
-from grid_core.migraciones import aplicar_esquema
+from grid_core.migraciones import EsquemaBloqueado, aplicar_esquema
 
 
 def construir_parser() -> argparse.ArgumentParser:
@@ -101,6 +101,22 @@ def construir_parser() -> argparse.ArgumentParser:
     catastro_cmd.add_argument("--rehacer", action="store_true",
                               help="vuelve a pedir los municipios ya cargados")
 
+    licencias_cmd = sub.add_parser(
+        "licencias",
+        help="que se puede hacer con cada dato, con la clausula literal que lo sostiene",
+    )
+    licencias_cmd.add_argument("--fuente", help="clave de la fuente (p.ej. edificios_catastro)")
+    licencias_cmd.add_argument("--materia", help="uso_comercial, redistribucion_original, ...")
+
+    recalcular_cmd = sub.add_parser(
+        "recalcular",
+        help="pone al día el cruce con capas de proteccion tras descargar capas nuevas",
+    )
+    recalcular_cmd.add_argument(
+        "--ver", action="store_true",
+        help="solo dice cuantos municipios estan desfasados, sin tocar nada",
+    )
+
     return parser
 
 
@@ -133,7 +149,16 @@ def main(argv: list[str] | None = None) -> int:
     args = construir_parser().parse_args(argv)
 
     with conectar(args.dsn) as conn:
-        aplicar_esquema(conn)
+        # El esquema es idempotente y casi siempre ya está aplicado. Si hay una carga larga
+        # escribiendo, no se puede tocar ahora, y eso NO es motivo para tumbar un comando de
+        # consulta: se avisa y se sigue. Lo contrario significaba que preguntar por la salud
+        # del dato reventaba en mitad de una carga de veinticuatro horas.
+        try:
+            aplicar_esquema(conn)
+        except EsquemaBloqueado as bloqueo:
+            print(f"AVISO: {bloqueo}")
+            print("       Se continua con el esquema que ya hay en la base.")
+            conn.rollback()
 
         if args.comando == "migrar":
             resumen = migrar(conn, Path(args.master), rehacer=args.rehacer)
@@ -177,6 +202,93 @@ def main(argv: list[str] | None = None) -> int:
                       "no significa que no existan edificios ahi")
                 for f in resumen.fallidos[:10]:
                     print(f"   {f}")
+            return 0
+
+        if args.comando == "licencias":
+            from grid_core.calidad.licencias import (
+                LICENCIAS,
+                MATERIAS,
+                cargar_licencias,
+                cuestiones_abiertas,
+                fuentes_sin_licencia,
+                puedo,
+            )
+
+            resumen = cargar_licencias(conn)
+            conn.commit()
+
+            if args.fuente and args.materia:
+                r = puedo(args.fuente, args.materia)
+                print(f"{args.fuente} · {args.materia}: {r.permitido.upper()}")
+                if r.condicion:
+                    print(f"   Condicion: {r.condicion}")
+                if r.referencia:
+                    print(f"   Referencia: {r.referencia}")
+                if r.literal:
+                    print(f"   Literal: «{r.literal}»")
+                if r.aviso:
+                    print(f"   {r.aviso}")
+                return 0
+
+            if args.fuente:
+                for materia in MATERIAS:
+                    r = puedo(args.fuente, materia)
+                    if r.permitido != "no_consta":
+                        print(f"   {materia:26} {r.permitido.upper()}"
+                              + (f" ({r.condicion})" if r.condicion else ""))
+                return 0
+
+            print(f"{resumen.licencias} licencias verificadas, {resumen.clausulas} "
+                  f"clausulas literales, {resumen.fuentes} fuentes cubiertas.")
+            for lic in LICENCIAS:
+                print(f"\n{lic.nombre}")
+                print(f"   {lic.titular} · leida el {lic.consultada_en}")
+                print(f"   {lic.url}")
+                for c in lic.clausulas:
+                    print(f"      {c.materia:26} {c.permitido.upper()}")
+
+            pendientes = fuentes_sin_licencia()
+            if pendientes:
+                print(f"\nSIN LICENCIA COMPROBADA ({len(pendientes)}). Esto NO significa "
+                      "que se puedan usar libremente: significa que nadie lo ha mirado.")
+                for f in pendientes:
+                    print(f"   {f}")
+
+            abiertas = cuestiones_abiertas()
+            if abiertas:
+                print(f"\nCUESTIONES ABIERTAS ({len(abiertas)}) - leidas pero sin resolver:")
+                for c in abiertas:
+                    print(f"   [{c['titular']}] {c['asunto']}")
+                    print(f"      preguntar a: {c['preguntar_a']}")
+            return 0
+
+        if args.comando == "recalcular":
+            from grid_core.analisis.restriccion import (
+                municipios_desfasados,
+                recalcular_desfasados,
+            )
+
+            pendientes = municipios_desfasados(conn)
+            if not pendientes:
+                print("Todo al dia: no hay ningun municipio calculado con menos capas.")
+                return 0
+            if args.ver:
+                print(f"{len(pendientes)} municipios con el cruce DESFASADO. Su superficie "
+                      "implantable sale demasiado optimista hasta que se recalculen.")
+                return 0
+
+            print(f"{len(pendientes)} municipios por recalcular. Se confirma uno a uno: "
+                  "si esto se interrumpe, lo hecho queda hecho.")
+            resumen = recalcular_desfasados(
+                conn,
+                avisar=lambda m, hecho, total: print(
+                    f"   [{hecho}/{total}] {m}", flush=True
+                ),
+            )
+            print(f"{resumen.municipios} municipios al dia contra {resumen.capas} capas. "
+                  f"{resumen.edificios:,} edificios con solape recalculado.")
+            if resumen.pendientes:
+                print(f"QUEDAN {resumen.pendientes} sin recalcular.")
             return 0
 
         if args.comando == "dictamen":

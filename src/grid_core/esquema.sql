@@ -747,3 +747,71 @@ ALTER TABLE catastro.edificio
 -- durante la carga: nueve peticiones idénticas apiladas, cada una escaneando la tabla.
 CREATE INDEX IF NOT EXISTS ix_edificio_geografia
     ON catastro.edificio USING gist ((geom::geography));
+
+-- ---------------------------------------------------------------------------
+-- Licencias: qué se puede hacer legalmente con cada dato, con la cláusula en la mano
+-- ---------------------------------------------------------------------------
+-- Este esquema existe porque la plataforma no solo consulta datos: los transforma y los
+-- sirve a terceros por suscripción, y eso son cosas jurídicamente distintas. La diferencia
+-- está escrita en cláusulas concretas, y un permiso sin su cita es una opinión con aspecto
+-- de dato: exactamente el mismo problema que una TIR inventada.
+--
+-- La regla que gobierna el esquema: EL SILENCIO NO AUTORIZA. Una fuente sin licencia
+-- registrada no responde «permitido», responde «no consta».
+CREATE SCHEMA IF NOT EXISTS licencia;
+
+CREATE TABLE IF NOT EXISTS licencia.licencia (
+    clave text PRIMARY KEY,
+    nombre text NOT NULL,
+    titular text NOT NULL,
+    documento text,
+    version text,
+    -- La fecha del documento y la fecha en que NOSOTROS lo leímos son distintas y las dos
+    -- importan: una licencia de 2016 leída ayer es fiable; leída en 2019, puede haber
+    -- cambiado sin que nos enteremos.
+    fecha_documento date,
+    url text NOT NULL,
+    consultada_en date NOT NULL,
+    -- Verificada significa que se leyó el TEXTO OFICIAL, no un resumen ni una web que lo
+    -- comenta. Sin esa distinción, una nota de prensa acabaría sosteniendo un permiso.
+    verificada boolean NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS licencia.clausula (
+    id serial PRIMARY KEY,
+    licencia text NOT NULL REFERENCES licencia.licencia(clave) ON DELETE CASCADE,
+    -- uso_comercial, redistribucion_original, obra_derivada, atribucion, denominacion,
+    -- fehaciencia, intensidad_descarga, revocacion...
+    materia text NOT NULL,
+    permitido text NOT NULL CHECK (permitido IN ('si', 'no', 'condicionado', 'no_consta')),
+    condicion text,
+    -- De qué parte del documento sale: «Requisitos de uso público, apartado 1». Sin esto
+    -- habría que creerse el resumen en vez de poder ir a comprobarlo.
+    referencia text NOT NULL,
+    -- El texto EXACTO. Es lo que convierte este registro en contrastable.
+    literal text NOT NULL,
+    UNIQUE (licencia, materia, referencia)
+);
+
+-- Qué licencia cubre cada fuente de datos del sistema. La clave de fuente es la misma que
+-- usa el registro de procedencia, para que ambas preguntas se hagan sobre el mismo dato.
+CREATE TABLE IF NOT EXISTS licencia.fuente (
+    fuente text PRIMARY KEY,
+    licencia text NOT NULL REFERENCES licencia.licencia(clave) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS ix_clausula_materia ON licencia.clausula (licencia, materia);
+
+-- Lo que queda sin resolver aunque el texto esté leído. Se guarda aparte de las cláusulas
+-- porque no es lo mismo no haber mirado una licencia que haberla mirado y toparse con una
+-- pregunta que el documento no responde: la segunda es más peligrosa, porque el trabajo
+-- parece terminado.
+CREATE TABLE IF NOT EXISTS licencia.cuestion (
+    id serial PRIMARY KEY,
+    licencia text NOT NULL REFERENCES licencia.licencia(clave) ON DELETE CASCADE,
+    asunto text NOT NULL,
+    por_que text NOT NULL,
+    preguntar_a text NOT NULL,
+    resuelta boolean NOT NULL DEFAULT false,
+    UNIQUE (licencia, asunto)
+);

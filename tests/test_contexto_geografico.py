@@ -23,7 +23,7 @@ pytestmark = pytest.mark.db
 SORIA = (41.76, -2.47)
 
 
-def test_devuelve_los_nudos_cercanos_con_su_distancia():
+def test_devuelve_los_nudos_cercanos_con_su_distancia(auditoria):
     c = contexto_de(*SORIA, radio_km=60)
 
     assert c.nudos
@@ -46,21 +46,21 @@ def test_cada_nudo_trae_su_margen_y_su_tension():
         assert n["tension_kv"] is not None
 
 
-def test_deduce_la_comunidad_del_nudo_mas_cercano():
+def test_deduce_la_comunidad_del_nudo_mas_cercano(auditoria):
     """La normativa depende de la comunidad, así que hay que resolverla antes de nada."""
     c = contexto_de(*SORIA, radio_km=60)
 
     assert c.comunidad
 
 
-def test_trae_el_dictamen_si_se_le_dice_que_proyecto_se_quiere_hacer():
+def test_trae_el_dictamen_si_se_le_dice_que_proyecto_se_quiere_hacer(auditoria):
     c = contexto_de(*SORIA, radio_km=60, tecnologia="FV", potencia_mw=20)
 
     assert c.dictamen is not None
     assert c.dictamen.avisos
 
 
-def test_sin_proyecto_no_hay_dictamen_pero_si_contexto():
+def test_sin_proyecto_no_hay_dictamen_pero_si_contexto(auditoria):
     """Mirar qué hay en un sitio no exige haber decidido aún qué construir."""
     c = contexto_de(*SORIA, radio_km=60)
 

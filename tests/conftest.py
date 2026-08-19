@@ -50,6 +50,22 @@ def base_de_pruebas():
 
 
 @pytest.fixture
+def auditoria(monkeypatch):
+    """Apunta TODO el sistema a la base viva mientras dure este test.
+
+    Hace falta para las comprobaciones que preguntan por los datos reales —cuántos nudos
+    hay cerca de un punto, contra cuántas capas se ha cruzado— cuando quien las responde
+    abre su propia conexión por dentro y no acepta que se la pasen. Sin esto irían a la
+    base de pruebas, que está vacía, y contestarían «cero» en verde sin haber mirado nada.
+
+    Pedirlo por el nombre es justo lo que se busca: en la firma del test se ve que va a
+    producción. Antes eso pasaba por omisión y no se veía en ninguna parte.
+    """
+    monkeypatch.setenv("GRID_DSN", BASE_DE_TRABAJO)
+    yield BASE_DE_TRABAJO
+
+
+@pytest.fixture
 def conn(base_de_pruebas):
     """Conexión con la base de pruebas en limpio.
 
