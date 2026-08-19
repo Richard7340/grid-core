@@ -308,6 +308,19 @@ CREATE TABLE IF NOT EXISTS capas.capa (
 CREATE INDEX IF NOT EXISTS ix_capa_temas ON capas.capa USING gin (temas);
 CREATE INDEX IF NOT EXISTS ix_servicio_ambito ON capas.servicio (ambito, estado);
 
+-- El canal por el que ese servicio sirve GEOMETRIA, que casi nunca es su URL de WMS.
+-- Un WMS devuelve imagenes: con un PNG no se puede calcular que parte de un anillo cae
+-- en zona protegida. 102 de los 116 servicios del catalogo son WMS, asi que sin esto el
+-- cruce de capas se queda a medias por diseno. `vectorial_estado` guarda tambien los
+-- «no tiene», porque un hueco que no consta se vuelve a sondear cada vez y, peor, nadie
+-- sabe que esa capa no se puede cruzar hasta el dia en que hace falta cruzarla.
+ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS url_vectorial         text;
+ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS protocolo_vectorial   text;
+ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS vectorial_estado      text
+    NOT NULL DEFAULT 'sin_sondear';
+ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS vectorial_detalle     text;
+ALTER TABLE capas.servicio ADD COLUMN IF NOT EXISTS vectorial_sondeado_en timestamp with time zone;
+
 -- Geometrías de las capas oficiales, traídas a casa.
 --
 -- Preguntar a los servidores públicos punto por punto no escala: 7.607 subestaciones por
