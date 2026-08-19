@@ -9,10 +9,15 @@ Esa misma fecha vale para el resto de gestores, porque el servicio entero es una
 foto tomada a la vez.
 """
 
+import json
 from dataclasses import dataclass, field
 
 from grid_core.analisis.validacion_cruzada import contrastar, datar_cnmc
-from grid_core.ingesta.cnmc import GESTORES_SIN_WEB, descargar_gestor, filas_a_texto
+from grid_core.ingesta.cnmc import (
+    GESTORES_SIN_WEB, SERVICIOS, descargar_gestor, filas_a_texto,
+)
+from grid_core.ingesta.descarga import huella
+from grid_core.ingesta.registro import anotar_carga
 from grid_core.ingesta.mapeo import MAPEOS, filas_a_dominio
 from grid_core.ingesta.reconciliacion import reconciliar_en_cascada
 from grid_core.repositorio import (
@@ -36,6 +41,55 @@ class ResumenCNMC:
     """Desglose de `Reconciliacion.por_metodo`: por qué vía emparejó cada subestación
     (id, código, posición o nombre). Vacío si `solo_validar=True`, porque entonces no
     se reconcilia nada."""
+
+
+def guardar_gestor_cnmc(
+    conn, filas_crudas: list[dict], gestor: str, periodo: str, servicio: str,
+    resumen=None,
+) -> int:
+    """Mete en la base lo que el servicio de la CNMC devuelve de un gestor.
+
+    Separado de la descarga porque son dos cosas distintas, y porque asi se puede
+    comprobar sin salir a la red.
+
+    Deja constancia de algo que no se puede callar: **el periodo es inferido**. El
+    servicio de la CNMC no publica de que mes son sus datos, no hay campo ni tabla de
+    fecha, asi que se deduce comparando con una distribuidora que si fecha sus ficheros.
+    Es legitimo, pero un dato fechado por deduccion no vale lo mismo que uno fechado por
+    su proveedor, y en la base los dos se ven identicos si nadie lo escribe.
+    """
+    filas = filas_a_texto(filas_crudas)
+    lote = filas_a_dominio(
+        filas, MAPEOS[("CNMC", servicio)], periodo=periodo, servicio=servicio
+    )
+    reconciliado = reconciliar_en_cascada(conn, lote.subestaciones, lote.capacidades)
+
+    carga_id = anotar_carga(
+        conn, fuente=gestor, periodo=periodo, servicio=servicio,
+        fichero=f"cnmc/{SERVICIOS[servicio]}/{gestor}",
+        sha256=huella(json.dumps(filas_crudas, sort_keys=True).encode()),
+        filas=len(reconciliado.capacidades), estado="en_curso",
+        incidencias=[
+            "periodo INFERIDO por comparacion: el servicio de la CNMC no publica fecha"
+        ],
+    )
+
+    guardar_subestaciones(conn, reconciliado.subestaciones, carga_id=carga_id)
+    guardar_capacidad(conn, reconciliado.capacidades, carga_id=carga_id)
+
+    anotar_carga(
+        conn, fuente=gestor, periodo=periodo, servicio=servicio,
+        fichero=f"cnmc/{SERVICIOS[servicio]}/{gestor}",
+        sha256=huella(json.dumps(filas_crudas, sort_keys=True).encode()),
+        filas=len(reconciliado.capacidades), estado="ok",
+        incidencias=[
+            "periodo INFERIDO por comparacion: el servicio de la CNMC no publica fecha"
+        ],
+    )
+
+    if resumen is not None:
+        resumen.por_metodo = reconciliado.por_metodo
+    return len(reconciliado.capacidades)
 
 
 def procesar_cnmc(
@@ -63,22 +117,20 @@ def procesar_cnmc(
         filas_crudas = descargar_gestor(codigo, servicio)
 
         if not solo_validar:
-            filas = filas_a_texto(filas_crudas)
-            lote = filas_a_dominio(
-                filas, MAPEOS[("CNMC", servicio)], periodo=periodo, servicio=servicio
-            )
-            reconciliado = reconciliar_en_cascada(conn, lote.subestaciones, lote.capacidades)
-            guardar_subestaciones(conn, reconciliado.subestaciones)
             try:
-                guardar_capacidad(conn, reconciliado.capacidades)
+                resumen.cargadas = guardar_gestor_cnmc(
+                    conn, filas_crudas=filas_crudas, gestor=codigo,
+                    periodo=periodo, servicio=servicio, resumen=resumen,
+                )
             except PeriodoYaCargado:
-                # El cron llama al ciclo varios días del mes: repetir es normal
-                # y no puede reventar. El histórico sigue protegido.
+                # El cron llama al ciclo varios días del mes: repetir es normal y no
+                # puede reventar. El histórico sigue protegido.
+                #
+                # Pero NO se sale de aquí: antes se hacía `continue` y con ello se
+                # saltaba el contraste, así que un dato solo se verificaba contra la
+                # fuente la primera vez y nunca más. Un dato que no se vuelve a mirar es
+                # un dato del que se deja de saber si sigue siendo cierto.
                 resumen.estado = "ya_cargado"
-                resumenes.append(resumen)
-                continue
-            resumen.cargadas = len(reconciliado.capacidades)
-            resumen.por_metodo = reconciliado.por_metodo
 
         contraste = contrastar(conn, filas_crudas, codigo, periodo, servicio)
         resumen.comparados = contraste.comparados
