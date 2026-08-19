@@ -137,18 +137,40 @@ class ResumenSondeo:
     peticiones: int = 0
 
 
+# Versiones de WFS que se prueban, de la más nueva a la más vieja. Muchos servidores
+# autonómicos solo implementan 1.1.0 o 1.0.0: darlos por muertos porque no contestan a
+# 2.0.0 es descartar por la version del protocolo un canal que existe y funciona.
+VERSIONES_WFS = ("2.0.0", "1.1.0", "1.0.0")
+
+
+def urls_de_prueba(candidata: Candidata) -> list[str]:
+    """Las URLs concretas con las que se comprueba si esa candidata sirve geometría."""
+    if candidata.protocolo == "ArcGIS-REST":
+        return [f"{candidata.url}?f=json"]
+
+    union = "&" if "?" in candidata.url else "?"
+    return [
+        f"{candidata.url}{union}service=WFS&request=GetCapabilities&version={v}"
+        for v in VERSIONES_WFS
+    ]
+
+
 def _pedir_por_red(url: str, protocolo: str) -> tuple[int, bytes]:
-    """Una petición de comprobación, la mínima que confirma que el canal existe."""
+    """Comprueba una candidata, probando cada dialecto hasta que uno conteste."""
     from grid_core.ingesta.descarga import DescargaFallida, descargar
 
-    prueba = (
-        f"{url}?f=json" if protocolo == "ArcGIS-REST"
-        else f"{url}{'&' if '?' in url else '?'}service=WFS&request=GetCapabilities&version=2.0.0"
-    )
-    try:
-        return 200, descargar(prueba)
-    except DescargaFallida as error:
-        return 0, str(error).encode()
+    ultimo = (0, b"sin intentos")
+    for prueba in urls_de_prueba(Candidata(url, protocolo)):
+        try:
+            cuerpo = descargar(prueba)
+        except DescargaFallida as error:
+            ultimo = (0, str(error).encode())
+            continue
+        veredicto = interpretar_sondeo(protocolo, 200, cuerpo)
+        if veredicto.sirve_vectores:
+            return 200, cuerpo
+        ultimo = (200, cuerpo)
+    return ultimo
 
 
 def sondear_canales_vectoriales(conn, solo: str | None = None, pedir=None) -> ResumenSondeo:

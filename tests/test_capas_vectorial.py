@@ -12,9 +12,11 @@ Este módulo sabe deducir esa URL. Comprobar que responde es otro paso, con red.
 import pytest
 
 from grid_core.capas.vectorial import (
+    Candidata,
     candidatas_vectoriales,
     interpretar_sondeo,
     sondear_canales_vectoriales,
+    urls_de_prueba,
 )
 from grid_core.migraciones import aplicar_esquema
 
@@ -191,3 +193,23 @@ def test_deja_escrito_que_un_servicio_NO_tiene_canal_vectorial(conn):
         estado, url = cur.fetchone()
         assert estado == "sin_canal"
         assert url is None
+
+
+def test_prueba_varias_versiones_de_wfs_porque_las_ides_no_hablan_todas_la_ultima():
+    """Muchos servidores autonómicos solo implementan WFS 1.1.0 o 1.0.0.
+
+    Pedirles 2.0.0 y darlos por muertos es descartar por la versión del protocolo un
+    canal que existe y funciona.
+    """
+    pruebas = urls_de_prueba(Candidata("https://ejemplo.es/geoserver/wfs", "WFS"))
+
+    assert any("version=2.0.0" in u for u in pruebas)
+    assert any("version=1.1.0" in u for u in pruebas)
+    assert all("request=GetCapabilities" in u for u in pruebas)
+
+
+def test_a_un_arcgis_se_le_pregunta_en_su_idioma():
+    """ArcGIS no entiende GetCapabilities: se le pide su descriptor en JSON."""
+    pruebas = urls_de_prueba(Candidata("https://ejemplo.es/rest/services/X/MapServer", "ArcGIS-REST"))
+
+    assert pruebas == ["https://ejemplo.es/rest/services/X/MapServer?f=json"]
