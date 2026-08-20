@@ -55,6 +55,21 @@ GML = """<?xml version="1.0" encoding="UTF-8"?>
       </bu-ext2d:geometry>
     </bu-ext2d:Building>
   </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.0003">
+      <bu-ext2d:currentUse>3_industrial</bu-ext2d:currentUse>
+      <bu-ext2d:geometry>
+        <gml:MultiSurface srsName="urn:ogc:def:crs:EPSG::25830">
+          <gml:surfaceMember><gml:Surface><gml:patches><gml:PolygonPatch><gml:exterior><gml:LinearRing>
+            <gml:posList srsDimension="2" count="5">0 0 60 0 60 60 0 60 0 0</gml:posList>
+          </gml:LinearRing></gml:exterior></gml:PolygonPatch></gml:patches></gml:Surface></gml:surfaceMember>
+          <gml:surfaceMember><gml:Surface><gml:patches><gml:PolygonPatch><gml:exterior><gml:LinearRing>
+            <gml:posList srsDimension="2" count="5">100 100 120 100 120 120 100 120 100 100</gml:posList>
+          </gml:LinearRing></gml:exterior></gml:PolygonPatch></gml:patches></gml:Surface></gml:surfaceMember>
+        </gml:MultiSurface>
+      </bu-ext2d:geometry>
+    </bu-ext2d:Building>
+  </gml:featureMember>
 </gml:FeatureCollection>
 """
 
@@ -153,3 +168,22 @@ def test_sin_superficie_construida_no_se_estiman_plantas():
     residencial = [e for e in leer_edificios_gml(GML) if e.uso == "1_residential"][0]
 
     assert plantas_estimadas(residencial) is None
+
+
+@pytest.mark.xfail(reason="Arreglo pendiente: el parser toma solo la primera parte. "
+                   "Cambio de modelo (multipolígono + exterior/interior) para sesión fresca.",
+                   strict=True)
+def test_un_edificio_de_varias_partes_suma_todas_su_cubierta():
+    """LA FÓRMULA CORRECTA, pendiente de implementar (auditoría del 20-ago, faceta 24).
+
+    Un edificio de Catastro puede venir en VARIAS partes (varios surfaceMember): una nave
+    de 60x60 y un anexo de 20x20 son 3.600 + 400 = 4.000 m² de cubierta. El parser actual
+    (`_contorno`, edificio.py:84) hace `next()` sobre el primer posList y tira el resto,
+    así que devuelve solo 3.600. Medido en producción: hasta un 50% de superficie perdida
+    en un edificio real, y afecta a las 1.016.399 filas por diseño (st_nrings=1 en todas).
+
+    Arreglar esto es un cambio de modelo (contorno de un anillo a multipolígono, y
+    distinguir exterior de interior para restar patios). Este test es su definición.
+    """
+    multi = [e for e in leer_edificios_gml(GML) if e.referencia == "ES.SDGC.BU.0003"][0]
+    assert area_de_cubierta_m2(multi) == pytest.approx(4000, rel=0.01)
