@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 grid = "grid_core.cli:main"
+grid-mcp = "grid_core.mcp.server:main"
 
 [dependency-groups]
 dev = ["pytest>=8.3", "pytest-cov>=5.0"]
