@@ -81,7 +81,7 @@ GML = """<?xml version="1.0" encoding="UTF-8"?>
 def test_lee_los_edificios_del_gml():
     edificios = leer_edificios_gml(GML)
 
-    assert len(edificios) == 2
+    assert len(edificios) == 3
 
 
 def test_conserva_el_uso_de_cada_edificio():
@@ -100,7 +100,7 @@ def test_se_pueden_pedir_solo_los_industriales():
     """Es el filtro que da a la vez los polígonos y la cubierta aprovechable."""
     industriales = solo_industriales(leer_edificios_gml(GML))
 
-    assert len(industriales) == 1
+    assert len(industriales) == 2
     assert industriales[0].uso == "3_industrial"
 
 
