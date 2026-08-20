@@ -411,8 +411,7 @@ def main(argv: list[str] | None = None) -> int:
                                      servicio=args.servicio):
                 print(
                     f"{resumen.gestor} {resumen.periodo or '?'}: {resumen.estado} · "
-                    f"{resumen.cargadas} cargadas, acuerdo {resumen.acuerdo:.1f}% "
-                    f"({resumen.comparados} comparados)"
+                    f"{resumen.cargadas} cargadas · {resumen.veredicto}"
                 )
                 if resumen.por_metodo:
                     print(f"    por método: {resumen.por_metodo}")

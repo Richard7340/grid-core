@@ -13,6 +13,13 @@ from grid_core.ingesta.reconciliacion import _clave_nombre
 
 CAMPO_COMPARADO = "CAP_DISPONIBLE"
 
+# Por debajo de esta fracción de filas emparejadas, el contraste no dice nada y hay que
+# decirlo así. El número sale de un caso real: i-DE emparejaba 2 filas de casi 3.000 y
+# devolvía un 100% impecable, que se dio por bueno y llegó a papá como «cuadra con la
+# CNMC». Un quinto de las filas es poco para presumir, pero es suficiente para que un
+# desacuerdo sistemático se note; por debajo de ahí lo honesto es no opinar.
+COBERTURA_MINIMA = 0.20
+
 
 @dataclass
 class Contraste:
@@ -25,11 +32,63 @@ class Contraste:
     solo_cnmc: int
 
     @property
-    def acuerdo(self) -> float:
-        """Porcentaje de valores idénticos."""
-        if self.comparados == 0:
-            return 0.0
+    def nuestro_total(self) -> int:
+        """Todas las filas que teníamos, emparejaran o no."""
+        return self.comparados + self.solo_nuestro
+
+    @property
+    def cnmc_total(self) -> int:
+        return self.comparados + self.solo_cnmc
+
+    @property
+    def cobertura(self) -> float:
+        """Qué fracción de las filas llegó siquiera a compararse.
+
+        Se divide por el lado MÁS GRANDE a propósito. Medirla contra el pequeño la
+        maquillaría: con 3.000 filas nuestras y 2 de la CNMC que emparejan, dividir por 2
+        daría cobertura total y volveríamos justo al engaño que esto viene a cerrar.
+        """
+        mayor = max(self.nuestro_total, self.cnmc_total)
+        return self.comparados / mayor if mayor else 0.0
+
+    @property
+    def concluyente(self) -> bool:
+        """Si se ha comparado lo bastante como para que el porcentaje signifique algo."""
+        return self.comparados > 0 and self.cobertura >= COBERTURA_MINIMA
+
+    @property
+    def acuerdo(self) -> float | None:
+        """Porcentaje de valores idénticos, o None si el contraste no concluye.
+
+        Devolver None y no un número es deliberado. Mientras esto daba 100.0 con dos filas
+        emparejadas de tres mil, cualquiera que lo leyera veía un dato verificado. Un hueco
+        obliga a mirar; un cien por cien tranquiliza. Quien llame tiene que enterarse.
+        """
+        if not self.concluyente:
+            return None
         return 100.0 * self.coinciden / self.comparados
+
+    @property
+    def veredicto(self) -> str:
+        """La frase que se puede leer sin interpretar nada."""
+        if self.comparados == 0:
+            return (
+                f"NO CONCLUYENTE: no ha emparejado ni una fila "
+                f"({self.nuestro_total} nuestras, {self.cnmc_total} de la CNMC). "
+                f"No se ha comprobado nada."
+            )
+        if not self.concluyente:
+            return (
+                f"NO CONCLUYENTE: solo {self.comparados} filas emparejadas de "
+                f"{self.nuestro_total} nuestras y {self.cnmc_total} de la CNMC "
+                f"({self.cobertura:.1%}). De las emparejadas coinciden "
+                f"{self.coinciden}, pero la muestra no autoriza a dar el dato por "
+                f"verificado."
+            )
+        return (
+            f"{self.acuerdo:.2f}% de acuerdo sobre {self.comparados} filas "
+            f"({self.cobertura:.1%} de cobertura)"
+        )
 
 
 def _nuestro(conn, gestor: str, periodo: str, servicio: str) -> dict:
@@ -112,13 +171,18 @@ def datar_cnmc(
 
     Devuelve el periodo con mayor acuerdo y ese porcentaje. Si ningún periodo tiene
     con qué comparar, devuelve (None, 0.0).
+
+    Solo se miran los periodos CONCLUYENTES. Datar es elegir el de más acuerdo, y uno que
+    empareja una fila de diez gana esa comparación con un 100% que no ha comprobado nada:
+    el mes elegido así se arrastraría a la carga y quedaría escrito como si fuera un hecho.
+    Sin cobertura no se data, y quien llama ya sabe qué hacer con un None.
     """
     mejor_periodo: str | None = None
     mejor_acuerdo = 0.0
 
     for periodo in _periodos_del_gestor(conn, gestor, servicio):
         resultado = contrastar(conn, filas_cnmc, gestor, periodo, servicio)
-        if resultado.comparados == 0:
+        if not resultado.concluyente:
             continue
         if mejor_periodo is None or resultado.acuerdo > mejor_acuerdo:
             mejor_periodo = periodo

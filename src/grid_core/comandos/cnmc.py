@@ -36,7 +36,10 @@ class ResumenCNMC:
     estado: str = "ok"
     cargadas: int = 0
     comparados: int = 0
-    acuerdo: float = 0.0
+    # None cuando el contraste no concluye: ver `Contraste.acuerdo`. Un cero por defecto
+    # se leería como «no cuadra nada», que es lo contrario de «no se ha podido comprobar».
+    acuerdo: float | None = None
+    veredicto: str = ""
     por_metodo: dict[str, int] = field(default_factory=dict)
     """Desglose de `Reconciliacion.por_metodo`: por qué vía emparejó cada subestación
     (id, código, posición o nombre). Vacío si `solo_validar=True`, porque entonces no
@@ -135,6 +138,7 @@ def procesar_cnmc(
         contraste = contrastar(conn, filas_crudas, codigo, periodo, servicio)
         resumen.comparados = contraste.comparados
         resumen.acuerdo = contraste.acuerdo
+        resumen.veredicto = contraste.veredicto
         resumenes.append(resumen)
 
     return resumenes
