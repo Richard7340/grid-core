@@ -58,10 +58,10 @@ ALTER TABLE red.subestacion ADD COLUMN IF NOT EXISTS carga_id bigint
     REFERENCES red.carga(id);
 ALTER TABLE red.nudo_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
     REFERENCES red.carga(id);
-ALTER TABLE red.zona_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
-    REFERENCES red.carga(id);
-ALTER TABLE red.margen_criterio_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
-    REFERENCES red.carga(id);
+-- Las de `zona_rdt` y `margen_criterio_rdt` van mas abajo, junto a su CREATE: aqui esas
+-- tablas todavia no existen. Sobre una base ya migrada no se notaba, porque el ALTER
+-- encontraba la tabla de una ejecucion anterior, pero el esquema no se podia aplicar de
+-- cero. Justo lo que hace falta para levantar la segunda instalacion.
 
 CREATE TABLE IF NOT EXISTS red.capacidad (
     entidad_id      text    NOT NULL,
@@ -111,6 +111,9 @@ CREATE TABLE IF NOT EXISTS red.margen_criterio_rdt (
     dinamico_mw                numeric,
     PRIMARY KEY (nudo_id, periodo)
 );
+
+ALTER TABLE red.margen_criterio_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
+    REFERENCES red.carga(id);
 
 CREATE INDEX IF NOT EXISTS ix_capacidad_rdt_margen
     ON red.capacidad_rdt (servicio, margen_mges_mw DESC);
@@ -204,6 +207,9 @@ CREATE TABLE IF NOT EXISTS red.zona_rdt (
     margen_mw      numeric,
     PRIMARY KEY (id, periodo)
 );
+
+ALTER TABLE red.zona_rdt ADD COLUMN IF NOT EXISTS carga_id bigint
+    REFERENCES red.carga(id);
 
 CREATE TABLE IF NOT EXISTS red.nudo_zona (
     nudo_id   text NOT NULL,
