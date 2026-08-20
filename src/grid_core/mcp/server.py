@@ -72,10 +72,13 @@ def crear_servidor(api: Any = None) -> MCPServer:
             "una potencia: capacidad de acceso, restricciones territoriales que le tocan, "
             "dictamen jurídico, superficie realmente implantable y potencia instalable. "
             "Úsala cuando haya que decidir si un sitio sirve para un proyecto, no solo si "
-            "hay red cerca."
+            "hay red cerca. La potencia es opcional: sin ella contesta cuánto cabe, y con "
+            "ella contesta además si eso que se quiere poner encaja."
         )
     )
-    def evaluar_punto(lat: float, lon: float, tecnologia: str, potencia_mw: float) -> dict:
+    def evaluar_punto(
+        lat: float, lon: float, tecnologia: str, potencia_mw: float | None = None
+    ) -> dict:
         _validar_punto(lat, lon)
         _validar_potencia(potencia_mw)
         return api.evaluar_punto(

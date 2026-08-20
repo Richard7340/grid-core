@@ -132,6 +132,21 @@ def test_evaluar_punto_pasa_la_tecnologia_y_la_potencia():
     ]
 
 
+def test_evaluar_punto_contesta_sin_potencia_porque_esa_es_la_primera_pregunta():
+    """«¿Qué cabe aquí?» va antes que «¿cabe esto?».
+
+    La capa 2 sabe responderla: calcula la potencia instalable por superficie sin que
+    nadie le diga cuánto quiere poner. Exigir la potencia cerraría la consulta con la
+    que empieza cualquiera que mira un terreno por primera vez.
+    """
+    doble = DobleDeLaApi()
+    servidor = crear_servidor(api=doble)
+
+    llamar(servidor, "evaluar_punto", {"lat": 41.1, "lon": -1.2, "tecnologia": "FV"})
+
+    assert doble.llamadas[0][1]["potencia_mw"] is None
+
+
 def test_tramitacion_de_pasa_la_comunidad_la_tecnologia_y_la_potencia():
     doble = DobleDeLaApi()
     servidor = crear_servidor(api=doble)
