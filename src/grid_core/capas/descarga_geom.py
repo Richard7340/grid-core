@@ -54,7 +54,36 @@ def rejilla(recuadro: tuple[float, float, float, float], paso: float) -> list[tu
     return celdas
 
 
-def _pedir(url: str, capa: str, celda: tuple, tiempo_maximo: float) -> list[dict]:
+def _peticion(
+    protocolo: str, url: str, capa: str, celda: tuple
+) -> tuple[str, dict]:
+    """La peticion de un recuadro, en el dialecto que entiende cada servicio.
+
+    Un GeoServer/WFS sirve la capa por su typeName y la recorta con un CQL sobre `geom`.
+    Un ArcGIS REST la sirve en `<servicio>/<id>/query`, la recorta con una envolvente, y
+    numera sus capas: aqui `capa` es el id de la subcapa, no un typeName.
+
+    En los dos se pide GeoJSON en EPSG:4326. En ArcGIS eso pesa el doble: su geometria
+    suele estar publicada en UTM (25830/25831), y sin `outSR=4326` explicito la
+    devolveria en metros, que ST_GeomFromGeoJSON guardaria como grados disparatados,
+    fuera de Espana. El `inSR=4326` es para que entienda que la envolvente que le paso
+    tambien va en grados.
+    """
+    x0, y0, x1, y1 = celda
+    if protocolo == "ArcGIS-REST":
+        destino = url.split("?", 1)[0].rstrip("/") + f"/{capa}/query"
+        parametros = {
+            "where": "1=1",
+            "geometry": f"{x0},{y0},{x1},{y1}",
+            "geometryType": "esriGeometryEnvelope",
+            "inSR": "4326",
+            "outSR": "4326",
+            "spatialRel": "esriSpatialRelIntersects",
+            "outFields": "*",
+            "f": "geojson",
+        }
+        return destino, parametros
+
     parametros = {
         "service": "WFS",
         "version": "2.0.0",
@@ -62,14 +91,28 @@ def _pedir(url: str, capa: str, celda: tuple, tiempo_maximo: float) -> list[dict
         "typeNames": capa,
         "outputFormat": "application/json",
         "srsName": "EPSG:4326",
-        "CQL_FILTER": f"BBOX(geom,{celda[0]},{celda[1]},{celda[2]},{celda[3]},'EPSG:4326')",
+        "CQL_FILTER": f"BBOX(geom,{x0},{y0},{x1},{y1},'EPSG:4326')",
     }
+    return url, parametros
+
+
+def _pedir(
+    url: str, capa: str, celda: tuple, tiempo_maximo: float, protocolo: str = "WFS"
+) -> list[dict]:
+    destino, parametros = _peticion(protocolo, url, capa, celda)
     with httpx.Client(timeout=tiempo_maximo, follow_redirects=True, headers=AGENTE, verify=False) as c:
-        respuesta = c.get(url, params=parametros)
+        respuesta = c.get(destino, params=parametros)
 
     if respuesta.status_code != 200:
         raise RuntimeError(f"HTTP {respuesta.status_code}")
     documento = respuesta.json()
+    # ArcGIS avisa con esta bandera cuando ha recortado la respuesta por su tope de
+    # registros. Darla por buena guardaria media capa creyendola entera; mejor tratarlo
+    # como incidencia y que esa zona conste como no descargada.
+    if documento.get("exceededTransferLimit") or (
+        (documento.get("properties") or {}).get("exceededTransferLimit")
+    ):
+        raise RuntimeError("ArcGIS recorto la respuesta (exceededTransferLimit)")
     return documento.get("features", [])
 
 
@@ -94,6 +137,7 @@ def descargar_capa(
     tiempo_maximo: float = 180.0,
     campo_nombre: str = "nombre",
     espera: float = 1.0,
+    protocolo: str = "WFS",
 ) -> ResumenDescarga:
     """Baja una capa entera recuadro a recuadro y la guarda.
 
@@ -110,7 +154,7 @@ def descargar_capa(
         for celda in rejilla(recuadro, paso):
             resumen.recuadros += 1
             try:
-                elementos = _pedir(url, capa, celda, tiempo_maximo)
+                elementos = _pedir(url, capa, celda, tiempo_maximo, protocolo)
             except Exception as error:
                 resumen.incidencias.append(f"{celda}: {type(error).__name__} {str(error)[:60]}")
                 continue
