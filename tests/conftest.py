@@ -80,3 +80,48 @@ def conn(base_de_pruebas):
             cur.execute(SQL_LIMPIAR)
         c.commit()
         yield c
+
+
+# La segunda instalación, para los tests de consolidación. grid-core vive duplicado en el
+# Mac y en la torre, y fundir las dos copias solo se puede probar teniendo dos bases: la
+# comparación es entre dos esquemas y dos históricos, no dentro de uno.
+BASE_ORIGEN = "postgresql://gridcore:gridcore@localhost:5434/gridcore_test_origen"
+
+SQL_LIMPIAR_ORIGEN = """
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.tables
+               WHERE table_schema = 'red' AND table_name = 'capacidad') THEN
+        TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga,
+                 red.zona_rdt, red.nudo_zona CASCADE;
+    END IF;
+END $$;
+"""
+
+
+@pytest.fixture
+def origen(base_de_pruebas):
+    """La instalación de la que se copia. Es OTRA base de pruebas, nunca la de trabajo:
+    la fusión se ensaya entre dos copias desechables y la viva la toca una persona."""
+    from grid_core.migraciones import aplicar_esquema
+
+    with psycopg.connect(BASE_DE_PRUEBAS, autocommit=True) as admin, admin.cursor() as cur:
+        cur.execute("SELECT 1 FROM pg_database WHERE datname = 'gridcore_test_origen'")
+        if cur.fetchone() is None:
+            cur.execute("CREATE DATABASE gridcore_test_origen")
+
+    with conectar(BASE_ORIGEN) as c:
+        aplicar_esquema(c)
+        with c.cursor() as cur:
+            cur.execute(SQL_LIMPIAR_ORIGEN)
+        c.commit()
+        yield c
+
+
+@pytest.fixture
+def destino(conn):
+    """La instalación que manda: la que ya tiene el histórico largo."""
+    from grid_core.migraciones import aplicar_esquema
+
+    aplicar_esquema(conn)
+    return conn

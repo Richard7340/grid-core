@@ -12,7 +12,6 @@ son dos funciones distintas: se puede mirar el plan entero antes de que pase nad
 
 from decimal import Decimal
 
-import psycopg
 import pytest
 
 from grid_core.consolidacion.fusion_capacidad import (
@@ -22,51 +21,9 @@ from grid_core.consolidacion.fusion_capacidad import (
 )
 from grid_core.dominio import Capacidad, CapacidadRdt, NudoRdt
 from grid_core.ingesta.registro import anotar_carga
-from grid_core.migraciones import aplicar_esquema
 from grid_core.repositorio import guardar_capacidad, guardar_capacidad_rdt, guardar_nudos
 
 pytestmark = pytest.mark.db
-
-# El origen es una segunda base de PRUEBAS, nunca la de trabajo: la fusión se ensaya
-# entre dos copias desechables. La viva se toca solo cuando lo decide una persona.
-BASE_ORIGEN = "postgresql://gridcore:gridcore@localhost:5434/gridcore_test_origen"
-
-SQL_LIMPIAR_ORIGEN = """
-DO $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM information_schema.tables
-               WHERE table_schema = 'red' AND table_name = 'capacidad') THEN
-        TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga,
-                 red.zona_rdt, red.nudo_zona CASCADE;
-    END IF;
-END $$;
-"""
-
-
-@pytest.fixture
-def origen(base_de_pruebas):
-    """La instalación de la que se copia, en una base aparte y vacía."""
-    with psycopg.connect(
-        "postgresql://gridcore:gridcore@localhost:5434/gridcore_test", autocommit=True
-    ) as admin, admin.cursor() as cur:
-        cur.execute("SELECT 1 FROM pg_database WHERE datname = 'gridcore_test_origen'")
-        if cur.fetchone() is None:
-            cur.execute("CREATE DATABASE gridcore_test_origen")
-
-    with psycopg.connect(BASE_ORIGEN) as c:
-        aplicar_esquema(c)
-        with c.cursor() as cur:
-            cur.execute(SQL_LIMPIAR_ORIGEN)
-        c.commit()
-        yield c
-
-
-@pytest.fixture
-def destino(conn):
-    """La instalación que manda: la que ya tiene el histórico largo."""
-    aplicar_esquema(conn)
-    return conn
-
 
 def _carga(conn, periodo, servicio="gen", fichero="ide-2026-01.xlsx", sha="aaa"):
     return anotar_carga(
