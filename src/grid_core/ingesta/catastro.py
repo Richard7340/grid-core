@@ -60,13 +60,28 @@ def _srid_de(srs: str) -> int:
     return int(ultimo) if ultimo.isdigit() else SRS_POR_DEFECTO
 
 
+def _anillo_wkt(puntos: list) -> str:
+    """Un anillo cerrado en WKT. La fórmula y PostGIS necesitan el cierre explícito."""
+    p = list(puntos)
+    if p[0] != p[-1]:
+        p.append(p[0])
+    return "(" + ",".join(f"{x} {y}" for x, y in p) + ")"
+
+
 def _wkt_del_contorno(contorno: list) -> str:
-    """El anillo exterior como polígono WKT, cerrado."""
-    puntos = list(contorno)
-    if puntos[0] != puntos[-1]:
-        puntos.append(puntos[0])
-    coordenadas = ", ".join(f"{x} {y}" for x, y in puntos)
-    return f"POLYGON(({coordenadas}))"
+    """La huella entera como MULTIPOLYGON: todas las partes, cada una con sus huecos.
+
+    Era un `POLYGON` de un solo anillo, y por ahí se perdía lo mismo que perdía el parser:
+    una nave con cuerpos anexos entraba en la base como si fuera solo el primero. Los
+    patios van como anillos INTERIORES del polígono al que pertenecen, que es como PostGIS
+    entiende un hueco; meterlos como polígonos aparte los convertiría en superficie útil.
+    """
+    partes = []
+    for parte in contorno:
+        anillos = [_anillo_wkt(parte.exterior)]
+        anillos += [_anillo_wkt(hueco) for hueco in parte.interiores]
+        partes.append("(" + ",".join(anillos) + ")")
+    return "MULTIPOLYGON(" + ",".join(partes) + ")"
 
 
 def _gml_de_edificios(datos: bytes) -> str | None:
@@ -109,7 +124,7 @@ def ingerir_municipio(conn, codigo: str, url: str) -> ResumenCatastro:
         cur.execute("DELETE FROM catastro.edificio WHERE municipio = %s", (codigo,))
 
         for e in edificios:
-            if len(e.contorno) < 3:
+            if not e.contorno:
                 resumen.sin_geometria += 1
                 continue
 

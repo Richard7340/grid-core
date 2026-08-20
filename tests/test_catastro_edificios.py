@@ -170,11 +170,8 @@ def test_sin_superficie_construida_no_se_estiman_plantas():
     assert plantas_estimadas(residencial) is None
 
 
-@pytest.mark.xfail(reason="Arreglo pendiente: el parser toma solo la primera parte. "
-                   "Cambio de modelo (multipolígono + exterior/interior) para sesión fresca.",
-                   strict=True)
 def test_un_edificio_de_varias_partes_suma_todas_su_cubierta():
-    """LA FÓRMULA CORRECTA, pendiente de implementar (auditoría del 20-ago, faceta 24).
+    """LA FÓRMULA CORRECTA, ya implementada y contrastada contra el Catastro oficial.
 
     Un edificio de Catastro puede venir en VARIAS partes (varios surfaceMember): una nave
     de 60x60 y un anexo de 20x20 son 3.600 + 400 = 4.000 m² de cubierta. El parser actual
@@ -182,8 +179,71 @@ def test_un_edificio_de_varias_partes_suma_todas_su_cubierta():
     así que devuelve solo 3.600. Medido en producción: hasta un 50% de superficie perdida
     en un edificio real, y afecta a las 1.016.399 filas por diseño (st_nrings=1 en todas).
 
-    Arreglar esto es un cambio de modelo (contorno de un anillo a multipolígono, y
-    distinguir exterior de interior para restar patios). Este test es su definición.
+    Este test es su definición sobre un GML mínimo; los que cierran esta sección lo
+    contrastan contra parcelas reales descargadas del WFS oficial, que es la prueba de
+    que la fórmula MIDE bien y no solo de que el código hace lo que el test dice.
     """
     multi = [e for e in leer_edificios_gml(GML) if e.referencia == "ES.SDGC.BU.0003"][0]
     assert area_de_cubierta_m2(multi) == pytest.approx(4000, rel=0.01)
+
+
+# ---------------------------------------------------------------------------
+# La fórmula correcta, contrastada contra parcelas REALES del Catastro
+# ---------------------------------------------------------------------------
+# Las fixtures de esta sección son extractos de descargas verdaderas del WFS INSPIRE
+# (GetBuildingByParcel, 20-ago-2026). El área contra la que se contrastan NO la calcula
+# este código: la calcula PostGIS/GEOS (ST_GeomFromGML) sobre el mismo XML oficial. Es
+# deliberado — una vara de medir hecha con el propio parser mediría su propio error.
+#
+# Y un aviso sobre el «área oficial»: Catastro NO publica el área de la huella. Lo que
+# publica (officialArea) es la superficie CONSTRUIDA, que en una nave de dos plantas es el
+# doble. Contrastar la cubierta contra ella sería comparar dos magnitudes distintas.
+
+import pathlib
+
+FIXTURES = pathlib.Path(__file__).parent / "fixtures" / "catastro"
+
+
+def _real(nombre):
+    return leer_edificios_gml((FIXTURES / nombre).read_text(encoding="utf-8"))[0]
+
+
+def test_una_parcela_real_de_una_sola_parte_ya_medida_no_cambia():
+    """Control: el caso simple, que hoy ya sale bien, tiene que seguir saliendo bien."""
+    assert area_de_cubierta_m2(_real("edificio_1_parte.gml")) == pytest.approx(2584.71, rel=0.001)
+
+
+def test_una_parcela_real_de_tres_partes_suma_las_tres():
+    """4966620XH8246N: tres cuerpos disjuntos. El parser viejo devolvía solo el primero."""
+    assert area_de_cubierta_m2(_real("edificio_3_partes.gml")) == pytest.approx(8545.51, rel=0.001)
+
+
+def test_una_parcela_real_de_siete_partes_suma_las_siete():
+    """04066A07700137: siete partes. Medido contra la BD actual, se perdía un 5,3%."""
+    assert area_de_cubierta_m2(_real("edificio_7_partes.gml")) == pytest.approx(23097.65, rel=0.001)
+
+
+def test_una_parcela_real_de_cuarenta_y_dos_partes_las_suma_todas():
+    """6293101YH4669S: el caso extremo de la muestra. La BD actual pierde aquí un 30%."""
+    assert area_de_cubierta_m2(_real("edificio_42_partes.gml")) == pytest.approx(31251.10, rel=0.001)
+
+
+def test_los_patios_interiores_se_restan_no_se_suman():
+    """8718213YH0481H: un edificio con OCHO patios de luces.
+
+    Un `interior` es un hueco: por él no entra sol ni se pone un panel. Sumarlo como si
+    fuera una parte más INVENTA superficie. La BD actual da aquí un 6,9% de más, que es el
+    mismo error del multi-parte pero en la dirección contraria y por eso pasaba inadvertido.
+    """
+    assert area_de_cubierta_m2(_real("edificio_8_patios.gml")) == pytest.approx(9905.95, rel=0.001)
+
+
+def test_el_contorno_conserva_todas_las_partes_y_sus_huecos():
+    """La geometría se guarda entera, no solo su área: PostGIS necesita el multipolígono."""
+    tres = _real("edificio_3_partes.gml")
+    con_patios = _real("edificio_8_patios.gml")
+
+    assert len(tres.contorno) == 3
+    assert all(len(parte.interiores) == 0 for parte in tres.contorno)
+    assert len(con_patios.contorno) == 1
+    assert len(con_patios.contorno[0].interiores) == 8

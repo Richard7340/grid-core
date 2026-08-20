@@ -30,6 +30,22 @@ USO_INDUSTRIAL = "3_industrial"
 
 
 @dataclass
+class Parte:
+    """Una parte de la huella: su anillo exterior y los huecos que tiene dentro.
+
+    Un edificio de Catastro casi nunca es un rectángulo limpio. Puede venir partido en
+    varios cuerpos disjuntos (medido en la muestra real: hasta 42 en una sola referencia)
+    y puede tener patios de luces. Las dos cosas cuentan, pero en sentidos OPUESTOS: las
+    partes suman superficie y los patios la restan.
+    """
+
+    # Anillo exterior en coordenadas del sistema declarado, ya en pares (x, y).
+    exterior: list
+    # Huecos interiores (patios). Por un patio no entra sol ni cabe un panel.
+    interiores: list
+
+
+@dataclass
 class Edificio:
     """Un edificio tal como lo publica Catastro, sin interpretar."""
 
@@ -38,7 +54,8 @@ class Edificio:
     # None cuando Catastro no la publica. No se sustituye por cero: son cosas distintas,
     # una es «no lo dice» y la otra «no tiene».
     superficie_construida_m2: float | None
-    # Anillo exterior en coordenadas del sistema declarado, ya en pares (x, y).
+    # TODAS las partes de la huella. Era un solo anillo y se quedaba con el primero, que
+    # es el bug que perdía hasta la mitad de la superficie de una nave.
     contorno: list
     srs: str
 
@@ -67,8 +84,26 @@ def _superficie_construida(edificio) -> float | None:
     return None
 
 
+def _pares(anillo) -> list:
+    """Los puntos de un anillo, en pares (x, y). Vacío si no trae coordenadas."""
+    lista = anillo.find(f".//{{{NS['gml']}}}posList")
+    if lista is None or not lista.text:
+        return []
+    numeros = [float(n) for n in lista.text.split()]
+    return list(zip(numeros[0::2], numeros[1::2]))
+
+
 def _contorno(edificio) -> tuple:
-    """El anillo exterior de la huella, y el sistema en el que viene expresado.
+    """TODAS las partes de la huella, y el sistema en el que vienen expresadas.
+
+    Aquí estaba el error que costaba superficie de verdad. Catastro publica la huella como
+    una `Surface` con VARIOS `PolygonPatch` (o como un `MultiSurface` con varios miembros):
+    una nave con dos naves anexas son tres partes. El parser anterior hacía `next()` sobre
+    el primer `posList` y tiraba el resto, así que devolvía una sola. Contrastado contra el
+    WFS oficial: en una referencia de dos partes se perdía el 48% de la cubierta.
+
+    Y el `interior` no es una parte más: es un patio. Sumarlo INVENTA superficie donde hay
+    un agujero, que es el mismo error al revés y el que pasaba inadvertido porque abulta.
 
     El sistema se busca en varios sitios porque Catastro lo declara en el Envelope del
     boundedBy y también en la Surface. Sin él no se sabe si el área sale en metros o en
@@ -81,12 +116,27 @@ def _contorno(edificio) -> tuple:
             srs = elemento.get("srsName")
             break
 
-    lista = next((p for p in edificio.iter(f"{{{NS['gml']}}}posList")), None)
-    if lista is None or not lista.text:
-        return [], srs
+    # `PolygonPatch` es la forma que usa Catastro. Se admite `Polygon` para GML que lo
+    # traiga suelto, pero solo si no hay patches: los dos a la vez contarían dos veces la
+    # misma superficie.
+    caras = list(edificio.iter(f"{{{NS['gml']}}}PolygonPatch"))
+    if not caras:
+        caras = list(edificio.iter(f"{{{NS['gml']}}}Polygon"))
 
-    numeros = [float(n) for n in lista.text.split()]
-    return list(zip(numeros[0::2], numeros[1::2])), srs
+    partes = []
+    for cara in caras:
+        exterior = cara.find(f"{{{NS['gml']}}}exterior")
+        if exterior is None:
+            continue
+        puntos = _pares(exterior)
+        if len(puntos) < 3:
+            continue
+        interiores = [
+            hueco for hueco in (_pares(i) for i in cara.findall(f"{{{NS['gml']}}}interior"))
+            if len(hueco) >= 3
+        ]
+        partes.append(Parte(exterior=puntos, interiores=interiores))
+    return partes, srs
 
 
 def leer_edificios_gml(gml: str) -> list:
@@ -112,26 +162,36 @@ def solo_industriales(edificios: list) -> list:
     return [e for e in edificios if e.uso == USO_INDUSTRIAL]
 
 
-def area_de_cubierta_m2(edificio: Edificio) -> float:
-    """La superficie que ve el sol: el área del polígono, NO la construida.
+def _area_del_anillo(puntos: list) -> float:
+    """El área que encierra un anillo, por la fórmula de Gauss.
 
-    Se calcula por la fórmula del área de Gauss sobre el anillo exterior. Como Catastro
-    publica en proyección métrica, el resultado sale en metros cuadrados sin conversión.
+    Como Catastro publica en proyección métrica, el resultado sale en metros cuadrados sin
+    conversión. Se toma el valor absoluto: el sentido de giro del anillo dice si es
+    exterior o hueco, pero eso ya lo sabemos por la etiqueta del GML, no hay que deducirlo.
     """
-    if len(edificio.contorno) < 3:
+    if len(puntos) < 3:
         return 0.0
-
-    puntos = edificio.contorno
     # El anillo suele venir cerrado (primer punto repetido al final); si no lo está, se
     # cierra aquí, porque la fórmula lo necesita.
     if puntos[0] != puntos[-1]:
         puntos = puntos + [puntos[0]]
-
-    doble = sum(
-        x1 * y2 - x2 * y1
-        for (x1, y1), (x2, y2) in zip(puntos, puntos[1:])
-    )
+    doble = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(puntos, puntos[1:]))
     return abs(doble) / 2.0
+
+
+def area_de_cubierta_m2(edificio: Edificio) -> float:
+    """La superficie que ve el sol: el área del polígono, NO la construida.
+
+    Suma TODAS las partes de la huella y RESTA los patios interiores. Las dos mitades de
+    esta frase corrigen errores medidos contra el Catastro oficial y de signo contrario:
+    quedarse con la primera parte perdía hasta un 48% de una nave real, y contar los patios
+    como superficie útil inventaba hasta un 6,9% en un bloque con ocho patios de luces.
+    """
+    total = 0.0
+    for parte in edificio.contorno:
+        total += _area_del_anillo(parte.exterior)
+        total -= sum(_area_del_anillo(hueco) for hueco in parte.interiores)
+    return total
 
 
 def plantas_estimadas(edificio: Edificio) -> float | None:

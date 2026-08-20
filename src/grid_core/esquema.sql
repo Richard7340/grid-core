@@ -768,9 +768,26 @@ CREATE TABLE IF NOT EXISTS catastro.edificio (
     -- Se guarda en 4326 como todo lo demás del sistema, aunque Catastro publique en 25830:
     -- tener la mitad de las capas en un sistema y la otra mitad en otro es la receta para
     -- un cruce espacial silenciosamente equivocado.
-    geom           geometry(Polygon, 4326) NOT NULL,
+    -- MultiPolygon, no Polygon: un edificio de Catastro puede venir partido en varios
+    -- cuerpos (medido: hasta 42 en una sola referencia). Declararlo Polygon obligaba a
+    -- quedarse con uno y tirar el resto, y así se perdía hasta el 48% de una nave real.
+    geom           geometry(MultiPolygon, 4326) NOT NULL,
     cargado_en     timestamptz NOT NULL DEFAULT now()
 );
+
+-- Las bases que se crearon cuando la columna era `Polygon` se migran aquí. Va dentro de
+-- un IF porque el ALTER reescribe la tabla entera, y sobre el millón de edificios ya
+-- cargados eso son minutos: aplicarlo en cada arranque del esquema sería un peaje inútil.
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM geometry_columns
+        WHERE f_table_schema = 'catastro' AND f_table_name = 'edificio' AND type = 'POLYGON'
+    ) THEN
+        ALTER TABLE catastro.edificio
+            ALTER COLUMN geom TYPE geometry(MultiPolygon, 4326) USING ST_Multi(geom);
+    END IF;
+END $$;
 
 CREATE INDEX IF NOT EXISTS ix_edificio_geom ON catastro.edificio USING gist (geom);
 CREATE INDEX IF NOT EXISTS ix_edificio_uso ON catastro.edificio (uso, municipio);
