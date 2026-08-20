@@ -24,11 +24,27 @@ from grid_core.db import conectar
 # de evacuación deja de ser un detalle y pasa a ser el proyecto.
 RADIO_POR_DEFECTO_KM = 30.0
 
-AVISO_NUDOS_SIN_GEOMETRIA = (
-    "Los nudos de transporte no traen coordenadas propias: se localizan a través de las "
-    "subestaciones enlazadas, y ese enlace solo cubre 162 de 950. Lo que no aparece en el "
-    "mapa puede existir igualmente."
-)
+def _aviso_de_nudos(alcanzables: int, total: int, con_geom: int) -> str:
+    """Hasta dónde llega hoy el mapa de la red, contado de la base y no escrito a mano.
+
+    Este texto llevaba «el enlace solo cubre 162 de 950» fijo en el código. Dejó de ser
+    cierto en cuanto se fundieron los nudos de las dos instalaciones, y siguió saliendo con
+    el mismo aplomo. Una cifra concreta y equivocada es peor que no dar ninguna: nadie
+    sospecha de un número, precisamente porque parece medido.
+    """
+    if not total:
+        return (
+            "No hay ningún nudo de transporte cargado: este mapa no puede alcanzar nada "
+            "todavía. Ausencia de nudos aquí significa base vacía, no red vacía."
+        )
+
+    aviso = (
+        f"Los nudos de transporte casi no traen coordenadas propias ({con_geom} de {total} "
+        f"la tienen): se localizan a través de las subestaciones enlazadas, y ese enlace "
+        f"alcanza hoy {alcanzables} de {total}. Lo que no aparece en el mapa puede existir "
+        f"igualmente."
+    )
+    return aviso
 
 AVISO_SIN_CAPAS = (
     "No se han consultado capas territoriales en esta zona: no hay ninguna cargada que la "
@@ -113,6 +129,30 @@ def _nudos_cercanos(cur, lat: float, lon: float, radio_km: float) -> list:
     return sorted(nudos, key=lambda n: n["distancia_km"])[:25]
 
 
+def _cobertura_de_nudos(cur) -> tuple[int, int, int]:
+    """Cuántos nudos alcanza el mapa, cuántos hay y cuántos tienen coordenada propia.
+
+    Los alcanzables se cuentan con el MISMO enlace que usa `_nudos_cercanos`, incluido el
+    emparejamiento por nombre declarado. Contarlo de otra manera daría un aviso que no
+    describe la consulta que lo acompaña, que es la forma más fina de mentir.
+    """
+    cur.execute(
+        """
+        SELECT count(*),
+               count(*) FILTER (WHERE n.geom IS NOT NULL),
+               count(*) FILTER (WHERE EXISTS (
+                   SELECT 1 FROM red.subestacion s
+                   WHERE s.geom IS NOT NULL
+                     AND (s.nudo_rdt_id = n.id
+                          OR upper(trim(s.nudo_rdt_declarado)) = upper(trim(n.nombre)))
+               ))
+        FROM red.nudo_rdt n
+        """
+    )
+    total, con_geom, alcanzables = cur.fetchone()
+    return alcanzables, total, con_geom
+
+
 def _capas_que_tocan(cur, lat: float, lon: float) -> list:
     """Qué capas territoriales cargadas contienen este punto."""
     cur.execute(
@@ -153,6 +193,8 @@ def contexto_de(
 
             cur.execute("SELECT count(*) FROM capas.geometria")
             capas_cargadas = cur.fetchone()[0]
+
+            alcanzables, total_nudos, nudos_con_geom = _cobertura_de_nudos(cur)
     finally:
         if propia:
             conexion.__exit__(None, None, None)
@@ -183,7 +225,7 @@ def contexto_de(
             f"Comprueba si la cobertura de las capas alcanza esta zona antes de leerlo "
             f"como ausencia de restricciones."
         )
-    avisos.append(AVISO_NUDOS_SIN_GEOMETRIA)
+    avisos.append(_aviso_de_nudos(alcanzables, total_nudos, nudos_con_geom))
     if comunidad:
         avisos.append(
             "La comunidad se ha deducido del nudo más cercano, no de una capa de límites "

@@ -19,6 +19,7 @@ from grid_core.api.consultas import (
     ficha_de_parcela,
     red_cerca_de,
     tramitacion_de,
+    unir_avisos,
 )
 from grid_core.dominio import CapacidadRdt, NudoRdt, Subestacion
 from grid_core.migraciones import aplicar_esquema
@@ -326,3 +327,40 @@ def test_sin_potencia_solicitada_no_se_inventa_un_dictamen(red_sembrada):
     expediente = evaluar_punto(LAT, LON, tecnologia="FV", radio_km=30)
 
     assert expediente["potencia_solicitada_mw"] is None
+
+
+# --- los avisos, que son la mitad del producto ---------------------------------------
+
+
+def _frases(aviso: str) -> list[str]:
+    return [f.strip() for f in aviso.split(". ") if f.strip()]
+
+
+def test_el_aviso_no_repite_la_misma_frase_dos_veces(red_sembrada):
+    """Un aviso que se repite literalmente resta credibilidad a todo lo demás, y quien lo
+    lee es justo quien no puede permitirse dudar de estos textos. El duplicado era mío:
+    `expediente_de` ya arrastra el aviso del contexto y yo lo anteponía otra vez."""
+    expediente = evaluar_punto(LAT, LON, tecnologia="FV", radio_km=30)
+
+    frases = _frases(expediente["cobertura"]["aviso"])
+    assert len(frases) == len(set(frases)), f"frases repetidas en: {frases}"
+
+
+def test_el_aviso_de_los_nudos_cuenta_lo_que_hay_hoy_en_la_base(red_sembrada):
+    """El texto decía «el enlace solo cubre 162 de 950» a mano, y tras fundir los nudos ya
+    no era cierto. Un dato viejo escrito con seguridad es peor que no decir nada: nadie
+    sospecha de una cifra concreta. Ahora se cuenta de la base cada vez."""
+    resultado = red_cerca_de(LAT, LON, radio_km=5, conn=red_sembrada)
+
+    aviso = resultado["cobertura"]["aviso"]
+    assert "162 de 950" not in aviso
+    # Un nudo sembrado, enlazado por su subestación, y ninguno con coordenada propia.
+    assert "1 de 1" in aviso
+
+
+def test_unir_avisos_conserva_lo_que_cada_uno_aporta_de_su_cosecha():
+    """Deduplicar por bloques habría tirado el segundo aviso entero por compartir la
+    primera frase con el primero, y con él la parte que solo él dice."""
+    unido = unir_avisos("No se ha mirado. Faltan capas", "No se ha mirado. Falta Catastro")
+
+    assert unido == "No se ha mirado. Faltan capas. Falta Catastro."

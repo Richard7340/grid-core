@@ -19,6 +19,28 @@ from grid_core.db import conectar
 from grid_core.tramitacion.camino import camino_hasta_rtb
 
 
+def unir_avisos(*textos: str) -> str:
+    """Junta avisos de varias fuentes sin repetir ni una frase.
+
+    Hace falta porque las piezas del núcleo se contienen unas a otras: el expediente ya
+    arrastra el aviso del contexto, así que sumarlos tal cual sacaba el mismo párrafo dos
+    veces seguidas. Un texto que se repite resta credibilidad a todo lo demás, y quien lo
+    lee es justo quien no puede permitirse dudar de estos avisos.
+
+    Se deduplica por frase y no por bloque para que dos avisos que comparten una parte y
+    difieren en otra conserven lo suyo. El orden se respeta: el primero que aparece manda.
+    """
+    vistas: set[str] = set()
+    frases: list[str] = []
+    for texto in textos:
+        for frase in (f.strip() for f in (texto or "").split(". ")):
+            if not frase or frase in vistas:
+                continue
+            vistas.add(frase)
+            frases.append(frase.rstrip("."))
+    return ". ".join(frases) + ("." if frases else "")
+
+
 def _cobertura(contexto) -> dict:
     """Qué se ha mirado de verdad, en campos que una máquina no pueda pasar por alto.
 
@@ -32,7 +54,7 @@ def _cobertura(contexto) -> dict:
         # False significa NO SE HA MIRADO, que no es lo mismo que «sin restricciones».
         "capas_territoriales_consultadas": hay_capas,
         "capas_que_tocan": len(contexto.capas_que_tocan),
-        "aviso": contexto.aviso,
+        "aviso": unir_avisos(contexto.aviso),
     }
 
 
@@ -179,7 +201,7 @@ def tramitacion_de(
             # False significa que solo se ve el tramo estatal, NO que no haya más trámites.
             "tramo_autonomico_cargado": camino.tramo_autonomico_cargado,
             "condiciones_evaluadas": condiciones is not None,
-            "aviso": " ".join(a for a in avisos if a),
+            "aviso": unir_avisos(*avisos),
         },
     }
 
@@ -327,6 +349,8 @@ def evaluar_punto(
             }
 
     contexto_base = expediente.contexto
+    # `expediente.avisos` YA contiene el aviso del contexto: anteponerlo otra vez sacaba el
+    # mismo párrafo dos veces. Se pasa solo el del expediente y `unir_avisos` remata.
     avisos = [expediente.avisos]
     if potencia_mw is not None and dictamen is None:
         avisos.append(
@@ -359,6 +383,6 @@ def evaluar_punto(
             # False significa que la superficie sale cero porque NO SE HA MIRADO.
             "superficie_mirada": expediente.municipios_mirados > 0,
             "dictamen_emitido": dictamen is not None,
-            "aviso": " ".join([contexto_base.aviso] + [a for a in avisos if a]),
+            "aviso": unir_avisos(*avisos),
         },
     }

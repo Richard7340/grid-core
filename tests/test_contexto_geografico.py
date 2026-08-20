@@ -85,11 +85,17 @@ def test_avisa_cuando_ninguna_capa_toca_el_punto():
         assert "no se ha" in c.aviso.lower() or "ninguna" in c.aviso.lower()
 
 
-def test_siempre_avisa_de_que_los_nudos_no_tienen_coordenadas_propias():
-    """El mapa alcanza hoy a una parte de la red, y quien lo mira debe saberlo."""
+def test_siempre_avisa_de_que_los_nudos_no_tienen_coordenadas_propias(auditoria):
+    """El mapa alcanza hoy a una parte de la red, y quien lo mira debe saberlo.
+
+    Va a la base viva a propósito. El aviso lleva la cobertura REAL contada de la base
+    (cuántos nudos tienen coordenada y a cuántos llega el enlace), y contra una base vacía
+    este test comprobaría una frase escrita en el código, que es lo que se acaba de quitar
+    justamente por haber envejecido sin que nadie lo notara."""
     c = contexto_de(*SORIA, radio_km=60)
 
     assert "coordenadas propias" in c.aviso
+    assert "de 950" in c.aviso
 
 
 def test_cada_nudo_dice_por_que_subestacion_se_ha_localizado():

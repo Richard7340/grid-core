@@ -5,18 +5,56 @@ import pytest
 
 from grid_core.db import conectar
 
-# Vacía las tablas de red si el esquema ya existe. El DO $$ evita fallar en la
-# primerísima ejecución, cuando todavía no se ha aplicado el esquema.
-SQL_LIMPIAR = """
-DO $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM information_schema.tables
-               WHERE table_schema = 'red' AND table_name = 'subestacion') THEN
-        TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga,
-                 red.zona_rdt, red.nudo_zona CASCADE;
-    END IF;
-END $$;
-"""
+# Lo que se vacía antes de cada test. Durante mucho tiempo fueron solo las tablas de `red`,
+# y eso convertía a `capas` y `catastro` en memoria compartida entre tests: lo que uno
+# escribía allí decidía el resultado del siguiente. Se vio construyendo el conector, un
+# test dejó una capa cargada y el de al lado, que comprueba justo el caso «no hay capas»,
+# empezó a fallar sin que nadie hubiera tocado su código. El orden de los ficheros no puede
+# ser parte de la lógica de una suite.
+TABLAS_QUE_SE_VACIAN = (
+    "red.capacidad", "red.subestacion", "red.nudo_rdt", "red.carga",
+    "red.zona_rdt", "red.nudo_zona",
+    "capas.geometria", "capas.troceada", "capas.capa_vectorial", "capas.capa",
+    "capas.servicio",
+    "catastro.edificio",
+)
+
+
+def _tablas_existentes(conn) -> list[str]:
+    """Las de la lista que ya están creadas. En la primerísima ejecución no hay ninguna."""
+    with conn.cursor() as cur:
+        cur.execute(
+            "SELECT table_schema || '.' || table_name FROM information_schema.tables "
+            "WHERE table_type = 'BASE TABLE'"
+        )
+        hay = {fila[0] for fila in cur.fetchall()}
+    return [t for t in TABLAS_QUE_SE_VACIAN if t in hay]
+
+
+def vaciar(conn) -> None:
+    """Deja la base en limpio, y se niega en redondo si no es una base de pruebas.
+
+    La salvaguarda no sobra. Hoy ningún test pide a la vez `conn` y `auditoria`, que es la
+    que mueve la conexión a producción, así que este truncado no puede alcanzarla. Pero es
+    UNA LÍNEA de distancia, y al otro lado hay un millón de edificios que tardaron días en
+    cargarse. Desde que aquí se vacía también `catastro`, el precio de ese descuido dejó de
+    ser recuperable, así que la garantía deja de depender de que nadie se equivoque.
+    """
+    with conn.cursor() as cur:
+        cur.execute("SELECT current_database()")
+        base = cur.fetchone()[0]
+
+    if "test" not in base:
+        raise RuntimeError(
+            f"Vaciar '{base}' no: esto solo corre contra una base de pruebas, y su nombre "
+            f"tiene que decirlo. Si de verdad hace falta mirar la base de trabajo, se usa "
+            f"el fixture `auditoria`, que es de solo lectura por convención."
+        )
+
+    tablas = _tablas_existentes(conn)
+    if tablas:
+        with conn.cursor() as cur:
+            cur.execute("TRUNCATE " + ", ".join(tablas) + " CASCADE")
 
 
 BASE_DE_TRABAJO = "postgresql://gridcore:gridcore@localhost:5434/gridcore"
@@ -76,8 +114,7 @@ def conn(base_de_pruebas):
     """
     dsn = os.environ.get("GRID_DSN", BASE_DE_PRUEBAS)
     with conectar(dsn) as c:
-        with c.cursor() as cur:
-            cur.execute(SQL_LIMPIAR)
+        vaciar(c)
         c.commit()
         yield c
 
@@ -87,16 +124,6 @@ def conn(base_de_pruebas):
 # comparación es entre dos esquemas y dos históricos, no dentro de uno.
 BASE_ORIGEN = "postgresql://gridcore:gridcore@localhost:5434/gridcore_test_origen"
 
-SQL_LIMPIAR_ORIGEN = """
-DO $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM information_schema.tables
-               WHERE table_schema = 'red' AND table_name = 'capacidad') THEN
-        TRUNCATE red.capacidad, red.subestacion, red.nudo_rdt, red.carga,
-                 red.zona_rdt, red.nudo_zona CASCADE;
-    END IF;
-END $$;
-"""
 
 
 @pytest.fixture
@@ -112,8 +139,7 @@ def origen(base_de_pruebas):
 
     with conectar(BASE_ORIGEN) as c:
         aplicar_esquema(c)
-        with c.cursor() as cur:
-            cur.execute(SQL_LIMPIAR_ORIGEN)
+        vaciar(c)
         c.commit()
         yield c
 
