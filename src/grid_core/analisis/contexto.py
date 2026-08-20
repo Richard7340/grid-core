@@ -84,9 +84,11 @@ def _nudos_cercanos(cur, lat: float, lon: float, radio_km: float) -> list:
     """Los nudos alcanzables desde este punto, ordenados por distancia real.
 
     Se buscan a través de las SUBESTACIONES, no de los nudos, y la razón es un hueco de
-    datos que conviene tener presente: los 950 nudos de transporte NO traen coordenadas
-    (0 de 950), mientras que 6.039 subestaciones sí. El enlace subestación→nudo solo cubre
-    162 nudos, así que el mapa alcanza hoy a una parte de la red, no a toda.
+    datos que conviene tener presente: muchos nudos de transporte no traen coordenadas
+    propias y se localizan a través de las subestaciones enlazadas, así que el mapa
+    alcanza hoy a una parte de la red, no a toda. Las cifras exactas de cobertura las
+    cuenta el aviso en tiempo de ejecución (ver `_aviso_cobertura_nudos`), para que no
+    envejezcan escritas aquí.
 
     La distancia se mide en geografía, no en grados: un grado de longitud en España son
     unos 80 km y uno de latitud 111, así que medir en grados daría un radio ovalado.
@@ -97,7 +99,8 @@ def _nudos_cercanos(cur, lat: float, lon: float, radio_km: float) -> list:
         punto AS (SELECT ST_SetSRID(ST_MakePoint(%s, %s), 4326)::geography AS g)
         SELECT DISTINCT ON (n.id)
                n.nombre, n.ccaa, n.tension_kv,
-               coalesce(c.margen_mges_mw, 0),
+               coalesce(cg.margen_mges_mw, 0) AS margen_gen,
+               coalesce(ca.margen_mges_mw, 0) AS margen_alm,
                ST_Distance(s.geom::geography, punto.g) / 1000.0 AS km,
                s.nombre
         FROM red.subestacion s
@@ -105,8 +108,17 @@ def _nudos_cercanos(cur, lat: float, lon: float, radio_km: float) -> list:
         JOIN red.nudo_rdt n
           ON (s.nudo_rdt_id = n.id
               OR upper(trim(s.nudo_rdt_declarado)) = upper(trim(n.nombre)))
-        LEFT JOIN red.capacidad_rdt c
-               ON c.nudo_id = n.id AND c.periodo = (SELECT p FROM ultimo)
+        -- Un nudo tiene DOS filas de capacidad por periodo, una para generación y otra
+        -- para almacenamiento, con márgenes distintos. Se traen las dos por separado: sin
+        -- filtrar por servicio, el DISTINCT ON elegía una al azar (misma subestación,
+        -- misma distancia, no hay con qué desempatar) y podía devolver el margen del
+        -- servicio equivocado sin decirlo, en un tercio de los nudos.
+        LEFT JOIN red.capacidad_rdt cg
+               ON cg.nudo_id = n.id AND cg.periodo = (SELECT p FROM ultimo)
+              AND cg.servicio = 'generacion'
+        LEFT JOIN red.capacidad_rdt ca
+               ON ca.nudo_id = n.id AND ca.periodo = (SELECT p FROM ultimo)
+              AND ca.servicio = 'almacenamiento'
         WHERE s.geom IS NOT NULL
           AND ST_DWithin(s.geom::geography, punto.g, %s)
         ORDER BY n.id, km
@@ -118,13 +130,20 @@ def _nudos_cercanos(cur, lat: float, lon: float, radio_km: float) -> list:
             "nombre": nombre,
             "comunidad": ccaa,
             "tension_kv": float(kv) if kv is not None else None,
-            "margen_mw": float(margen),
+            # Los dos márgenes, explícitos, porque son cosas distintas: uno es cuánta
+            # generación admite el nudo, el otro cuánto almacenamiento. Confundirlos mueve
+            # la decisión de un proyecto.
+            "margen_generacion_mw": float(margen_gen),
+            "margen_almacenamiento_mw": float(margen_alm),
+            # `margen_mw` se mantiene por compatibilidad y ES el de generación, que es el
+            # caso de una renovable que evacúa. Quien mire almacenamiento tiene su campo.
+            "margen_mw": float(margen_gen),
             "distancia_km": round(float(km), 2),
             # La coordenada es la de la subestación que lo materializa, no la del nudo:
             # el nudo es un concepto de red y no tiene punto propio en nuestros datos.
             "localizado_por": subestacion,
         }
-        for nombre, ccaa, kv, margen, km, subestacion in cur.fetchall()
+        for nombre, ccaa, kv, margen_gen, margen_alm, km, subestacion in cur.fetchall()
     ]
     return sorted(nudos, key=lambda n: n["distancia_km"])[:25]
 

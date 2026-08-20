@@ -125,3 +125,19 @@ def test_unas_coordenadas_imposibles_revientan(lat, lon):
     """Devolver un contexto vacío ocultaría un error de quien llama."""
     with pytest.raises(ValueError):
         contexto_de(lat, lon)
+
+
+def test_cada_nudo_separa_generacion_de_almacenamiento(auditoria):
+    """Un nudo tiene margen distinto para generación y para almacenamiento, y hay que
+    decir cuál es cuál.
+
+    El SQL viejo no filtraba por servicio y el DISTINCT ON elegía una de las dos filas al
+    azar (misma subestación, misma distancia): en un tercio de los nudos devolvía el
+    margen del servicio equivocado sin avisar. Para decidir una FV, recibir el margen de
+    almacenamiento es un número creíble y falso.
+    """
+    c = contexto_de(*SORIA, radio_km=60)
+    assert c.nudos
+    for n in c.nudos:
+        assert "margen_generacion_mw" in n
+        assert "margen_almacenamiento_mw" in n
