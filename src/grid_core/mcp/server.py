@@ -89,15 +89,26 @@ def crear_servidor(api: Any = None) -> MCPServer:
             "de caducidad y condiciones que pueden bloquear el proyecto. Úsala cuando "
             "pregunten qué permisos hacen falta, cuánto se tarda o qué exige una "
             "comunidad en concreto. La potencia es opcional: el camino es el mismo para "
-            "cualquier tamaño, pero las condiciones dependen de cuánto se quiera poner."
+            "cualquier tamaño, pero las condiciones dependen de cuánto se quiera poner. "
+            "La tensión de conexión en kV también es opcional y conviene darla si se "
+            "sabe: por encima del umbral de transporte el procedimiento lo resuelve el "
+            "operador del sistema, con hitos y plazos distintos a los de distribución."
         )
     )
     def tramitacion_de(
-        comunidad: str, tecnologia: str, potencia_mw: float | None = None
+        comunidad: str,
+        tecnologia: str,
+        potencia_mw: float | None = None,
+        tension_kv: float | None = None,
     ) -> dict:
         _validar_potencia(potencia_mw)
+        if tension_kv is not None and tension_kv <= 0:
+            raise ValueError(f"Tensión inválida: {tension_kv} kV. Debe ser mayor que cero.")
         return api.tramitacion_de(
-            comunidad=comunidad, tecnologia=tecnologia, potencia_mw=potencia_mw
+            comunidad=comunidad,
+            tecnologia=tecnologia,
+            potencia_mw=potencia_mw,
+            tension_kv=tension_kv,
         )
 
     @servidor.tool(

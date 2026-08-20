@@ -145,7 +145,12 @@ def test_tramitacion_de_pasa_la_comunidad_la_tecnologia_y_la_potencia():
     assert doble.llamadas == [
         (
             "tramitacion_de",
-            {"comunidad": "Aragón", "tecnologia": "eólica", "potencia_mw": 30.0},
+            {
+                "comunidad": "Aragón",
+                "tecnologia": "eólica",
+                "potencia_mw": 30.0,
+                "tension_kv": None,
+            },
         )
     ]
 
@@ -162,6 +167,40 @@ def test_tramitacion_de_sigue_valiendo_sin_potencia():
     llamar(servidor, "tramitacion_de", {"comunidad": "Galicia", "tecnologia": "FV"})
 
     assert doble.llamadas[0][1]["potencia_mw"] is None
+
+
+def test_tramitacion_de_pasa_la_tension_porque_decide_transporte_o_distribucion():
+    """No es un dato cosmético: son dos caminos distintos.
+
+    Con tensión de transporte la propuesta previa la resuelve REE y son 60 días hábiles;
+    en distribución son 30 y los hitos no son los mismos. Preguntar por la tramitación
+    sin poder decir a qué tensión conectas obliga a contestar por el camino de en medio,
+    que no existe.
+    """
+    doble = DobleDeLaApi()
+    servidor = crear_servidor(api=doble)
+
+    llamar(
+        servidor,
+        "tramitacion_de",
+        {"comunidad": "Aragón", "tecnologia": "FV", "tension_kv": 220},
+    )
+
+    assert doble.llamadas[0][1]["tension_kv"] == 220.0
+
+
+def test_una_tension_negativa_no_llega_a_la_api():
+    doble = DobleDeLaApi()
+    servidor = crear_servidor(api=doble)
+
+    with pytest.raises(ToolError, match="[Tt]ensión"):
+        llamar(
+            servidor,
+            "tramitacion_de",
+            {"comunidad": "Aragón", "tecnologia": "FV", "tension_kv": -220},
+        )
+
+    assert doble.llamadas == []
 
 
 def test_ficha_de_parcela_pasa_la_referencia_catastral():
